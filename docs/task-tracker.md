@@ -216,5 +216,13 @@ without falsely treating it as a Task 7 failure.
   inspection helper, public-artifact verification test, audit classification,
   and global sequencing update; the focused Task 7 checks passed 4 tests, the
   complete suite passed 65 tests, the audit generator emitted 770 records, and
-  the honest status is `partially_implemented` because Linux/ELF is unavailable
-  on the current Windows host.
+  the initial conservative status was `partially_implemented` because Linux/ELF
+  was unavailable on the current Windows host. That status was later corrected
+  without rewriting this commit because the exact Task 7 requirement is
+  host-scoped.
+- `730deac` — corrected Task 7 to `verified` against the exact host-scoped
+  definition, updated the individual/global audits and tracker to make Task 8
+  the next global task, and preserved the PE/ELF target boundary. The focused
+  Task 7 plus roadmap-audit run passed 7 tests; the complete suite passed 65
+  tests; the audit generator emitted 770 records; the PE inspection and
+  `git diff --check` passed.

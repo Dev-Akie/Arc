@@ -13331,7 +13331,8 @@ above.
   installed, and the Windows PE inspection is not relabelled as ELF or as
   evidence of Arc native output. Task 7 is `verified`, and Task 8 is the next
   incomplete global task. The initial evidence is committed in `3188d98`; the
-  status correction is recorded in the follow-up documentation commit.
+  status correction is recorded in `730deac` (`docs: verify task 7 on chosen
+  host`).
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
