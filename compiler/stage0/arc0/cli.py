@@ -12,6 +12,7 @@ from .formatter import format_source
 from .ir import IRVerificationError, IRVerifier
 from .lowering import LoweringError, lower_program
 from .pipeline import compile_source, run_source
+from .source import SourceLoadError, load_source_file
 
 
 VERSION = "arc-seed 0.1.0-stage0"
@@ -35,19 +36,11 @@ def read_source(path_text: str | None, diagnostics: DiagnosticBag):
     if not path_text:
         diagnostics.add("ARC001", "a source file path is required")
         return None
-    path = Path(path_text)
     try:
-        text = path.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        diagnostics.add("ARC002", f"source file not found: {path_text}")
+        return load_source_file(path_text).text
+    except SourceLoadError as error:
+        diagnostics.add(error.code, error.message)
         return None
-    except UnicodeDecodeError:
-        diagnostics.add("ARC003", f"source file is not valid UTF-8: {path_text}")
-        return None
-    except OSError as error:
-        diagnostics.add("ARC004", f"cannot read source file: {error}")
-        return None
-    return text
 
 
 def print_diagnostics(diagnostics: DiagnosticBag, as_json: bool) -> None:

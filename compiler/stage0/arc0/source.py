@@ -1,6 +1,16 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
+
+
+class SourceLoadError(Exception):
+    """A stable, user-facing failure from the canonical source loader."""
+
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+        self.message = message
 
 
 @dataclass(frozen=True)
@@ -45,3 +55,29 @@ def make_span(source: SourceFile, start: int, end: int, line: int, column: int) 
         end_line = line
         end_column = column + max(1, end - start)
     return SourceSpan(source, start, end, line, column, end_line, end_column)
+
+
+def load_source_file(path_text: str | Path) -> SourceFile:
+    """Load one Arc source file using the canonical UTF-8 policy.
+
+    The loader is deliberately independent from diagnostics and the compiler
+    pipeline.  It returns a source identity plus decoded text on success and
+    raises a stable ``SourceLoadError`` code on file or encoding failures so
+    every front-end entry point can render the same diagnostic.
+    """
+
+    requested_path = str(path_text)
+    path = Path(path_text)
+    try:
+        raw = path.read_bytes()
+    except FileNotFoundError:
+        raise SourceLoadError("ARC002", f"source file not found: {requested_path}") from None
+    except OSError as error:
+        raise SourceLoadError("ARC004", f"cannot read source file: {error}") from None
+
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        raise SourceLoadError("ARC003", f"source file is not valid UTF-8: {requested_path}") from None
+
+    return SourceFile(requested_path, text)

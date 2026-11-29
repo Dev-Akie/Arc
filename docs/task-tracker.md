@@ -2,129 +2,164 @@
 
 Date: 2026-11-29
 
-This tracker follows the latest supplied [`Arc.md`](../Arc.md). Tasks are
-global and never restart. Part XXXI preserves Tasks 1–529, Parts XXXVI–XXXVIII
+This tracker follows the latest supplied [`Arc.md`](../Arc.md). Global task
+numbers never restart. Part XXXI preserves Tasks 1–529, Parts XXXVI–XXXVIII
 preserve Tasks 530–710, Part XXXIX preserves Tasks 711–770, and Part XL adds
-official Tasks 771–860. The complete conservative audit of Tasks 1–770 is in
-[`task-audit-1-770.md`](task-audit-1-770.md).
+official Tasks 771–860. A roadmap sentence or preserved task number is never
+evidence of implementation.
 
 ## Status vocabulary
 
-`not_started` means no implementation evidence exists.
-`in_progress` means source work is underway.
-`implemented` means a source or project artifact exists but acceptance
-evidence is incomplete.
-`verified` means the required source/artifact and applicable tests/checks pass
-for the stated scope.
-`blocked` and `deferred` include a reason. `superseded` links to a replacement
-task. A preserved roadmap sentence is never evidence of implementation.
+- `verified`: the scoped requirement has actual source or project artifacts
+  and passing applicable tests/checks.
+- `implemented_not_verified`: source or a project artifact exists, but the
+  complete acceptance evidence is incomplete.
+- `partially_implemented`: a material subset exists and a requirement remains
+  missing.
+- `not_started`: no implementation evidence was found.
+- `blocked`: the remaining work needs an unavailable external capability.
+- `deferred`: intentionally outside the declared initial subset.
+- `completed_out_of_sequence`: the scoped work and tests pass, but it was
+  completed before an earlier official task; it does not close that task.
+
+The earlier tracker used the looser label `implemented`. It is not used for
+new records because it concealed the difference between source presence and
+verification. Existing claims have been reconciled below.
 
 ## Tasks 1–770
 
-Tasks 1–770 remain authoritative and retain their original numbers. They are
-not marked complete by this tracker. See the audit matrix for each task range,
-the evidence found, and the limitations:
+The final audit is individual, not grouped: [`task-audit-1-770.json`](task-audit-1-770.json)
+contains exactly one record for every task ID 1 through 770, including the
+exact definition extracted from `Arc.md`, status, evidence, and limitation.
+[`task-audit-1-770.md`](task-audit-1-770.md) explains the historical Task 1
+ambiguity and links the individual artifact. The authoritative global Task 1
+is the binary/hexadecimal/bits/bytes/signed/unsigned/two's-complement learning
+prerequisite; it is `not_started`, not satisfied by the existence of the Git
+repository.
 
-- [`docs/task-audit-1-770.md`](task-audit-1-770.md)
-- Git commits `604d118` and `0f5e6ec`
-- source seams under `compiler/stage0/arc0`
-- the 2026-11-29 test and CLI evidence recorded below and in the project note
+## Official Part XL tasks 771–813
 
-In particular, authoritative global Task 1 is the binary/hexadecimal/bits/
-bytes/signed/unsigned/two's-complement learning prerequisite. It remains
-`not_started` / `unevidenced`; the historical starter-queue repository task
-numbered 1 was implemented by `604d118` but is not the authoritative global
-Task 1.
+The full individual evidence audit for 771–812 is
+[`task-audit-771-812.md`](task-audit-771-812.md). The table below keeps the
+official definitions and global numbering visible in the tracker.
 
-## Official Part XL tasks 771–860
-
-| Task | Title | Status | Evidence and limitation |
+| Task | Official definition | Status | Evidence / limitation |
 |---:|---|---|---|
-| 771 | Adopt mandatory self-hosting requirement | `verified` | `Arc.md` Part XL and `decisions/0007-self-hosting-policy.md`; the policy is explicit and no self-hosting claim is made. |
-| 772 | Define temporary bootstrap exception and termination criteria | `verified` | `decisions/0007-self-hosting-policy.md`, `decisions/0010-initial-subset-target-and-stage-plan.md`, and the dependency register. |
-| 773 | Create host-language dependency register and assign component ownership | `verified` | `docs/bootstrap-dependency-register.json`; `tests/test_bootstrap_register.py`; the final full suite passed 36 tests on 2026-11-29. |
-| 774 | Evaluate bootstrap host-language candidates | `verified` | `decisions/0008-bootstrap-candidates.md`; criteria include safety, ergonomics, native integration, portability, debugging, maturity, and replacement cost. |
-| 775 | Record selected bootstrap language/toolchain/hosts/rationale | `verified` | `decisions/0009-bootstrap-selection-and-backend.md`; Python 3.13.17 is selected only for Stage 0 on the current Windows host. |
-| 776 | Decide initial native backend and dependency boundary | `verified` | `decisions/0009-bootstrap-selection-and-backend.md`; Arc owns semantics/IR/lowering, while low-level backend infrastructure may be used behind a declared boundary. Native emission is not implemented. |
-| 777 | Define first useful Arc subset | `implemented` | `decisions/0010-initial-subset-target-and-stage-plan.md`, `spec/`, examples, fixtures, and tests define the tested Arc 0.1 subset; full Arc is not implemented. |
-| 778 | Define first host/target/OS/ABI | `implemented` | `decisions/0002-target-and-bootstrap.md`, `0009`, and `0010`; bootstrap host is Windows/Python, intended native target is x86-64 Linux/ELF/System V AMD64. |
-| 779 | Define compiler ownership boundaries and replacement rules | `implemented` | `decisions/0001-bootstrap-policy.md`, `0006`, `0007`, `0009`, and the dependency register. |
-| 780 | Approve bootstrap-to-self-hosting stage plan and exit criteria | `implemented` | `decisions/0007` and `0010`; measurable replacement, self-compilation, reproducibility, and clean-build criteria are recorded. |
-| 781 | Create canonical compiler repository layout | `implemented` | `docs/compiler-repository-layout.md` and the versioned `compiler/`, `runtime/`, `stdlib/`, `spec/`, `tests/`, `tools/`, `docs/`, `decisions/`, and `generated/` boundaries. |
-| 782 | Separate compiler/runtime/stdlib/tests/docs/tools/generated artifacts | `implemented` | Directory boundary README files and `tests/test_repository_layout.py`; the runtime and standard library are reserved, not falsely marked implemented. |
-| 783 | Deterministic build-system entry point | `verified` | `scripts/build_stage0.py --check` parses the bootstrap source and emits a sorted SHA-256 manifest; `docs/build-stage0.md` documents the command; `tests/test_build_stage0.py` proves repeated output is identical. |
-| 784 | Pin compiler/linker/backend/build-tool versions | `verified` | `docs/toolchain-lock.json` pins Python 3.13.17 and explicitly records the unavailable native assembler/linker; `tests/test_toolchain_config.py` checks disclosure. |
-| 785 | Host detection and explicit target selection | `implemented` | `docs/target-config.json` distinguishes the Windows bootstrap host from the intended x86-64 Linux/ELF/System V AMD64 target; dynamic CLI target detection is still incomplete. |
-| 786 | Continuous integration | `implemented` | `.github/workflows/arc-bootstrap.yml` declares Python 3.13, diff/build/unit/byte-compile/example/fixture gates; `tests/test_ci_config.py` validates the workflow. No hosted CI run has been observed, so it is not `verified`. |
-| 787 | Source provenance and dependency inventory | `implemented` | The bootstrap dependency register records source paths, owners, boundaries, and removal criteria. |
-| 788 | Clean/reproducible bootstrap checks | `verified` | `scripts/check_reproducible_stage0.py` reproduces the sorted manifest in a clean temporary copy and runs the clean-copy suite; `tests/test_reproducible_stage0.py` passes. |
-| 789 | Compiler version/target/features/build reporting | `verified` | `compiler/stage0/arc0/config.py` and the CLI `version` command report bootstrap status, Python version, host, intended target/ABI, features, and native-backend/build status; JSON and human-readable tests pass. |
-| 790 | Contributor/review/triage/release workflow | `verified` | `CONTRIBUTING.md` now defines pull-request/review/triage/release-branching gates and exact local commands; `tests/test_governance_docs.py` passes. |
-| 791 | Canonical source loader/encoding validation | `implemented` | `source.py` and tests implement UTF-8 source loading; complete conformance evidence is still limited. |
-| 792 | Source buffers/file identities/line maps/spans | `implemented` | `source.py` provides source files and spans; full module/file identity work is later. |
-| 793 | Canonical token inventory/representation | `implemented` | `tokens.py` and `lexer.py` exist for the initial subset. |
-| 794 | Lexer for initial syntax subset | `implemented` | `lexer.py` and lexer tests pass for the declared subset. |
-| 795 | Lexer malformed-literal/escape/comment/character diagnostics | `partially_implemented` | Core diagnostics and unterminated literal coverage exist; complete malformed corpus is absent. |
-| 796 | Parser infrastructure and initial grammar | `implemented` | `parser.py` covers the tested initial subset and recovery paths. |
-| 797 | AST nodes with spans | `implemented` | `ast.py` defines the source AST and `ast_to_data`; span preservation is used by diagnostics. |
-| 798 | Parser diagnostics/synchronization/recovery | `implemented` | Parser recovery and obsolete-syntax diagnostics are covered by source and tests; adversarial completeness is later. |
-| 799 | Golden lexer/parser valid/invalid/adversarial tests | `partially_implemented` | Focused tests and fixtures exist, but no complete golden/adversarial corpus. |
-| 800 | Verify front end follows Part XXXV syntax authority | `implemented` | `spec/` extracts, README, parser, and tests use the authoritative type-first subset; full edition conformance remains incomplete. |
-| 801 | Module identity/import/dependency cycles | `not_started` / `deferred` | Modules are outside the Stage 0 subset. |
-| 802 | Scopes/symbol tables/name resolution | `implemented` | `semantics.py` checks lexical scopes and names for the initial subset. |
-| 803 | Canonical type identities/built-ins | `partially_implemented` | Primitive `ArcType` identities exist; full canonical type inventory is absent. |
-| 804 | Type checking declarations/expressions/calls/returns | `implemented` | `semantics.py` and compile-fail tests cover the initial subset. |
-| 805 | Explicit conversion checking | `implemented` | `expression -> Type` is parsed, checked, evaluated, and lowered to `convert` for the supported types. |
-| 806 | Access-control/declaration validation | `partially_implemented` | Function visibility and `main` validation exist; full access-control rules do not. |
-| 807 | Definite initialization/control-flow validation | `partially_implemented` | Basic return/break/continue/switch validation exists; full definite initialization is not implemented. |
-| 808 | Reference evaluator | `implemented` | `evaluator.py` executes the supported subset as a separate oracle; it is not native compilation. |
-| 809 | Compile-fail tests and stable diagnostic IDs | `implemented` | Invalid fixtures and unit tests pass for the initial subset; complete conformance corpus is later. |
-| 810 | Differential evaluator/native comparison | `blocked` / `not_started` | No native executable exists; current tests compare verified IR structure and evaluator behavior only, explicitly not native output. |
-| 811 | Typed HIR construction | `not_started` | Current Python IR is compiler-owned target-independent IR, not the complete typed HIR milestone. |
-| 812 | MIR construction with explicit CFG blocks/terminators | `implemented` | `lowering.py` constructs CFGs for `if`/`else`, `switch`, `while`, `do while`, `repeat`, and `repeat each`; the initial subset is verifier-tested. Full HIR/MIR separation remains. |
-| 813 | IR type/dominance/CFG/operand verification | `partially_implemented` | `IRVerifier` checks operand types, return types, terminator targets, branch booleans, reachability, and missing terminators; dominance/ownership/lifetime proofs remain later work. |
-| 814–820 | Native lowering through no-transpilation executable path | `blocked` / `not_started` | No native backend, object emission, linker integration, `.arcbin`, or runnable native executable exists. |
-| 821–830 | Runtime and first native program | `blocked` / `not_started` | Native target toolchain and Arc-owned runtime are absent. |
-| 831–840 | Arc-written compiler foundation | `not_started` | No Arc-written compiler source exists; Python remains temporary. |
-| 841–850 | Self-compilation and bootstrap replacement | `not_started` | No self-compilation generation exists. |
-| 851–860 | Self-hosted assurance and release integration | `not_started` | No self-hosted compiler, safety/conformance release evidence, or release gate exists. |
+| 771 | Adopt the mandatory self-hosting requirement as a normative Arc architecture rule. | `verified` | `decisions/0007-self-hosting-policy.md`; governance/register tests; status remains `bootstrap_compiler`. |
+| 772 | Define and publish the temporary bootstrap exception and its termination criteria. | `verified` | `decisions/0007`, `0010`, dependency register; criteria recorded, not claimed achieved. |
+| 773 | Create the host-language dependency register and assign ownership for every bootstrap-only component. | `verified` | `docs/bootstrap-dependency-register.json`; `tests/test_bootstrap_register.py`; commit `40d2537`. |
+| 774 | Evaluate bootstrap host-language candidates using the criteria in Section 411. | `verified` | `decisions/0008-bootstrap-candidates.md`; candidate criteria test; commit `40d2537`. |
+| 775 | Record the selected bootstrap language, compiler toolchain, supported host platforms, and rationale in an architecture decision record. | `verified` | `decisions/0009-bootstrap-selection-and-backend.md`, toolchain/target records, config tests; native output not claimed. |
+| 776 | Decide whether the initial native backend uses LLVM, another low-level backend, or a project-owned code generator; disclose the tradeoffs and dependency boundary. | `verified` | `decisions/0009`; dependency-boundary tests; native backend remains future work. |
+| 777 | Define the first supported Arc language subset that is sufficient to build useful native programs. | `implemented_not_verified` | `decisions/0010`, `spec/`, examples, compiler and tests define/exercise the subset; no native program exists yet. |
+| 778 | Define the first officially supported host platform, target architecture, operating system, and ABI. | `verified` | `docs/target-config.json`, `decisions/0002`, `0009`, `0010`; target availability is false. |
+| 779 | Define compiler ownership boundaries and external-infrastructure replacement rules. | `verified` | ADRs and dependency register; Python/evaluator replacement boundaries are explicit. |
+| 780 | Approve the bootstrap-to-self-hosting stage plan and publish measurable exit criteria. | `verified` | `decisions/0007` and `0010`; exit criteria are recorded, not achieved. |
+| 781 | Create the canonical Arc compiler repository layout. | `verified` | `docs/compiler-repository-layout.md`; `tests/test_repository_layout.py`. |
+| 782 | Separate compiler source, runtime source, standard library, tests, documentation, tools, and generated artifacts. | `verified` | Boundary READMEs and layout test; runtime/stdlib implementation remains future work. |
+| 783 | Establish a deterministic build-system entry point and documented build commands. | `verified` | `scripts/build_stage0.py --check`, `docs/build-stage0.md`, `tests/test_build_stage0.py`; bootstrap manifest only. |
+| 784 | Pin compiler, linker, backend, and build-tool versions. | `partially_implemented` | Python 3.13.17/bootstrap test runner are pinned in `docs/toolchain-lock.json`; native tools are explicitly unavailable and unpinned on this Windows host. This is the earliest unresolved foundation gate. |
+| 785 | Add host-platform detection and explicit target selection. | `partially_implemented` | `config.py`, target config, and version report detect/report host and intended target; no user-selectable target option or pre-codegen validation. |
+| 786 | Add continuous integration for formatting, static checks, unit tests, integration tests, and compiler builds. | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` and `tests/test_ci_config.py`; no hosted run is recorded. |
+| 787 | Add source provenance and dependency inventory for bootstrap components. | `verified` | Dependency register with paths/owners/replacement criteria; register test passes. |
+| 788 | Implement clean-build and reproducible-build checks for the bootstrap compiler. | `verified` | `scripts/check_reproducible_stage0.py`, reproducibility test, recorded clean-copy result. |
+| 789 | Add compiler version, target, feature, and build-configuration reporting. | `verified` | `config.py`, CLI version JSON/text, CLI/config tests; native availability is reported false. |
+| 790 | Document contributor workflow, code review, issue triage, and release branching. | `verified` | `CONTRIBUTING.md`; `tests/test_governance_docs.py`. |
+| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | `source.py` now has `load_source_file` and stable errors; `tests/test_source_loader.py` passes focused checks. Full-suite/evidence reconciliation is pending; it does not hide the Task 784 gate. |
+| 792 | Implement source buffers, file identities, line maps, and byte-offset source spans. | `partially_implemented` | `SourceFile`/`SourceSpan` exist; canonical file identities, line maps, and byte offsets are missing. |
+| 793 | Implement the canonical token-kind inventory and token representation. | `implemented_not_verified` | `tokens.py`/`lexer.py` cover the initial subset; full inventory/golden corpus absent. |
+| 794 | Implement the Arc lexer for the declared initial syntax subset. | `implemented_not_verified` | `lexer.py`, lexical spec, fixtures, and tests cover the initial subset; full authority not proven. |
+| 795 | Add lexer diagnostics for malformed literals, escapes, comments, and invalid characters. | `partially_implemented` | Representative stable diagnostics exist; complete malformed/adversarial corpus absent. |
+| 796 | Implement parser infrastructure and the normative grammar for the initial subset. | `implemented_not_verified` | `parser.py`, AST, EBNF, examples, fixtures, tests; complete grammar coverage absent. |
+| 797 | Implement AST nodes with source-span preservation. | `implemented_not_verified` | `ast.py` and span-aware diagnostics/tests cover implemented nodes; complete AST coverage absent. |
+| 798 | Implement parser diagnostics, synchronization, and bounded error recovery. | `implemented_not_verified` | Parser recovery and progress fix exist; hostile-input completeness absent. |
+| 799 | Add golden lexer and parser tests for valid, invalid, and adversarial source. | `partially_implemented` | Focused tests/fixtures exist; complete golden/adversarial corpus absent. |
+| 800 | Verify that the bootstrap front end follows the syntax authority in Part XXXV. | `implemented_not_verified` | Type-first syntax, `T[]`, and `expression -> Type` are tested; full Part XXXV conformance absent. |
+| 801 | Implement module identity, import resolution, and dependency-cycle diagnostics. | `deferred` | Modules/imports are outside the Stage 0 subset; no resolver exists. |
+| 802 | Implement lexical scopes, symbol tables, and name resolution. | `implemented_not_verified` | `semantics.py` and invalid-name tests cover the initial subset; module/global resolution absent. |
+| 803 | Implement canonical type identities and built-in type registration. | `partially_implemented` | Initial `ArcType` identities/built-ins exist; complete inventory absent. |
+| 804 | Implement type checking for declarations, expressions, calls, and returns in the initial subset. | `implemented_not_verified` | `semantics.py`, pipeline, fixtures, tests; complete conformance corpus absent. |
+| 805 | Implement explicit conversion checking using Arc's `expression -> Type` syntax. | `implemented_not_verified` | Parser/checker/evaluator/lowering/tests cover supported conversions; full range/narrowing rules absent. |
+| 806 | Implement access-control and declaration validation for supported modifiers. | `partially_implemented` | Public `main` and declaration checks exist; full modifier model absent. |
+| 807 | Implement definite initialization and basic control-flow validation. | `partially_implemented` | Return/break/continue/switch checks exist; definite initialization/unreachable pass absent. |
+| 808 | Implement a reference evaluator for the initial language subset to serve as a semantic oracle. | `implemented_not_verified` | `evaluator.py` and tests execute the subset; it remains separate from compiler/native behavior and full corpus is absent. |
+| 809 | Add compile-fail tests for invalid programs and expected diagnostic identifiers. | `implemented_not_verified` | Invalid fixtures, CLI/compiler tests, and stable IDs cover the initial subset; full catalogue absent. |
+| 810 | Differentially compare reference-evaluator behavior with native compiled program behavior. | `blocked` | No native executable exists; IR/evaluator comparisons are explicitly not native evidence. |
+| 811 | Implement typed HIR construction from the validated AST. | `not_started` | No separate typed HIR model or tests; current Python IR is not being relabelled HIR. |
+| 812 | Implement MIR construction with explicit control-flow blocks and terminators. | `completed_out_of_sequence` | `lowering.py`, `ir.py`, `tests/test_ir.py`, and commit `40d2537` prove the initial CFG subset. It was done before 791–811 and does not close or supersede them. |
+| 813 | Implement IR type, dominance, control-flow, and operand verifiers appropriate to each IR. | `partially_implemented` | Operand/type/terminator/target/reachability checks exist; dominance/ownership/lifetime/full multi-IR verification remain. |
 
-## User-requested CFG milestone mapping
+## Later official tasks
 
-The user's phrase “Task 773: verified control-flow lowering” conflicts with the
-latest attached specification. The repository does not rename official Task
-773. The requested deliverable is implemented as the initial subset of
-official Task 812, with the relevant verifier obligations from Task 813.
+| Task | Official definition | Status | Reason/evidence |
+|---:|---|---|---|
+| 814 | Implement lowering from MIR to the selected native backend interface. | `blocked` | No selected/available native backend toolchain; no native lowering source. |
+| 815 | Implement target and ABI validation before code generation. | `blocked` | Intended target is recorded, but native validation cannot run without the target toolchain. |
+| 816 | Implement object-file generation through the declared backend. | `not_started` | No object emitter exists. |
+| 817 | Integrate the platform linker and collect linker diagnostics. | `blocked` | No verified x86-64 Linux/ELF linker is available. |
+| 818 | Define the canonical `.arcbin` package and its native executable payload rules. | `not_started` | No package format implementation exists. |
+| 819 | Add end-to-end tests that compile Arc source into runnable native executables. | `blocked` | Native executable path does not exist. |
+| 820 | Verify that no high-level-language transpilation occurs in the ordinary compilation path. | `not_started` | Policy/records prohibit transpilation, but no ordinary native path exists to verify. |
+| 821 | Define the initial runtime ABI and compiler/runtime compatibility identifier. | `not_started` | No Arc-owned runtime ABI implementation. |
+| 822 | Implement process entry and the documented `main` signature and return behavior. | `not_started` | Evaluator behavior exists; no native process entry. |
+| 823 | Implement the initial `print` built-in and standard-output handling. | `not_started` | Evaluator output is not native runtime evidence. |
+| 824 | Implement the minimal string representation and literal support needed by the initial subset. | `not_started` | No native runtime/string representation. |
+| 825 | Implement integer operations with the normative overflow and division behavior. | `not_started` | Evaluator checks are not native runtime implementation. |
+| 826 | Implement runtime error and panic reporting for the supported subset. | `not_started` | No native runtime diagnostics. |
+| 827 | Implement the initial core library module and its compiler/runtime linkage. | `not_started` | No core library/runtime linkage. |
+| 828 | Compile and run the canonical arithmetic sample that declares `a = 10`, `b = 20`, computes `result = a + b`, prints it, and returns zero. | `blocked` | Requires native executable path. |
+| 829 | Assert that the sample prints `30` and exits with status zero. | `blocked` | Requires Task 828 native result. |
+| 830 | Add clean-machine execution tests that do not require a foreign high-level-language runtime. | `blocked` | Requires native runtime/executable. |
+| 831 | Implement Arc language features required to express the compiler's own core data structures and algorithms. | `not_started` | No Arc-written compiler source. |
+| 832 | Add standard-library support required by compiler source, including file access, collections, strings, and diagnostics. | `not_started` | No compiler-facing Arc standard library. |
+| 833 | Implement the Arc-written lexer using Arc source. | `not_started` | Bootstrap lexer is Python only. |
+| 834 | Implement the Arc-written parser and AST using Arc source. | `not_started` | No Arc-written parser/AST. |
+| 835 | Implement the Arc-written name resolver and type checker for the compiler's supported subset. | `not_started` | No Arc-written semantic core. |
+| 836 | Implement Arc-written typed HIR/MIR construction and verification. | `not_started` | No Arc-written HIR/MIR. |
+| 837 | Implement Arc-written native-backend integration or Arc-owned bindings to the declared low-level backend. | `not_started` | No Arc-written backend integration. |
+| 838 | Compile each Arc-written compiler component with the bootstrap compiler and run its component tests. | `not_started` | No Arc-written components. |
+| 839 | Track compiler implementation coverage by source module and clearly separate Arc source from bootstrap host-language code. | `not_started` | No Arc source coverage ledger. |
+| 840 | Publish the first Arc-written compiler prototype and its unsupported-feature list. | `not_started` | No prototype. |
+| 841 | Extend the Arc-written compiler until it can compile all source files needed for its own build. | `not_started` | Self-compilation not begun. |
+| 842 | Compile the Arc-written compiler with the bootstrap compiler. | `not_started` | No Arc-written compiler. |
+| 843 | Run the resulting compiler against the complete Arc compiler source tree. | `not_started` | No resulting compiler. |
+| 844 | Compare diagnostics, generated artifacts, and runtime behavior between bootstrap and Arc-built compilers. | `not_started` | No Arc-built compiler. |
+| 845 | Implement deterministic compiler version and build metadata in self-hosted builds. | `not_started` | Self-hosted builds absent. |
+| 846 | Run at least two successive self-compilation generations and record their results. | `not_started` | No self-compilation generations. |
+| 847 | Resolve semantic, code-generation, runtime, and reproducibility differences between generations. | `not_started` | No generation comparison. |
+| 848 | Remove bootstrap-only compiler modules when Arc-written replacements pass their acceptance tests. | `not_started` | Python components remain required for bootstrap. |
+| 849 | Verify that clean builds no longer require the host-language compiler source implementation. | `not_started` | Bootstrap independence not achieved. |
+| 850 | Publish the self-hosting evidence report and remaining foreign-language adapter inventory. | `not_started` | No self-hosting evidence. |
+| 851 | Run the complete syntax and semantic conformance suite against bootstrap and self-hosted compilers. | `not_started` | No self-hosted compiler. |
+| 852 | Run ownership, borrowing, lifetime, initialization, and unsafe-boundary compile-fail suites. | `not_started` | Safety language implementation absent. |
+| 853 | Run IR verifier, optimizer differential, and native execution suites against self-hosted builds. | `not_started` | No self-hosted/native builds. |
+| 854 | Fuzz the self-hosted lexer, parser, module loader, IR reader, and compiler interfaces. | `not_started` | No self-hosted interfaces. |
+| 855 | Test compiler crash resistance, resource limits, cache integrity, and malformed package handling. | `not_started` | Required compiler/package systems absent. |
+| 856 | Verify clean builds on every officially supported host platform. | `not_started` | Only bootstrap host records exist. |
+| 857 | Verify target-specific ABI, linker, runtime, and executable packaging behavior. | `not_started` | Native target path absent. |
+| 858 | Audit remaining host-language adapters and confirm they do not implement Arc language semantics. | `not_started` | Final adapter audit belongs after Arc replacements. |
+| 859 | Publish the compiler's exact self-hosting status, dependency inventory, test evidence, and limitations. | `not_started` | No self-hosted status. |
+| 860 | Make self-hosting a mandatory release checklist item for the first complete public compiler release. | `not_started` | No complete public release. |
 
-Evidence:
+## Sequencing and next implementation gate
 
-- `compiler/stage0/arc0/lowering.py` emits `branch`, `jump`, and `return`.
-- `compiler/stage0/arc0/ir.py` verifies target existence, operand types,
-  terminators, and reachability.
-- `tests/test_ir.py` has positive tests for every requested construct and
-  negative tests for missing terminators, missing targets, unreachable blocks,
-  non-boolean branches, and wrong return types.
-- `python -m compiler.stage0.arc0 ir examples/control_flow/Main.Arc` exits 0
-  and ends with `verified arc-ir-v1`.
-- The separate reference evaluator still owns runtime observations; this IR
-  path does not execute Arc source or claim native compilation.
+Task 812 is intentionally retained as `completed_out_of_sequence`; its
+working code and commit are not being rewritten or discarded. It does not
+justify marking Tasks 791–811 complete. The earliest incomplete official task
+is Task 784 because the bootstrap version is pinned but the required native
+compiler/linker/backend versions cannot be pinned on the current host. Task
+791's loader change is preserved as `implemented_not_verified` until that
+earlier gate is reconciled. The next implementation work must therefore
+address Task 784 or document an external-toolchain blocker; it must not skip
+to Task 792 or to native/self-hosting work.
 
-## Verification gate
+## Evidence commits
 
-The 2026-11-29 final verification command is:
+- `604d118` — initial partial Python Stage 0 compiler and tests.
+- `0f5e6ec` — compiler-owned typed straight-line IR and verifier.
+- `40d2537` — latest Part XL records, audit/tracker foundation, CFG/MIR
+  implementation, verifier tests, and governance/build evidence.
 
-```text
-python -m unittest discover -s tests -v
-```
-
-The tracker is updated only after that command, the example CLI checks, and
-the invalid-fixture checks pass. Native code generation, Arc-written compiler
-source, self-hosting, and memory-safety claims remain incomplete.
-
-## Next incomplete sequence
-
-After the verified policy, layout, deterministic-build, toolchain-lock,
-clean-copy, version-reporting, and governance tasks, and the implemented CI
-workflow, the next incomplete official task is **791: implement the canonical
-source-file loader and encoding validation**. Existing loader code is partial
-evidence; the full official acceptance corpus remains to be completed.
+The current working tree additionally contains the Task 791 source-loader
+tests and implementation; its final commit hash is recorded in the next
+project update only after the complete verification command passes.

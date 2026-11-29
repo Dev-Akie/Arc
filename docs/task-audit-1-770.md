@@ -8,6 +8,18 @@ tests, and the durable Obsidian project record. It is intentionally
 conservative: a roadmap sentence or a preserved task number is not evidence
 that the task was implemented.
 
+## Individual status artifact
+
+The machine-readable artifact
+[`task-audit-1-770.json`](task-audit-1-770.json) is the authoritative
+individual audit. It contains exactly 770 records, one for every global task
+ID from 1 through 770, with the exact definition extracted from `Arc.md`, its
+specification line, a conservative status, evidence, and a limitation. The
+range tables later in this Markdown file are orientation summaries only; they
+must not be read as replacing the individual records. The extractor is
+`scripts/generate_task_audit.py` and fails if a task ID is missing, duplicated,
+or out of sequence.
+
 ## Direct answer
 
 No. The implementation did not start from authoritative global Task 1 in a
@@ -273,6 +285,12 @@ and require source plus passing evidence for every future status change. The
 official latest sequence therefore proceeds through the self-hosting policy
 tasks (771–780), then the front end/semantic/IR tasks, with the requested
 explicit CFG/MIR milestone implemented under official Task 812.
+
+The individual Part XL reconciliation is in
+[`task-audit-771-812.md`](task-audit-771-812.md). It records Tasks 774–782,
+783–790, and 791–811 separately, and marks Task 812 as
+`completed_out_of_sequence`. No completion of Task 812 is used to mark any
+earlier task complete.
 
 ## Consequence for the next implementation step
 

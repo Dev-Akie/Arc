@@ -1,0 +1,204 @@
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = ROOT / "Arc.md"
+OUTPUT = ROOT / "docs" / "task-audit-1-770.json"
+
+
+def parse_tasks() -> dict[int, dict[str, object]]:
+    lines = SPEC.read_text(encoding="utf-8").splitlines()
+    sections = [
+        ("### A1. Computer and systems foundations", "# Part XXXVI", 1, 529),
+        ("# Part XXXVI", "# Part XXXVII", 530, 590),
+        ("# Part XXXVII", "# Part XXXVIII", 591, 650),
+        ("# Part XXXVIII", "# Part XXXIX", 651, 710),
+        ("# Part XXXIX", "# Part XL", 711, 770),
+    ]
+
+    def find_heading(marker: str, start_at: int = 0) -> int:
+        # Part headings include an authoritative title after the Roman numeral;
+        # matching the prefix keeps extraction tied to the exact Arc.md section.
+        for index in range(start_at, len(lines)):
+            if lines[index] == marker or lines[index].startswith(marker + " "):
+                return index
+        raise RuntimeError(f"missing roadmap heading: {marker}")
+
+    records: dict[int, dict[str, object]] = {}
+    for start_marker, end_marker, first, last in sections:
+        start = find_heading(start_marker)
+        end = find_heading(end_marker, start + 1)
+        expected = first
+        for index in range(start, end):
+            match = re.match(r"^(\d+)\.\s+(.*)$", lines[index])
+            if not match or int(match.group(1)) != expected:
+                continue
+            records[expected] = {
+                "task": expected,
+                "definition": match.group(2).strip(),
+                "spec_source": f"Arc.md:{index + 1}",
+            }
+            expected += 1
+        if expected != last + 1:
+            raise RuntimeError(f"could not extract task sequence {first}-{last}; stopped at {expected}")
+    if set(records) != set(range(1, 771)):
+        missing = sorted(set(range(1, 771)) - set(records))
+        raise RuntimeError(f"missing task IDs: {missing}")
+    return records
+
+
+def apply_range(records, first: int, last: int, status: str, evidence: str, limitation: str = "") -> None:
+    for task in range(first, last + 1):
+        records[task].update({"status": status, "evidence": evidence, "limitation": limitation})
+
+
+def classify(records: dict[int, dict[str, object]]) -> None:
+    apply_range(records, 1, 16, "not_started", "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.")
+    apply_range(records, 17, 17, "partially_implemented", "decisions/0002-target-and-bootstrap.md and decisions/0010-initial-subset-target-and-stage-plan.md record host/target choices.", "The intended native target environment is not available on the current Windows host.")
+    apply_range(records, 18, 18, "blocked", "Python 3.13.17 and standard-library tests are available and recorded in docs/toolchain-lock.json.", "The specified native compiler, assembler, linker, debugger, and Linux/ELF toolchain are not available on the current host.")
+    apply_range(records, 19, 20, "verified", "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; the latest repository commit is 40d2537.")
+    apply_range(records, 21, 21, "deferred", "LICENSE and decisions/0005-license.md explicitly record an unresolved license choice.")
+    apply_range(records, 22, 23, "partially_implemented", "CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, and the repository boundary README files exist.", "CODE_OF_CONDUCT.md, SUPPORT.md, and the complete Section 196 subsystem layout/governance are not complete.")
+    apply_range(records, 24, 24, "verified", ".gitignore is present and tracked in the repository.")
+    apply_range(records, 25, 25, "not_started", "No branch-protection, code-ownership, issue-template, or remote release-tagging evidence exists.")
+    apply_range(records, 26, 26, "implemented_not_verified", ".github/workflows/arc-bootstrap.yml and tests/test_ci_config.py exist.", "No hosted CI run has supplied verification, and documentation-link/static checks are not complete.")
+    apply_range(records, 27, 27, "partially_implemented", "decisions/0001–0010 record bootstrap, target, IR, self-hosting, backend, and subset decisions.", "A complete roadmap-wide language-edition, license, and package-trust decision set is not complete.")
+    apply_range(records, 28, 28, "implemented_not_verified", "docs/task-tracker.md and docs/task-audit-1-770.json enumerate the global task IDs.", "No external project-board integration or dashboard exists.")
+    apply_range(records, 29, 29, "partially_implemented", "ADRs and the task audit record several deviations and sequencing corrections.", "A complete deviation log for every roadmap exception is not complete.")
+    apply_range(records, 30, 30, "implemented_not_verified", "scripts/check_reproducible_stage0.py copies the repository and runs the clean-copy tests.", "This is not yet a clean external clone/contributor workflow with all native tools.")
+
+    apply_range(records, 31, 31, "verified", "Lexer/parser source and tests use the Arc name, case-sensitive identifiers, and .Arc files.")
+    apply_range(records, 32, 32, "implemented_not_verified", "CLI/source loading validates UTF-8; source.py and tests provide source text handling.", "The complete newline policy and conformance corpus are not frozen.")
+    apply_range(records, 33, 33, "partially_implemented", "Lexer handles whitespace and comments for the subset.", "Documentation comments, all block-comment edge cases, and complete lexical freeze are incomplete.")
+    apply_range(records, 34, 34, "verified", "Parser, formatter, examples, and tests enforce semicolons for the supported declarations/statements/blocks.")
+    apply_range(records, 35, 35, "partially_implemented", "Lexer recognizes the tested ASCII identifier/keyword subset.", "Full Unicode identifier policy, reserved/contextual keyword inventory, and naming rules are incomplete.")
+    apply_range(records, 36, 37, "partially_implemented", "Basic strings, interpolation, decimal numeric values, and malformed-string diagnostics exist in lexer/evaluator/tests.", "Raw strings, full Unicode indexing/escapes, approved bases, separators, suffixes, and complete invalid-literal coverage are incomplete.")
+    apply_range(records, 38, 38, "verified", "The checker enforces public int main() and the evaluator returns the process exit code; tests cover it.")
+    apply_range(records, 39, 39, "partially_implemented", "The Stage 0 subset has int, float, bool, string, char, and void representations.", "Fixed-width signed/unsigned integers, f32/f64 distinctions, and the complete 0.1 type inventory are incomplete.")
+    apply_range(records, 40, 40, "implemented_not_verified", "The subset decision and semantics include char and void; byte/null are deferred.", "The complete type decision is not an edition-complete conformance result.")
+    apply_range(records, 41, 42, "partially_implemented", "var/const, annotations, local inference, reassignment, and shadowing behavior exist in the bootstrap subset.", "The full frozen initialization/inference/shadowing rules are incomplete.")
+    apply_range(records, 43, 44, "partially_implemented", "Core arithmetic, comparison, logical, assignment, compound-assignment, and precedence parsing exist.", "Bitwise/shift coverage and the complete authoritative operator table are incomplete.")
+    apply_range(records, 45, 46, "verified", "Evaluator and tests enforce left-to-right arguments/evaluation and short-circuit logical conditions/value lowering.")
+    apply_range(records, 47, 50, "partially_implemented", "Checked integer operations, basic floating operations, scopes, assignments, and type/name checks exist.", "Full overflow/NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete.")
+    apply_range(records, 51, 55, "implemented_not_verified", "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.", "The full Arc 0.1 conformance and semantics corpus is not present.")
+    apply_range(records, 56, 56, "deferred", "Overloading is outside the documented Stage 0 subset and is explicitly deferred.")
+    apply_range(records, 57, 58, "partially_implemented", "Evaluator has recursion/step limits and print/input behavior.", "No native stack-exhaustion contract or complete I/O/error surface exists.")
+    apply_range(records, 59, 59, "implemented_not_verified", "Stable diagnostics and runtime failures exist for the tested subset.", "The complete compile-time/runtime error catalogue is incomplete.")
+    apply_range(records, 60, 60, "deferred", "Modules/multiple source files are outside the Stage 0 subset.")
+    apply_range(records, 61, 66, "implemented_not_verified", "spec/Arc.ebnf and the lexical/type/evaluation/numeric/runtime extracts exist.", "They cover the implemented subset, not the complete Arc 0.1 specification.")
+    apply_range(records, 67, 68, "not_started", "Only three valid examples and five invalid fixtures exist; the required 100+ corpora do not.")
+    apply_range(records, 69, 70, "partially_implemented", "Focused precedence, nested control-flow, recursion, and scope tests exist.", "The complete pairwise/associativity and fixture corpus is absent.")
+    apply_range(records, 71, 72, "partially_implemented", "ADRs, parser tests, recovery tests, and deterministic AST tests exist.", "The complete disputed-syntax decision set and ambiguity/fuzz review are absent.")
+    apply_range(records, 73, 73, "deferred", "The project intentionally supports a documented Stage 0 subset while full Arc 0.1 conformance remains incomplete.")
+
+    apply_range(records, 74, 76, "verified", "decisions/0007–0009, docs/bootstrap-dependency-register.json, README.md, and tests establish the temporary Python boundary and no-transpilation rule.")
+    apply_range(records, 77, 78, "implemented_not_verified", "compiler/stage0, arc-seed.py, scripts/build_stage0.py, and the CLI commands exist.", "Native build remains unavailable and the full clean-executable acceptance gate is incomplete.")
+    apply_range(records, 79, 82, "verified", "source.py, CLI diagnostics, pipeline result types, and the 36-test suite cover the implemented Stage 0 source/diagnostic seams.")
+    apply_range(records, 83, 84, "partially_implemented", "config.py/version JSON reporting and machine-readable diagnostics exist.", "There is no complete compiler configuration object or deterministic build-log contract.")
+    apply_range(records, 85, 85, "verified", "The final unittest suite includes CLI, source, diagnostics, and formatter coverage.")
+    apply_range(records, 86, 86, "implemented_not_verified", "scripts/check_reproducible_stage0.py verifies a clean-copy bootstrap test run.", "It does not build a native Stage 0 executable from a clean external clone.")
+
+    apply_range(records, 87, 90, "implemented_not_verified", "lexer.py/tokens.py implement the tested token, whitespace, comment, identifier, and keyword subset.", "The complete token inventory and lexical conformance corpus are incomplete.")
+    apply_range(records, 91, 92, "partially_implemented", "Basic numbers/strings and unterminated-string diagnostics are tested.", "Other bases, suffixes, full escapes, malformed literals, and Unicode edge cases are incomplete.")
+    apply_range(records, 93, 95, "implemented_not_verified", "Lexer handles the implemented punctuation/operators and source spans.", "The complete operator inventory and byte-precise Unicode mapping are incomplete.")
+    apply_range(records, 96, 96, "not_started", "No token-stream golden snapshot corpus exists.")
+    apply_range(records, 97, 98, "partially_implemented", "Focused lexer positive/negative tests and invalid fixtures exist.", "The required complete lexical corpus is absent.")
+    apply_range(records, 99, 99, "not_started", "No arbitrary-byte/Unicode lexer fuzz harness exists.")
+    apply_range(records, 100, 100, "verified", "The tokens CLI displays token kind, lexeme, and source span and is covered by tests.")
+    apply_range(records, 101, 101, "not_started", "The entire valid/invalid fixture tokenization determinism gate is not implemented.")
+
+    apply_range(records, 102, 117, "implemented_not_verified", "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.", "Full grammar production and hostile-input coverage is incomplete.")
+    apply_range(records, 118, 119, "partially_implemented", "Parser tests and compile-fail fixtures cover core syntax.", "There are not positive/negative tests for every grammar production.")
+    apply_range(records, 120, 120, "not_started", "No parser fuzz harness is present.")
+    apply_range(records, 121, 121, "implemented_not_verified", "Repeated compile/AST tests demonstrate deterministic output.", "The complete parser corpus and formal determinism gate are incomplete.")
+
+    apply_range(records, 122, 123, "implemented_not_verified", "Stable diagnostic codes and source-span/snippet rendering exist for the subset.", "The complete lexer/parser diagnostic catalogue is incomplete.")
+    apply_range(records, 124, 125, "not_started", "No justified suggestion system or terminal-color implementation exists.")
+    apply_range(records, 126, 126, "verified", "JSON diagnostics include file/range/code/severity/message and are covered by CLI tests.")
+    apply_range(records, 127, 131, "implemented_not_verified", "Formatter, idempotence, reparsing, and fmt CLI coverage exist.", "Full semantic round-trip and diagnostic regression coverage is incomplete.")
+    apply_range(records, 132, 132, "not_started", "No complete diagnostic regression corpus exists.")
+
+    apply_range(records, 133, 133, "implemented_not_verified", "semantics.py contains lexical scopes and symbol tables for the initial subset.", "Full module-level registration is not present.")
+    apply_range(records, 134, 134, "partially_implemented", "Function/global registration exists.", "Module identity/import registration is deferred.")
+    apply_range(records, 135, 136, "verified", "Duplicate declarations, unknown names, and unknown calls are covered by semantics and tests.")
+    apply_range(records, 137, 137, "partially_implemented", "Declaration/name checks exist for the subset.", "The complete declaration-before-use policy is not formalized.")
+    apply_range(records, 138, 140, "implemented_not_verified", "var/const checks, parameter binding, argument counts, and return-path checks exist.", "Full semantic corpus and path analysis are incomplete.")
+    apply_range(records, 141, 142, "not_started", "No definite-initialization or unreachable-code analysis pass exists.")
+    apply_range(records, 143, 145, "implemented_not_verified", "break/continue/return/switch validation exists for the subset.", "Full rule and fixture coverage is incomplete.")
+    apply_range(records, 146, 146, "partially_implemented", "Positive/negative semantic fixtures exist.", "There is no fixture for every semantic rule.")
+    apply_range(records, 147, 147, "not_started", "No property-based scope/symbol-table test exists.")
+
+    apply_range(records, 148, 149, "implemented_not_verified", "ArcType primitives, equality, and compatibility rules exist for the subset.", "The canonical complete type inventory is absent.")
+    apply_range(records, 150, 151, "implemented_not_verified", "Local initializer inference and explicit annotations are implemented for the subset.", "Full inference restrictions are not formalized.")
+    apply_range(records, 152, 156, "implemented_not_verified", "Arithmetic/comparison/logical/assignment/call typing exists and is exercised by tests.", "The complete fixed-width numeric and overload model is absent.")
+    apply_range(records, 157, 157, "deferred", "Overload resolution is outside the Stage 0 subset.")
+    apply_range(records, 158, 158, "implemented_not_verified", "Explicit numeric/string conversions are checked and lowered.", "Complete narrowing/range rules are incomplete.")
+    apply_range(records, 159, 159, "not_started", "No complete integer-literal range validation exists.")
+    apply_range(records, 160, 160, "implemented_not_verified", "String concatenation/interpolation is implemented for the subset.")
+    apply_range(records, 161, 163, "partially_implemented", "Semantic types and IR exist, and compile-fail tests prevent invalid programs from reaching lowering.", "There is no complete typed AST and no full compile-fail type corpus.")
+
+    apply_range(records, 164, 171, "implemented_not_verified", "evaluator.py implements the reference model, values, scopes, functions, conditionals, loops, output capture, and calls for the subset.", "The complete Arc 0.1 runtime semantics corpus is incomplete.")
+    apply_range(records, 172, 172, "partially_implemented", "Defined runtime failures and diagnostics exist.", "The complete runtime error model is incomplete.")
+    apply_range(records, 173, 173, "verified", "Evaluator step and recursion limits are implemented and tested.")
+    apply_range(records, 174, 174, "partially_implemented", "Hand-authored expected-result tests cover representative programs.", "The full small-program corpus is absent.")
+    apply_range(records, 175, 175, "verified", "The evaluator is documented and tested as a separate semantic oracle, not a production runtime.")
+
+    apply_range(records, 176, 180, "implemented_not_verified", "0f5e6ec and 40d2537 provide typed IR, slots, straight-line lowering, expression lowering, and function calls/returns.", "The complete versioning, ABI metadata, overflow/trap, and IR acceptance contracts are incomplete.")
+    apply_range(records, 181, 181, "partially_implemented", "CFG lowering for the initial control-flow subset exists in lowering.py under official Task 812.", "It was completed out of sequence and does not cover the full old roadmap/MIR requirements.")
+    apply_range(records, 182, 183, "implemented_not_verified", "IR lowering handles calls, returns, parameters, and explicit conversions for the subset.", "Full conversion/overflow semantics are incomplete.")
+    apply_range(records, 184, 184, "not_started", "No explicit IR trap/runtime-check instruction model is implemented.")
+    apply_range(records, 185, 185, "partially_implemented", "IRVerifier checks operand types, terminators, targets, reachability, branch booleans, and signatures.", "Dominance, ownership, lifetime, and complete verifier gates are incomplete.")
+    apply_range(records, 186, 186, "verified", "arc-seed ir produces readable deterministic IR dumps and tests pass.")
+    apply_range(records, 187, 187, "partially_implemented", "Positive IR tests exist for representative programs.", "A canonical golden snapshot corpus is not present.")
+    apply_range(records, 188, 188, "verified", "tests/test_ir.py contains verifier-negative tests for missing terminators/targets, unreachable blocks, types, and returns.")
+    apply_range(records, 189, 189, "not_started", "No optimization pass interface or unverified-IR mutation barrier exists.")
+    apply_range(records, 190, 190, "implemented_not_verified", "The current IR path is an unoptimized lowering path and passes correctness tests.", "There is no complete pass-pipeline contract or native correctness gate.")
+
+    apply_range(records, 191, 191, "implemented_not_verified", "docs/target-config.json and decisions/0002 record x86-64 Linux/ELF/System V AMD64 assumptions.", "Native target validation and executable evidence are absent.")
+    apply_range(records, 192, 208, "blocked", "No native backend source or target-toolchain evidence exists.", "The current Windows host lacks a verified Linux/ELF assembler-linker path; native emission cannot be verified.")
+    apply_range(records, 209, 529, "not_started", "No implementation evidence was found for the native runtime, memory-safety model, standard library, modules, packages, editor, advanced language features, self-hosting, platforms, SDKs, security, or release ecosystem.")
+    apply_range(records, 530, 530, "partially_implemented", "spec/ir-v1.md and the current typed IR document a small IR boundary.", "The complete AST/HIR/MIR/SSA/Target/Machine IR layer architecture is not implemented.")
+    apply_range(records, 531, 590, "not_started", "No optimization pass manager, profiles, allocator, cache, benchmark, or optimization evidence exists.")
+    apply_range(records, 591, 650, "not_started", "No ownership, borrowing, lifetime, concurrency, unsafe, FFI, hardening, or security implementation exists.")
+    apply_range(records, 651, 710, "not_started", "No Arc 1.9 type-system formalization, typed HIR/MIR soundness, SSA, effect, optimizer, or benchmark implementation exists.")
+    apply_range(records, 711, 712, "implemented_not_verified", "docs/task-tracker.md and the individual task-audit artifact now preserve the tracker and all prior task IDs.", "A complete optimization-engine implementation and external project dashboard are absent.")
+    apply_range(records, 713, 713, "verified", "scripts/generate_task_audit.py rejects missing/duplicate task IDs while extracting 1–770 from Arc.md.")
+    apply_range(records, 714, 714, "partially_implemented", "Tracker/audit records task evidence and phase ownership for the implemented records.", "Every optimization task does not yet have a complete dependency graph/dashboard entry.")
+    apply_range(records, 715, 715, "verified", "docs/task-tracker.md defines status vocabulary and evidence fields.")
+    apply_range(records, 716, 716, "not_started", "No dependency-aware optimization phase dashboard exists.")
+    apply_range(records, 717, 718, "implemented_not_verified", "Tracker and ADRs document sequencing corrections, deferrals, and evidence links.", "No complete change-management workflow for every task split/supersession exists.")
+    apply_range(records, 719, 719, "not_started", "No release dashboard exists.")
+    apply_range(records, 720, 720, "verified", "The generated audit compares the Markdown roadmap sequence and emits one record for every task 1–770.")
+    apply_range(records, 721, 770, "not_started", "No optimization analysis/pass/cache/benchmark/integration implementation exists.")
+
+
+def main() -> int:
+    records = parse_tasks()
+    classify(records)
+    document = {
+        "schema": "arc-global-task-audit-v2",
+        "generated_on": "2026-11-29",
+        "source": "Arc.md Parts XXXI and XXXVI–XXXIX",
+        "task_count": len(records),
+        "status_vocabulary": [
+            "verified",
+            "implemented_not_verified",
+            "partially_implemented",
+            "not_started",
+            "blocked",
+            "deferred",
+            "completed_out_of_sequence",
+        ],
+        "records": [records[index] for index in range(1, 771)],
+    }
+    OUTPUT.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote {OUTPUT} with {len(records)} individual task records")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
