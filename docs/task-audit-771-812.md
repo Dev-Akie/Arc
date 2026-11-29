@@ -87,6 +87,8 @@ remains the earliest incomplete task in Part XL and Task 812 remains
   commit is `62433c344241bf3b0507beda950906dcfd7e5acb`; its follow-up evidence
   is recorded in the current documentation update. Task 14's implementation
   commit is `4e7ea79255e250ce202a551b91b0231dfaeaef93`; its follow-up evidence
+  is recorded in the current documentation update. Task 15's implementation
+  commit is `050ab9792320752d02ce8ad446e156beb014052e`; its follow-up evidence
   is recorded in the current documentation update.
 
 ## Individual task records
