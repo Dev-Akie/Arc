@@ -74,8 +74,9 @@ remains the earliest incomplete task in Part XL and Task 812 remains
   milestone is recorded in implementation commit `6dce2aa`; Task 10's
   implementation is `265b480`, and its follow-up evidence references are
   recorded in `92e2e57`. Task 11's implementation is `1fe48d2`; its follow-up
-  evidence references are recorded in `1998fe1`. Task 12's implementation and
-  follow-up evidence commits are recorded in the current Task 12 records.
+  evidence references are recorded in `1998fe1`. Task 12's implementation
+  commit is `bf23ac472be2a72e457f1494d4e8449f105accd9`; its follow-up evidence
+  is recorded in the current documentation update.
 
 ## Individual task records
 
