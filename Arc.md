@@ -13291,7 +13291,7 @@ above.
   hexadecimal, bit, byte, signed, unsigned, and two's-complement requirements
   are recorded in `docs/learning/task-001-binary-and-integer-representation.md`
   and verified by `tests/test_learning_tasks_1_3.py`; the individual audit now
-  marks Tasks 1–6 `verified` and identifies Task 7 as the next global task.
+  marks Tasks 1–6 `verified`; Task 7 is the next incomplete global task.
 - Task 4's exact memory-foundations requirement is recorded in
   `docs/learning/task-004-memory-foundations.md`, including stack, heap,
   virtual memory, address spaces, pages, alignment, memory protection,
@@ -13315,6 +13315,19 @@ above.
   artifact errors. The milestone is committed in
   `b9b58fcca4f6a28f248e8ea6ff4f2b81ffb7ccb6`. No Task 7 or later learning
   evidence was created.
+- Global Task 7 is recorded in
+  `docs/learning/task-007-linking-and-executable-foundations.md` and covered
+  by the 4-test public-artifact check in `tests/test_learning_task_7.py`.
+  The record covers static and dynamic linking, object files, symbols,
+  libraries, relocations, linker/loader relationships, trade-offs, examples,
+  diagrams, misconceptions, knowledge checks, and an evidence matrix. It also
+  records actual inspection output from `scripts/inspect_pe.py` for
+  `C:\Windows\System32\where.exe`:
+  PE32+, `machine=0x8664`, x86-64/AMD64, an import-directory RVA/size, and
+  dependencies including `msvcrt.dll` and `KERNEL32.dll`. Because the project
+  target is x86-64 Linux/ELF but WSL reports that Linux is not installed, the
+  Windows PE inspection cannot be relabelled as ELF evidence; Task 7 is
+  `partially_implemented`, and Tasks 8+ remain `not_started`.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13337,7 +13350,7 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 7 (`not_started`); active Part XL earliest incomplete Task 777
+  Task 7 (`partially_implemented`); active Part XL earliest incomplete Task 777
   (`implemented_not_verified`); Task 7 is the earliest task whose preceding
   Tasks 1–6 are verified and which has no additional recorded prerequisite, while
   Task 777 is the first workable task only if work is deliberately scoped to

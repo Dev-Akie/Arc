@@ -63,7 +63,15 @@ def classify(records: dict[int, dict[str, object]]) -> None:
     apply_range(records, 4, 4, "verified", "docs/learning/task-004-memory-foundations.md records the exact Task 4 definition, explanations of stack/heap/virtual memory/address spaces/pages/alignment/protection, diagrams, practical examples, misconceptions, knowledge-check answers, and an evidence matrix; tests/test_learning_task_4.py validates the required coverage.")
     apply_range(records, 5, 5, "verified", "docs/learning/task-005-process-foundations.md records the exact Task 5 definition, process-startup sequence, environment/argument behavior, standard streams, exit codes, practical examples, misconceptions, knowledge-check answers, and an evidence matrix; tests/test_learning_task_5.py validates the required coverage.")
     apply_range(records, 6, 6, "verified", "docs/learning/task-006-operating-system-and-runtime-foundations.md records the exact Task 6 definition, operating-system and kernel roles, system calls, loaders, linkers, runtime libraries, relationships, diagrams, practical examples, misconceptions, answered knowledge checks, and an evidence coverage matrix; tests/test_learning_task_6.py validates the required public artifact.")
-    apply_range(records, 7, 16, "not_started", "No learning record, completed checklist, source artifact, or test evidence was found for this task.")
+    apply_range(
+        records,
+        7,
+        7,
+        "partially_implemented",
+        "docs/learning/task-007-linking-and-executable-foundations.md records the exact Task 7 definition, static/dynamic linking, relocatable object files, symbol resolution, libraries, relocations, linker/loader relationships, trade-offs, practical examples, diagrams, misconceptions, answered knowledge checks, and an evidence coverage matrix; tests/test_learning_task_7.py passes all four public-artifact checks. The record and scripts/inspect_pe.py contain actual inspection evidence for C:\\Windows\\System32\\where.exe as a PE32+ x86-64/AMD64 executable with headers, an import-directory RVA/size, and dependencies including msvcrt.dll and KERNEL32.dll.",
+        "The project target is x86-64 Linux/ELF, but the current host is Windows: WSL reports that Linux is not installed and no verified Linux/ELF inspection toolchain or executable is available. The current-host evidence is Windows PE, not Linux ELF.",
+    )
+    apply_range(records, 8, 16, "not_started", "No learning record, completed checklist, source artifact, or test evidence was found for this task.")
     apply_range(records, 17, 17, "partially_implemented", "decisions/0002-target-and-bootstrap.md and decisions/0010-initial-subset-target-and-stage-plan.md record host/target choices.", "The intended native target environment is not available on the current Windows host.")
     apply_range(records, 18, 18, "blocked", "Python 3.13.17 and standard-library tests are available and recorded in docs/toolchain-lock.json.", "The specified native compiler, assembler, linker, debugger, and Linux/ELF toolchain are not available on the current host.")
     apply_range(records, 19, 20, "verified", "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; the latest repository commit is 40d2537.")

@@ -30,14 +30,14 @@ are `604d118` (Stage 0 bootstrap), `0f5e6ec` (typed straight-line IR),
 and `89d0c0a` (canonical LF normalization for allowed CRLF source input).
 The later commits are not used as evidence that earlier tasks were complete.
 
-## Global sequence context after Task 6
+## Historical global sequence context after Task 6
 
 Global Tasks 1–6 are now `verified` learning milestones. Task 6 is evidenced
 by `docs/learning/task-006-operating-system-and-runtime-foundations.md` and
 the 3 passing tests in `tests/test_learning_task_6.py`; its red-first check
 ran before the record existed and failed with 3 expected `FileNotFoundError`
-errors. The next global task is Task 7, which remains `not_started`; no Task 7
-or later learning evidence was created in this milestone. The complete suite
+errors. At that earlier Task 6 milestone, the next global task was Task 7 and
+no Task 7 or later learning evidence had yet been created. The complete suite
 after the milestone is 61 passing tests. The Task 6 milestone is committed in
 `b9b58fcca4f6a28f248e8ea6ff4f2b81ffb7ccb6`.
 
@@ -47,6 +47,17 @@ remains `implemented_not_verified`, Task 791 remains
 `completed_out_of_sequence`. Existing compiler source, the Python Stage 0
 boundary, the separate reference evaluator, and self-hosting decisions remain
 preserved.
+
+## Current global sequence context after Task 7
+
+Task 7 is now `partially_implemented`: the exact linking record, four passing
+public-artifact checks, reproducible Windows PE inspection, and current-host
+header/import/dependency evidence are present. The project target remains
+x86-64 Linux/ELF, but `wsl.exe --status` reports that Linux is not installed
+and no verified ELF inspection toolchain or executable is available. The
+Windows PE evidence is not relabelled as ELF evidence. Tasks 8+ remain
+`not_started`; Task 777 remains the earliest incomplete task in Part XL and
+Task 812 remains `completed_out_of_sequence`.
 
 ## Individual task records
 
@@ -110,8 +121,11 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 7, status `not_started`; Tasks 1–6 are
-  now `verified` by their learning records and verification tests.
+- **Global earliest incomplete:** Task 7, status `partially_implemented`; its
+  linking record and current-host Windows PE inspection are present, but the
+  chosen x86-64 Linux/ELF target could not be inspected because WSL reports
+  that Linux is not installed. Tasks 1–6 are now `verified` by their learning
+  records and verification tests.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.

@@ -65,9 +65,9 @@
       "task": 7,
       "definition": "Learn the difference between static linking and dynamic linking, and inspect a native executable on the chosen host.",
       "spec_source": "Arc.md:7927",
-      "status": "not_started",
-      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
-      "limitation": ""
+      "status": "partially_implemented",
+      "evidence": "docs/learning/task-007-linking-and-executable-foundations.md records the exact Task 7 definition, static/dynamic linking, relocatable object files, symbol resolution, libraries, relocations, linker/loader relationships, trade-offs, practical examples, diagrams, misconceptions, answered knowledge checks, and an evidence coverage matrix; tests/test_learning_task_7.py passes all four public-artifact checks. The record and scripts/inspect_pe.py contain actual inspection evidence for C:\\Windows\\System32\\where.exe as a PE32+ x86-64/AMD64 executable with headers, an import-directory RVA/size, and dependencies including msvcrt.dll and KERNEL32.dll.",
+      "limitation": "The project target is x86-64 Linux/ELF, but the current host is Windows: WSL reports that Linux is not installed and no verified Linux/ELF inspection toolchain or executable is available. The current-host evidence is Windows PE, not Linux ELF."
     },
     {
       "task": 8,
