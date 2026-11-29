@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 from compiler.stage0.arc0.cli import main
 
 

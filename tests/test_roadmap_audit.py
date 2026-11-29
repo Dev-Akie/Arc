@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 from __future__ import annotations
 
 import json
@@ -153,8 +155,9 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("selected x86-64 Linux/ELF target remains unavailable", records[17]["limitation"])
         self.assertEqual(records[18]["status"], "verified")
         self.assertEqual(records[19]["status"], "verified")
-        self.assertEqual(records[20]["status"], "deferred")
+        self.assertEqual(records[20]["status"], "verified")
         self.assertIn("decisions/0005-license-status.md", records[20]["evidence"])
+        self.assertIn("LICENSE", records[20]["evidence"])
         self.assertNotIn("decisions/0005-license.md", records[20]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
@@ -176,25 +179,25 @@ class RoadmapAuditTests(unittest.TestCase):
         part_xl_audit = (ROOT / "docs" / "task-audit-771-812.md").read_text(encoding="utf-8")
         tracker = (ROOT / "docs" / "task-tracker.md").read_text(encoding="utf-8")
 
-        self.assertIn("Earliest incomplete task globally:** Task **21", global_audit)
+        self.assertIn("Earliest incomplete task globally:** Task **22", global_audit)
         self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
         self.assertIn("Task **777**", global_audit)
-        self.assertIn("Tasks **1–20**", global_audit)
-        self.assertIn("Tasks 1–20 are `verified`", global_audit)
+        self.assertIn("Tasks **1–21**", global_audit)
+        self.assertIn("are now `verified`; Task 22 remains", global_audit)
         self.assertIn("partially_implemented", global_audit)
         self.assertIn("single global task sequence", global_audit)
         self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
-        self.assertIn("Earliest incomplete globally:** Task 21", tracker)
+        self.assertIn("Earliest incomplete globally:** Task 22", tracker)
         self.assertIn("Task 16 is now `verified`", tracker)
         self.assertIn("Task 7 is now", tracker)
         self.assertIn("Task 8 is now", tracker)
         self.assertIn("`verified`", tracker)
         self.assertIn("The next global task", tracker)
-        self.assertIn("decision is Task 21", tracker)
+        self.assertIn("decision is Task 22", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 
-    def test_generator_requires_focused_task_16_tests_before_verified_audit(self):
+    def test_generator_requires_focused_task_16_and_task_21_tests_before_verified_audit(self):
         result = subprocess.run(
             [sys.executable, "scripts/generate_task_audit.py"],
             cwd=ROOT,
@@ -209,6 +212,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(document["records"][15]["status"], "verified")
         self.assertEqual(document["records"][16]["status"], "verified")
         self.assertEqual(document["records"][17]["status"], "verified")
+        self.assertEqual(document["records"][20]["status"], "verified")
 
 
 if __name__ == "__main__":

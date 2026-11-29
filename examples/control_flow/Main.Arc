@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 public int main() {
     int total = 0;
     repeat i from 1 to 3 {

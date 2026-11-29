@@ -1,6 +1,6 @@
-# ADR 0005: License comparison and pending approval
+# ADR 0005: Apache License 2.0 decision
 
-Status: Open — comparison and provisional recommendation prepared; no license adopted
+Status: Approved and verified — Apache License, Version 2.0 adopted for Arc-owned repository content
 
 ## Scope and authoritative requirement
 
@@ -8,11 +8,13 @@ This record addresses Global Task 21 exactly as defined in `Arc.md` at line 7947
 
 > 21. Choose and record the project license after considering compiler, runtime, SDK, package-registry, documentation, and contribution goals.
 
-This is a decision-analysis record, not a license grant. The repository's
-`LICENSE` placeholder is intentionally unchanged. No candidate has been
-selected or applied, Task 21 is not verified, and the project must not present
-this comparison or its provisional recommendation as permission to use,
-redistribute, or contribute to Arc.
+The project owner explicitly approved Apache License, Version 2.0 for Arc on
+2026-11-29. The complete unmodified official Apache-2.0 text is now in
+`LICENSE`, and Arc-owned source files identify the license with SPDX headers.
+This decision applies to Arc-owned repository content unless a file carries a
+separate, preserved third-party notice. It does not relicense Python, host
+toolchain programs, or any future bundled dependency; those retain their
+upstream terms.
 
 The comparison is project guidance rather than legal advice. Before adopting a
 license, the project should obtain appropriate legal review and explicitly
@@ -273,11 +275,12 @@ license recommendation cannot by itself settle whether generated Arc output is
 covered, whether a runtime is linked or distributed separately, or how third-
 party dependencies interact with the project.
 
-## Provisional recommendation — not approved
+## Approved decision — Apache License 2.0
 
-The provisional recommendation for Arc is **Apache-2.0**, subject to explicit
-project approval and legal review. This is not adoption and does not change the
-`LICENSE` placeholder.
+Arc adopts **Apache License, Version 2.0** for Arc-owned repository content.
+The approval authorizes the repository license change and the corresponding
+notice/header updates. It does not assert that third-party tools are owned by
+Arc or that their upstream licenses may be replaced.
 
 The recommendation follows from the current goals:
 
@@ -291,46 +294,43 @@ The recommendation follows from the current goals:
 4. Apache-2.0 supplies that patent and notice framework while avoiding the
    file-boundary complexity of MPL-2.0 and the stronger integration constraints
    of GPL-3.0.
-5. MIT and BSD-3-Clause remain viable lower-overhead alternatives if the project
-   explicitly prefers maximum simplicity and accepts less explicit patent
-   language.
+5. The alternatives remain documented for historical decision context, but
+   they are not the adopted project license.
 
-If Arc's overriding goal becomes mandatory upstreaming of distributed
-improvements, MPL-2.0 or GPL-3.0 should be reconsidered. MPL-2.0 is the more
-targeted reciprocal option; GPL-3.0 is the stronger whole-work copyleft option
-but has the greatest ecosystem and compliance consequences.
+If Arc later considers a relicensing or component-specific exception, it must
+be recorded in a new decision record and must not silently replace this
+project-wide Apache-2.0 decision.
 
-## Approval checklist
+## Adoption and compliance checklist
 
-Task 21 remains pending until the project explicitly decides all of the
-following:
+The following adoption evidence is now present:
 
-- approve Apache-2.0, choose MIT/BSD-3-Clause/MPL-2.0/GPL-3.0, or request a
-  different comparison;
-- decide whether one license applies to the compiler, runtime, standard
-  library, SDK, examples, and package tooling or whether a documented component
-  license matrix is required;
-- decide how generated Arc programs and runtime components are licensed;
-- choose a contributor copyright and patent process, such as DCO, CLA, or a
-  combination reviewed for compatibility with the selected license;
-- publish a trademark/branding policy for the Arc name and logo;
-- define dependency, `NOTICE`, attribution, source-offer, and package-registry
-  compliance procedures; and
-- complete appropriate legal review before public distribution or external
-  contributions.
+- `LICENSE` contains the complete unmodified official Apache License 2.0 text.
+- `NOTICE` contains no invented copyright owner, author, or third-party
+  attribution and points to the reviewed dependency boundary.
+- Arc-owned Python, workflow, grammar, examples, fixtures, scripts, and tests
+  have `SPDX-License-Identifier: Apache-2.0` headers in their native comment
+  syntax.
+- `docs/third-party-notices.md` records that no third-party source or binary is
+  bundled and that temporary Python and host tools retain their upstream terms.
+- `README.md` identifies the project license and links the notice records.
+- Future external contributions must be reviewed for provenance, notices, and
+  compatibility with Apache-2.0. The license does not grant Arc trademarks;
+  branding policy remains a separate governance concern.
 
 ## Current evidence and status
 
 - `Arc.md:7947` contains the authoritative Task 21 definition.
-- `LICENSE` remains the original explicit placeholder and has not been
-  modified.
-- This record now contains the candidate comparison, the component analysis,
-  the provisional Apache-2.0 recommendation, and the approval checklist.
-- Task 21 remains `deferred`, not `verified`, because no license has been
-  selected or applied.
+- `LICENSE` is the complete official Apache License 2.0 text from
+  `https://www.apache.org/licenses/LICENSE-2.0.txt`; normalized UTF-8/SHA-256
+  evidence is `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`.
+- `NOTICE`, `docs/third-party-notices.md`, README links, and SPDX headers are
+  present for the adopted license boundary.
+- Task 21 is `verified` after the focused license tests, full suite, audit
+  generation, toolchain validation, and diff checks passed.
 - The focused documentation test is
   `tests/test_task_21_license_comparison.py`; it verifies coverage and the
-  unchanged placeholder but does not turn a pending decision into adoption.
+  adopted license, notice boundary, and Task 21 status.
 
 ## Official sources consulted
 

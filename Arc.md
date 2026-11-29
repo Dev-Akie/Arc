@@ -13465,11 +13465,12 @@ above.
   not installed and no verified target sysroot/runtime/execution path exists.
   This verifies the bootstrap-tool installation/pinning requirement only; it
   does not claim native Arc output, permanent Python implementation, evaluator/
-  native equivalence, or self-hosting. Task 21 is now the next global task
-  because Tasks 19–20 are verified and Task 21 remains deferred for the
-  unresolved license decision; Task 18 implementation/audit commit `9e9887e`
-  records the toolchain artifact, focused tests, validator gate, and sequence
-  update.
+  native equivalence, or self-hosting. Task 21 is now verified with the approved
+  Apache License, Version 2.0, complete official text, NOTICE, third-party
+  dependency boundary, SPDX headers, and passing evidence tests. Task 22 is
+  now the next global task because Tasks 1–21 are verified; Task 18
+  implementation/audit commit `9e9887e` records the toolchain artifact,
+  focused tests, validator gate, and sequence update.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13492,12 +13493,12 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 21, because Tasks 1–20 are `verified` and Task 21 remains `deferred` for
-  the unresolved license decision; active Part XL earliest incomplete Task 777
-  (`implemented_not_verified`); Task 21 is the earliest task whose preceding
-  Tasks 1–20 are verified and which has no additional recorded prerequisite,
-  while Task 777 is the first workable task only if work is deliberately scoped
-  to Part XL. Task 784 remains a later
+  Task 22, because Tasks 1–21 are `verified` and Task 22 remains
+  `partially_implemented` for its missing governance/support files; active Part
+  XL earliest incomplete Task 777 (`implemented_not_verified`); Task 22 is the
+  earliest task whose preceding Tasks 1–21 are verified and which has no
+  additional recorded prerequisite, while Task 777 is the first workable task
+  only if work is deliberately scoped to Part XL. Task 784 remains a later
   `partially_implemented` build-foundation gate.
 - The Task 784 partial work remains recorded: Python 3.13.17 is pinned for
   Stage 0, but native compiler/linker/backend versions are unavailable on the
@@ -13511,13 +13512,10 @@ above.
   full verification record and the earlier global Task 7 / active-phase Task
   777 obligations are reconciled; it is not evidence that the global sequence
   skipped either task. The newline fix is preserved in commit `89d0c0a`.
-- Global Task 21 is now documented in `decisions/0005-license-status.md` as a
-  comparison-only milestone. The record evaluates MIT, BSD-3-Clause,
-  Apache-2.0, MPL-2.0, and GPL-3.0 across the compiler/toolchain, runtime and
-  standard library, SDK, package ecosystem, documentation, contributions,
-  commercial redistribution, patents, copyleft, and governance. It gives a
-  provisional Apache-2.0 recommendation, but no license has been selected or
-  applied: `LICENSE` remains the unchanged placeholder and Task 21 remains
-  `deferred` pending explicit project approval. The focused evidence is
-  `tests/test_task_21_license_comparison.py`; this record does not authorize
-  public distribution, package publication, or external contributions.
+- Global Task 21 is verified in `decisions/0005-license-status.md`. The record
+  preserves the MIT, BSD-3-Clause, Apache-2.0, MPL-2.0, and GPL-3.0 comparison,
+  records the explicit Apache License, Version 2.0 approval, and points to the
+  complete official `LICENSE`, `NOTICE`, `docs/third-party-notices.md`, README
+  links, and Arc-owned SPDX headers. `tests/test_task_21_license_comparison.py`
+  and `tests/test_task_21_audit_status.py` verify the adoption evidence. Task
+  22 is now the next global task; its exact definition remains unchanged.

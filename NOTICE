@@ -1,0 +1,9 @@
+Arc Programming Language
+
+This repository is distributed under the Apache License, Version 2.0.
+See the accompanying LICENSE file.
+
+This NOTICE file contains no separately identified copyright owners, authors,
+or third-party attribution notices. Third-party tools and dependencies are
+not bundled by this repository and retain their own upstream license terms;
+see docs/third-party-notices.md for the reviewed dependency boundary.

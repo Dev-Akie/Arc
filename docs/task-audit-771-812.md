@@ -80,10 +80,11 @@ focused public-artifact tests, the generator gate, and the corrected target
   configuration reference. Implementation commit `8971385`; follow-up audit
   commit `95a6190`. Task 18 is now `verified` by
   `docs/task-018-toolchain-and-bootstrap-tools.md`, its focused lock tests, and
-  the validator/generator gates. Task 21 is now the earliest incomplete global
-  task because Tasks 19–20 are already verified and Task 21 is deferred pending
-  explicit approval after its comparison-only license record. Task 18
-  implementation/audit commit: `9e9887e`.
+  the validator/generator gates. Task 21 is now verified: the approved Apache-
+  2.0 decision, complete official license text, NOTICE/dependency boundary,
+  SPDX headers, and focused tests are present. Task 22 is now the earliest
+  incomplete global task because Tasks 1–21 are verified and Task 22 remains
+  partially implemented. Task 18 implementation/audit commit: `9e9887e`.
 Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
 `completed_out_of_sequence`. The initial Task 7 evidence is committed in
@@ -168,9 +169,10 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 21, because Tasks 1–20 are `verified` and
-  Task 21 remains `deferred` pending explicit approval after its comparison-only
-  project-license record.
+- **Global earliest incomplete:** Task 22, because Tasks 1–21 are `verified`
+  and Task 22 remains `partially_implemented` while `CODE_OF_CONDUCT.md` and
+  `SUPPORT.md` are missing. Task 21 is verified by its approved Apache-2.0
+  license decision and evidence gate.
   Task 18's exact host-tool pinning requirement is satisfied by its record,
   machine-readable lock, focused tool-existence tests, validator, generator
   gate, and generated-audit evidence. The selected x86-64 Linux/ELF target
@@ -179,11 +181,10 @@ Accordingly, the current calculation is:
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 21
-  globally, because Tasks 1–20 are verified and `Arc.md` records no additional
-  prerequisite preceding Task 21. Its candidate research and comparison are
-  now prepared, but the final license choice is consequential and remains
-  deferred pending explicit project approval. If work is intentionally scoped
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 22
+  globally, because Tasks 1–21 are verified and `Arc.md` records no additional
+  prerequisite preceding Task 22. Its governance and support documentation can
+  be completed without changing compiler source. If work is intentionally scoped
   to the already active
   Part XL phase, Task 777 is the first workable Part XL task; this is scope
   selection, not a roadmap exception.

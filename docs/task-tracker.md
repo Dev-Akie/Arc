@@ -62,10 +62,13 @@ Task 17 is now `verified` by `docs/task-017-host-and-target-selection.md`,
 and the generator gate. Its Windows bootstrap-host/x86-64 Linux target choice
 is documented, while native target availability remains false. Task 18 is also
 `verified` by its toolchain record, lock, executable checks, validator, and
-generator gate. Tasks 19–20 are verified repository milestones. The next global
-task is Task 21, which remains `deferred` after its comparison-only decision
-record was prepared; no license has been selected or applied. This sequence
-evidence does not claim that compiler implementation began from Task 1.
+generator gate. Task 18 is also `verified` by its toolchain record, lock,
+executable checks, validator, and generator gate. Tasks 19–21 are verified
+repository/license milestones; Task 21 adopted Apache-2.0 with its complete
+license, notice, dependency, and SPDX evidence. The next global task is Task
+22, which remains `partially_implemented` because `CODE_OF_CONDUCT.md` and
+`SUPPORT.md` are missing. This sequence evidence does not claim that compiler
+implementation began from Task 1.
 
 ## Official Part XL tasks 771–813
 
@@ -186,9 +189,11 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 21, because Tasks 1–20 are now
-   `verified` and Task 21 remains `deferred` pending explicit approval after
-   its comparison-only project-license record. Task 18 is verified by its exact host-tool pinning record,
+1. **Earliest incomplete globally:** Task 22, because Tasks 1–21 are now
+   `verified`; Task 22 remains `partially_implemented` until
+   `CODE_OF_CONDUCT.md` and `SUPPORT.md` are added and verified. Task 21 is
+   verified by its approved Apache-2.0 decision, complete official license,
+   notice/dependency record, SPDX headers, and passing tests. Task 18 is verified by its exact host-tool pinning record,
    machine-readable lock, focused tool-existence tests, validator, generator
    gate, and generated 770-record audit. The selected Linux/ELF target remains
    unavailable on the current Windows host; this does not downgrade Task 18's
@@ -196,10 +201,9 @@ calculation is:
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 21 globally, because Tasks 1–20 are verified and no additional
-   prerequisite preceding Task 21 is recorded in `Arc.md`. Research and
-   comparison are prepared, but selecting a project license is consequential
-   and remains deferred pending explicit project approval. If work is intentionally
+   on:** Task 22 globally, because Tasks 1–21 are verified and no additional
+   prerequisite preceding Task 22 is recorded in `Arc.md`. Its governance and
+   support documentation can be completed without changing compiler source. If work is intentionally
    limited to the active Part XL phase, Task 777 is the first workable Part XL
    task after the recorded 771–776 evidence.
 
@@ -211,9 +215,9 @@ justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
 verified, Task 7 is `verified` with an honest Windows PE/ELF boundary, Task 8
 is `verified` with an honest Windows/POSIX boundary, and Tasks 9 and 10 are
 `verified` as mathematics-foundations learning artifacts without changing
-compiler code. Tasks 11, 12, 13, 14, 15, 16, 17, and 18 are now `verified`, and
-the next global task decision is Task 21; its comparison is prepared but its
-license remains pending explicit approval;
+compiler code. Tasks 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, and 21 are now
+`verified`; the next global task decision is Task 22, while the active Part XL
+earliest incomplete remains Task 777;
 the selected Linux/ELF target limitation remains recorded without falsely
 treating it as a Task 7, Task 8, or Task 9 failure.
 
@@ -330,6 +334,6 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   `docs/toolchain-lock.json`. Its implementation commit and follow-up audit
   evidence include the focused lock/validator run (12 tests with the roadmap
   audit), the complete suite (110 tests), `lock_valid=true`, ten pinned host
-  tools, and `git diff --check`. The next global task after Task 18 is Task 21
-  because Tasks 19–20 are already verified and Task 21 remains deferred pending
-  explicit approval after the license comparison.
+  tools, and `git diff --check`. The next global task after Task 21 is Task 22
+  because Tasks 1–21 are verified and Task 22 remains partially implemented
+  until its missing governance/support files are added.

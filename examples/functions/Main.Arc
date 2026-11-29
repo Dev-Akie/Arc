@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 public int add(int left, int right) {
     return (left + right);
 };

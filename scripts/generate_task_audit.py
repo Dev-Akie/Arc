@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 from __future__ import annotations
 
 import json
@@ -18,6 +20,9 @@ TASK_15_RECORD = ROOT / "docs" / "learning" / "task-015-concurrency-basics.md"
 TASK_16_RECORD = ROOT / "docs" / "learning" / "task-016-floating-point-and-numerical-error.md"
 TASK_17_RECORD = ROOT / "docs" / "task-017-host-and-target-selection.md"
 TASK_18_RECORD = ROOT / "docs" / "task-018-toolchain-and-bootstrap-tools.md"
+TASK_21_DECISION = ROOT / "decisions" / "0005-license-status.md"
+TASK_21_LICENSE = ROOT / "LICENSE"
+TASK_21_NOTICE = ROOT / "NOTICE"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -180,6 +185,27 @@ def verify_task_18_focused_tests() -> None:
         )
 
 
+def verify_task_21_focused_tests() -> None:
+    """Require the adopted-license artifact tests before publishing verification."""
+    for path in (TASK_21_DECISION, TASK_21_LICENSE, TASK_21_NOTICE):
+        if not path.is_file():
+            raise RuntimeError(f"missing Task 21 licensing artifact: {path}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_21_license_comparison", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 21 cannot be marked verified until its focused artifact tests pass\n"
+            + details
+        )
+
+
 def parse_tasks() -> dict[int, dict[str, object]]:
     lines = SPEC.read_text(encoding="utf-8").splitlines()
     sections = [
@@ -237,6 +263,7 @@ def classify(
     task_16_verified: bool,
     task_17_verified: bool,
     task_18_verified: bool,
+    task_21_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -379,7 +406,10 @@ def classify(
             "Task 18 focused host-tool verification has not passed, and the specified complete selected-target toolchain is not available on the current host.",
         )
     apply_range(records, 19, 20, "verified", "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; later Task 17 and Task 18 commits preserve those files and the canonical repository history.")
-    apply_range(records, 21, 21, "deferred", "decisions/0005-license-status.md contains the MIT, BSD-3-Clause, Apache-2.0, MPL-2.0, and GPL-3.0 comparison, component implications, provisional Apache-2.0 recommendation, and explicit approval checklist; tests/test_task_21_license_comparison.py passes. LICENSE remains an unchanged placeholder and no candidate has been selected or applied.")
+    if task_21_verified:
+        apply_range(records, 21, 21, "verified", "decisions/0005-license-status.md records the explicit Apache License, Version 2.0 approval; LICENSE contains the complete official Apache-2.0 text; NOTICE and docs/third-party-notices.md record the attribution/dependency boundary; Arc-owned source headers use SPDX-License-Identifier: Apache-2.0; tests/test_task_21_license_comparison.py and tests/test_task_21_audit_status.py pass.")
+    else:
+        apply_range(records, 21, 21, "deferred", "The Apache-2.0 decision or its focused artifact verification has not passed; Task 21 must not be marked verified.", "The final license evidence is incomplete or its focused tests failed.")
     apply_range(records, 22, 23, "partially_implemented", "CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, and the repository boundary README files exist.", "CODE_OF_CONDUCT.md, SUPPORT.md, and the complete Section 196 subsystem layout/governance are not complete.")
     apply_range(records, 24, 24, "verified", ".gitignore is present and tracked in the repository.")
     apply_range(records, 25, 25, "not_started", "No branch-protection, code-ownership, issue-template, or remote release-tagging evidence exists.")
@@ -504,7 +534,8 @@ def main() -> int:
     verify_task_16_focused_tests()
     verify_task_17_focused_tests()
     verify_task_18_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True)
+    verify_task_21_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-29",

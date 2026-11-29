@@ -1,5 +1,10 @@
 # Arc Programming Language
 
+Arc is distributed under the Apache License, Version 2.0. See
+[`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and
+[`docs/third-party-notices.md`](docs/third-party-notices.md) for the license
+and dependency-notice boundary.
+
 Arc is a proposed general-purpose programming language described by the supplied `Arc.md` specification. This repository contains the first implementable slice of that specification: a Python-based Stage 0 seed compiler for Arc 0.1.
 
 ## Current status

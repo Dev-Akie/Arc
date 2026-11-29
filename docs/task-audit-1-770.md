@@ -201,7 +201,7 @@ tests prove only that subset.
 | 18 | `verified` | `docs/task-018-toolchain-and-bootstrap-tools.md` and `docs/toolchain-lock.json` pin Python 3.13.17, LLVM 23.1.6 Clang/clang-integrated assembler/LLD/LLDB, CMake 4.4.4, Ninja 1.13.2, and Python `unittest` for the selected Windows x86-64 bootstrap host. `tests/test_task_18_toolchain_lock.py`, `tests/test_toolchain_lock_validator.py`, and `scripts/validate_toolchain_lock.py` pass; the complete selected Linux/ELF target remains unavailable and is not claimed. Commit `9e9887e`. |
 | 19 | `implemented` / `verified` for the historical repository deliverable | The Git repository, root specification, and first commit exist in `604d118`. This is the historical starter-queue Task 1, not authoritative global Task 1. |
 | 20 | `implemented` / `verified` | `README.md` exists and documents the current bootstrap commands and limitations. |
-| 21 | `deferred` | `decisions/0005-license-status.md` compares MIT, BSD-3-Clause, Apache-2.0, MPL-2.0, and GPL-3.0 across the required compiler/toolchain, runtime/standard-library, SDK, package, documentation, contribution, commercial, patent, copyleft, and governance concerns. It gives a provisional Apache-2.0 recommendation and an approval checklist; `tests/test_task_21_license_comparison.py` passes. `LICENSE` remains the unchanged placeholder, no candidate has been selected or applied, and Task 21 is not verified. |
+| 21 | `verified` | `decisions/0005-license-status.md` records the explicit Apache License, Version 2.0 approval. `LICENSE` matches the complete official Apache-2.0 text by normalized SHA-256; `NOTICE`, `docs/third-party-notices.md`, README links, and SPDX headers establish the Arc-owned/third-party boundary. `tests/test_task_21_license_comparison.py` and `tests/test_task_21_audit_status.py` pass. Task 21 is verified; no third-party license was overwritten or reattributed. |
 | 22 | `partially_implemented` | `CONTRIBUTING.md`, `SECURITY.md`, and `CHANGELOG.md` exist; the full governance/support deliverable is not present. |
 | 23 | `partially_implemented` | Core directories exist, but the complete recommended repository structure and per-area documentation do not. |
 | 24 | `implemented` / `verified` | `.gitignore` exists and is tracked. |
@@ -370,9 +370,12 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **21**, because Tasks **1–20**
-   are now `verified` and Task 21 remains `deferred` pending explicit approval
-   after its comparison-only project-license record. Task 18 is evidenced by its exact toolchain record,
+1. **Earliest incomplete task globally:** Task **22**, because Tasks **1–21**
+   are now `verified`; Task 22 remains `partially_implemented` because
+   `CODE_OF_CONDUCT.md` and `SUPPORT.md` are still missing. Task 21 is
+   evidenced by its approved Apache-2.0 decision record, exact official
+   license text, notice/dependency boundary, SPDX headers, and passing focused
+   tests. Task 18 is evidenced by its exact toolchain record,
    machine-readable pins, focused tool-existence tests, validator, generator
    gate, and generated 770-record audit. Its selected Linux/ELF target remains
    unavailable, but that does not downgrade the verified host-tool requirement.
@@ -386,11 +389,10 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **21** globally, because Tasks 1–20 are verified and
-   `Arc.md` records no additional prerequisite preceding Task 21. Its candidate
-   research and comparison are prepared, but selecting a project license is a
-   consequential legal/project decision and remains deferred pending explicit
-   project approval. If work is deliberately scoped to the already active
+   worked on:** Task **22** globally, because Tasks 1–21 are verified and
+   `Arc.md` records no additional prerequisite preceding Task 22. Task 22's
+   missing governance/support documents can be completed without changing the
+   compiler implementation. If work is deliberately scoped to the already active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
    is not a global-roadmap exception.
@@ -412,14 +414,14 @@ terminators`), with Task 813's verifier obligations implemented alongside its
 negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
-Tasks 1–20 records have now been completed to the narrowest honest status:
-Tasks 1–20 are `verified`; the Task 7 record explicitly preserves the
+Tasks 1–21 records have now been completed to the narrowest honest status:
+Tasks 1–21 are `verified`; the Task 7 record explicitly preserves the
 PE/ELF boundary and the Task 8 record explicitly preserves the Windows/POSIX
 boundary; neither record claims Arc native output. Tasks 9–16 are mathematics/
 foundations artifacts and do not change compiler code. Tasks 17 and 18 are
 host/target and bootstrap-tool milestones, not native-output claims. Task 21 is
-the next global task but remains `deferred` pending explicit approval after its
-license comparison. The
+verified with the approved Apache-2.0 repository license and its evidence gate.
+Task 22 is the next global task. The
 active Part XL earliest incomplete remains Task 777, and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with
 their existing statuses; neither is used to advance the global sequence.

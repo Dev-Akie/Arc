@@ -1,3 +1,4 @@
+(* SPDX-License-Identifier: Apache-2.0 *)
 (* Arc 0.1 Stage 0 grammar. This is the frozen implementable subset, not the complete Arc 2.0 grammar. *)
 
 Program              = { Declaration } ;
