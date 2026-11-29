@@ -80,12 +80,14 @@ commit is `a71327b`; GitHub's final public API recheck reports
 `docs/task-025-governance-configuration.md` and
 `docs/task-025-hosting-access-inspection.md`; the focused test and independent
 GitHub's hosted governance settings are active; the hosted `stage0` check is
-not a Task 25 success claim. Task 26 is now the next global task and is being
-implemented with a documentation-link checker, repository-structure gate,
-cross-platform toolchain test boundary, and the existing compiler gates. Its
-first hosted run failed before the correction, so Task 26 remains
-`implemented_not_verified`. This sequence evidence does not claim that
-compiler implementation began from Task 1.
+not a Task 25 success claim. Task 26 is now `verified`: its documentation-link,
+repository-structure, deterministic manifest, byte-compilation, complete-suite,
+valid-example, and invalid-fixture gates are present, the formatter preserves
+leading SPDX headers, and hosted run `46253632805` for `5bc4d05` completed
+successfully in the `stage0` job. The focused Task 26/compiler slice passed 14
+tests, the complete local suite passed 142 tests, and the generator emitted the
+verified record. Task 27 is now the next global task. This sequence evidence
+does not claim that compiler implementation began from Task 1.
 
 ## Official Part XL tasks 771–813
 
@@ -206,32 +208,35 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 26, because Tasks 1–25 are now
+1. **Earliest incomplete globally:** Task 27, because Tasks 1–26 are now
    `verified`. Task 25's exact hosted evidence is in
    `docs/task-025-governance-configuration.md` and
    `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
    passes nine tests. GitHub independently confirms the public `Dev-Akie/Arc`
    repository, synchronized `main`, protected branch rule, active Code Owner
-   review, hosted issue configuration, and active `v*` tag ruleset. The
-   existing hosted `stage0` runs fail, so Task 26 remains
-   `implemented_not_verified` until its own requirements and CI evidence pass.
+   review, hosted issue configuration, and active `v*` tag ruleset. Task 26's
+   exact evidence is in `docs/task-026-ci-skeleton.md`; corrected
+   hosted run `46253632805` for `5bc4d05` completed successfully in the
+   `stage0` job after the formatter correction. Task 27 is therefore the next
+   globally eligible task.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`. This phase-local answer does not outrank
-   the global Task 26 answer.
+   the global Task 27 answer.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 26 globally. Task 25 is verified, and `Arc.md` defines Task 26
+   on:** Task 27 globally. Task 26 is verified, and `Arc.md` defines Task 27
    immediately after it. If work is deliberately scoped to the active Part XL
    phase instead, Task 777 is the first workable Part XL task after the
    recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 26 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 27 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
 verified, Task 7 is `verified` with an honest Windows PE/ELF boundary, Task 8
-is `verified` with an honest Windows/POSIX boundary, and Tasks 9–25 are
-verified according to their individual evidence. The selected Linux/ELF target
+is `verified` with an honest Windows/POSIX boundary, and Tasks 9–26 are
+verified according to their individual evidence, and Task 26 is verified by
+its local gates plus hosted run `46253632805`. The selected Linux/ELF target
 limitation remains recorded without falsely treating it as a Task 7, Task 8,
 or Task 9 failure.
 
@@ -402,3 +407,15 @@ or Task 9 failure.
   because the formatter dropped its leading SPDX header. The formatter now
   preserves that header and a regression test is green locally; this correction
   still requires independent hosted verification.
+
+- Task 26 verified — formatter correction and hosted evidence — commit
+  `5bc4d05` preserves leading SPDX headers in the Stage 0 formatter and adds
+  the regression test. The focused Task 26/compiler slice passed 14 tests; the
+  complete local suite passed 142 tests; documentation links passed for 89
+  Markdown files and 51 local links; the Stage 0 manifest and toolchain-lock
+  gates passed; and `git diff --check` passed. GitHub independently reports
+  Actions run `46253632805` and job `stage0` as `success` for `5bc4d05`.
+  The generated 770-record audit now marks Task 26 `verified`; Task 27 is the
+  earliest incomplete global task. The workflow still proves only the current
+  bootstrap/compiler-test seams: Python remains temporary, the reference
+  evaluator remains separate, and no native or self-hosting claim is made.

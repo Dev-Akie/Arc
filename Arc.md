@@ -13479,13 +13479,11 @@ above.
   `docs/task-025-governance-configuration.md` and
   `docs/task-025-hosting-access-inspection.md`; final synchronized `main` is
   `a71327b` and GitHub's public API reports `main.protected: true`. Task 26 is
-  now the next global task and its implementation has started with a
-  documentation-link checker, repository-structure gate, compiler-test gates,
-  a platform-aware Task 18 test boundary, and formatter preservation for
-  leading SPDX headers. The first hosted `stage0` run failed on host-specific
-  tests; the next hosted run reached the complete suite but exposed the
-  dropped-SPDX formatter defect. This status does not claim Task 26
-  verification, native compilation, permanent Python, evaluator/native
+  now verified: its documentation-link, repository-structure, compiler-test,
+  and valid/invalid-example gates are implemented, the formatter preserves
+  leading SPDX headers, and hosted run `46253632805` for `5bc4d05` completed
+  successfully in the `stage0` job. Task 27 is now the next global task. This
+  status does not claim native compilation, permanent Python, evaluator/native
   equivalence, or self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
@@ -13508,16 +13506,14 @@ above.
   renumber, or restart tasks 1–770”; Section 417 says “Tasks 1–770 remain
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
-  calculation test. The corrected calculation is: global earliest incomplete
-  Task 25, because Tasks 1–24 are `verified` and Task 25 is
-  `partially_implemented`/externally blocked by the absent remote and
-  unavailable project-host authority;
-  active Part XL earliest incomplete Task 777
-  (`implemented_not_verified`); Task 25 is the earliest task whose preceding
-  Tasks 1–24 are verified and which has no additional recorded prerequisite,
-  while Task 777 is the first workable task
-  only if work is deliberately scoped to Part XL. Task 784 remains a later
-  `partially_implemented` build-foundation gate.
+  calculation test. The current corrected calculation is: global earliest
+  incomplete Task 27, because Tasks 1–26 are `verified`; active Part XL
+  earliest incomplete Task 777 (`implemented_not_verified`); and Task 27 is
+  the earliest task whose prerequisites are satisfied in the single global
+  sequence. Task 777 is the first workable task only if work is deliberately
+  scoped to Part XL. Task 784 remains a later `partially_implemented`
+  build-foundation gate. Task 26's hosted verification is GitHub Actions run
+  `46253632805` for `5bc4d05`.
 - The Task 784 partial work remains recorded: Python 3.13.17 is pinned for
   Stage 0, but native compiler/linker/backend versions are unavailable on the
   current Windows host. `scripts/validate_toolchain_lock.py` and
@@ -13551,12 +13547,12 @@ above.
   `docs/task-025-hosting-access-inspection.md`; the focused Task 25 test passes
   and the final hosted Actions run is recorded as `46252378458` failure. The
   Task 26 record is `docs/task-026-ci-skeleton.md`; its corrected workflow is
-  locally green after the formatter now preserves leading SPDX headers, but it
-  still awaits a green hosted run before verification. Hosted run
-  `46253167866` reached the complete suite and failed only at the valid-example
-  formatter gate before this correction.
+  locally green after the formatter now preserves leading SPDX headers, and
+  hosted run `46253632805` for `5bc4d05` independently completed successfully
+  in the `stage0` job. The focused Task 26/compiler slice passed 14 tests and
+  the complete local suite passed 142 tests.
   The separate `Dev-Akie/CITE-Track` project was not used or modified as Arc's
-  destination. Task 26 remains `implemented_not_verified` because the first
-  hosted `stage0` run failed on host-specific checks, the second hosted run
-  exposed the dropped SPDX header, and the formatter correction still requires
-  independent hosted verification.
+  destination. Task 26 is `verified` against the corrected hosted run; the
+  first hosted `stage0` run failed on host-specific checks and the second
+  hosted run exposed the dropped SPDX header before the correction. Task 27 is
+  now the earliest incomplete global task.

@@ -206,7 +206,7 @@ tests prove only that subset.
 | 23 | `verified` | The complete Section 196 directory structure exists, including the decisions, specification, compiler, runtime, stdlib, tools, tests, examples, docs, scripts, and release paths. Each listed subsystem directory contains a short `README.md`. `tests/test_task_23_repository_structure.py` passes four focused checks, and `scripts/generate_task_audit.py` gates the generated `verified` status on that test. Implementation commit `80b0362`. |
 | 24 | `implemented` / `verified` | `.gitignore` exists and is tracked. |
 | 25 | `verified` | The exact Task 25 definition is preserved in `Arc.md`. Repository-controlled governance artifacts, authorized public repository `Dev-Akie/Arc`, synchronized final `main` at `a71327b`, and `* @Dev-Akie` CODEOWNERS are evidenced by `docs/task-025-governance-configuration.md` and `docs/task-025-hosting-access-inspection.md`. GitHub independently confirmed the protected `main` rule with pull requests, one approval, stale-review dismissal, Code Owner review, required `stage0` status/up-to-date checks, and conversation resolution; the active ruleset `Arc v* release tags` targets `v*` and restricts updates/deletions and force pushes. `tests/test_task_25_governance_configuration.py` passes nine focused checks. The hosted `stage0` run for `a71327b` is recorded as failure; that observation does not claim Task 26 verification or native compilation. |
-| 26 | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` now declares formatting, documentation-link, repository-structure, deterministic Stage 0, complete-suite, valid-example, and invalid-fixture gates. `scripts/check_documentation_links.py`, `docs/task-026-ci-skeleton.md`, `tests/test_task_26_ci_skeleton.py`, the cross-platform Task 18 test boundary, and the formatter's leading-SPDX preservation fix are locally verified. The first hosted run at `a71327b` (`46252378458`) failed in the old host-specific suite checks; corrected run `46253167866` reached the complete suite and exposed the dropped SPDX header in the valid-example formatter gate, so a green hosted run of the formatter correction is still required. |
+| 26 | `verified` | `.github/workflows/arc-bootstrap.yml` declares formatting, documentation-link, repository-structure, deterministic Stage 0, complete-suite, valid-example, and invalid-fixture gates. `scripts/check_documentation_links.py`, `docs/task-026-ci-skeleton.md`, `tests/test_task_26_ci_skeleton.py`, the cross-platform Task 18 test boundary, and the formatter's leading-SPDX preservation fix are locally verified. The first hosted run at `a71327b` (`46252378458`) failed in the old host-specific suite checks; corrected run `46253167866` exposed the dropped SPDX header, and hosted run `46253632805` for `5bc4d05` completed successfully in the `stage0` job. The complete local suite passed 142 tests and the focused Task 26/compiler slice passed 14 tests. |
 | 27 | `partially_implemented` | ADRs `0001`–`0006` cover important decisions, but they are not a complete decision set for the roadmap. |
 | 28 | `partially_implemented` | A continuation tracker exists, but the complete 1–770 evidence board was not present before this audit. |
 | 29 | `partially_implemented` | Several architecture decisions are recorded; there is no complete deviation/exception log for the global roadmap. |
@@ -370,13 +370,14 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **26**, because Tasks **1–25**
+1. **Earliest incomplete task globally:** Task **27**, because Tasks **1–26**
    are now `verified`. Task 25 is supported by its individual hosted evidence
    records, the nine-test focused suite, synchronized `Dev-Akie/Arc` `main`,
    GitHub's protected branch rule, Code Owner review, issue-template
-   configuration, and active `v*` release-tag ruleset. The hosted `stage0`
-   runs currently fail, so Task 26 remains `implemented_not_verified` until
-   its own requirements and CI evidence pass. Task 23 is verified by the
+   configuration, and active `v*` release-tag ruleset. Task 26 is verified by
+   `docs/task-026-ci-skeleton.md`, its local gates, and hosted GitHub Actions
+   run `46253632805` for `5bc4d05`, which completed successfully in the
+   `stage0` job. Task 23 is verified by the
    complete Section 196 directory structure, per-area README files, the four
    focused structure tests, and the generator gate. Task 21 is evidenced by
    its approved Apache-2.0 decision record, exact official license text,
@@ -395,8 +396,8 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **26** globally. Task 25 is verified and `Arc.md` defines
-   Task 26 immediately after it. If work is deliberately scoped to the active
+   worked on:** Task **27** globally. Task 26 is verified and `Arc.md` defines
+   Task 27 immediately after it. If work is deliberately scoped to the active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
    is not a global-roadmap exception.
@@ -429,7 +430,8 @@ Task 21 and Task 22 are verified with their Apache-2.0 and governance
 evidence gates. Task 23 is verified with its Section 196 structure and
 per-area README evidence; Task 24 remains verified by its tracked ignore
 rules. Task 25 is verified by its hosted governance evidence, and Task 26 is
-the next global task. The active Part XL earliest incomplete remains Task 777,
+verified by its local and hosted CI evidence. Task 27 is the next global task.
+The active Part XL earliest incomplete remains Task 777,
 and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with
 their existing statuses; neither is used to advance the global sequence.

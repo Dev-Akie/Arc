@@ -68,6 +68,10 @@ class Task26CISkeletonTests(unittest.TestCase):
             "self-hosting",
         ):
             self.assertIn(phrase, text, phrase)
+        self.assertIn("current status: `verified`", text)
+        self.assertIn("46253632805", text)
+        self.assertIn("stage0", text)
+        self.assertIn("green", text)
 
     def test_formatter_preserves_owned_example_license_header(self):
         source_path = ROOT / "examples" / "control_flow" / "Main.Arc"

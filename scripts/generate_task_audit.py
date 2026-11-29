@@ -65,6 +65,7 @@ TASK_23_DIRECTORIES = (
     "scripts",
     "release",
 )
+TASK_26_RECORD = ROOT / "docs" / "task-026-ci-skeleton.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -319,6 +320,34 @@ def verify_task_25_focused_tests() -> None:
         )
 
 
+def verify_task_26_focused_tests() -> None:
+    """Require the corrected workflow evidence and focused Task 26 tests."""
+    if not TASK_26_RECORD.is_file():
+        raise RuntimeError(f"missing Task 26 CI record: {TASK_26_RECORD}")
+
+    text = TASK_26_RECORD.read_text(encoding="utf-8").lower()
+    for phrase in ("current status: `verified`", "46253632805", "stage0"):
+        if phrase not in text:
+            raise RuntimeError(
+                "Task 26 cannot be marked verified until its record contains "
+                f"{phrase!r}"
+            )
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_26_ci_skeleton", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 26 cannot be marked verified until its focused tests pass\n"
+            + details
+        )
+
+
 def parse_tasks() -> dict[int, dict[str, object]]:
     lines = SPEC.read_text(encoding="utf-8").splitlines()
     sections = [
@@ -380,6 +409,7 @@ def classify(
     task_22_verified: bool,
     task_23_verified: bool,
     task_25_verified: bool,
+    task_26_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -541,7 +571,10 @@ def classify(
         apply_range(records, 25, 25, "partially_implemented", "The repository-controlled Task 25 artifacts exist, but the hosted configuration evidence or focused verification is not complete.", "Actual branch protection, active code ownership, protected release tags, or their independent verification remain incomplete. Task 26 must not be advanced or verified.")
     else:
         apply_range(records, 25, 25, "not_started", "The Task 25 focused local-artifact verification has not passed.")
-    apply_range(records, 26, 26, "implemented_not_verified", ".github/workflows/arc-bootstrap.yml now runs git diff --check, scripts/check_documentation_links.py, tests.test_repository_layout, deterministic Stage 0 validation, compileall, the complete unittest suite, valid-example check/IR/fmt gates, and invalid-fixture rejection. scripts/check_documentation_links.py, docs/task-026-ci-skeleton.md, tests/test_task_26_ci_skeleton.py, the platform-aware Task 18 test boundary, and the formatter's leading-SPDX preservation fix are present and locally passing.", "The first hosted run for a71327b (GitHub Actions run 46252378458) failed in the old host-specific full-suite checks; corrected run 46253167866 reached the complete suite and then exposed the dropped leading SPDX header in the valid-example formatter gate. A green hosted run of the formatter correction is required before Task 26 is verified; the task does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting.")
+    if task_26_verified:
+        apply_range(records, 26, 26, "verified", ".github/workflows/arc-bootstrap.yml runs git diff --check, scripts/check_documentation_links.py, tests.test_repository_layout, deterministic Stage 0 validation, compileall, the complete unittest suite, valid-example check/IR/fmt gates, and invalid-fixture rejection. scripts/check_documentation_links.py, docs/task-026-ci-skeleton.md, tests/test_task_26_ci_skeleton.py, the platform-aware Task 18 test boundary, and the formatter's leading-SPDX preservation fix are present and locally passing. GitHub Actions run 46253632805 for commit 5bc4d05 completed successfully in the stage0 job, independently verifying the corrected workflow.", "Task 26 verification covers the CI skeleton and its current bootstrap/compiler-test seams only; it does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting.")
+    else:
+        apply_range(records, 26, 26, "implemented_not_verified", ".github/workflows/arc-bootstrap.yml now runs git diff --check, scripts/check_documentation_links.py, tests.test_repository_layout, deterministic Stage 0 validation, compileall, the complete unittest suite, valid-example check/IR/fmt gates, and invalid-fixture rejection. scripts/check_documentation_links.py, docs/task-026-ci-skeleton.md, tests/test_task_26_ci_skeleton.py, the platform-aware Task 18 test boundary, and the formatter's leading-SPDX preservation fix are present and locally passing.", "The first hosted run for a71327b (GitHub Actions run 46252378458) failed in the old host-specific full-suite checks; corrected run 46253167866 reached the complete suite and then exposed the dropped leading SPDX header in the valid-example formatter gate. A green hosted run of the formatter correction is required before Task 26 is verified; the task does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting.")
     apply_range(records, 27, 27, "partially_implemented", "decisions/0001–0010 record bootstrap, target, IR, self-hosting, backend, and subset decisions.", "A complete roadmap-wide language-edition, license, and package-trust decision set is not complete.")
     apply_range(records, 28, 28, "implemented_not_verified", "docs/task-tracker.md and docs/task-audit-1-770.json enumerate the global task IDs.", "No external project-board integration or dashboard exists.")
     apply_range(records, 29, 29, "partially_implemented", "ADRs and the task audit record several deviations and sequencing corrections.", "A complete deviation log for every roadmap exception is not complete.")
@@ -666,7 +699,8 @@ def main() -> int:
     verify_task_22_focused_tests()
     verify_task_23_focused_tests()
     verify_task_25_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True)
+    verify_task_26_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-29",

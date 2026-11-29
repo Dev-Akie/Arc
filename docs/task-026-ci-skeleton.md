@@ -66,13 +66,20 @@ defect: the formatter dropped the leading SPDX comment from
 `examples/control_flow/Main.Arc`. The public job log for that run is
 <https://github.com/Dev-Akie/Arc/actions/runs/46253167866/job/141315771747>.
 `compiler/stage0/arc0/formatter.py` now preserves leading SPDX headers and
-`tests/test_task_26_ci_skeleton.py` locks that behavior down. The final Task
-26 status must still wait for a green hosted run of this formatter correction.
+`tests/test_task_26_ci_skeleton.py` locks that behavior down. At that point,
+the final Task 26 status still had to wait for a green hosted run of this
+formatter correction; the successful run is recorded below.
 
 ## Status and preserved architecture
 
-Current status during implementation is `implemented_not_verified` until the
-corrected workflow completes successfully on GitHub. The reference evaluator
+The corrected workflow completed successfully on GitHub in run
+<https://github.com/Dev-Akie/Arc/actions/runs/46253632805>, job `stage0`, for
+commit `5bc4d05`. Its focused Task 26/compiler slice passed 14 tests locally;
+the complete local suite passed 142 tests, the documentation checker reported
+89 Markdown files and 51 local links with zero errors, the deterministic Stage
+0 manifest check passed, the toolchain lock validator reported
+`lock_valid=true` with native status `blocked`, and `git diff --check` passed.
+Current status: `verified`. The reference evaluator
 remains a separate semantic oracle. Python remains only the temporary Stage 0
 bootstrap, and no native-compilation, permanent-Python, or self-hosting claim
 is made by this task.
