@@ -13355,8 +13355,18 @@ above.
   implement Arc syntax, types, compiler code, native compilation, or
   self-hosting. Task 9 is `verified`; Task 10 is also `verified`; Task 11 is
   the next incomplete global task. The Task 9 implementation commit is
-  `6dce2aa`; Task 10's implementation and follow-up evidence references are
-  recorded in the tracker and audit.
+  `6dce2aa`; Task 10's implementation commit is `265b480`; its follow-up
+  evidence references are recorded in the tracker and audit.
+- Global Task 10 is recorded in
+  `docs/learning/task-010-binary-modular-bitwise-overflow.md` and covered by
+  the 4-test public-artifact check in `tests/test_learning_task_10.py`. The
+  record covers binary arithmetic, modular arithmetic, bitwise operations,
+  integer overflow, relationships, worked calculations, diagrams,
+  misconceptions, answered knowledge checks, an evidence matrix, and bounded
+  reproducible commands. It is a learning artifact only and does not change
+  Arc compiler source, the Stage 0 boundary, the separate evaluator, native
+  compilation, or self-hosting. Task 10 is `verified`; Task 11 is the next
+  incomplete global task. The milestone commit is `265b480`.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,

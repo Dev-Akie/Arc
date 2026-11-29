@@ -69,8 +69,8 @@ remains the earliest incomplete task in Part XL and Task 812 remains
   `3188d98`; the status correction is recorded in `730deac`.
   Task 8's learning milestone is recorded in `0f3e25a`; Task 9's learning
   milestone is recorded in implementation commit `6dce2aa`; Task 10's
-  implementation and its follow-up evidence references are recorded in the
-  current Task 10 commits.
+  implementation is `265b480`, and its follow-up evidence references are
+  recorded in the subsequent documentation commit.
 
 ## Individual task records
 
