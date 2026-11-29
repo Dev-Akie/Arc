@@ -2,12 +2,35 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "Arc.md"
 OUTPUT = ROOT / "docs" / "task-audit-1-770.json"
+TASK_11_RECORD = ROOT / "docs" / "learning" / "task-011-functions-recursion-induction-invariants-termination.md"
+
+
+def verify_task_11_focused_tests() -> None:
+    """Require the public Task 11 artifact test before publishing verification."""
+    if not TASK_11_RECORD.is_file():
+        raise RuntimeError(f"missing Task 11 learning record: {TASK_11_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_learning_task_11", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 11 cannot be marked verified until its focused tests pass\n"
+            + details
+        )
 
 
 def parse_tasks() -> dict[int, dict[str, object]]:
@@ -56,7 +79,7 @@ def apply_range(records, first: int, last: int, status: str, evidence: str, limi
         records[task].update({"status": status, "evidence": evidence, "limitation": limitation})
 
 
-def classify(records: dict[int, dict[str, object]]) -> None:
+def classify(records: dict[int, dict[str, object]], *, task_11_verified: bool) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
     apply_range(records, 3, 3, "verified", "docs/learning/task-003-code-to-process-artifacts.md records the exact Task 3 definition, source/assembly/machine/object/executable/library/process distinctions, conceptual pipeline, worked example, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -95,7 +118,18 @@ def classify(records: dict[int, dict[str, object]]) -> None:
         "docs/learning/task-010-binary-modular-bitwise-overflow.md records the exact Task 10 definition and complete coverage of binary arithmetic, modular arithmetic, bitwise operations, and integer overflow, including relationships, worked calculations, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded verification evidence. tests/test_learning_task_10.py passes the public-artifact checks, and the roadmap-audit test validates the generated 770-record audit.",
         "This is a learning artifact and documentation/audit verification only; it does not implement Arc syntax, types, compiler architecture, native compilation, or self-hosting. Python remains the temporary Stage 0 boundary and the reference evaluator remains separate.",
     )
-    apply_range(records, 11, 16, "not_started", "No learning record, completed checklist, source artifact, or test evidence was found for this task.")
+    if task_11_verified:
+        apply_range(
+            records,
+            11,
+            11,
+            "verified",
+            "docs/learning/task-011-functions-recursion-induction-invariants-termination.md records the exact Task 11 definition and complete coverage of functions, recursion, induction, invariants, and termination arguments, including relationships, worked examples/proofs, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification evidence. tests/test_learning_task_11.py passes all four focused public-artifact tests; scripts/generate_task_audit.py requires that pass before emitting this verified status.",
+            "This is a learning artifact and documentation/audit verification only; it does not implement Arc syntax, compiler source, native compilation, or self-hosting. Python remains temporary Stage 0 and the reference evaluator remains separate.",
+        )
+    else:
+        apply_range(records, 11, 11, "not_started", "Task 11 focused verification has not passed.")
+    apply_range(records, 12, 16, "not_started", "No learning record, completed checklist, source artifact, or test evidence was found for this task.")
     apply_range(records, 17, 17, "partially_implemented", "decisions/0002-target-and-bootstrap.md and decisions/0010-initial-subset-target-and-stage-plan.md record host/target choices.", "The intended native target environment is not available on the current Windows host.")
     apply_range(records, 18, 18, "blocked", "Python 3.13.17 and standard-library tests are available and recorded in docs/toolchain-lock.json.", "The specified native compiler, assembler, linker, debugger, and Linux/ELF toolchain are not available on the current host.")
     apply_range(records, 19, 20, "verified", "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; the latest repository commit is 40d2537.")
@@ -216,7 +250,8 @@ def classify(records: dict[int, dict[str, object]]) -> None:
 
 def main() -> int:
     records = parse_tasks()
-    classify(records)
+    verify_task_11_focused_tests()
+    classify(records, task_11_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-29",

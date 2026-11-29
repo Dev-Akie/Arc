@@ -97,9 +97,9 @@
       "task": 11,
       "definition": "Study functions, recursion, induction, invariants, and termination arguments.",
       "spec_source": "Arc.md:7934",
-      "status": "not_started",
-      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "docs/learning/task-011-functions-recursion-induction-invariants-termination.md records the exact Task 11 definition and complete coverage of functions, recursion, induction, invariants, and termination arguments, including relationships, worked examples/proofs, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification evidence. tests/test_learning_task_11.py passes all four focused public-artifact tests; scripts/generate_task_audit.py requires that pass before emitting this verified status.",
+      "limitation": "This is a learning artifact and documentation/audit verification only; it does not implement Arc syntax, compiler source, native compilation, or self-hosting. Python remains temporary Stage 0 and the reference evaluator remains separate."
     },
     {
       "task": 12,

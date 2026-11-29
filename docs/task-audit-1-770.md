@@ -191,7 +191,8 @@ tests prove only that subset.
 | 8 | `verified` | `docs/learning/task-008-terminal-filesystem-process-foundations.md` and `tests/test_learning_task_8.py` provide the exact Task 8 learning record, terminal/filesystem/permissions/process/pipeline explanations, Windows/PowerShell and POSIX comparisons, relationships, diagrams, practical examples, misconceptions, answered checks, and evidence matrix. The focused artifact test passes 4 tests; the complete suite passes 69 tests; the hands-on evidence is Windows/PowerShell and does not claim Linux tools, a native Arc executable, or self-hosting. Commit `0f3e25a`. |
 | 9 | `verified` | `docs/learning/task-009-logic-sets-relations-functions-proofs.md` and `tests/test_learning_task_9.py` provide the exact definition, propositional logic, truth tables, predicates, sets, relations, functions, basic proof techniques, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible evidence. The 4-test focused artifact suite passes; this is a learning artifact, not compiler implementation. Implementation commit `6dce2aa`. |
 | 10 | `verified` | `docs/learning/task-010-binary-modular-bitwise-overflow.md` and `tests/test_learning_task_10.py` provide the exact definition, binary arithmetic, modular arithmetic, bitwise operations, integer overflow, relationships, worked calculations, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible evidence. The 4-test focused artifact suite passes; this is a learning artifact, not compiler implementation. Implementation commit `265b480`. |
-| 11–16 | `not_started` | These are the remaining learning and foundational knowledge prerequisites. No Task 11 or later learning record, completed checklist, or equivalent evidence is started in the Task 10 milestone. |
+| 11 | `verified` | `docs/learning/task-011-functions-recursion-induction-invariants-termination.md` and `tests/test_learning_task_11.py` cover the exact definition, all five topics, their relationships, worked examples/proofs, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification. The focused test passes 4 tests; `scripts/generate_task_audit.py` requires that focused pass before emitting `verified`. This is learning/audit evidence only; no compiler source changed. |
+| 12–16 | `not_started` | Tasks 12–16 remain the later learning prerequisites. No Task 12–16 learning record or test evidence is being claimed in the Task 11 milestone. |
 | 17 | `partially_implemented` | `decisions/0002-target-and-bootstrap.md` records a first host/target choice, but the recommended target environment is not available on the current Windows host. |
 | 18 | `partially_implemented` / `blocked` | Python 3.13.17 is documented and used for Stage 0, but the required native target toolchain is absent: no Rust/C/C++ compiler, GCC, Clang, or WSL was found. |
 | 19 | `implemented` / `verified` for the historical repository deliverable | The Git repository, root specification, and first commit exist in `604d118`. This is the historical starter-queue Task 1, not authoritative global Task 1. |
@@ -365,14 +366,14 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **11**, because Tasks **1–10**
-   are now `verified`. Task 10 is evidenced by its exact binary/modular/
-   bitwise/overflow record, the four-test public-artifact suite, the roadmap
-   audit, and the generated 770-record audit. The intended x86-64 Linux/ELF
-   target remains a separate future Task 17/18 limitation; PE evidence from
-   Task 7 is not relabelled as ELF and none of Tasks 1–10 claims Arc native
-   output. Tasks 1–10 are verified by their individual learning records and
-   coverage tests.
+1. **Earliest incomplete task globally:** Task **12**, because Tasks **1–11**
+   are now `verified`. Task 11 is evidenced by its exact functions/recursion/
+   induction/invariants/termination record, the four-test focused artifact
+   suite, the generator gate, the roadmap audit, and the generated 770-record
+   audit. The intended x86-64 Linux/ELF target remains a separate future Task
+   17/18 limitation; PE evidence from Task 7 is not relabelled as ELF and none
+   of Tasks 1–11 claims Arc native output. Tasks 1–11 are verified by their
+   individual learning records and coverage tests.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -380,8 +381,8 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **11** globally, because Tasks 1–10 are verified and
-   `Arc.md` records no additional prerequisite preceding Task 11. If work is
+   worked on:** Task **12** globally, because Tasks 1–11 are verified and
+   `Arc.md` records no additional prerequisite preceding Task 12. If work is
    deliberately scoped to the already active Part XL phase, Task **777** is
    the first workable Part XL task because its preceding tasks 771–776 are
    recorded as verified. That project-scope choice is not a global-roadmap
@@ -404,13 +405,13 @@ terminators`), with Task 813's verifier obligations implemented alongside its
 negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
-Tasks 1–10 learning records have now been completed to the narrowest honest
-status: Tasks 1–10 are `verified`; the Task 7 record explicitly preserves the
+Tasks 1–11 learning records have now been completed to the narrowest honest
+status: Tasks 1–11 are `verified`; the Task 7 record explicitly preserves the
 PE/ELF boundary and the Task 8 record explicitly preserves the Windows/POSIX
-boundary; neither record claims Arc native output. Tasks 9 and 10 are
-mathematics foundations artifacts and do not change compiler code. No Task 11
-or later work is being started by this milestone. Before the next implementation
-decision, the corrected sequence is recorded as Task 11 globally, Task 777 within the
+boundary; neither record claims Arc native output. Tasks 9–11 are mathematics
+foundations artifacts and do not change compiler code. No Task 12 or later work
+is being started by this milestone. Before the next implementation decision,
+the corrected sequence is recorded as Task 12 globally, Task 777 within the
 currently active Part XL phase, and Task 784 as a later unresolved
 build-foundation task. Task 791 and Task 812 remain preserved with their
 existing statuses; neither is used to advance the global sequence.
