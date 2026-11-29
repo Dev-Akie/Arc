@@ -13312,7 +13312,9 @@ above.
   `tests/test_learning_task_6.py` provides the 3-test public-artifact check;
   the complete suite after this milestone is 61 tests passing. The red-first
   run occurred before the record existed and failed with 3 expected missing-
-  artifact errors. No Task 7 or later learning evidence was created.
+  artifact errors. The milestone is committed in
+  `b9b58fcca4f6a28f248e8ea6ff4f2b81ffb7ccb6`. No Task 7 or later learning
+  evidence was created.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,

@@ -200,3 +200,9 @@ compiler code work.
 - `c786ce5` — exact-definition Task 5 process-foundations record and
   verification test; the full suite passed 58 tests and the next global task is
   Task 6.
+- `b9b58fc` — exact-definition Task 6 operating-system/runtime-foundations
+  record, public-artifact verification test, audit classification, and global
+  sequencing update; the focused test passed 3 tests, the complete suite
+  passed 61 tests, the audit generator emitted 770 records, and the next
+  global task is Task 7. Full commit:
+  `b9b58fcca4f6a28f248e8ea6ff4f2b81ffb7ccb6`.

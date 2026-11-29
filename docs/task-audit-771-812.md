@@ -38,7 +38,8 @@ the 3 passing tests in `tests/test_learning_task_6.py`; its red-first check
 ran before the record existed and failed with 3 expected `FileNotFoundError`
 errors. The next global task is Task 7, which remains `not_started`; no Task 7
 or later learning evidence was created in this milestone. The complete suite
-after the milestone is 61 passing tests.
+after the milestone is 61 passing tests. The Task 6 milestone is committed in
+`b9b58fcca4f6a28f248e8ea6ff4f2b81ffb7ccb6`.
 
 This global update does not change the active Part XL calculation: Task 777
 remains `implemented_not_verified`, Task 791 remains

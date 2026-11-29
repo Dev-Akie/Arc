@@ -118,7 +118,9 @@ misconceptions, answered knowledge checks, and evidence matrix under
 public-artifact coverage in `tests/test_learning_task_6.py`. The focused green
 check ran 3 tests; the preceding red check ran the same 3 tests before the
 record existed and failed with 3 expected `FileNotFoundError` errors. The
-complete suite after this milestone is 61 passing tests.
+complete suite after this milestone is 61 passing tests. The milestone is
+committed in `b9b58fcca4f6a28f248e8ea6ff4f2b81ffb7ccb6` (`feat: verify
+operating system foundations task 6`).
 
 The main front-end seams are real source code: `Lexer` in `lexer.py`, the
 recursive-descent `Parser` in `parser.py`, the checker in `semantics.py`, the
