@@ -81,8 +81,9 @@ focused public-artifact tests, the generator gate, and the corrected target
   commit `95a6190`. Task 18 is now `verified` by
   `docs/task-018-toolchain-and-bootstrap-tools.md`, its focused lock tests, and
   the validator/generator gates. Task 21 is now the earliest incomplete global
-  task because Tasks 19–20 are already verified and Task 21 is deferred for the
-  unresolved license decision. Task 18 implementation/audit commit: `9e9887e`.
+  task because Tasks 19–20 are already verified and Task 21 is deferred pending
+  explicit approval after its comparison-only license record. Task 18
+  implementation/audit commit: `9e9887e`.
 Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
 `completed_out_of_sequence`. The initial Task 7 evidence is committed in
@@ -168,7 +169,8 @@ earlier global roadmap.
 Accordingly, the current calculation is:
 
 - **Global earliest incomplete:** Task 21, because Tasks 1–20 are `verified` and
-  Task 21 remains `deferred` pending the unresolved project-license decision.
+  Task 21 remains `deferred` pending explicit approval after its comparison-only
+  project-license record.
   Task 18's exact host-tool pinning requirement is satisfied by its record,
   machine-readable lock, focused tool-existence tests, validator, generator
   gate, and generated-audit evidence. The selected x86-64 Linux/ELF target
@@ -179,9 +181,10 @@ Accordingly, the current calculation is:
   evidence.
 - **Earliest prerequisite-satisfied task that can be worked on:** Task 21
   globally, because Tasks 1–20 are verified and `Arc.md` records no additional
-  prerequisite preceding Task 21. Research and comparison can proceed, but the
-  final license choice is consequential and remains deferred pending explicit
-  project direction. If work is intentionally scoped to the already active
+  prerequisite preceding Task 21. Its candidate research and comparison are
+  now prepared, but the final license choice is consequential and remains
+  deferred pending explicit project approval. If work is intentionally scoped
+  to the already active
   Part XL phase, Task 777 is the first workable Part XL task; this is scope
   selection, not a roadmap exception.
 

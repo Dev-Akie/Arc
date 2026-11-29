@@ -13511,3 +13511,13 @@ above.
   full verification record and the earlier global Task 7 / active-phase Task
   777 obligations are reconciled; it is not evidence that the global sequence
   skipped either task. The newline fix is preserved in commit `89d0c0a`.
+- Global Task 21 is now documented in `decisions/0005-license-status.md` as a
+  comparison-only milestone. The record evaluates MIT, BSD-3-Clause,
+  Apache-2.0, MPL-2.0, and GPL-3.0 across the compiler/toolchain, runtime and
+  standard library, SDK, package ecosystem, documentation, contributions,
+  commercial redistribution, patents, copyleft, and governance. It gives a
+  provisional Apache-2.0 recommendation, but no license has been selected or
+  applied: `LICENSE` remains the unchanged placeholder and Task 21 remains
+  `deferred` pending explicit project approval. The focused evidence is
+  `tests/test_task_21_license_comparison.py`; this record does not authorize
+  public distribution, package publication, or external contributions.
