@@ -85,9 +85,9 @@ focused public-artifact tests, the generator gate, and the corrected target
   SPDX headers, and focused tests are present. Task 22 is also verified by all
   five required governance/support documents and its focused test. Task 23 is
   now verified by the complete Section 196 directory structure, per-area
-  README files, and its four focused structure tests. Task 24 remains verified
-  by its tracked ignore rules; Task 25 is now the earliest incomplete global
-  task. Task 18 implementation/audit commit:
+  README files, and its four focused structure tests. Implementation commit
+  `80b0362`. Task 24 remains verified by its tracked ignore rules; Task 25 is
+  now the earliest incomplete global task. Task 18 implementation/audit commit:
   `9e9887e`.
 Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains

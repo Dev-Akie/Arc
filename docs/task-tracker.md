@@ -69,8 +69,9 @@ complete license, notice, dependency, and SPDX evidence, and Task 22 now has
 all five required governance/support records with focused documentation tests.
 Task 23 now has the complete Section 196 directory structure and a short
 README in each listed subsystem directory, with four focused structure tests
-and a generator gate. Task 24's ignore rules remain verified. The next global
-task is Task 25. This sequence evidence does not claim that compiler
+and a generator gate. Its implementation commit is `80b0362`; the complete
+suite passed 128 tests and the toolchain/native limitation remains explicit.
+Task 24's ignore rules remain verified. The next global task is Task 25. This sequence evidence does not claim that compiler
 implementation began from Task 1.
 
 ## Official Part XL tasks 771–813
@@ -342,3 +343,10 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   tools, and `git diff --check`. Task 23 then completed the Section 196
   directory/README requirement and Task 24 remained verified by `.gitignore`;
   the next global task is Task 25 because Tasks 1–24 are verified.
+- `80b0362` — verified Global Task 23 by adding every Section 196 directory and
+  a short README to each listed subsystem directory, with the focused structure
+  test and generated-audit gate. The focused Task 23 plus roadmap-audit run
+  passed 8 tests; the complete suite passed 128 tests; the audit generator
+  emitted 770 records; the Stage 0 build manifest passed; the toolchain lock
+  reported `lock_valid=true` with native status `blocked`; and the commit passed
+  `git diff --check`. Task 24 remains verified and Task 25 is next.

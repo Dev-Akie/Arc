@@ -13471,6 +13471,7 @@ above.
   also verified by the five required governance/support records and its focused
   test. Task 23 is now verified by the complete Section 196 directory structure,
   per-area README files, four focused structure tests, and the generator gate.
+  Implementation commit `80b0362`.
   Task 24 remains verified by its tracked ignore rules. Task 25 is now the next
   global task because Tasks 1–24 are verified;
   Task 18
@@ -13526,5 +13527,6 @@ above.
   22 is verified with `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`,
   `SUPPORT.md`, `CHANGELOG.md`, and `tests/test_task_22_governance_docs.py`.
   Task 23 is verified with the complete Section 196 directory structure, the
-  per-area README files, and `tests/test_task_23_repository_structure.py`.
+  per-area README files, `tests/test_task_23_repository_structure.py`, and
+  implementation commit `80b0362`.
   Task 24 remains verified by `.gitignore`; Task 25 is now the next global task.
