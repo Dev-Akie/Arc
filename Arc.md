@@ -13291,7 +13291,7 @@ above.
   hexadecimal, bit, byte, signed, unsigned, and two's-complement requirements
   are recorded in `docs/learning/task-001-binary-and-integer-representation.md`
   and verified by `tests/test_learning_tasks_1_3.py`; the individual audit now
-  marks Tasks 1–3 `verified` and identifies Task 2 as the next global task.
+  marks Tasks 1–3 `verified` and identifies Task 4 as the next global task.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13314,9 +13314,9 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 2 (`not_started`); active Part XL earliest incomplete Task 777
-  (`implemented_not_verified`); Task 2 is the earliest task whose preceding
-  Task 1 is verified and which has no additional recorded prerequisite, while
+  Task 4 (`not_started`); active Part XL earliest incomplete Task 777
+  (`implemented_not_verified`); Task 4 is the earliest task whose preceding
+  Tasks 1–3 are verified and which has no additional recorded prerequisite, while
   Task 777 is the first workable task only if work is deliberately scoped to
   Part XL. Task 784 remains a later `partially_implemented` build-foundation
   gate.
@@ -13329,6 +13329,6 @@ above.
   `compiler/stage0/arc0/source.py`, routed through the CLI, and covered by
   `tests/test_source_loader.py`; allowed CRLF input is normalized to the
   canonical LF source buffer. It remains `implemented_not_verified` until the
-  full verification record and the earlier global Task 2 / active-phase Task
+  full verification record and the earlier global Task 4 / active-phase Task
   777 obligations are reconciled; it is not evidence that the global sequence
   skipped either task. The newline fix is preserved in commit `89d0c0a`.

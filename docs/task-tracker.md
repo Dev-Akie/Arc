@@ -35,7 +35,8 @@ exact definition extracted from `Arc.md`, status, evidence, and limitation.
 ambiguity and links the individual artifact. The authoritative global Task 1
 is the binary/hexadecimal/bits/bytes/signed/unsigned/two's-complement learning
 prerequisite; it is now `verified` by the learning record and verification
-test. The next global task is Task 2. This learning verification does not
+test. Tasks 2 and 3 are also now `verified` with their individual learning
+records and coverage tests. The next global task is Task 4. This learning verification does not
 claim that compiler implementation began from Task 1.
 
 ## Official Part XL tasks 771–813
@@ -66,7 +67,7 @@ official definitions and global numbering visible in the tracker.
 | 788 | Implement clean-build and reproducible-build checks for the bootstrap compiler. | `verified` | `scripts/check_reproducible_stage0.py`, reproducibility test, recorded clean-copy result. |
 | 789 | Add compiler version, target, feature, and build-configuration reporting. | `verified` | `config.py`, CLI version JSON/text, CLI/config tests; native availability is reported false. |
 | 790 | Document contributor workflow, code review, issue triage, and release branching. | `verified` | `CONTRIBUTING.md`; `tests/test_governance_docs.py`. |
-| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | `source.py` now has `load_source_file` and stable errors; `tests/test_source_loader.py` passes focused checks. Full-suite/evidence reconciliation is pending; the implementation is preserved but does not make global Task 2 or active-phase Task 777 complete. |
+| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | `source.py` now has `load_source_file` and stable errors; `tests/test_source_loader.py` passes focused checks. Full-suite/evidence reconciliation is pending; the implementation is preserved but does not make global Task 4 or active-phase Task 777 complete. |
 | 792 | Implement source buffers, file identities, line maps, and byte-offset source spans. | `partially_implemented` | `SourceFile`/`SourceSpan` exist; canonical file identities, line maps, and byte offsets are missing. |
 | 793 | Implement the canonical token-kind inventory and token representation. | `implemented_not_verified` | `tokens.py`/`lexer.py` cover the initial subset; full inventory/golden corpus absent. |
 | 794 | Implement the Arc lexer for the declared initial syntax subset. | `implemented_not_verified` | `lexer.py`, lexical spec, fixtures, and tests cover the initial subset; full authority not proven. |
@@ -157,17 +158,17 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 2, status `not_started`; Task 1 is now `verified`.
+1. **Earliest incomplete globally:** Task 4, status `not_started`; Tasks 1–3 are now `verified`.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 2 globally, because Task 1 is verified and no additional
-   prerequisite preceding Task 2 is recorded in `Arc.md`. If work is
+   on:** Task 4 globally, because Tasks 1–3 are verified and no additional
+   prerequisite preceding Task 4 is recorded in `Arc.md`. If work is
    intentionally limited to the active Part XL phase, Task 777 is the first
    workable Part XL task after the recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 2 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 4 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–3 learning records are now
@@ -187,3 +188,5 @@ compiler code work.
 - `89d0c0a` — canonical LF normalization for allowed CRLF source input in
   the Task 791 loader; the focused loader suite now has 5 passing tests and
   all existing examples pass formatter checks through the canonical loader.
+- `89b9498` — exact-definition learning records and verification tests for
+  Tasks 1–3; the full suite passed 52 tests and the next global task is Task 4.

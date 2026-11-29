@@ -78,17 +78,28 @@ with worked examples, verification questions, and
 covering the calculations and record contents. Task 1 is now `verified` as a
 learning task. This does not claim that compiler implementation began from
 Task 1, and it does not satisfy the historical starter-queue repository task.
+The Tasks 1–3 learning records and verification test are preserved in commit
+`89b9498`.
 
 ## Evidence inventory
 
 ### Source and implementation evidence
 
-The two commits currently present are:
+The initial implementation commits relevant to this audit are:
 
 | Commit | Evidence | What it proves | What it does not prove |
 |---|---|---|---|
 | `604d118` | `compiler/stage0/arc0/source.py`, `lexer.py`, `parser.py`, `ast.py`, `semantics.py`, `evaluator.py`, `formatter.py`, `pipeline.py`, `cli.py`, `arc-seed.py`; examples, fixtures, tests, specs, ADRs | A Python Stage 0 implementation exists for a documented subset; the evaluator and compiler seams are separate | Sequential completion of Tasks 1–190, a native backend, self-hosting, or completion of any later roadmap phase |
 | `0f5e6ec` | `compiler/stage0/arc0/ir.py`, `lowering.py`, `spec/ir-v1.md`, `tests/test_ir.py`, `decisions/0006-task-772-ir-boundary.md`, `docs/task-tracker.md` | A typed compiler-owned straight-line IR and verifier exist; six IR tests passed in that milestone | CFG/MIR lowering, native code generation, or completion of the official latest Task 772/773 sequence |
+
+### Learning evidence
+
+Commit `89b9498` adds the exact-definition learning records for Tasks 1–3
+under `docs/learning/` and `tests/test_learning_tasks_1_3.py`. Task 1's record
+covers binary, hexadecimal, bits, bytes, signed values, unsigned values, and
+two's-complement representation with worked conversions, boundary cases, and
+verification questions. The tests validate the binary/hexadecimal and
+two's-complement calculations and the required topic coverage for Tasks 2–3.
 
 The main front-end seams are real source code: `Lexer` in `lexer.py`, the
 recursive-descent `Parser` in `parser.py`, the checker in `semantics.py`, the
@@ -108,6 +119,8 @@ tests. The recorded baseline was:
   rejected.
 - `arc-seed ir` verified straight-line hello/function IR and deliberately
   returned `ARC500` for control-flow input.
+- The current full suite after the learning milestone is
+  `python -m unittest discover -s tests -v`: 52 tests passed.
 
 These are useful implementation facts, not proof that untested roadmap tasks
 are complete. There is no native executable test, no clean-machine native
@@ -324,9 +337,10 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **1**, “Learn binary,
-   hexadecimal, bits, bytes, signed numbers, unsigned numbers, and
-   two's-complement representation.” Its audit status is `not_started`.
+1. **Earliest incomplete task globally:** Task **4**, “Learn stack memory,
+   heap memory, virtual memory, address spaces, pages, alignment, and memory
+   protection.” Its audit status is `not_started`; Tasks 1–3 are now
+   `verified` by their individual learning records and coverage tests.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -334,11 +348,12 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **1** globally, because `Arc.md` records no prerequisite
-   that precedes it. If work is deliberately scoped to the already active
-   Part XL phase, Task **777** is the first workable Part XL task because its
-   preceding tasks 771–776 are recorded as verified. That project-scope choice
-   is not a global-roadmap exception.
+   worked on:** Task **4** globally, because Tasks 1–3 are verified and
+   `Arc.md` records no additional prerequisite preceding Task 4. If work is
+   deliberately scoped to the already active Part XL phase, Task **777** is
+   the first workable Part XL task because its preceding tasks 771–776 are
+   recorded as verified. That project-scope choice is not a global-roadmap
+   exception.
 
 Task 784 is later than Task 777 and therefore cannot be called the earliest
 incomplete task. It remains `partially_implemented` because its native

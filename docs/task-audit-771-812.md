@@ -92,19 +92,19 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 2, status `not_started`; Task 1 is now
-  `verified` by the learning record and verification test.
+- **Global earliest incomplete:** Task 4, status `not_started`; Tasks 1–3 are
+  now `verified` by their learning records and verification test.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 2
-  globally, because Task 1 is verified and `Arc.md` records no additional
-  prerequisite preceding Task 2. If work is intentionally scoped to the
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 4
+  globally, because Tasks 1–3 are verified and `Arc.md` records no additional
+  prerequisite preceding Task 4. If work is intentionally scoped to the
   already active Part XL phase, Task 777 is the first workable Part XL task;
   this is scope selection, not a roadmap exception.
 
 Task 784 remains `partially_implemented`, but it is later than Task 777 and
 cannot be selected as the earliest incomplete task. Task 791 remains preserved
-as `implemented_not_verified` because global Tasks 2–770 remain incomplete,
+as `implemented_not_verified` because global Tasks 4–770 remain incomplete,
 and Task 812 remains
 `completed_out_of_sequence`; neither is used to advance the global sequence.
