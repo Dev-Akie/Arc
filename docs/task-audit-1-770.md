@@ -109,8 +109,8 @@ knowledge checks, and evidence matrix under
 `tests/test_learning_task_5.py`.
 The Task 4 milestone is committed in `8466f7e` (`feat: verify foundational
 memory task 4`); its complete suite result was 55 passing tests. The Task 5
-milestone is recorded in the current evidence commit after its final suite
-gate.
+milestone is committed in `c786ce5` (`feat: verify process foundations task 5`);
+its complete suite result was 58 passing tests.
 
 The main front-end seams are real source code: `Lexer` in `lexer.py`, the
 recursive-descent `Parser` in `parser.py`, the checker in `semantics.py`, the

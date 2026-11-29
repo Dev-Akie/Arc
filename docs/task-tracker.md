@@ -195,3 +195,6 @@ compiler code work.
 - `8466f7e` — exact-definition Task 4 memory-foundations record and
   verification test; the full suite passed 55 tests and the next global task is
   Task 5.
+- `c786ce5` — exact-definition Task 5 process-foundations record and
+  verification test; the full suite passed 58 tests and the next global task is
+  Task 6.

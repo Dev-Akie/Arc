@@ -13303,6 +13303,7 @@ above.
   environment variables, arguments, standard input/output/error, exit codes,
   stream relationships, practical examples, misconceptions, knowledge checks,
   and a coverage matrix; `tests/test_learning_task_5.py` verifies that evidence.
+  The milestone is committed in `c786ce5`.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
