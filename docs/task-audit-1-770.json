@@ -105,9 +105,9 @@
       "task": 12,
       "definition": "Study data structures: arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs, and tries.",
       "spec_source": "Arc.md:7935",
-      "status": "not_started",
-      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "docs/learning/task-012-data-structures.md records the exact Task 12 definition and complete coverage of arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs, and tries, including representations, operations, complexity/trade-offs, relationships, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification evidence. tests/test_learning_task_12.py passes all four focused public-artifact tests; scripts/generate_task_audit.py requires that pass before emitting this verified status.",
+      "limitation": "This is a learning artifact and documentation/audit verification only; it does not implement Arc syntax, compiler source, native compilation, or self-hosting. Python remains temporary Stage 0 and the reference evaluator remains separate."
     },
     {
       "task": 13,
