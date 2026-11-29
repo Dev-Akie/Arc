@@ -13417,8 +13417,9 @@ above.
   emitting `verified`; the generated audit has exactly 770 records with Task
   14 `verified` and Tasks 15–16 `not_started`. This is learning/audit evidence
   only: it does not change compiler source, start Task 15, or claim native
-  compilation or self-hosting. The implementation commit and follow-up
-  evidence commit are recorded in the tracker and audit.
+  compilation or self-hosting. The implementation commit is
+  `4e7ea79255e250ce202a551b91b0231dfaeaef93`; the follow-up evidence commit
+  is recorded in the tracker and audit.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
