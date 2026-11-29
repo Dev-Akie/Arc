@@ -116,7 +116,16 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("tests/test_learning_task_14.py", records[13]["evidence"])
         self.assertIn("bounded reproducible verification evidence", records[13]["evidence"])
         self.assertIn("does not implement Arc syntax", records[13]["limitation"])
-        for record in records[14:16]:
+        self.assertEqual(
+            records[14]["definition"],
+            "Study concurrency basics: race conditions, atomicity, mutual exclusion, deadlocks, starvation, and data races.",
+        )
+        self.assertEqual(records[14]["status"], "verified")
+        self.assertIn("docs/learning/task-015-concurrency-basics.md", records[14]["evidence"])
+        self.assertIn("tests/test_learning_task_15.py", records[14]["evidence"])
+        self.assertIn("bounded reproducible verification evidence", records[14]["evidence"])
+        self.assertIn("does not implement Arc syntax", records[14]["limitation"])
+        for record in records[15:16]:
             with self.subTest(task=record["task"]):
                 self.assertEqual(record["status"], "not_started")
         self.assertEqual(records[-1]["task"], 770)
@@ -139,25 +148,25 @@ class RoadmapAuditTests(unittest.TestCase):
         part_xl_audit = (ROOT / "docs" / "task-audit-771-812.md").read_text(encoding="utf-8")
         tracker = (ROOT / "docs" / "task-tracker.md").read_text(encoding="utf-8")
 
-        self.assertIn("Earliest incomplete task globally:** Task **15", global_audit)
+        self.assertIn("Earliest incomplete task globally:** Task **16", global_audit)
         self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
         self.assertIn("Task **777**", global_audit)
-        self.assertIn("Tasks **1–14**", global_audit)
-        self.assertIn("Tasks 1–14 are `verified`", global_audit)
+        self.assertIn("Tasks **1–15**", global_audit)
+        self.assertIn("Tasks 1–15 are `verified`", global_audit)
         self.assertIn("partially_implemented", global_audit)
         self.assertIn("single global task sequence", global_audit)
         self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
-        self.assertIn("Earliest incomplete globally:** Task 15", tracker)
-        self.assertIn("Task 14\nis now `verified`", tracker)
+        self.assertIn("Earliest incomplete globally:** Task 16", tracker)
+        self.assertIn("Task 15 is now `verified`", tracker)
         self.assertIn("Task 7 is now", tracker)
         self.assertIn("Task 8 is now", tracker)
         self.assertIn("`verified`", tracker)
         self.assertIn("The next global task", tracker)
-        self.assertIn("decision is Task 15", tracker)
+        self.assertIn("decision is Task 16", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 
-    def test_generator_requires_focused_task_14_tests_before_verified_audit(self):
+    def test_generator_requires_focused_task_15_tests_before_verified_audit(self):
         result = subprocess.run(
             [sys.executable, "scripts/generate_task_audit.py"],
             cwd=ROOT,
@@ -169,10 +178,10 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("wrote", result.stdout)
         document = json.loads((ROOT / "docs" / "task-audit-1-770.json").read_text(encoding="utf-8"))
-        self.assertEqual(document["records"][13]["status"], "verified")
+        self.assertEqual(document["records"][14]["status"], "verified")
         self.assertEqual(
-            [record["status"] for record in document["records"][14:16]],
-            ["not_started"] * 2,
+            [record["status"] for record in document["records"][15:16]],
+            ["not_started"],
         )
 
 

@@ -14,6 +14,7 @@ TASK_11_RECORD = ROOT / "docs" / "learning" / "task-011-functions-recursion-indu
 TASK_12_RECORD = ROOT / "docs" / "learning" / "task-012-data-structures.md"
 TASK_13_RECORD = ROOT / "docs" / "learning" / "task-013-algorithm-analysis-complexity.md"
 TASK_14_RECORD = ROOT / "docs" / "learning" / "task-014-algorithmic-techniques.md"
+TASK_15_RECORD = ROOT / "docs" / "learning" / "task-015-concurrency-basics.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -96,6 +97,26 @@ def verify_task_14_focused_tests() -> None:
         )
 
 
+def verify_task_15_focused_tests() -> None:
+    """Require the public Task 15 artifact test before publishing verification."""
+    if not TASK_15_RECORD.is_file():
+        raise RuntimeError(f"missing Task 15 learning record: {TASK_15_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_learning_task_15", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 15 cannot be marked verified until its focused tests pass\n"
+            + details
+        )
+
+
 def parse_tasks() -> dict[int, dict[str, object]]:
     lines = SPEC.read_text(encoding="utf-8").splitlines()
     sections = [
@@ -149,6 +170,7 @@ def classify(
     task_12_verified: bool,
     task_13_verified: bool,
     task_14_verified: bool,
+    task_15_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -232,7 +254,18 @@ def classify(
         )
     else:
         apply_range(records, 14, 14, "not_started", "Task 14 focused verification has not passed.")
-    apply_range(records, 15, 16, "not_started", "No learning record, completed checklist, source artifact, or test evidence was found for this task.")
+    if task_15_verified:
+        apply_range(
+            records,
+            15,
+            15,
+            "verified",
+            "docs/learning/task-015-concurrency-basics.md records the exact Task 15 definition and complete coverage of concurrency basics, race conditions, atomicity, mutual exclusion, deadlocks, starvation, and data races, including relationships, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification evidence. tests/test_learning_task_15.py passes all focused public-artifact tests; scripts/generate_task_audit.py requires that pass before emitting this verified status.",
+            "This is a learning artifact and documentation/audit verification only; it does not implement Arc syntax, compiler source, native compilation, or self-hosting. Python remains temporary Stage 0 and the reference evaluator remains separate.",
+        )
+    else:
+        apply_range(records, 15, 15, "not_started", "Task 15 focused verification has not passed.")
+    apply_range(records, 16, 16, "not_started", "No learning record, completed checklist, source artifact, or test evidence was found for this task.")
     apply_range(records, 17, 17, "partially_implemented", "decisions/0002-target-and-bootstrap.md and decisions/0010-initial-subset-target-and-stage-plan.md record host/target choices.", "The intended native target environment is not available on the current Windows host.")
     apply_range(records, 18, 18, "blocked", "Python 3.13.17 and standard-library tests are available and recorded in docs/toolchain-lock.json.", "The specified native compiler, assembler, linker, debugger, and Linux/ELF toolchain are not available on the current host.")
     apply_range(records, 19, 20, "verified", "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; the latest repository commit is 40d2537.")
@@ -357,7 +390,8 @@ def main() -> int:
     verify_task_12_focused_tests()
     verify_task_13_focused_tests()
     verify_task_14_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True)
+    verify_task_15_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-29",
