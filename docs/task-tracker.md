@@ -299,10 +299,10 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   run passed 8 tests; the complete suite passed 98 tests; the audit generator
   emitted 770 records; and `git diff --check` passed. The next
   global task was Task 16.
-- `TASK16_IMPLEMENTATION_COMMIT_PLACEHOLDER` — exact-definition Task 16
+- `40070384bec57580374775b8fefd0f5b3a045ffc` — exact-definition Task 16
   floating-point/numerical-error learning record, test-first public-artifact
   test, focused-test gate in the audit generator, audit classification, and
   corrected global sequencing update. The focused Task 16 plus roadmap-audit
-  run and complete-suite result are recorded in the follow-up evidence; the
-  audit generator emitted 770 records; and `git diff --check` passed. The next
+  run passed 8 tests; the complete suite passed 102 tests; the audit generator
+  emitted 770 records; and `git diff --check` passed. The next
   global task is Task 17.
