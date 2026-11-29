@@ -245,4 +245,3 @@ completed out of sequence, reinterpreted because of historical specification
 conflict, or constrained by a documented environment decision. The log records
 the decision and its evidence; the task tracker independently records whether
 the related task is verified, partial, blocked, deferred, or out of sequence.
-
