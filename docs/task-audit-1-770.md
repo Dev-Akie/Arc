@@ -101,9 +101,16 @@ two's-complement representation with worked conversions, boundary cases, and
 verification questions. The Task 4 learning record adds the memory-foundations
 explanations, diagrams, practical examples, misconceptions, knowledge checks,
 and evidence matrix under `docs/learning/task-004-memory-foundations.md`, with
-coverage tests in `tests/test_learning_task_4.py`.
+coverage tests in `tests/test_learning_task_4.py`. The Task 5 learning record
+adds the process-startup sequence, environment/argument behavior, standard
+streams, exit-status relationships, practical examples, misconceptions,
+knowledge checks, and evidence matrix under
+`docs/learning/task-005-process-foundations.md`, with coverage tests in
+`tests/test_learning_task_5.py`.
 The Task 4 milestone is committed in `8466f7e` (`feat: verify foundational
-memory task 4`); its complete suite result is 55 passing tests.
+memory task 4`); its complete suite result was 55 passing tests. The Task 5
+milestone is recorded in the current evidence commit after its final suite
+gate.
 
 The main front-end seams are real source code: `Lexer` in `lexer.py`, the
 recursive-descent `Parser` in `parser.py`, the checker in `semantics.py`, the
@@ -123,8 +130,8 @@ tests. The recorded baseline was:
   rejected.
 - `arc-seed ir` verified straight-line hello/function IR and deliberately
   returned `ARC500` for control-flow input.
-- The current full suite after the Task 4 learning milestone is
-  `python -m unittest discover -s tests -v`: 55 tests passed.
+- The current full suite after the Task 5 learning milestone is
+  `python -m unittest discover -s tests -v`: 58 tests passed.
 
 These are useful implementation facts, not proof that untested roadmap tasks
 are complete. There is no native executable test, no clean-machine native
@@ -135,10 +142,10 @@ the current history.
 
 `E:\Gpt Obsidian\Projects\Arc Programming Language\Project.md` records the
 Stage 0 bootstrap, the 13-test baseline, the 19-test IR milestone, the
-Task 1–4 learning milestone, and the known native-toolchain blocker. Before
+Task 1–5 learning milestone, and the known native-toolchain blocker. Before
 these milestones it had no foundational learning evidence; it now links the
 learning records and verification results. It still does not contain evidence
-of Tasks 5–770 being completed.
+of Tasks 6–770 being completed.
 
 ## Status definitions used here
 
@@ -168,7 +175,8 @@ tests prove only that subset.
 | 1 | `verified` | `docs/learning/task-001-binary-and-integer-representation.md` and `tests/test_learning_tasks_1_3.py` provide the learning record, worked binary/hexadecimal/bit/byte/signed/unsigned/two's-complement examples, verification questions, and calculation checks. |
 | 2–3 | `verified` | Individual learning records and verification tests cover the CPU/memory foundations and source-to-process artifact distinctions. |
 | 4 | `verified` | `docs/learning/task-004-memory-foundations.md` covers stack, heap, virtual memory, address spaces, pages, alignment, and memory protection with diagrams, examples, misconceptions, knowledge checks, and a coverage matrix; `tests/test_learning_task_4.py` passes. |
-| 5–16 | `not_started` | These are the remaining learning and foundational knowledge prerequisites. No learning log, completed checklist, or equivalent project record exists for them. |
+| 5 | `verified` | `docs/learning/task-005-process-foundations.md` covers process startup, environment variables, arguments, standard input/output/error, and exit codes with a startup diagram, stream relationships, practical examples, misconceptions, knowledge checks, and a coverage matrix; `tests/test_learning_task_5.py` passes. |
+| 6–16 | `not_started` | These are the remaining learning and foundational knowledge prerequisites. No learning log, completed checklist, or equivalent project record exists for them. |
 | 17 | `partially_implemented` | `decisions/0002-target-and-bootstrap.md` records a first host/target choice, but the recommended target environment is not available on the current Windows host. |
 | 18 | `partially_implemented` / `blocked` | Python 3.13.17 is documented and used for Stage 0, but the required native target toolchain is absent: no Rust/C/C++ compiler, GCC, Clang, or WSL was found. |
 | 19 | `implemented` / `verified` for the historical repository deliverable | The Git repository, root specification, and first commit exist in `604d118`. This is the historical starter-queue Task 1, not authoritative global Task 1. |
@@ -342,10 +350,10 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **5**, “Learn process startup,
-   environment variables, arguments, standard input, standard output, standard
-   error, and exit codes.” Its audit status is `not_started`; Tasks 1–4 are now
-   `verified` by their individual learning records and coverage tests.
+1. **Earliest incomplete task globally:** Task **6**, “Learn the role of an
+   operating system, kernel, system calls, loaders, linkers, and runtime
+   libraries.” Its audit status is `not_started`; Tasks 1–5 are now `verified`
+   by their individual learning records and coverage tests.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -353,8 +361,8 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **5** globally, because Tasks 1–4 are verified and
-   `Arc.md` records no additional prerequisite preceding Task 5. If work is
+   worked on:** Task **6** globally, because Tasks 1–5 are verified and
+   `Arc.md` records no additional prerequisite preceding Task 6. If work is
    deliberately scoped to the already active Part XL phase, Task **777** is
    the first workable Part XL task because its preceding tasks 771–776 are
    recorded as verified. That project-scope choice is not a global-roadmap
@@ -377,9 +385,9 @@ terminators`), with Task 813's verifier obligations implemented alongside its
 negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
-Tasks 1–4 learning records have now been completed and verified; no later
+Tasks 1–5 learning records have now been completed and verified; no later
 compiler implementation task is being started. Before the next implementation
-decision, the corrected sequence is recorded as Task 5 globally, Task 777
+decision, the corrected sequence is recorded as Task 6 globally, Task 777
 within the currently active Part XL phase, and Task 784 as a later unresolved
 build-foundation task. Task 791 and Task 812 remain preserved with their
 existing statuses; neither is used to advance the global sequence.

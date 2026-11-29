@@ -37,7 +37,8 @@ is the binary/hexadecimal/bits/bytes/signed/unsigned/two's-complement learning
 prerequisite; it is now `verified` by the learning record and verification
 test. Tasks 2 and 3 are also now `verified` with their individual learning
 records and coverage tests. Task 4 is now `verified` with its memory-foundations
-record and coverage tests. The next global task is Task 5. This learning verification does not
+record and coverage tests. Task 5 is now `verified` with its process-foundations
+record and coverage tests. The next global task is Task 6. This learning verification does not
 claim that compiler implementation began from Task 1.
 
 ## Official Part XL tasks 771–813
@@ -68,7 +69,7 @@ official definitions and global numbering visible in the tracker.
 | 788 | Implement clean-build and reproducible-build checks for the bootstrap compiler. | `verified` | `scripts/check_reproducible_stage0.py`, reproducibility test, recorded clean-copy result. |
 | 789 | Add compiler version, target, feature, and build-configuration reporting. | `verified` | `config.py`, CLI version JSON/text, CLI/config tests; native availability is reported false. |
 | 790 | Document contributor workflow, code review, issue triage, and release branching. | `verified` | `CONTRIBUTING.md`; `tests/test_governance_docs.py`. |
-| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | `source.py` now has `load_source_file` and stable errors; `tests/test_source_loader.py` passes focused checks. Full-suite/evidence reconciliation is pending; the implementation is preserved but does not make global Task 5 or active-phase Task 777 complete. |
+| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | `source.py` now has `load_source_file` and stable errors; `tests/test_source_loader.py` passes focused checks. Full-suite/evidence reconciliation is pending; the implementation is preserved but does not make global Task 6 or active-phase Task 777 complete. |
 | 792 | Implement source buffers, file identities, line maps, and byte-offset source spans. | `partially_implemented` | `SourceFile`/`SourceSpan` exist; canonical file identities, line maps, and byte offsets are missing. |
 | 793 | Implement the canonical token-kind inventory and token representation. | `implemented_not_verified` | `tokens.py`/`lexer.py` cover the initial subset; full inventory/golden corpus absent. |
 | 794 | Implement the Arc lexer for the declared initial syntax subset. | `implemented_not_verified` | `lexer.py`, lexical spec, fixtures, and tests cover the initial subset; full authority not proven. |
@@ -159,22 +160,22 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 5, status `not_started`; Tasks 1–4 are now `verified`.
+1. **Earliest incomplete globally:** Task 6, status `not_started`; Tasks 1–5 are now `verified`.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 5 globally, because Tasks 1–4 are verified and no additional
-   prerequisite preceding Task 5 is recorded in `Arc.md`. If work is
+   on:** Task 6 globally, because Tasks 1–5 are verified and no additional
+   prerequisite preceding Task 6 is recorded in `Arc.md`. If work is
    intentionally limited to the active Part XL phase, Task 777 is the first
    workable Part XL task after the recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 5 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 6 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
-justify marking Tasks 791–811 complete. Tasks 1–4 learning records are now
+justify marking Tasks 791–811 complete. Tasks 1–5 learning records are now
 verified; no later compiler implementation task is started by this milestone.
-The next global task decision is Task 5, and it is reported before further
+The next global task decision is Task 6, and it is reported before further
 compiler code work.
 
 ## Evidence commits

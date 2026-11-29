@@ -49,8 +49,8 @@
       "task": 5,
       "definition": "Learn process startup, environment variables, arguments, standard input, standard output, standard error, and exit codes.",
       "spec_source": "Arc.md:7925",
-      "status": "not_started",
-      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
+      "status": "verified",
+      "evidence": "docs/learning/task-005-process-foundations.md records the exact Task 5 definition, process-startup sequence, environment/argument behavior, standard streams, exit codes, practical examples, misconceptions, knowledge-check answers, and an evidence matrix; tests/test_learning_task_5.py validates the required coverage.",
       "limitation": ""
     },
     {

@@ -28,6 +28,11 @@ class RoadmapAuditTests(unittest.TestCase):
             "Learn stack memory, heap memory, virtual memory, address spaces, pages, alignment, and memory protection.",
         )
         self.assertEqual(records[3]["status"], "verified")
+        self.assertEqual(
+            records[4]["definition"],
+            "Learn process startup, environment variables, arguments, standard input, standard output, standard error, and exit codes.",
+        )
+        self.assertEqual(records[4]["status"], "verified")
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -48,13 +53,13 @@ class RoadmapAuditTests(unittest.TestCase):
         part_xl_audit = (ROOT / "docs" / "task-audit-771-812.md").read_text(encoding="utf-8")
         tracker = (ROOT / "docs" / "task-tracker.md").read_text(encoding="utf-8")
 
-        self.assertIn("Earliest incomplete task globally:** Task **5", global_audit)
+        self.assertIn("Earliest incomplete task globally:** Task **6", global_audit)
         self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
         self.assertIn("Task **777**", global_audit)
         self.assertIn("single global task sequence", global_audit)
         self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
-        self.assertIn("Earliest incomplete globally:** Task 5", tracker)
-        self.assertIn("The next global task decision is Task 5", tracker)
+        self.assertIn("Earliest incomplete globally:** Task 6", tracker)
+        self.assertIn("The next global task decision is Task 6", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 
