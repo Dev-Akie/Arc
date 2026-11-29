@@ -318,6 +318,7 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   generator verification gate, individual audit update, and corrected global
   sequence. The focused Task 17 plus target-config run passed 6 tests; the
   focused Task 17 plus roadmap-audit run passed 10 tests; the generator emitted
-  770 records with Task 17 `verified`; and `git diff --check` passed. The full
-  suite and final clean-tree gate are recorded in the next project progress
-  update. The next global task is Task 18.
+  770 records with Task 17 `verified`; the complete suite passed 106 tests;
+  and `git diff --check` passed. The implementation commit is `8971385`; this
+  follow-up audit/tracker evidence is in `95a6190`. The next global task is
+  Task 18.
