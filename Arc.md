@@ -13467,8 +13467,9 @@ above.
   does not claim native Arc output, permanent Python implementation, evaluator/
   native equivalence, or self-hosting. Task 21 is now the next global task
   because Tasks 19–20 are verified and Task 21 remains deferred for the
-  unresolved license decision; the Task 18 implementation and evidence commits
-  are recorded in the tracker and audit.
+  unresolved license decision; Task 18 implementation/audit commit `9e9887e`
+  records the toolchain artifact, focused tests, validator gate, and sequence
+  update.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,

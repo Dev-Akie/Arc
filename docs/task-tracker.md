@@ -322,10 +322,11 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   and `git diff --check` passed. The implementation commit is `8971385`; this
   follow-up audit/tracker evidence is in `95a6190`. The next global task is
   Task 18.
-- Task 18's implementation and evidence are recorded in
+- `9e9887e` — Task 18's implementation and evidence are recorded in
   `docs/task-018-toolchain-and-bootstrap-tools.md` and
   `docs/toolchain-lock.json`. Its implementation commit and follow-up audit
-  evidence commit are recorded in the next documentation update after the
-  final full-suite gate; the next global task after Task 18 is Task 21 because
-  Tasks 19–20 are already verified and Task 21 remains deferred for the
+  evidence include the focused lock/validator run (12 tests with the roadmap
+  audit), the complete suite (110 tests), `lock_valid=true`, ten pinned host
+  tools, and `git diff --check`. The next global task after Task 18 is Task 21
+  because Tasks 19–20 are already verified and Task 21 remains deferred for the
   unresolved license decision.

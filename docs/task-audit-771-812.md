@@ -82,7 +82,7 @@ focused public-artifact tests, the generator gate, and the corrected target
   `docs/task-018-toolchain-and-bootstrap-tools.md`, its focused lock tests, and
   the validator/generator gates. Task 21 is now the earliest incomplete global
   task because Tasks 19–20 are already verified and Task 21 is deferred for the
-  unresolved license decision.
+  unresolved license decision. Task 18 implementation/audit commit: `9e9887e`.
 Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
 `completed_out_of_sequence`. The initial Task 7 evidence is committed in
