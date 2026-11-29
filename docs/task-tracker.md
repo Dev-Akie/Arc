@@ -274,10 +274,10 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   the complete suite passed 86 tests; the audit generator emitted 770 records;
   and `git diff --check` passed. The next
   global task was Task 13.
-- `TASK13_IMPLEMENTATION_COMMIT_PLACEHOLDER` — exact-definition Task 13
+- `62433c344241bf3b0507beda950906dcfd7e5acb` — exact-definition Task 13
   algorithm-analysis/complexity learning record, test-first public-artifact
   test, focused-test gate in the audit generator, audit classification, and
   corrected global sequencing update. The focused Task 13 plus roadmap-audit
-  run and complete-suite result are recorded in the follow-up evidence; the
-  audit generator emitted 770 records; and `git diff --check` passed. The next
+  run passed 8 tests; the complete suite passed 90 tests; the audit generator
+  emitted 770 records; and `git diff --check` passed. The next
   global task is Task 14.
