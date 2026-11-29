@@ -198,7 +198,7 @@ calculation is:
    local review, issue-template, code-ownership-boundary, and release-tagging
    artifacts pass six focused checks, but actual branch protection and active
    code ownership cannot be verified without a remote and project-host
-   authority. Task 25's local artifact/test commit is `46f3d35`. Task 23 is verified by the complete Section 196 directory
+   authority. Task 25's local artifact/test commit is `46f3d35`. Task 26 has a pre-existing workflow artifact but remains `implemented_not_verified`; no new Task 26 work is being started. Task 23 is verified by the complete Section 196 directory
    structure, per-area README files, four focused structure tests, and the
    generator gate. Task 21 is verified by its approved Apache-2.0 decision, complete
    official license, notice/dependency record, SPDX headers, and passing tests;
@@ -214,7 +214,8 @@ calculation is:
    on:** Task 25 globally, because Tasks 1–24 are verified and no additional
    prerequisite preceding Task 25 is recorded in `Arc.md`. Its local governance
    configuration has been prepared, but the external settings remain blocked;
-   Task 26 must not start until Task 25 is fully verified. If work is intentionally
+   Task 26 must not be advanced or verified, and no new Task 26 work may start,
+   until Task 25 is fully verified. If work is intentionally
    limited to the active Part XL phase, Task 777 is the first workable Part XL
    task after the recorded 771–776 evidence.
 

@@ -205,8 +205,8 @@ tests prove only that subset.
 | 22 | `verified` | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, and `CHANGELOG.md` exist with workflow, conduct, security, support, and release-history guidance. `tests/test_task_22_governance_docs.py` passes and `scripts/generate_task_audit.py` gates the verified status on that focused test. |
 | 23 | `verified` | The complete Section 196 directory structure exists, including the decisions, specification, compiler, runtime, stdlib, tools, tests, examples, docs, scripts, and release paths. Each listed subsystem directory contains a short `README.md`. `tests/test_task_23_repository_structure.py` passes four focused checks, and `scripts/generate_task_audit.py` gates the generated `verified` status on that test. Implementation commit `80b0362`. |
 | 24 | `implemented` / `verified` | `.gitignore` exists and is tracked. |
-| 25 | `partially_implemented` | Repository-controlled governance artifacts exist: pull-request template, issue templates, explicit no-active-owner `CODEOWNERS` boundary, branch-protection/governance record, and release-tagging policy. `tests/test_task_25_governance_configuration.py` passes six local-artifact checks. Actual branch protection and active code ownership remain externally blocked because `git remote -v` is empty and no hosting credentials or maintainer identity/team are available; Task 25 is not verified and Task 26 must not start. Implementation commit `46f3d35`. |
-| 26 | `not_started` | No CI workflow or hosted CI evidence is present. |
+| 25 | `partially_implemented` | Repository-controlled governance artifacts exist: pull-request template, issue templates, explicit no-active-owner `CODEOWNERS` boundary, branch-protection/governance record, and release-tagging policy. `tests/test_task_25_governance_configuration.py` passes six local-artifact checks. Actual branch protection and active code ownership remain externally blocked because `git remote -v` is empty and no hosting credentials or maintainer identity/team are available; Task 25 is not verified and Task 26 must not be advanced or verified. Implementation commit `46f3d35`. |
+| 26 | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` exists and its content is locally tested, but no hosted branch-protection/CI run or complete documentation-link gate is recorded. This pre-existing artifact is not being advanced as new Task 26 work while Task 25 remains incomplete. |
 | 27 | `partially_implemented` | ADRs `0001`–`0006` cover important decisions, but they are not a complete decision set for the roadmap. |
 | 28 | `partially_implemented` | A continuation tracker exists, but the complete 1–770 evidence board was not present before this audit. |
 | 29 | `partially_implemented` | Several architecture decisions are recorded; there is no complete deviation/exception log for the global roadmap. |
@@ -375,7 +375,8 @@ distinctions are:
    blocked. Its local review, issue-template, code-ownership-boundary, and
    release-tagging artifacts are tested, but actual branch protection and
    active code ownership cannot be verified without a remote and project-host
-   authority. Task 23 is verified by the
+   authority. Task 26 has a pre-existing workflow artifact but remains
+   `implemented_not_verified`; no new Task 26 work is being started. Task 23 is verified by the
    complete Section 196 directory structure, per-area README files, the four
    focused structure tests, and the generator gate. Task 21 is
    evidenced by its approved Apache-2.0 decision record, exact official
@@ -397,8 +398,8 @@ distinctions are:
    worked on:** Task **25** globally, because Tasks 1–24 are verified and
    `Arc.md` records no additional prerequisite preceding Task 25. Its local
    governance configuration has been prepared, but the external branch and
-   ownership settings remain blocked. Task 26 must not start until Task 25 is
-   fully verified. If work is deliberately scoped to the already active
+   ownership settings remain blocked. Task 26 must not be advanced or verified,
+   and no new Task 26 work may start, until Task 25 is fully verified. If work is deliberately scoped to the already active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
    is not a global-roadmap exception.

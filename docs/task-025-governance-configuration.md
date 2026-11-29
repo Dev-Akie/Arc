@@ -52,9 +52,10 @@ Therefore Task 25 is **partially implemented and externally blocked**. Its
 status is not verified. The repository-controlled review, issue-template, code-ownership
 boundary, and release-tag policy artifacts are implemented and tested; actual
 branch-protection enforcement and active ownership assignment remain
-unverified. Task 26 must not be started until this blocker is resolved or the
-authoritative project record explicitly records a permitted local-only
-governance interpretation.
+unverified. Task 26 has a pre-existing CI workflow artifact, but no new Task
+26 work may start and that task must not be advanced or verified until this
+blocker is resolved or the authoritative project record explicitly records a
+permitted local-only governance interpretation.
 
 ## Boundary preservation
 

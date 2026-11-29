@@ -211,7 +211,7 @@
       "spec_source": "Arc.md:7951",
       "status": "partially_implemented",
       "evidence": "The repository-controlled Task 25 artifacts exist: .github/pull_request_template.md, .github/CODEOWNERS with an explicit no-active-owner boundary, .github/ISSUE_TEMPLATE/bug_report.md, feature_request.md, and config.yml, docs/task-025-governance-configuration.md, and docs/release-tagging-policy.md. tests/test_task_25_governance_configuration.py passes the six local-artifact checks.",
-      "limitation": "Actual branch protection and active code ownership cannot be configured or verified because git remote -v is empty and no hosting credentials or maintainer identity/team are available. Task 25 is not verified; Task 26 must not start until this external blocker is resolved or an authoritative local-only interpretation is approved."
+      "limitation": "Actual branch protection and active code ownership cannot be configured or verified because git remote -v is empty and no hosting credentials or maintainer identity/team are available. Task 25 is not verified; Task 26 has a pre-existing workflow artifact but must not be advanced or verified, and no new Task 26 work may start until this external blocker is resolved or an authoritative local-only interpretation is approved."
     },
     {
       "task": 26,

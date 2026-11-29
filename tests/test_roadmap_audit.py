@@ -169,7 +169,9 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(".gitignore", records[23]["evidence"])
         self.assertEqual(records[24]["status"], "partially_implemented")
         self.assertIn("branch protection", records[24]["limitation"])
-        self.assertIn("Task 26 must not start", records[24]["limitation"])
+        self.assertIn("no new Task 26 work may start", records[24]["limitation"])
+        self.assertEqual(records[25]["status"], "implemented_not_verified")
+        self.assertIn(".github/workflows/arc-bootstrap.yml", records[25]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
