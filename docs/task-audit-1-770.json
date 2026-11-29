@@ -153,16 +153,16 @@
       "task": 18,
       "definition": "Install and pin the selected host compiler/toolchain, assembler, linker, debugger, build utilities, and test tools used only for bootstrapping.",
       "spec_source": "Arc.md:7944",
-      "status": "blocked",
-      "evidence": "Python 3.13.17 and standard-library tests are available and recorded in docs/toolchain-lock.json.",
-      "limitation": "The specified native compiler, assembler, linker, debugger, and Linux/ELF toolchain are not available on the current host."
+      "status": "verified",
+      "evidence": "docs/task-018-toolchain-and-bootstrap-tools.md and docs/toolchain-lock.json record the exact Task 18 requirement and pin Python 3.13.17, LLVM 23.1.6 host compiler/toolchain, clang integrated assembler, ld.lld linker, lldb debugger, CMake 4.4.4, Ninja 1.13.2, and the Python unittest test runner. tests/test_task_18_toolchain_lock.py and tests/test_toolchain_lock_validator.py pass; scripts/generate_task_audit.py requires the Task 18 focused test before emitting this verified status. The installation was performed on the selected Windows x86-64 bootstrap host with user-scope CMake/Ninja and installed LLVM 23.1.6.",
+      "limitation": "The selected x86-64 Linux/ELF target remains unavailable: WSL reports Linux is not installed and no verified target sysroot/runtime/execution environment exists. The host-tool pins satisfy the bootstrap-tool requirement without claiming native Arc output, permanent Python implementation, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 19,
       "definition": "Create the `arc` source repository and place the canonical `Arc.md` at its root.",
       "spec_source": "Arc.md:7945",
       "status": "verified",
-      "evidence": "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; the latest repository commit is 40d2537.",
+      "evidence": "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; later Task 17 and Task 18 commits preserve those files and the canonical repository history.",
       "limitation": ""
     },
     {
@@ -170,7 +170,7 @@
       "definition": "Create `README.md` describing Arc's goals, non-goals, current status, bootstrap approach, and supported host/target.",
       "spec_source": "Arc.md:7946",
       "status": "verified",
-      "evidence": "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; the latest repository commit is 40d2537.",
+      "evidence": "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; later Task 17 and Task 18 commits preserve those files and the canonical repository history.",
       "limitation": ""
     },
     {

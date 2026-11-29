@@ -18,6 +18,8 @@ class ToolchainLockValidatorTests(unittest.TestCase):
 
         self.assertTrue(report["lock_valid"])
         self.assertEqual(report["bootstrap"]["version"], "3.13.17")
+        self.assertEqual(report["host_tools"]["status"], "pinned")
+        self.assertGreaterEqual(report["host_tools"]["count"], 6)
         self.assertEqual(report["native"]["status"], "blocked")
         self.assertEqual(
             report["native"]["reason"],

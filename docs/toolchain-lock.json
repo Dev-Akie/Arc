@@ -1,12 +1,116 @@
 {
   "schema": "arc-toolchain-lock-v1",
   "reviewed_on": "2026-11-29",
+  "host": {
+    "os": "windows",
+    "architecture": "x86_64",
+    "role": "temporary_bootstrap_host",
+    "host_tools_are_not_target_evidence": true
+  },
   "bootstrap": {
     "language": "Python",
     "version": "3.13.17",
+    "executable_path": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
     "standard_library_only": true,
     "test_runner": "python -m unittest discover -s tests -v"
   },
+  "host_tools": [
+    {
+      "name": "clang",
+      "version": "23.1.6",
+      "executable_path": "C:\\Program Files\\LLVM\\bin\\clang.exe",
+      "role": "compiler/toolchain",
+      "host_only": true,
+      "target_triple": "x86_64-pc-windows-msvc"
+    },
+    {
+      "name": "clang++",
+      "version": "23.1.6",
+      "executable_path": "C:\\Program Files\\LLVM\\bin\\clang++.exe",
+      "role": "compiler/toolchain",
+      "host_only": true,
+      "target_triple": "x86_64-pc-windows-msvc"
+    },
+    {
+      "name": "clang-integrated-assembler",
+      "version": "23.1.6",
+      "executable_path": "C:\\Program Files\\LLVM\\bin\\clang.exe",
+      "role": "assembler",
+      "host_only": true,
+      "target_triple": "x86_64-pc-windows-msvc",
+      "note": "The assembler is the clang integrated assembler; this does not establish a Linux/ELF assembler environment."
+    },
+    {
+      "name": "ld.lld",
+      "version": "23.1.6",
+      "executable_path": "C:\\Program Files\\LLVM\\bin\\ld.lld.exe",
+      "role": "linker",
+      "host_only": true,
+      "target_triple": "x86_64-pc-windows-msvc",
+      "note": "This host linker is not evidence of a complete x86-64 Linux/ELF link environment."
+    },
+    {
+      "name": "lldb",
+      "version": "23.1.6",
+      "executable_path": "C:\\Program Files\\LLVM\\bin\\lldb.exe",
+      "role": "debugger",
+      "host_only": true
+    },
+    {
+      "name": "llvm-objdump",
+      "version": "23.1.6",
+      "executable_path": "C:\\Program Files\\LLVM\\bin\\llvm-objdump.exe",
+      "role": "build utilities",
+      "host_only": true
+    },
+    {
+      "name": "llvm-readobj",
+      "version": "23.1.6",
+      "executable_path": "C:\\Program Files\\LLVM\\bin\\llvm-readobj.exe",
+      "role": "build utilities",
+      "host_only": true
+    },
+    {
+      "name": "cmake",
+      "version": "4.4.4",
+      "executable_path": "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WinGet\\Links\\cmake.exe",
+      "portable_alias": "cmake",
+      "resolution": "user-scope Winget alias",
+      "role": "build utilities",
+      "host_only": true
+    },
+    {
+      "name": "ninja",
+      "version": "1.13.2",
+      "executable_path": "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WinGet\\Links\\ninja.exe",
+      "portable_alias": "ninja",
+      "resolution": "user-scope Winget alias",
+      "role": "build utilities",
+      "host_only": true
+    },
+    {
+      "name": "python-unittest",
+      "version": "3.13.17",
+      "executable_path": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "invocation": "python -m unittest discover -s tests -v",
+      "role": "test tools",
+      "host_only": true
+    }
+  ],
+  "first_native_target": {
+    "architecture": "x86_64",
+    "os": "linux",
+    "object_format": "ELF",
+    "abi": "System V AMD64",
+    "available": false,
+    "complete_environment": false,
+    "missing_environment": [
+      "WSL Linux distribution; wsl --status reports that Linux is not installed.",
+      "A verified x86-64 Linux/ELF sysroot, runtime, and target execution environment."
+    ],
+    "host_tool_disclosure_rule": "The Windows host tools above are bootstrap inventory only and do not claim native output for this target."
+  },
+  "host_tools_are_not_target_evidence": true,
   "native_backend": {
     "status": "not_available_on_current_host",
     "assembler": null,

@@ -48,7 +48,7 @@ remains `implemented_not_verified`, Task 791 remains
 boundary, the separate reference evaluator, and self-hosting decisions remain
 preserved.
 
-## Current global sequence context after Task 17
+## Current global sequence context after Task 18
 
 Task 7 is now `verified`: the exact linking record, four passing
 public-artifact checks, reproducible Windows PE inspection, and current-host
@@ -78,8 +78,11 @@ numerical-error record, focused public-artifact tests, and generator gate. Task
 17 is now `verified` by `docs/task-017-host-and-target-selection.md`, its
 focused public-artifact tests, the generator gate, and the corrected target
   configuration reference. Implementation commit `8971385`; follow-up audit
-  commit `95a6190`. Task 18 is now the earliest
-  incomplete global task.
+  commit `95a6190`. Task 18 is now `verified` by
+  `docs/task-018-toolchain-and-bootstrap-tools.md`, its focused lock tests, and
+  the validator/generator gates. Task 21 is now the earliest incomplete global
+  task because Tasks 19–20 are already verified and Task 21 is deferred for the
+  unresolved license decision.
 Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
 `completed_out_of_sequence`. The initial Task 7 evidence is committed in
@@ -99,7 +102,8 @@ remains the earliest incomplete task in Part XL and Task 812 remains
   is recorded in the current documentation update. Task 16's implementation
   commit is `40070384bec57580374775b8fefd0f5b3a045ffc`; its follow-up evidence
   is recorded in the current documentation update. Task 17's implementation
-  and evidence commit is `8971385`.
+  and evidence commit is `8971385`. Task 18's implementation and audit evidence
+  commits are recorded in the current documentation update.
 
 ## Individual task records
 
@@ -163,21 +167,21 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 18, because Tasks 1–17 are
-  `verified`. Task 17's exact host/target selection requirement is satisfied
-  by its record, focused artifact tests, the generator gate, and generated-audit
-  evidence. The selected x86-64 Linux/ELF target remains unavailable on the
-  current Windows host; that is a Task 18 toolchain limitation and is not used
-  to downgrade Task 17.
+- **Global earliest incomplete:** Task 21, because Tasks 1–20 are `verified` and
+  Task 21 remains `deferred` pending the unresolved project-license decision.
+  Task 18's exact host-tool pinning requirement is satisfied by its record,
+  machine-readable lock, focused tool-existence tests, validator, generator
+  gate, and generated-audit evidence. The selected x86-64 Linux/ELF target
+  remains unavailable, but that limitation does not downgrade Task 18's
+  bootstrap-host tool evidence.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 18
-  globally, because Task 17 is verified and `Arc.md` records no additional
-  prerequisite preceding Task 18. Task 18 can be advanced by pinning the
-  available bootstrap tools and recording the missing selected-target tools,
-  but its complete requirement is currently blocked by the absent Linux/ELF
-  assembler-linker path. If work is intentionally scoped to the already active
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 21
+  globally, because Tasks 1–20 are verified and `Arc.md` records no additional
+  prerequisite preceding Task 21. Research and comparison can proceed, but the
+  final license choice is consequential and remains deferred pending explicit
+  project direction. If work is intentionally scoped to the already active
   Part XL phase, Task 777 is the first workable Part XL task; this is scope
   selection, not a roadmap exception.
 

@@ -142,6 +142,18 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-017-host-and-target-selection.md", records[16]["evidence"])
         self.assertIn("tests/test_task_17_host_target_selection.py", records[16]["evidence"])
         self.assertIn("native target remains unavailable", records[16]["limitation"])
+        self.assertEqual(
+            records[17]["definition"],
+            "Install and pin the selected host compiler/toolchain, assembler, linker, debugger, build utilities, and test tools used only for bootstrapping.",
+        )
+        self.assertEqual(records[17]["status"], "verified")
+        self.assertIn("docs/task-018-toolchain-and-bootstrap-tools.md", records[17]["evidence"])
+        self.assertIn("docs/toolchain-lock.json", records[17]["evidence"])
+        self.assertIn("tests/test_task_18_toolchain_lock.py", records[17]["evidence"])
+        self.assertIn("selected x86-64 Linux/ELF target remains unavailable", records[17]["limitation"])
+        self.assertEqual(records[18]["status"], "verified")
+        self.assertEqual(records[19]["status"], "verified")
+        self.assertEqual(records[20]["status"], "deferred")
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -162,21 +174,21 @@ class RoadmapAuditTests(unittest.TestCase):
         part_xl_audit = (ROOT / "docs" / "task-audit-771-812.md").read_text(encoding="utf-8")
         tracker = (ROOT / "docs" / "task-tracker.md").read_text(encoding="utf-8")
 
-        self.assertIn("Earliest incomplete task globally:** Task **18", global_audit)
+        self.assertIn("Earliest incomplete task globally:** Task **21", global_audit)
         self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
         self.assertIn("Task **777**", global_audit)
-        self.assertIn("Tasks **1–17**", global_audit)
-        self.assertIn("Tasks 1–17 are `verified`", global_audit)
+        self.assertIn("Tasks **1–20**", global_audit)
+        self.assertIn("Tasks 1–20 are `verified`", global_audit)
         self.assertIn("partially_implemented", global_audit)
         self.assertIn("single global task sequence", global_audit)
         self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
-        self.assertIn("Earliest incomplete globally:** Task 18", tracker)
+        self.assertIn("Earliest incomplete globally:** Task 21", tracker)
         self.assertIn("Task 16 is now `verified`", tracker)
         self.assertIn("Task 7 is now", tracker)
         self.assertIn("Task 8 is now", tracker)
         self.assertIn("`verified`", tracker)
         self.assertIn("The next global task", tracker)
-        self.assertIn("decision is Task 18", tracker)
+        self.assertIn("decision is Task 21", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 
@@ -194,6 +206,7 @@ class RoadmapAuditTests(unittest.TestCase):
         document = json.loads((ROOT / "docs" / "task-audit-1-770.json").read_text(encoding="utf-8"))
         self.assertEqual(document["records"][15]["status"], "verified")
         self.assertEqual(document["records"][16]["status"], "verified")
+        self.assertEqual(document["records"][17]["status"], "verified")
 
 
 if __name__ == "__main__":

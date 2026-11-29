@@ -17,6 +17,7 @@ TASK_14_RECORD = ROOT / "docs" / "learning" / "task-014-algorithmic-techniques.m
 TASK_15_RECORD = ROOT / "docs" / "learning" / "task-015-concurrency-basics.md"
 TASK_16_RECORD = ROOT / "docs" / "learning" / "task-016-floating-point-and-numerical-error.md"
 TASK_17_RECORD = ROOT / "docs" / "task-017-host-and-target-selection.md"
+TASK_18_RECORD = ROOT / "docs" / "task-018-toolchain-and-bootstrap-tools.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -159,6 +160,26 @@ def verify_task_17_focused_tests() -> None:
         )
 
 
+def verify_task_18_focused_tests() -> None:
+    """Require the public Task 18 toolchain-lock tests before verification."""
+    if not TASK_18_RECORD.is_file():
+        raise RuntimeError(f"missing Task 18 toolchain record: {TASK_18_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_18_toolchain_lock", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 18 cannot be marked verified until its focused tests pass\n"
+            + details
+        )
+
+
 def parse_tasks() -> dict[int, dict[str, object]]:
     lines = SPEC.read_text(encoding="utf-8").splitlines()
     sections = [
@@ -215,6 +236,7 @@ def classify(
     task_15_verified: bool,
     task_16_verified: bool,
     task_17_verified: bool,
+    task_18_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -338,8 +360,25 @@ def classify(
             "decisions/0002-first-target.md and decisions/0010-initial-subset-target-and-stage-plan.md record host/target choices.",
             "Task 17 focused selection evidence has not passed; the native target is also unavailable on the current Windows host.",
         )
-    apply_range(records, 18, 18, "blocked", "Python 3.13.17 and standard-library tests are available and recorded in docs/toolchain-lock.json.", "The specified native compiler, assembler, linker, debugger, and Linux/ELF toolchain are not available on the current host.")
-    apply_range(records, 19, 20, "verified", "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; the latest repository commit is 40d2537.")
+    if task_18_verified:
+        apply_range(
+            records,
+            18,
+            18,
+            "verified",
+            "docs/task-018-toolchain-and-bootstrap-tools.md and docs/toolchain-lock.json record the exact Task 18 requirement and pin Python 3.13.17, LLVM 23.1.6 host compiler/toolchain, clang integrated assembler, ld.lld linker, lldb debugger, CMake 4.4.4, Ninja 1.13.2, and the Python unittest test runner. tests/test_task_18_toolchain_lock.py and tests/test_toolchain_lock_validator.py pass; scripts/generate_task_audit.py requires the Task 18 focused test before emitting this verified status. The installation was performed on the selected Windows x86-64 bootstrap host with user-scope CMake/Ninja and installed LLVM 23.1.6.",
+            "The selected x86-64 Linux/ELF target remains unavailable: WSL reports Linux is not installed and no verified target sysroot/runtime/execution environment exists. The host-tool pins satisfy the bootstrap-tool requirement without claiming native Arc output, permanent Python implementation, evaluator/native equivalence, or self-hosting.",
+        )
+    else:
+        apply_range(
+            records,
+            18,
+            18,
+            "partially_implemented",
+            "Python 3.13.17 and standard-library tests are available and recorded in docs/toolchain-lock.json.",
+            "Task 18 focused host-tool verification has not passed, and the specified complete selected-target toolchain is not available on the current host.",
+        )
+    apply_range(records, 19, 20, "verified", "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; later Task 17 and Task 18 commits preserve those files and the canonical repository history.")
     apply_range(records, 21, 21, "deferred", "LICENSE and decisions/0005-license.md explicitly record an unresolved license choice.")
     apply_range(records, 22, 23, "partially_implemented", "CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, and the repository boundary README files exist.", "CODE_OF_CONDUCT.md, SUPPORT.md, and the complete Section 196 subsystem layout/governance are not complete.")
     apply_range(records, 24, 24, "verified", ".gitignore is present and tracked in the repository.")
@@ -464,7 +503,8 @@ def main() -> int:
     verify_task_15_focused_tests()
     verify_task_16_focused_tests()
     verify_task_17_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True)
+    verify_task_18_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-29",
