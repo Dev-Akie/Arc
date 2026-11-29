@@ -32,11 +32,27 @@ from .ast import (
 from .pipeline import compile_source
 
 
+def _with_leading_spdx_header(source: str, formatted: str) -> str:
+    """Keep the owned license header while formatting the Arc program body."""
+    header: list[str] = []
+    for line in source.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("// SPDX-License-Identifier:"):
+            header.append(stripped)
+            continue
+        if header and not stripped:
+            continue
+        break
+    if not header:
+        return formatted
+    return "\n".join(header) + "\n\n" + formatted.lstrip("\n")
+
+
 def format_source(text: str, path: str = "<memory>") -> tuple[str | None, object]:
     result = compile_source(text, path)
     if not result.ok:
         return None, result.diagnostics
-    return format_program(result.program), result.diagnostics
+    return _with_leading_spdx_header(text, format_program(result.program)), result.diagnostics
 
 
 def format_program(program: Program) -> str:

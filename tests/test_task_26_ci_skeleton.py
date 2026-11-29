@@ -7,6 +7,8 @@ import sys
 import unittest
 from pathlib import Path
 
+from compiler.stage0.arc0.formatter import format_source
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -66,6 +68,13 @@ class Task26CISkeletonTests(unittest.TestCase):
             "self-hosting",
         ):
             self.assertIn(phrase, text, phrase)
+
+    def test_formatter_preserves_owned_example_license_header(self):
+        source_path = ROOT / "examples" / "control_flow" / "Main.Arc"
+        source = source_path.read_text(encoding="utf-8")
+        formatted, diagnostics = format_source(source, str(source_path))
+        self.assertIsNotNone(formatted, [item.message for item in diagnostics.items])
+        self.assertEqual(formatted, source)
 
 
 if __name__ == "__main__":

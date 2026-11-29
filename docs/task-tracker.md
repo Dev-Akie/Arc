@@ -395,4 +395,10 @@ or Task 9 failure.
   complete local suite passed 141 tests, the link checker passed for 89
   Markdown files and 51 local links, and the toolchain validator still reports
   `lock_valid=true` with native status `blocked`. Task 26 remains
-  `implemented_not_verified` pending a green hosted run.
+  `implemented_not_verified` pending a green hosted run. The next hosted run
+  (`46253167866`, job `141315771747`) passed documentation, structure,
+  manifest, byte-compilation, and complete-suite gates, then exposed a real
+  formatter defect: the valid-example gate rejected `examples/control_flow/Main.Arc`
+  because the formatter dropped its leading SPDX header. The formatter now
+  preserves that header and a regression test is green locally; this correction
+  still requires independent hosted verification.

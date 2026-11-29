@@ -60,8 +60,14 @@ public job log is preserved at
 <https://github.com/Dev-Akie/Arc/actions/runs/46252378458/job/141313307105>.
 The workflow and repository gates before the complete suite passed. The
 cross-platform Task 18 boundary above removes the false Ubuntu assumption;
-the final Task 26 status must wait for a green hosted run of the corrected
-workflow.
+the next hosted run then passed the documentation, structure, manifest,
+byte-compilation, and complete-suite gates but exposed a second formatting
+defect: the formatter dropped the leading SPDX comment from
+`examples/control_flow/Main.Arc`. The public job log for that run is
+<https://github.com/Dev-Akie/Arc/actions/runs/46253167866/job/141315771747>.
+`compiler/stage0/arc0/formatter.py` now preserves leading SPDX headers and
+`tests/test_task_26_ci_skeleton.py` locks that behavior down. The final Task
+26 status must still wait for a green hosted run of this formatter correction.
 
 ## Status and preserved architecture
 
