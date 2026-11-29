@@ -12,13 +12,20 @@ Implemented in this first slice:
 - Arc 0.1 semantic and type checks for functions, scopes, variables, control flow, expressions, arrays, and conversions.
 - Reference evaluator for `check`/`run` development and semantic tests.
 - CLI commands for `version`, `tokens`, `ast`, `check`, `run`, `ir`, and `fmt`.
-- Compiler-owned typed IR v1 with a verifier and straight-line lowering for the current Task 772 slice.
+- Compiler-owned typed IR v1 with explicit `branch`, `jump`, and `return` terminators, verified CFG lowering for the initial control-flow subset, and separate reference-evaluator comparisons (official Task 812 mapping).
 - Focused examples, invalid fixtures, and automated tests using only the Python standard library.
 
 Not yet implemented:
 
 - Native x86-64 Linux/ELF code generation and linker integration.
 - Arc-owned runtime, ownership/borrowing, modules, packages, Pacman, self-hosting, and specialist SDKs.
+
+The latest specification makes self-hosting mandatory. The current status is
+`bootstrap_compiler`: Python 3.13.17 is temporary, the dependency register is
+[`docs/bootstrap-dependency-register.json`](docs/bootstrap-dependency-register.json),
+and the reference evaluator is an oracle rather than a compiler or native
+runtime. Tasks 1–770 are audited in
+[`docs/task-audit-1-770.md`](docs/task-audit-1-770.md).
 
 The reference evaluator is an explicit development milestone from Part XXX/Phase I. It is not presented as the final Arc runtime.
 

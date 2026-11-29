@@ -12,11 +12,12 @@
 | Package file | `.arcpkg` |
 | Compiled module/library file | `.arclib` |
 | Executable output | `.arcbin` (canonical Arc executable package; platform may use its native executable format internally) |
-| Specification version | 2.0 — unified end-to-end implementation roadmap and advanced optimization engine architecture |
+| Specification version | 2.1 — self-hosting compiler mandate, bootstrap policy, and implementation architecture |
 | Status | Proposed specification; not yet an implemented compiler, SDK, or released product |
 
 > **Purpose of this document:** Define Arc's syntax, semantics, complete feature inventory, architecture, SDK, library ecosystem, compiler construction plan, optimization strategy, security model, testing strategy, and public release requirements in one place. Part XXXV is the latest normative syntax authority; Part XXXVI is the latest normative compiler optimization authority; Part XXXVII is the latest normative memory-safety and security authority; Part XXXVIII is the latest normative compiler-soundness and optimization-verification authority; Part XXXIX is the latest normative Arc 2.0 implementation-roadmap and advanced optimization-engine authority.
-> **Revision 2.0 expansion:** Unifies the historical and current implementation work into one continuously numbered master roadmap, preserves every existing task from 1 through 710, and defines the next Arc 2.0 work from task 711 onward. It specifies the advanced optimization engine's architecture, pass execution, analysis infrastructure, cache design, target-aware code generation, testing, benchmarking, and staged integration. Part XXXIX is authoritative for roadmap continuity and Arc 2.0 implementation sequencing.
+> **Revision 2.1 expansion:** Establishes self-hosting as a mandatory Arc language requirement; distinguishes temporary bootstrap tooling from the final compiler; prohibits permanent dependence on another language as Arc's implementation language or compilation target; defines the bootstrap-to-self-hosting stages, compiler ownership boundaries, evidence requirements, and release gates. Part XL is the normative authority for these requirements.
+> **Revision 2.0 expansion:** Unifies the historical and current implementation work into one continuously numbered master roadmap, preserves every existing task from 1 through 710, and defines the next Arc 2.0 work from task 711 onward. It specifies the advanced optimization engine's architecture, pass execution, analysis infrastructure, cache design, target-aware code generation, testing, benchmarking, and staged integration. Part XXXIX is authoritative for roadmap continuity and Arc 2.0 implementation sequencing. Part XL is authoritative for the self-hosting compiler mandate, bootstrap policy, host-language restrictions, and compiler implementation ownership.
 > **Revision 1.9 expansion:** Defines type-system soundness obligations, compiler phase invariants, proof-oriented IR verification, optimizer correctness requirements, advanced optimization legality, memory and loop optimization, parallel optimization, and automated performance validation. Part XXXVIII is authoritative for compiler soundness and optimization verification.
 > **Revision 1.8 expansion:** Defines Arc's ownership and borrowing contract, lifetime rules, safe concurrency traits, unsafe-code boundaries, FFI safety, secure runtime defaults, compiler hardening, security testing, and optimization constraints that preserve memory safety. Part XXXVII is authoritative for memory-safety and security requirements.
 > **Revision 1.6 expansion:** Standardizes ordinary arrays as `T[]`; introduces type-first function and method declarations with familiar access modifiers and return types (`public void greet()`); removes `function`, `method`, and `constructor` declaration keywords; makes constructors use the class name; adds the built-in `Object` root reference type; defines explicit conversion as `expression -> Type`; standardizes methods as `object.methodName(arguments);`; and adds a single beginner-facing syntax model. Part XXXV is the normative authority whenever older draft examples conflict. The complete compiler/SDK/platform and release roadmap is preserved.
@@ -36,12 +37,12 @@
 - **Part XXII–XXIII:** Build system, Pacman, project governance, and developer tools.
 - **Part XXIV–XXV:** Testing, benchmarks, release quality, and platform completion.
 - **Part XXVI–XXVII:** Implementation roadmap, production gates, and unresolved decisions.
+- **Part XL:** Self-hosting compiler mandate, bootstrap policy, and implementation architecture.
 - **Part XXXV:** Arc 1.6 final syntax standardization.
 - **Part XXXVI:** Arc 1.7 compiler optimization architecture and performance engineering.
 - **Part XXXVII:** Arc 1.8 memory safety, secure systems design, and safety-preserving optimization.
 - **Part XXXVIII:** Arc 1.9 compiler soundness, type-system verification, optimizer correctness, and advanced optimization engineering.
 - **Part XXXIX:** Arc 2.0 unified master implementation roadmap and advanced optimization engine architecture.
-- **Part XL:** Arc Stage 0 implementation continuation from Task 771 onward.
 - **Part XXVIII–XXIX:** EBNF grammar baseline and official syntax quick reference.
 - **Part XXX:** Exact sequential plan for starting Arc development, from the first repository commit to public release.
 - **Part XXXI:** Complete Arc creation roadmap, every phase and workstream.
@@ -12939,44 +12940,356 @@ The next new task after this roadmap is **771**. Future Arc versions must contin
 
 **Final status:** Arc 2.0 defines a continuous roadmap and an implementation architecture for an advanced optimization engine. It is still a specification and plan. Actual completion requires source-code implementation, passing tests, verified builds, and release evidence.
 
+
+# Part XL — Arc 2.1 Self-Hosting Compiler Mandate and Bootstrap Architecture
+
+## 405. Normative self-hosting requirement
+
+Arc is an independently designed and implemented programming language. Its long-term compiler implementation MUST be written in Arc itself. The official compiler source, compiler semantic implementation, language front end, Arc-specific intermediate-representation transformations, standard compiler drivers, and core toolchain logic MUST become Arc source code and MUST be compiled by an Arc compiler.
+
+This is a mandatory architectural requirement, not an optional project goal. A release MUST NOT be described as fully self-hosted until the evidence gates in this part are satisfied.
+
+The requirement means:
+
+- Arc defines its own syntax, grammar, type system, runtime semantics, module system, and compilation behavior.
+- Arc source is compiled by the Arc compiler into its documented intermediate representation and then into native machine code or another explicitly supported low-level executable format.
+- Arc source MUST NOT be translated into Python, JavaScript, Java, C#, Go, Rust, C++, or another high-level language as the normal implementation or execution strategy.
+- The official compiler MUST NOT permanently depend on a foreign high-level language to implement Arc language semantics or to act as the compiler's source language.
+- The Arc compiler, runtime, standard library, package manager, formatter, linter, test runner, and core developer tools MUST progressively become Arc-owned implementations. Thin platform adapters may be written in a host language only where a documented operating-system, editor, or external-tool API requires that language.
+- Low-level platform interfaces, assembly, linker formats, object formats, system calls, and documented foreign-function interfaces are permitted where required to produce native software. These do not make Arc a transpiled language.
+- A temporary bootstrap compiler is permitted under the strict limits in Section 406.
+
+The self-hosting requirement does not mean that Arc must implement an operating system, CPU instruction set, linker, or every external system library from scratch. It means Arc owns its language implementation and does not outsource its compiler semantics or ordinary compilation pipeline to another high-level language.
+
+## 406. Temporary bootstrap exception and restrictions
+
+A new language cannot compile its first compiler before some compiler already exists. Arc therefore permits a temporary bootstrap implementation written in a selected host language.
+
+The bootstrap exception is transitional and bounded:
+
+1. A host language may be used to implement the first working Arc compiler.
+2. The bootstrap compiler MUST compile Arc source according to Arc's own language specification. It MUST NOT merely invoke a foreign-language transpiler to convert Arc programs into another high-level language.
+3. The bootstrap implementation MUST expose the same documented Arc language behavior intended for the self-hosted compiler.
+4. The compiler's language-independent contracts, test corpus, IR formats, diagnostics, and conformance tests MUST be designed so the implementation can be replaced by Arc source without changing Arc program semantics.
+5. Every bootstrap-only component MUST be recorded in a host-dependency register with its purpose, owner, replacement plan, and removal criterion.
+6. No bootstrap-only dependency may silently become a permanent architectural requirement.
+7. The project MUST publish the percentage and scope of compiler functionality implemented in Arc source at each milestone. Percentages MUST identify the measurement method and MUST NOT hide generated or vendored code.
+8. The bootstrap compiler MUST remain reproducible and testable until a self-hosted compiler can independently rebuild itself.
+
+The host language is an implementation tool, not Arc's parent language, syntax, runtime, or required compilation target. The choice of bootstrap host language is a documented engineering decision based on safety, portability, tooling, and maintenance. It MUST NOT be presented as a permanent permission to implement Arc in that language indefinitely.
+
+## 407. Prohibited permanent architecture
+
+The following are prohibited as the final or ordinary Arc implementation model:
+
+- Arc-to-Python, Arc-to-JavaScript, Arc-to-Java, Arc-to-C#, Arc-to-Go, Arc-to-Rust, or Arc-to-C++ source transpilation as the required execution path.
+- A compiler whose language parser, type checker, ownership checker, semantic rules, or core optimization logic permanently live only in a foreign high-level language.
+- A wrapper that accepts Arc syntax but delegates language meaning and compilation to another language's compiler.
+- Requiring users to install a foreign high-level language runtime merely to execute ordinary compiled Arc applications.
+- Describing a host-language prototype as the completed Arc compiler.
+- Describing a compiler as self-hosted merely because it can compile a small Arc program while the compiler itself remains implemented in another language.
+- Hiding permanent host-language dependencies behind generated source, build scripts, or opaque tool wrappers.
+
+The following are permitted when documented and justified:
+
+- A temporary host-language bootstrap compiler under Section 406.
+- Native assembly, machine code, object files, linker interfaces, and platform ABI integration.
+- LLVM or another low-level code-generation infrastructure as an implementation backend, provided Arc owns its language semantics, front end, type system, safety checks, IR contracts, and compiler behavior. Backend use MUST be disclosed; it MUST NOT be misrepresented as an entirely from-scratch machine-code backend.
+- Thin bindings or adapters for operating-system APIs, editor extension APIs, graphics drivers, database clients, and other external interfaces.
+- External tools used during development, testing, packaging, or cross-compilation, provided they do not replace Arc's language implementation or become mandatory high-level translation targets.
+
+## 408. Compiler ownership boundaries
+
+The Arc project MUST own and version the following specifications and implementation contracts:
+
+- Lexical grammar, token kinds, source locations, and diagnostic codes.
+- Parser grammar, syntax tree, and syntax error recovery.
+- Name resolution, module loading, visibility, and import semantics.
+- Type representation, type inference, conversion rules, and type-checking diagnostics.
+- Ownership, borrowing, lifetime, initialization, and safe-concurrency analysis.
+- Compile-time evaluation and effect restrictions.
+- Typed HIR, MIR, SSA, machine-independent IR, and verifier rules.
+- Optimization pass semantics, legality checks, pass scheduling, and verification.
+- Runtime ABI, panic and error behavior, allocation interfaces, strings, arrays, and core built-ins.
+- Native target definitions, calling conventions, object emission contracts, and executable packaging.
+- Debug information, source maps, diagnostics, and reproducible build metadata.
+- Conformance suites and compiler self-hosting tests.
+
+An external library may provide infrastructure, but Arc MUST define the observable language behavior and MUST be able to replace that infrastructure without changing the language specification.
+
+## 409. Bootstrap-to-self-hosting stages
+
+Arc's compiler implementation MUST follow these stages:
+
+**Stage A — Bootstrap compiler:** A temporary host-language compiler implements a deliberately limited, documented Arc subset. It compiles Arc programs to the first supported native target through a declared low-level backend.
+
+**Stage B — Stable language core:** The lexer, parser, type checker, semantic rules, diagnostics, and runtime behavior are covered by conformance tests. The compiler's interfaces and IR contracts are stable enough to serve as a replacement target.
+
+**Stage C — Arc compiler source:** The project implements the compiler in Arc source. The first self-hosted compiler may initially support only the subset needed to compile itself; unsupported language features MUST fail with explicit diagnostics.
+
+**Stage D — Self-compilation:** The bootstrap compiler compiles the Arc-written compiler. The resulting compiler then compiles the same compiler source again.
+
+**Stage E — Reproducible bootstrap chain:** The project compares outputs and behavior across bootstrap generations. Differences are explained, tested, and recorded. Bit-for-bit reproducibility is required where the target toolchain and build configuration permit it; otherwise deterministic semantic and artifact-equivalence criteria MUST be documented.
+
+**Stage F — Bootstrap independence:** A clean build from the published source can produce the self-hosted compiler using only the declared bootstrap artifact and documented low-level platform tools. The host-language source compiler is no longer required for normal compiler development or release builds.
+
+**Stage G — Self-hosted maintenance:** New compiler features, bug fixes, diagnostics, and optimization passes are primarily implemented in Arc. Any remaining foreign-language adapters are narrow, documented, and separately tracked.
+
+## 410. Compiler bootstrap interface and stable contracts
+
+Before replacing the bootstrap compiler, the project MUST define stable contracts for:
+
+- Compiler command-line arguments and exit codes.
+- Project and source-file discovery.
+- Source encoding and newline handling.
+- Diagnostic structure, severity, source span, and stable diagnostic identifier.
+- Module identity, import resolution, and dependency ordering.
+- AST and typed-IR serialization where serialization is used.
+- Target triple, ABI selection, feature flags, and output kind.
+- Runtime and standard-library version compatibility.
+- Build cache identity and invalidation.
+- Reproducible-build inputs and environment capture.
+- Compiler version reporting and capability reporting.
+
+Internal data structures may evolve, but changes MUST be versioned and covered by migration tests. Serialized compiler artifacts MUST NOT be trusted without validation.
+
+## 411. Arc compiler implementation language policy
+
+The bootstrap host language MUST be selected through a recorded architecture decision. Candidate evaluation MUST consider memory safety, compiler implementation ergonomics, native code generation integration, cross-platform support, debugging, package maturity, long-term maintenance, and the cost of replacing the bootstrap.
+
+The decision record MUST explicitly state:
+
+- Which language is used for the temporary bootstrap.
+- Which components are written in that language.
+- Which components are written in Arc at each milestone.
+- Which external libraries and compiler backends are used.
+- How each bootstrap-only component will be replaced or isolated.
+- The measurable criteria for ending the bootstrap exception.
+
+No particular host language is mandated by this specification. Choosing Rust, C++, or another language for the temporary bootstrap does not change the requirement that the final compiler be self-hosted in Arc.
+
+## 412. Self-hosting conformance and security requirements
+
+Self-hosting MUST NOT weaken Arc's language or security guarantees. The bootstrap and self-hosted compilers MUST pass the same applicable conformance, type-system, memory-safety, diagnostics, IR-verification, and optimizer-correctness suites.
+
+The project MUST test:
+
+- Malformed source files and parser recovery.
+- Invalid types, conversions, visibility, and module references.
+- Ownership, borrowing, lifetime, initialization, and unsafe-boundary violations.
+- Compiler crashes, hangs, excessive memory use, and adversarial input.
+- Bootstrap compiler versus self-hosted compiler behavior.
+- Repeated self-compilation and clean-environment builds.
+- Optimized versus unoptimized compiler output.
+- Corrupt or hostile cache and package inputs.
+- Runtime behavior of compiler-generated executables.
+- Build scripts and external tools under the project's declared sandbox and trust model.
+
+A self-hosted compiler is not automatically secure or correct. All prior safety, soundness, verification, and security gates remain mandatory.
+
+## 413. Self-hosting status vocabulary and public claims
+
+The project MUST distinguish these statuses:
+
+- `bootstrap_compiler`: compiler implementation is primarily in a temporary host language.
+- `arc_compiler_in_progress`: Arc-written compiler components exist but cannot yet compile the complete compiler.
+- `self_compiling`: the bootstrap compiler can compile the Arc-written compiler source.
+- `self_hosted`: an Arc-built compiler can compile the supported Arc compiler source and pass the defined self-hosting test suite.
+- `reproducibly_self_hosted`: clean bootstrap generations satisfy the documented reproducibility or artifact-equivalence requirements.
+- `bootstrap_independent`: normal compiler builds no longer require the host-language compiler source implementation.
+- `self_hosted_release`: the release candidate passes all compiler, language, security, and release gates.
+
+Marketing, documentation, and release notes MUST use the narrowest status supported by evidence. A partial self-hosted prototype MUST NOT be called a complete self-hosted compiler.
+
+## 414. Mandatory self-hosting release gate
+
+Arc MUST NOT declare its compiler architecture complete until all of the following are true:
+
+- The official compiler's core language implementation is written in Arc.
+- The Arc-written compiler can compile its own source through the documented bootstrap chain.
+- The resulting compiler passes the same conformance and safety tests as the bootstrap compiler.
+- Compiler behavior is consistent across at least two successive self-compilation generations.
+- All remaining foreign-language code is listed, justified, narrowly scoped, and not a hidden replacement for Arc semantics.
+- The bootstrap dependency and removal status are documented.
+- A clean build procedure is tested on every officially supported host platform.
+- The compiler's native output and runtime behavior are validated for each officially supported target.
+- The self-hosting evidence report, known limitations, and reproducibility results are published.
+
+Until these conditions are met, Arc MUST be described as a language specification, prototype, bootstrap compiler, or partially self-hosted implementation as appropriate—not as a completed self-hosted language.
+
+## 415. Arc 2.1 self-hosting implementation roadmap
+
+The following tasks continue the single global task sequence. They do not replace, renumber, or restart tasks 1–770. Task status defaults to `not_started` until implementation evidence is recorded.
+
+### Phase BD — self-hosting policy and architecture decisions
+
+771. Adopt the mandatory self-hosting requirement as a normative Arc architecture rule.
+772. Define and publish the temporary bootstrap exception and its termination criteria.
+773. Create the host-language dependency register and assign ownership for every bootstrap-only component.
+774. Evaluate bootstrap host-language candidates using the criteria in Section 411.
+775. Record the selected bootstrap language, compiler toolchain, supported host platforms, and rationale in an architecture decision record.
+776. Decide whether the initial native backend uses LLVM, another low-level backend, or a project-owned code generator; disclose the tradeoffs and dependency boundary.
+777. Define the first supported Arc language subset that is sufficient to build useful native programs.
+778. Define the first officially supported host platform, target architecture, operating system, and ABI.
+779. Define compiler ownership boundaries and external-infrastructure replacement rules.
+780. Approve the bootstrap-to-self-hosting stage plan and publish measurable exit criteria.
+**Exit gate BD:** Architecture decisions, bootstrap limits, language subset, target, and dependency register are approved and version-controlled.
+
+### Phase BE — bootstrap repository and build foundation
+
+781. Create the canonical Arc compiler repository layout.
+782. Separate compiler source, runtime source, standard library, tests, documentation, tools, and generated artifacts.
+783. Establish a deterministic build-system entry point and documented build commands.
+784. Pin compiler, linker, backend, and build-tool versions.
+785. Add host-platform detection and explicit target selection.
+786. Add continuous integration for formatting, static checks, unit tests, integration tests, and compiler builds.
+787. Add source provenance and dependency inventory for bootstrap components.
+788. Implement clean-build and reproducible-build checks for the bootstrap compiler.
+789. Add compiler version, target, feature, and build-configuration reporting.
+790. Document contributor workflow, code review, issue triage, and release branching.
+**Exit gate BE:** A clean checkout can build the bootstrap compiler reproducibly on the first supported host and CI validates the declared toolchain.
+
+### Phase BF — bootstrap front end
+
+791. Implement the canonical source-file loader and encoding validation.
+792. Implement source buffers, file identities, line maps, and byte-offset source spans.
+793. Implement the canonical token-kind inventory and token representation.
+794. Implement the Arc lexer for the declared initial syntax subset.
+795. Add lexer diagnostics for malformed literals, escapes, comments, and invalid characters.
+796. Implement parser infrastructure and the normative grammar for the initial subset.
+797. Implement AST nodes with source-span preservation.
+798. Implement parser diagnostics, synchronization, and bounded error recovery.
+799. Add golden lexer and parser tests for valid, invalid, and adversarial source.
+800. Verify that the bootstrap front end follows the syntax authority in Part XXXV.
+**Exit gate BF:** The bootstrap compiler lexes and parses the documented initial subset with deterministic diagnostics and complete regression coverage.
+
+### Phase BG — semantic core and reference behavior
+
+801. Implement module identity, import resolution, and dependency-cycle diagnostics.
+802. Implement lexical scopes, symbol tables, and name resolution.
+803. Implement canonical type identities and built-in type registration.
+804. Implement type checking for declarations, expressions, calls, and returns in the initial subset.
+805. Implement explicit conversion checking using Arc's `expression -> Type` syntax.
+806. Implement access-control and declaration validation for supported modifiers.
+807. Implement definite initialization and basic control-flow validation.
+808. Implement a reference evaluator for the initial language subset to serve as a semantic oracle.
+809. Add compile-fail tests for invalid programs and expected diagnostic identifiers.
+810. Differentially compare reference-evaluator behavior with native compiled program behavior.
+**Exit gate BG:** The initial language subset has a tested semantic definition, stable diagnostics, and a reference behavior suite.
+
+### Phase BH — IR, verifier, and native executable path
+
+811. Implement typed HIR construction from the validated AST.
+812. Implement MIR construction with explicit control-flow blocks and terminators.
+813. Implement IR type, dominance, control-flow, and operand verifiers appropriate to each IR.
+814. Implement lowering from MIR to the selected native backend interface.
+815. Implement target and ABI validation before code generation.
+816. Implement object-file generation through the declared backend.
+817. Integrate the platform linker and collect linker diagnostics.
+818. Define the canonical `.arcbin` package and its native executable payload rules.
+819. Add end-to-end tests that compile Arc source into runnable native executables.
+820. Verify that no high-level-language transpilation occurs in the ordinary compilation path.
+**Exit gate BH:** A verified IR pipeline produces native executables for the first supported target without translating Arc programs into another high-level language.
+
+### Phase BI — minimal runtime and first working Arc program
+
+821. Define the initial runtime ABI and compiler/runtime compatibility identifier.
+822. Implement process entry and the documented `main` signature and return behavior.
+823. Implement the initial `print` built-in and standard-output handling.
+824. Implement the minimal string representation and literal support needed by the initial subset.
+825. Implement integer operations with the normative overflow and division behavior.
+826. Implement runtime error and panic reporting for the supported subset.
+827. Implement the initial core library module and its compiler/runtime linkage.
+828. Compile and run the canonical arithmetic sample that declares `a = 10`, `b = 20`, computes `result = a + b`, prints it, and returns zero.
+829. Assert that the sample prints `30` and exits with status zero.
+830. Add clean-machine execution tests that do not require a foreign high-level-language runtime.
+**Exit gate BI:** The first supported Arc program compiles to a native executable, prints the expected result `30`, and runs under the declared runtime requirements.
+
+### Phase BJ — Arc-written compiler foundation
+
+831. Implement Arc language features required to express the compiler's own core data structures and algorithms.
+832. Add standard-library support required by compiler source, including file access, collections, strings, and diagnostics.
+833. Implement the Arc-written lexer using Arc source.
+834. Implement the Arc-written parser and AST using Arc source.
+835. Implement the Arc-written name resolver and type checker for the compiler's supported subset.
+836. Implement Arc-written typed HIR/MIR construction and verification.
+837. Implement Arc-written native-backend integration or Arc-owned bindings to the declared low-level backend.
+838. Compile each Arc-written compiler component with the bootstrap compiler and run its component tests.
+839. Track compiler implementation coverage by source module and clearly separate Arc source from bootstrap host-language code.
+840. Publish the first Arc-written compiler prototype and its unsupported-feature list.
+**Exit gate BJ:** The Arc-written compiler prototype is substantial, testable, and compiled by the bootstrap compiler; it is not yet declared fully self-hosted.
+
+### Phase BK — self-compilation and bootstrap replacement
+
+841. Extend the Arc-written compiler until it can compile all source files needed for its own build.
+842. Compile the Arc-written compiler with the bootstrap compiler.
+843. Run the resulting compiler against the complete Arc compiler source tree.
+844. Compare diagnostics, generated artifacts, and runtime behavior between bootstrap and Arc-built compilers.
+845. Implement deterministic compiler version and build metadata in self-hosted builds.
+846. Run at least two successive self-compilation generations and record their results.
+847. Resolve semantic, code-generation, runtime, and reproducibility differences between generations.
+848. Remove bootstrap-only compiler modules when Arc-written replacements pass their acceptance tests.
+849. Verify that clean builds no longer require the host-language compiler source implementation.
+850. Publish the self-hosting evidence report and remaining foreign-language adapter inventory.
+**Exit gate BK:** Arc reaches the documented `self_hosted` or `reproducibly_self_hosted` status only when all corresponding evidence requirements pass.
+
+### Phase BL — self-hosted compiler assurance and release integration
+
+851. Run the complete syntax and semantic conformance suite against bootstrap and self-hosted compilers.
+852. Run ownership, borrowing, lifetime, initialization, and unsafe-boundary compile-fail suites.
+853. Run IR verifier, optimizer differential, and native execution suites against self-hosted builds.
+854. Fuzz the self-hosted lexer, parser, module loader, IR reader, and compiler interfaces.
+855. Test compiler crash resistance, resource limits, cache integrity, and malformed package handling.
+856. Verify clean builds on every officially supported host platform.
+857. Verify target-specific ABI, linker, runtime, and executable packaging behavior.
+858. Audit remaining host-language adapters and confirm they do not implement Arc language semantics.
+859. Publish the compiler's exact self-hosting status, dependency inventory, test evidence, and limitations.
+860. Make self-hosting a mandatory release checklist item for the first complete public compiler release.
+**Exit gate BL:** The self-hosted compiler passes the declared conformance, security, reproducibility, platform, and release gates, with all remaining exceptions explicitly documented.
+
+## 416. Arc 2.1 milestone mapping
+
+The self-hosting work is integrated into the overall release sequence:
+
+- **Arc 2.1:** Bootstrap compiler, repository, initial lexer/parser, first documented subset, and first native executable.
+- **Arc 2.2:** Complete semantic analyzer, type checker, diagnostics, and reference behavior.
+- **Arc 2.3:** Typed HIR/MIR, SSA, verifier gates, and stable compiler interfaces.
+- **Arc 2.4:** Native code generation, linker integration, target ABI, and executable packaging.
+- **Arc 2.5:** Runtime, ownership and borrowing implementation, memory safety, and core standard library.
+- **Arc 2.6:** Verified optimization engine integration and optimizer correctness evidence.
+- **Arc 2.7:** Arc-written compiler components, package manager, SDK, formatter, linter, testing, debugging, and developer tools.
+- **Arc 3.0:** First complete public release, subject to the declared self-hosting and release gates.
+
+These version labels are milestones, not separate task sequences. All work remains in the single global task tracker.
+
+## 417. Master roadmap continuation and status
+
+Tasks 1–770 remain preserved. Part XL adds tasks 771–860. The next new task is **861**. Future additions MUST continue from 861 and update the master roadmap index without restarting or reusing task identifiers.
+
+The self-hosting requirement is normative immediately. The implementation status remains `not_started` unless actual source code and passing evidence are supplied. This specification does not claim that a bootstrap compiler, Arc-written compiler, or self-hosted compiler already exists.
+
+**Final status:** Arc 2.1 now mandates a self-hosted compiler, permits only a controlled temporary bootstrap, prohibits permanent high-level-language transpilation and semantic delegation, and defines the implementation and evidence path from the first bootstrap compiler to a self-hosted public release.
+
 ---
 
-# Part XL — Arc Stage 0 implementation continuation
+## Repository implementation record (non-normative)
 
-> **Normative status:** This local continuation preserves the global task numbering required by Part XXXIX. It begins at Task 771. It does not claim that the earlier tasks or the complete Arc 2.0 engine are implemented. Part XXXV remains the syntax authority; Parts XXXVI–XXXVIII remain the optimization, safety, and compiler-soundness authorities.
+This appendix records the state of the implementation repository and does not
+alter the normative syntax, type-system, semantics, or global task sequence
+above.
 
-## 405. Continuation rules
-
-1. Task numbers continue globally from 771; no task sequence restarts at 1.
-2. A task is `not_started`, `in_progress`, `blocked`, `implemented`, `verified`, `deferred`, or `superseded` only when the repository tracker records the evidence and limitations.
-3. Python is permitted only as the temporary Stage 0 bootstrap implementation. It is not Arc's permanent compiler implementation and cannot be used as a substitute for Arc-native compiler source.
-4. The reference evaluator remains separate from the compiler-owned IR and native backend. Evaluator execution is not native compilation evidence.
-5. Unsupported lowering must produce an explicit diagnostic or remain blocked; it must not be silently interpreted or marked complete.
-
-## 406. Phase BD — Stage 0 baseline and compiler-owned IR
-
-771. Re-run and record the existing lexer, parser, semantic/type checker, reference evaluator, formatter, and CLI baseline without changing their behavior. Create the continuation task tracker.
-    - Status: `verified` when the baseline tests, valid examples, invalid fixtures, and CLI evidence pass.
-    - Evidence: `docs/task-tracker.md`, `tests/test_compiler.py`, `tests/test_cli.py`.
-772. Add a compiler-owned typed IR v1, verifier, and straight-line AST lowering seam for literals, local slots, loads/stores, operators, conversions, calls, arrays, and returns.
-    - Status: `verified` when IR source exists, verifier-negative tests pass, and `arc-seed ir` emits deterministic verified IR.
-    - Evidence: `spec/ir-v1.md`, `compiler/stage0/arc0/ir.py`, `compiler/stage0/arc0/lowering.py`, `tests/test_ir.py`.
-
-**Exit gate BD:** Task 771 and Task 772 have source-code and passing-test evidence. Control-flow lowering is not included in this gate.
-
-## 407. Phase BE — Verified control-flow lowering
-
-773. Lower `if`, `switch`, `while`, `do while`, and `repeat` into compiler-owned basic blocks with explicit `branch`, `jump`, and `return` terminators. Preserve early exits and Arc evaluation order.
-774. Add deterministic IR snapshots, verifier-negative fixtures, and CLI regression tests for the control-flow IR.
-
-**Exit gate BE:** Arc control-flow examples lower to verifier-approved IR, and unsupported control-flow constructs are no longer reported as `ARC500`.
-
-## 408. Phase BF — Native lowering boundary
-
-775. Define the first native target lowering contract for x86-64 Linux/ELF/System V AMD64, including ABI metadata, startup, output, exit codes, and toolchain provenance.
-    - Current status: `blocked` until a reproducible target assembler/linker environment exists.
-776. Emit and run the first native `Hello.Arc` executable with the compiler-owned IR and a minimal runtime.
-777. Compare native results with the separate reference evaluator on the supported conformance corpus.
-
-**Exit gate BF:** A real native executable is produced and run on the declared target. The reference evaluator is used only for differential evidence; it is not the native runtime.
-
+- The supplied revision is the canonical local specification for this
+  repository. The complete Tasks 1–770 audit is in
+  [`docs/task-audit-1-770.md`](docs/task-audit-1-770.md).
+- The first implementation history is a partial Python Stage 0 bootstrap in
+  commit `604d118`; it did not prove sequential completion from authoritative
+  Task 1. Commit `0f5e6ec` added the historical straight-line typed IR seam.
+- Official Task 773 is the host-language dependency register. It must not be
+  relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
+  812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
+  `repeat`, and `repeat each` lowering is tracked there.
+- The current implementation status is `bootstrap_compiler`. Python is
+  temporary and is listed in
+  [`docs/bootstrap-dependency-register.json`](docs/bootstrap-dependency-register.json).
+  The reference evaluator remains a separate semantic oracle, not a native
+  compiler or runtime.

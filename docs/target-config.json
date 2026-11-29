@@ -1,0 +1,17 @@
+{
+  "schema": "arc-target-config-v1",
+  "host": {
+    "os": "windows",
+    "architecture": "x86_64",
+    "role": "bootstrap_development_host"
+  },
+  "first_native_target": {
+    "architecture": "x86_64",
+    "os": "linux",
+    "object_format": "ELF",
+    "abi": "System V AMD64",
+    "available": false,
+    "selection_source": "Arc.md Part XL and decisions/0002-target-and-bootstrap.md"
+  },
+  "selection_rule": "The host runs the temporary bootstrap; target selection remains explicit and must be validated before native code generation."
+}

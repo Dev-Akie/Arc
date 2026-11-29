@@ -1,0 +1,18 @@
+{
+  "schema": "arc-toolchain-lock-v1",
+  "reviewed_on": "2026-11-29",
+  "bootstrap": {
+    "language": "Python",
+    "version": "3.13.17",
+    "standard_library_only": true,
+    "test_runner": "python -m unittest discover -s tests -v"
+  },
+  "native_backend": {
+    "status": "not_available_on_current_host",
+    "assembler": null,
+    "linker": null,
+    "required_for_tasks": [814, 815, 816, 817, 819, 828, 829, 830],
+    "reason": "The current Windows host has no verified x86-64 Linux/ELF assembler-linker path."
+  },
+  "policy": "Python is temporary Stage 0 only; no high-level-language transpilation is permitted."
+}

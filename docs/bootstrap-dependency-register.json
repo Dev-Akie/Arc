@@ -1,0 +1,114 @@
+{
+  "schema": "arc-bootstrap-dependency-register-v1",
+  "status": "bootstrap_compiler",
+  "reviewed_on": "2026-11-29",
+  "temporary_implementation_language": "Python",
+  "temporary_runtime": "Python 3.13.17",
+  "owner": "Arc compiler team",
+  "scope_rule": "Every listed Python component is bootstrap-only and must not become a required runtime or high-level translation target for Arc applications.",
+  "components": [
+    {
+      "id": "stage0.source_and_diagnostics",
+      "purpose": "Load UTF-8 source, preserve spans, and render stable compiler diagnostics.",
+      "paths": [
+        "compiler/stage0/arc0/source.py",
+        "compiler/stage0/arc0/diagnostics.py"
+      ],
+      "language": "Python 3.13.17",
+      "owner": "Arc compiler team",
+      "status": "bootstrap_only",
+      "replacement_task": 832,
+      "boundary": "The contracts are Arc-owned; Python only hosts the temporary implementation.",
+      "removal_criterion": "Arc-written source buffers and diagnostics compile and pass the same contract tests; the Python modules are no longer imported by the ordinary compiler build."
+    },
+    {
+      "id": "stage0.frontend",
+      "purpose": "Implement the temporary lexer, parser, AST, and source-to-AST bootstrap pipeline.",
+      "paths": [
+        "compiler/stage0/arc0/lexer.py",
+        "compiler/stage0/arc0/parser.py",
+        "compiler/stage0/arc0/ast.py",
+        "compiler/stage0/arc0/pipeline.py"
+      ],
+      "language": "Python 3.13.17",
+      "owner": "Arc compiler team",
+      "status": "bootstrap_only",
+      "replacement_task": 834,
+      "boundary": "Python implements the bootstrap front end only; the normative grammar, tokens, AST contracts, and diagnostics remain Arc-owned specifications.",
+      "removal_criterion": "The Arc-written lexer and parser compile with the bootstrap compiler, pass the front-end corpus, and replace these modules in the normal compiler path."
+    },
+    {
+      "id": "stage0.semantic_core",
+      "purpose": "Provide temporary name resolution, semantic checks, primitive type checks, and conversion validation.",
+      "paths": [
+        "compiler/stage0/arc0/semantics.py"
+      ],
+      "language": "Python 3.13.17",
+      "owner": "Arc compiler team",
+      "status": "bootstrap_only",
+      "replacement_task": 835,
+      "boundary": "Python hosts the implementation; Arc owns type identities, conversion rules, diagnostics, and future ownership/safety contracts.",
+      "removal_criterion": "The Arc-written resolver and type checker pass the compile-fail and conformance suites and become the ordinary compiler implementation."
+    },
+    {
+      "id": "stage0.reference_evaluator",
+      "purpose": "Execute the supported subset as an independent semantic oracle for differential tests.",
+      "paths": [
+        "compiler/stage0/arc0/evaluator.py"
+      ],
+      "language": "Python 3.13.17",
+      "owner": "Arc compiler team",
+      "status": "bootstrap_only",
+      "replacement_task": 850,
+      "boundary": "This is an oracle, not the compiler, native backend, runtime ABI, or a transpilation target. The compiler must not call it to give Arc programs their ordinary meaning.",
+      "removal_criterion": "The Arc-written compiler and independent conformance suite provide sufficient semantic evidence; the evaluator is either retired from release builds or retained only as an explicitly isolated test oracle."
+    },
+    {
+      "id": "stage0.typed_ir_and_lowering",
+      "purpose": "Represent and verify compiler-owned typed IR and lower validated AST into straight-line and CFG IR.",
+      "paths": [
+        "compiler/stage0/arc0/ir.py",
+        "compiler/stage0/arc0/lowering.py",
+        "spec/ir-v1.md"
+      ],
+      "language": "Python 3.13.17",
+      "owner": "Arc compiler team",
+      "status": "bootstrap_only",
+      "replacement_task": 836,
+      "boundary": "The IR format and verifier are Arc-owned contracts; this Python implementation does not execute source and is not native code generation.",
+      "removal_criterion": "Arc-written typed HIR/MIR construction and verification pass the same IR corpus and replace this bootstrap implementation."
+    },
+    {
+      "id": "stage0.compiler_cli",
+      "purpose": "Expose deterministic bootstrap commands for versioning, inspection, checking, evaluation, formatting, and IR verification.",
+      "paths": [
+        "arc-seed.py",
+        "compiler/stage0/arc0/cli.py",
+        "compiler/stage0/arc0/config.py",
+        "compiler/stage0/arc0/__main__.py"
+      ],
+      "language": "Python 3.13.17",
+      "owner": "Arc compiler team",
+      "status": "bootstrap_only",
+      "replacement_task": 839,
+      "boundary": "The CLI contract is compiler-owned; Python is only the temporary driver and is never a required Arc application runtime.",
+      "removal_criterion": "The Arc-written compiler driver provides the same version, diagnostics, target, and build contracts and no longer imports the Python CLI."
+    }
+  ],
+  "external_dependencies": [
+    {
+      "id": "python-runtime",
+      "purpose": "Execute the Stage 0 bootstrap compiler and its unittest suite.",
+      "version": "3.13.17",
+      "owner": "Arc compiler team",
+      "status": "temporary_bootstrap_dependency",
+      "removal_criterion": "A clean bootstrap chain can build and maintain the Arc-written compiler without Python source implementation."
+    }
+  ],
+  "prohibited_permanent_roles": [
+    "Python implementation of Arc language semantics in the final compiler",
+    "Arc-to-Python source translation as the ordinary execution path",
+    "Python runtime required by users to execute ordinary compiled Arc applications",
+    "Reference evaluator used as a substitute for native compilation"
+  ]
+}

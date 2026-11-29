@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import unittest
@@ -23,6 +24,21 @@ class ArcCliTests(unittest.TestCase):
         result = self.run_cli("version")
         self.assertEqual(result.returncode, 0)
         self.assertIn("arc-seed 0.1.0-stage0", result.stdout)
+
+    def test_version_reports_bootstrap_host_target_features_and_build(self):
+        result = self.run_cli("version")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("status: bootstrap_compiler", result.stdout)
+        self.assertIn("target: x86_64-linux-elf", result.stdout)
+        self.assertIn("native backend: unavailable", result.stdout)
+        self.assertIn("build: scripts/build_stage0.py --check", result.stdout)
+
+        structured = self.run_cli("--json", "version")
+        self.assertEqual(structured.returncode, 0)
+        report = json.loads(structured.stdout)
+        self.assertEqual(report["status"], "bootstrap_compiler")
+        self.assertFalse(report["target"]["available"])
+        self.assertIn("lexer", report["features"])
 
     def test_check_and_tokens_commands(self):
         source = str(ROOT / "examples" / "hello" / "Main.Arc")

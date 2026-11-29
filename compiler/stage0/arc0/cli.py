@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from .ast import ast_to_data
+from .config import build_report
 from .diagnostics import Diagnostic, DiagnosticBag, RuntimeFailure, format_diagnostic
 from .formatter import format_source
 from .ir import IRVerificationError, IRVerifier
@@ -70,7 +71,18 @@ def print_runtime_failure(failure: RuntimeFailure, as_json: bool) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "version":
-        print(VERSION)
+        report = build_report(VERSION)
+        if args.json_output:
+            print(json.dumps(report, indent=2, sort_keys=True))
+        else:
+            print(VERSION)
+            print(f"status: {report['status']}")
+            print(f"bootstrap: {report['bootstrap']['language']} {report['bootstrap']['version']} (temporary)")
+            print(f"host: {report['host']['os']}-{report['host']['architecture']}")
+            print(f"target: {report['target']['triple']} ({report['target']['abi']})")
+            print(f"features: {', '.join(report['features'])}")
+            print(f"native backend: {report['build']['native_backend']}")
+            print(f"build: {report['build']['entry_point']}")
         return 0
 
     if args.command == "fmt":

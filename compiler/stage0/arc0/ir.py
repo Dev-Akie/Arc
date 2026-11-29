@@ -71,6 +71,11 @@ class IRInstruction:
             return f"{result}index_load {self.operands[0].id}[{self.operands[1].id}]"
         if self.opcode == "member_length":
             return f"{result}member_length {self.operands[0].id}"
+        if self.opcode == "repeat_step":
+            return f"{result}repeat_step {self.operands[0].id}, {self.operands[1].id}"
+        if self.opcode == "repeat_condition":
+            operands = ", ".join(value.id for value in self.operands)
+            return f"{result}repeat_condition ({operands})"
         return f"{result}{self.opcode}"
 
 
@@ -165,6 +170,8 @@ class IRVerifier:
         if any(name == "" for name in function.slots):
             raise IRVerificationError(f"function `{function.name}` has an empty local slot name")
 
+        IRVerifier._verify_reachability(function, labels)
+
         defined = {value.id: value.type for value in function.parameters}
         for block in function.blocks:
             if block.terminator is None:
@@ -178,7 +185,7 @@ class IRVerifier:
                     if instruction.result.id in defined:
                         raise IRVerificationError(f"value `{instruction.result.id}` is defined more than once")
                     defined[instruction.result.id] = instruction.result.type
-            IRVerifier._verify_terminator(function, block, labels)
+            IRVerifier._verify_terminator(function, block, labels, defined)
 
     @staticmethod
     def _verify_instruction(function, instruction, signatures, defined, block_label) -> None:
@@ -280,13 +287,23 @@ class IRVerifier:
             if operands[0].type not in {IR_STRING} and not operands[0].type.is_array:
                 raise IRVerificationError("length member requires string or array")
             return
+        if opcode == "repeat_step":
+            if result is None or len(operands) != 2 or any(value.type != IR_INT for value in operands) or result.type != IR_INT:
+                raise IRVerificationError("repeat step shape is invalid")
+            return
+        if opcode == "repeat_condition":
+            if result is None or len(operands) != 3 or any(value.type != IR_INT for value in operands) or result.type != IR_BOOL:
+                raise IRVerificationError("repeat condition shape is invalid")
+            return
         raise IRVerificationError(f"unknown IR opcode `{opcode}`")
 
     @staticmethod
-    def _verify_terminator(function: IRFunction, block: IRBlock, labels: list[str]) -> None:
+    def _verify_terminator(function: IRFunction, block: IRBlock, labels: list[str], defined: dict[str, IRType]) -> None:
         terminator = block.terminator
         assert terminator is not None
         if terminator.kind == "return":
+            if any(value.id not in defined for value in terminator.values):
+                raise IRVerificationError(f"block `{block.label}` returns an undefined value")
             if function.return_type == IR_VOID:
                 if terminator.values:
                     raise IRVerificationError(f"void function `{function.name}` returns a value")
@@ -300,9 +317,32 @@ class IRVerifier:
                 raise IRVerificationError("jump terminator is invalid")
             return
         if terminator.kind == "branch":
-            if len(terminator.values) != 1 or terminator.values[0].type != IR_BOOL or len(terminator.targets) != 2:
+            if len(terminator.values) != 1 or terminator.values[0].id not in defined or terminator.values[0].type != IR_BOOL or len(terminator.targets) != 2:
                 raise IRVerificationError("branch terminator is invalid")
             if any(target not in labels for target in terminator.targets):
                 raise IRVerificationError("branch target does not exist")
             return
         raise IRVerificationError(f"unknown terminator `{terminator.kind}`")
+
+    @staticmethod
+    def _verify_reachability(function: IRFunction, labels: list[str]) -> None:
+        blocks = {block.label: block for block in function.blocks}
+        reachable: set[str] = set()
+        worklist = [labels[0]]
+        while worklist:
+            label = worklist.pop()
+            if label in reachable:
+                continue
+            reachable.add(label)
+            terminator = blocks[label].terminator
+            if terminator is None:
+                continue
+            for target in terminator.targets:
+                if target not in blocks:
+                    raise IRVerificationError(f"block `{label}` targets missing block `{target}`")
+                worklist.append(target)
+        unreachable = [label for label in labels if label not in reachable]
+        if unreachable:
+            raise IRVerificationError(
+                f"function `{function.name}` contains unreachable basic block(s): {', '.join(unreachable)}"
+            )

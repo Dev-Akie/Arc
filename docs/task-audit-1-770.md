@@ -1,0 +1,294 @@
+# Arc global roadmap audit: Tasks 1–770
+
+Date: 2026-11-29
+
+This audit is based on the latest supplied specification, now copied to
+[`Arc.md`](../Arc.md), the repository history, the source tree, the automated
+tests, and the durable Obsidian project record. It is intentionally
+conservative: a roadmap sentence or a preserved task number is not evidence
+that the task was implemented.
+
+## Direct answer
+
+No. The implementation did not start from authoritative global Task 1 in a
+roadmap-traceable sequence.
+
+The first implementation commit is [`604d118`](../.git),
+`feat: bootstrap Arc 0.1 stage0 compiler`. It contains a coherent subset of
+the source loader, lexer, parser, semantic checker, evaluator, formatter,
+CLI, examples, fixtures, and tests. Those artifacts overlap with several
+early roadmap phases, but the commit does not contain evidence that the
+roadmap was executed in order from Task 1. In particular, the authoritative
+Task 1 is a learning prerequisite, and no learning record or completion
+artifact exists in the repository or the Arc Obsidian project note.
+
+It is also not precise to say that the first implementation commit began
+directly at Task 771. Task 771 was added to a continuation tracker after the
+initial Stage 0 implementation. The second commit,
+[`0f5e6ec`](../.git), added a typed IR v1 and a straight-line lowering seam
+under a prior local interpretation of the roadmap. The old local tracker then
+called that continuation Task 772 and reserved control-flow lowering as Task
+773. The latest supplied specification supersedes that local numbering for
+Tasks 771 onward: its official Task 773 is the bootstrap dependency register,
+and explicit MIR control-flow lowering is official Task 812.
+
+Therefore the accurate description is:
+
+> Arc implementation began as a fresh, partial Stage 0 bootstrap slice that
+> overlapped early tasks, without completing or proving Tasks 1–770. It later
+> jumped to a continuation milestone labelled 771/772 under an older local
+> roadmap interpretation. It did not complete the authoritative roadmap from
+> Task 1, and it must not be represented as if it did.
+
+No source code or Git history is being rewritten to hide that sequence. This
+file records the audit and the tracker preserves the official task numbers.
+
+## What authoritative Task 1 requires
+
+The latest `Arc.md` contains two different sentences numbered `1`, and they
+must not be conflated:
+
+1. In the historical starter queue (Section 220, around line 7757), Task 1 is
+   “Create the `arc` Git repository.” That queue is explicitly historical.
+2. In the authoritative global implementation roadmap (Part XXXI, around
+   line 7921), Task 1 is “Learn binary, hexadecimal, bits, bytes, signed
+   numbers, unsigned numbers, and two's-complement representation.” That is
+   the task governing the global sequence.
+
+The required deliverable for authoritative Task 1 is a completed learning
+prerequisite. The roadmap does not prescribe a source file, compiler feature,
+or test command as its artifact. The repository has no study note, signed
+checklist, test, ADR, or project-record entry proving that learning task was
+completed. Its status is therefore `not_started` / `unevidenced`, not
+`implemented` and not `verified`. It was not superseded. The historical
+starter-queue repository task is separately evidenced by the Git repository
+and commit `604d118`, but that does not satisfy authoritative Task 1.
+
+## Evidence inventory
+
+### Source and implementation evidence
+
+The two commits currently present are:
+
+| Commit | Evidence | What it proves | What it does not prove |
+|---|---|---|---|
+| `604d118` | `compiler/stage0/arc0/source.py`, `lexer.py`, `parser.py`, `ast.py`, `semantics.py`, `evaluator.py`, `formatter.py`, `pipeline.py`, `cli.py`, `arc-seed.py`; examples, fixtures, tests, specs, ADRs | A Python Stage 0 implementation exists for a documented subset; the evaluator and compiler seams are separate | Sequential completion of Tasks 1–190, a native backend, self-hosting, or completion of any later roadmap phase |
+| `0f5e6ec` | `compiler/stage0/arc0/ir.py`, `lowering.py`, `spec/ir-v1.md`, `tests/test_ir.py`, `decisions/0006-task-772-ir-boundary.md`, `docs/task-tracker.md` | A typed compiler-owned straight-line IR and verifier exist; six IR tests passed in that milestone | CFG/MIR lowering, native code generation, or completion of the official latest Task 772/773 sequence |
+
+The main front-end seams are real source code: `Lexer` in `lexer.py`, the
+recursive-descent `Parser` in `parser.py`, the checker in `semantics.py`, the
+separate reference `Evaluator` in `evaluator.py`, `IRVerifier` in `ir.py`,
+`IRLowerer` in `lowering.py`, and the CLI entry point in `cli.py`.
+
+### Test and command evidence
+
+At the pre-audit baseline, the repository had 13 Stage 0 tests and six IR
+tests. The recorded baseline was:
+
+- `python -m unittest discover -s tests -v`: 19 tests passed after the IR
+  milestone.
+- The `version`, `tokens`, `ast`, `check`, `run`, `fmt`, and `ir` CLI paths
+  were exercised for their supported cases.
+- The three valid examples passed checking; the five invalid fixtures were
+  rejected.
+- `arc-seed ir` verified straight-line hello/function IR and deliberately
+  returned `ARC500` for control-flow input.
+
+These are useful implementation facts, not proof that untested roadmap tasks
+are complete. There is no native executable test, no clean-machine native
+build, no Arc-written compiler source, and no self-compilation generation in
+the current history.
+
+### Project-record evidence
+
+`E:\Gpt Obsidian\Projects\Arc Programming Language\Project.md` records the
+Stage 0 bootstrap, the 13-test baseline, the 19-test IR milestone, and the
+known native-toolchain blocker. Before this audit it incorrectly treated the
+older local continuation numbering as the governing Task 771–773 sequence;
+that note is being updated to point to this audit and to the latest Part XL
+roadmap. It does not contain evidence of a completed Task 1 learning record or
+of Tasks 1–770 being completed.
+
+## Status definitions used here
+
+- `implemented`: a source artifact or explicit project artifact exists, but
+  the complete acceptance evidence is not present.
+- `partially_implemented`: only a subset of the task range or deliverable is
+  evidenced; missing requirements remain material.
+- `not_started`: no implementation evidence was found.
+- `deferred`: the project explicitly chose to postpone the item; the decision
+  is recorded, but the implementation is absent.
+- `blocked`: implementation cannot be verified on the current host because a
+  required environment or external capability is absent.
+- `verified`: source/artifact evidence and the applicable tests or checks
+  pass. This audit uses it narrowly and never infers it from documentation.
+
+## Audit matrix
+
+The global roadmap uses contiguous ranges for large feature phases. The rows
+below preserve every range without fabricating one status for a task that has
+no evidence. When a row says “core subset,” it means the listed source and
+tests prove only that subset.
+
+### Tasks 1–30 — foundations and environment
+
+| Tasks | Status | Evidence and limitation |
+|---:|---|---|
+| 1–16 | `not_started` / `unevidenced` | These are learning and foundational knowledge prerequisites. No learning log, completed checklist, or equivalent project record exists. The source implementation cannot substitute for the required learning evidence. |
+| 17 | `partially_implemented` | `decisions/0002-target-and-bootstrap.md` records a first host/target choice, but the recommended target environment is not available on the current Windows host. |
+| 18 | `partially_implemented` / `blocked` | Python 3.13.17 is documented and used for Stage 0, but the required native target toolchain is absent: no Rust/C/C++ compiler, GCC, Clang, or WSL was found. |
+| 19 | `implemented` / `verified` for the historical repository deliverable | The Git repository, root specification, and first commit exist in `604d118`. This is the historical starter-queue Task 1, not authoritative global Task 1. |
+| 20 | `implemented` / `verified` | `README.md` exists and documents the current bootstrap commands and limitations. |
+| 21 | `deferred` | `LICENSE` is an explicit placeholder and `decisions/0005-license.md` records the unresolved license choice. |
+| 22 | `partially_implemented` | `CONTRIBUTING.md`, `SECURITY.md`, and `CHANGELOG.md` exist; the full governance/support deliverable is not present. |
+| 23 | `partially_implemented` | Core directories exist, but the complete recommended repository structure and per-area documentation do not. |
+| 24 | `implemented` / `verified` | `.gitignore` exists and is tracked. |
+| 25 | `not_started` | No branch-protection, review-policy, or remote repository evidence is present. |
+| 26 | `not_started` | No CI workflow or hosted CI evidence is present. |
+| 27 | `partially_implemented` | ADRs `0001`–`0006` cover important decisions, but they are not a complete decision set for the roadmap. |
+| 28 | `partially_implemented` | A continuation tracker exists, but the complete 1–770 evidence board was not present before this audit. |
+| 29 | `partially_implemented` | Several architecture decisions are recorded; there is no complete deviation/exception log for the global roadmap. |
+| 30 | `partially_implemented` | Local tests and commands were run, but no clean-clone or CI reproducibility gate exists. |
+
+### Tasks 31–73 — Arc 0.1 syntax, semantics, and freeze
+
+| Tasks | Status | Evidence and limitation |
+|---:|---|---|
+| 31–35 | `partially_implemented` | The lexer handles the implemented identifier, comment, UTF-8, semicolon, and source-name subset. The complete lexical authority and all edge cases are not covered by the small corpus. |
+| 36–37 | `partially_implemented` | Basic strings and numeric literals work; raw strings, full Unicode escape behavior, every numeric base, suffix, and malformed-literal corpus are not complete. |
+| 38 | `implemented` / `verified` for the supported declaration subset | Type-first declarations such as `public int main()` are parsed, checked, and exercised by tests. |
+| 39–40 | `partially_implemented` | `int`, `float`, `bool`, `string`, `char`, and `void` are represented in the bootstrap subset; the full fixed-width, byte, null, and edition type inventory is not complete. |
+| 41–46 | `partially_implemented` | Core expressions, assignment, calls, comparisons, and logical operators exist. Full bitwise/shift coverage, precedence corpus, and the complete operator table are not evidenced. |
+| 47–50 | `partially_implemented` | Checked integer arithmetic, basic floating arithmetic, scopes, and return checking exist; the full initialization and semantic rule set is not. |
+| 51–55 | `partially_implemented` | Functions, calls, arrays, control-flow syntax, and core diagnostics exist for the subset; edition-complete behavior is absent. |
+| 56 | `deferred` | Overloading is outside the documented Arc 0.1 subset and is explicitly deferred. |
+| 57–58 | `partially_implemented` | The evaluator has recursion/step limits and `print`/`input`; no native stack/runtime contract or full I/O surface exists. |
+| 59 | `implemented` / `verified` for the tested diagnostics | Stable diagnostics and invalid fixtures exist; the complete diagnostic catalogue is not complete. |
+| 60 | `deferred` | Modules are outside the Stage 0 subset and have no implementation. |
+| 61–66 | `implemented` / `verified` as specification extracts | The repository contains `spec/Arc.ebnf` and lexical/type/evaluation/numeric/runtime extracts. These documents are not a complete compiler implementation. |
+| 67–68 | `partially_implemented` | Three valid examples and five invalid fixtures exist; the roadmap's larger conformance corpus is not present. |
+| 69–70 | `partially_implemented` | The CLI and formatter have focused coverage, but no complete edition freeze and compatibility corpus is evidenced. |
+| 71 | `partially_implemented` | ADRs document selected decisions, not every required freeze/deviation decision. |
+| 72 | `partially_implemented` | Parser tests exist, but no complete golden, recovery, and adversarial suite is present. |
+| 73 | `partially_implemented` / `deferred` | A small Arc 0.1 subset is frozen for bootstrap work; a full public edition freeze is not complete. |
+
+### Tasks 74–86 — Stage 0 compiler foundation
+
+| Tasks | Status | Evidence and limitation |
+|---:|---|---|
+| 74 | `implemented` / `verified` for the bootstrap decision | `decisions/0001-bootstrap-policy.md` and the Stage 0 source document the temporary Python bootstrap boundary. |
+| 75 | `partially_implemented` | The Python version and command are documented; there is no reproducible installer or pinned clean-machine environment. |
+| 76 | `implemented` | `compiler/stage0/arc0` is a real Python package with source loading, diagnostics, and pipeline modules. |
+| 77 | `partially_implemented` | `arc-seed.py` and module entry points exist; no complete deterministic build script/package exists. |
+| 78 | `partially_implemented` | CLI commands exist for inspection/checking/evaluation/formatting/IR; `build` intentionally reports that native backend is not implemented. |
+| 79–82 | `implemented` / `verified` for the Stage 0 subset | Source loading, diagnostics, lexing, parsing, AST, and semantic pipeline are exercised by the baseline tests. |
+| 83 | `not_started` | No complete configuration/target object is implemented. |
+| 84 | `partially_implemented` | JSON diagnostics are available, but structured build logging and full configuration reporting are absent. |
+| 85 | `implemented` / `verified` | The baseline test suite passed for the implemented subset. |
+| 86 | `partially_implemented` | Local clean runs were recorded; no clean-checkout CI gate exists. |
+
+### Tasks 87–190 — lexer through IR/lowering
+
+| Tasks | Status | Evidence and limitation |
+|---:|---|---|
+| 87–101 | `partially_implemented` | `lexer.py` and lexer tests cover the core subset, but the complete literal, Unicode, malformed-input, fuzz, and golden corpus is absent. |
+| 102–121 | `partially_implemented` | `parser.py` and `ast.py` cover the documented subset including core control-flow syntax; full grammar coverage, source-preserving AST rules, golden tests, and adversarial recovery are absent. |
+| 122–132 | `partially_implemented` | Diagnostics and formatter code/tests exist, including formatter checks; color modes, complete diagnostic corpus, and all specified formatter guarantees are not evidenced. |
+| 133–147 | `partially_implemented` | Name resolution, scopes, unknown-name checks, return/break/continue/switch checks exist in `semantics.py`; full definite-initialization and property-based coverage is missing. |
+| 148–163 | `partially_implemented` | Primitive type checking, calls, arrays, conversions, and return checks exist; canonical full type identities, generics, fixed-width types, and the complete rule set do not. |
+| 164–175 | `partially_implemented` | `evaluator.py` is a separate reference evaluator for the implemented subset; it is not a native runtime and does not cover all specified semantics. |
+| 176 | `implemented` / `verified` for the initial IR model | `IRType`, `IRValue`, instructions, blocks, functions, modules, and `spec/ir-v1.md` exist. |
+| 177 | `partially_implemented` | Entry/return control-flow structure exists, but no complete CFG/dominance model was present at audit start. |
+| 178 | `partially_implemented` | The verifier checks many operand and instruction types; complete IR invariants are not present. |
+| 179–180 | `implemented` / `verified` for straight-line cases | `IRVerifier` and positive/negative IR tests pass for the supported straight-line model. |
+| 181 | `partially_implemented` | A return terminator exists; a full terminator/control-flow design was not complete. |
+| 182–183 | `partially_implemented` | `IRLowerer` lowers literals, locals, calls, arrays, conversions, and expressions; control-flow lowering was explicitly rejected with `ARC500`. |
+| 184 | `implemented` / `verified` for the separate evaluator boundary | The evaluator remains a semantic oracle and is not called by IR lowering. |
+| 185 | `partially_implemented` | The IR CLI is deterministic for supported straight-line programs, but no CFG snapshots or full canonical serialization exist. |
+| 186 | `implemented` / `verified` for existing tests | The six IR tests added in `0f5e6ec` passed with the 13 Stage 0 tests. |
+| 187 | `not_started` | No IR snapshot/golden corpus exists. |
+| 188 | `implemented` / `verified` for the explicit unsupported path | Control-flow input emits the deliberate `ARC500` lowering diagnostic; this is not control-flow support. |
+| 189–190 | `not_started` | No native lowering, target integration, or native differential execution exists. |
+
+### Tasks 191–529 — native backend through release ecosystem
+
+| Tasks | Status | Evidence and limitation |
+|---:|---|---|
+| 191–208 | `blocked` / `not_started` | No native x86-64 Linux/ELF assembler-linker path is available on the current Windows host; `build` is a documented stub and no object/executable emission exists. |
+| 209–225 | `not_started` / `deferred` | The Python evaluator is not a native runtime; ownership, allocation, memory safety, ABI, and native runtime tasks have no implementation. |
+| 226–240 | `not_started` | No Arc.Core or complete standard-library implementation exists. |
+| 241–256 | `not_started` / `deferred` | No module resolver, manifests, package/build graph, or reproducible package build exists. |
+| 257–273 | `partially_implemented` at most | Unit tests, AST/IR inspection, and CLI checks overlap a few testing/tool tasks; there is no `arc test`, debugger, profiler, or complete tooling suite. |
+| 274–291 | `not_started` | Pacman/package ecosystem work is absent. |
+| 292–305 | `not_started` | No VS Code extension or editor integration is present. |
+| 306–324 | `not_started` | Advanced language features are absent from the Stage 0 subset. |
+| 325–340 | `not_started` | Ownership, borrowing, concurrency, unsafe, and low-level language implementation are absent. |
+| 341–356 | `not_started` / `deferred` | The project has a self-hosting requirement in the latest specification, but no Arc-written compiler or self-compilation exists. |
+| 357–367 | `not_started` / `blocked` | No platform backends or native target evidence exist. |
+| 368–529 | `not_started` | Web, database, desktop, mobile, AI, game, networking, OS, security, documentation, governance, and release ecosystems are not implemented. The presence of examples or policy notes does not satisfy these feature tasks. |
+
+### Tasks 530–590 — optimization architecture and passes
+
+| Tasks | Status | Evidence and limitation |
+|---:|---|---|
+| 530–590 | `not_started` | Part XXXVI defines optimization architecture, passes, profiles, cache, LTO/PGO, and benchmarks. The repository has no pass manager, optimizer, profile implementation, cache, or benchmark evidence. |
+
+### Tasks 591–650 — memory safety, ownership, concurrency, and security
+
+| Tasks | Status | Evidence and limitation |
+|---:|---|---|
+| 591–650 | `not_started` | Part XXXVII is normative architecture/specification only in this repository. No ownership/borrowing/lifetime checker, safe concurrency implementation, unsafe boundary, FFI safety layer, or security hardening suite exists. |
+
+### Tasks 651–710 — type-system formalization and optimizer verification
+
+| Tasks | Status | Evidence and limitation |
+|---:|---|---|
+| 651–710 | `not_started` | Part XXXVIII requires typed HIR/MIR, soundness contracts, dominance and optimizer correctness, and differential benchmarks. The pre-Task-812 repository had only a small straight-line IR and no formal soundness or optimizer evidence. |
+
+### Tasks 711–770 — Arc 2.0 optimization engine
+
+| Tasks | Status | Evidence and limitation |
+|---:|---|---|
+| 711–720 | `partially_implemented` | An older continuation tracker and the typed IR milestone exist, but there is no complete import of all 1–710 evidence, no full 711–720 audit board, and no optimization-engine implementation. |
+| 721–730 | `not_started` | No analysis registry, pass manager, or optimization infrastructure is present. |
+| 731–740 | `not_started` | No baseline optimization passes or proof/benchmark gates are present. |
+| 741–750 | `not_started` | No interprocedural summaries, call-graph optimization, or related tests are present. |
+| 751–760 | `not_started` | No loop/memory/target-aware optimization engine is present. |
+| 761–770 | `not_started` | No cache, benchmark, profile, integration, or release evidence for the Arc 2.0 engine is present. |
+
+## Why the jump happened
+
+The initial implementation was scoped as a practical Stage 0 bootstrap because
+Python 3.13.17 was available while the target native toolchain was not. That
+was a reasonable engineering constraint for producing testable front-end and
+reference-evaluator artifacts, but it was not evidence that the global
+roadmap's prerequisites had been completed. The earlier session then treated a
+prior local copy of `Arc.md` as if its continuation section were authoritative
+and created the 771/772 tracker around the existing code. That was a sequencing
+assumption, not a completed-task audit.
+
+The correction is not to delete or restart the working code. The correction is
+to retain both commits, record this audit, adopt the latest Part XL numbering,
+and require source plus passing evidence for every future status change. The
+official latest sequence therefore proceeds through the self-hosting policy
+tasks (771–780), then the front end/semantic/IR tasks, with the requested
+explicit CFG/MIR milestone implemented under official Task 812.
+
+## Consequence for the next implementation step
+
+The latest attached document is authoritative for the task names. Official
+Task 773 is the host-language dependency register; it is not the CFG task.
+The requested “verified control-flow lowering” work is mapped to official
+Task 812 (`Implement MIR construction with explicit control-flow blocks and
+terminators`), with Task 813's verifier obligations implemented alongside its
+negative tests where necessary. The tracker must show both facts instead of
+renaming one task into the other.
+
+At the next milestone, status will be reported with:
+
+- the exact official task number;
+- the changed source and decision files;
+- the positive and negative test commands and their counts;
+- the reference-evaluator comparison evidence;
+- explicit native/self-hosting limitations; and
+- the next incomplete official task.

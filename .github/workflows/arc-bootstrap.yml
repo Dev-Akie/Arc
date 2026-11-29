@@ -1,0 +1,43 @@
+name: Arc bootstrap checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  stage0:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up the declared bootstrap Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check repository diff formatting
+        run: git diff --check
+      - name: Check deterministic Stage 0 manifest
+        run: python scripts/build_stage0.py --check
+      - name: Byte-compile bootstrap source
+        run: python -m compileall -q compiler
+      - name: Run complete unit and integration suite
+        run: python -m unittest discover -s tests -v
+      - name: Check and lower valid examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in examples/*/*.Arc; do
+            python -m compiler.stage0.arc0 check "$file"
+            python -m compiler.stage0.arc0 ir "$file"
+            python -m compiler.stage0.arc0 fmt "$file" --check
+          done
+      - name: Reject invalid fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in fixtures/invalid/*.Arc; do
+            if python -m compiler.stage0.arc0 check "$file"; then
+              echo "invalid fixture was accepted: $file" >&2
+              exit 1
+            fi
+          done
