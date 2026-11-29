@@ -203,7 +203,7 @@ tests prove only that subset.
 | 20 | `implemented` / `verified` | `README.md` exists and documents the current bootstrap commands and limitations. |
 | 21 | `verified` | `decisions/0005-license-status.md` records the explicit Apache License, Version 2.0 approval. `LICENSE` matches the complete official Apache-2.0 text by normalized SHA-256; `NOTICE`, `docs/third-party-notices.md`, README links, and SPDX headers establish the Arc-owned/third-party boundary. `tests/test_task_21_license_comparison.py` and `tests/test_task_21_audit_status.py` pass. Task 21 is verified; no third-party license was overwritten or reattributed. |
 | 22 | `verified` | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, and `CHANGELOG.md` exist with workflow, conduct, security, support, and release-history guidance. `tests/test_task_22_governance_docs.py` passes and `scripts/generate_task_audit.py` gates the verified status on that focused test. |
-| 23 | `partially_implemented` | Core directories exist, but the complete recommended repository structure and per-area documentation do not. |
+| 23 | `verified` | The complete Section 196 directory structure exists, including the decisions, specification, compiler, runtime, stdlib, tools, tests, examples, docs, scripts, and release paths. Each listed subsystem directory contains a short `README.md`. `tests/test_task_23_repository_structure.py` passes four focused checks, and `scripts/generate_task_audit.py` gates the generated `verified` status on that test. |
 | 24 | `implemented` / `verified` | `.gitignore` exists and is tracked. |
 | 25 | `not_started` | No branch-protection, review-policy, or remote repository evidence is present. |
 | 26 | `not_started` | No CI workflow or hosted CI evidence is present. |
@@ -370,10 +370,10 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **23**, because Tasks **1–22**
-   are now `verified`; Task 23 remains `partially_implemented` because the
-   complete recommended repository structure and per-area documentation are
-   still incomplete. Task 21 is
+1. **Earliest incomplete task globally:** Task **25**, because Tasks **1–24**
+   are now `verified`; Task 25 is `not_started`. Task 23 is verified by the
+   complete Section 196 directory structure, per-area README files, the four
+   focused structure tests, and the generator gate. Task 21 is
    evidenced by its approved Apache-2.0 decision record, exact official
    license text, notice/dependency boundary, SPDX headers, and passing focused
    tests. Task 18 is evidenced by its exact toolchain record,
@@ -390,10 +390,10 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **23** globally, because Tasks 1–22 are verified and
-   `Arc.md` records no additional prerequisite preceding Task 23. Task 23's
-   repository-structure documentation can be completed without changing the
-   compiler implementation. If work is deliberately scoped to the already active
+   worked on:** Task **25** globally, because Tasks 1–24 are verified and
+   `Arc.md` records no additional prerequisite preceding Task 25. Task 25's
+   governance configuration can be prepared without changing the compiler
+   implementation. If work is deliberately scoped to the already active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
    is not a global-roadmap exception.
@@ -415,15 +415,17 @@ terminators`), with Task 813's verifier obligations implemented alongside its
 negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
-Tasks 1–21 records have now been completed to the narrowest honest status:
-Tasks 1–21 are `verified`; the Task 7 record explicitly preserves the
+Tasks 1–24 records have now been completed to the narrowest honest status:
+Tasks 1–24 are `verified`; the Task 7 record explicitly preserves the
 PE/ELF boundary and the Task 8 record explicitly preserves the Windows/POSIX
 boundary; neither record claims Arc native output. Tasks 9–16 are mathematics/
 foundations artifacts and do not change compiler code. Tasks 17 and 18 are
 host/target and bootstrap-tool milestones, not native-output claims. Task 21 is
 verified with the approved Apache-2.0 repository license and its evidence gate.
 Task 21 and Task 22 are verified with their Apache-2.0 and governance
-evidence gates. Task 23 is the next global task. The
+evidence gates. Task 23 is verified with its Section 196 structure and
+per-area README evidence; Task 24 remains verified by its tracked ignore
+rules. Task 25 is the next global task. The
 active Part XL earliest incomplete remains Task 777, and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with
 their existing statuses; neither is used to advance the global sequence.

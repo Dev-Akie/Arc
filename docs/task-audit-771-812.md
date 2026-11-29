@@ -84,8 +84,10 @@ focused public-artifact tests, the generator gate, and the corrected target
   2.0 decision, complete official license text, NOTICE/dependency boundary,
   SPDX headers, and focused tests are present. Task 22 is also verified by all
   five required governance/support documents and its focused test. Task 23 is
-  now the earliest incomplete global task because Tasks 1–22 are verified and
-  Task 23 remains partially implemented. Task 18 implementation/audit commit:
+  now verified by the complete Section 196 directory structure, per-area
+  README files, and its four focused structure tests. Task 24 remains verified
+  by its tracked ignore rules; Task 25 is now the earliest incomplete global
+  task. Task 18 implementation/audit commit:
   `9e9887e`.
 Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
@@ -171,9 +173,10 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 23, because Tasks 1–22 are `verified`
-  and Task 23 remains `partially_implemented` while the complete recommended
-  repository structure and per-area documentation are missing. Task 21 is
+- **Global earliest incomplete:** Task 25, because Tasks 1–24 are `verified`
+  and Task 25 is `not_started`. Task 23 is verified by the complete Section
+  196 directory structure, per-area README files, four focused structure tests,
+  and the generator gate. Task 21 is
   verified by its approved Apache-2.0 license decision and evidence gate; Task
   22 is verified by its five governance/support documents and focused test.
   Task 18's exact host-tool pinning requirement is satisfied by its record,
@@ -184,10 +187,10 @@ Accordingly, the current calculation is:
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 23
-  globally, because Tasks 1–22 are verified and `Arc.md` records no additional
-  prerequisite preceding Task 23. Its repository-structure documentation can
-  be completed without changing compiler source. If work is intentionally scoped
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 25
+  globally, because Tasks 1–24 are verified and `Arc.md` records no additional
+  prerequisite preceding Task 25. Its governance configuration can be prepared
+  without changing compiler source. If work is intentionally scoped
   to the already active
   Part XL phase, Task 777 is the first workable Part XL task; this is scope
   selection, not a roadmap exception.

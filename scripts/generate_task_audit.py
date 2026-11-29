@@ -30,6 +30,41 @@ TASK_22_DOCUMENTS = (
     ROOT / "SUPPORT.md",
     ROOT / "CHANGELOG.md",
 )
+TASK_23_DIRECTORIES = (
+    "decisions",
+    "spec",
+    "compiler",
+    "compiler/stage0",
+    "compiler/frontend",
+    "compiler/ast",
+    "compiler/semantic",
+    "compiler/ir",
+    "compiler/backend",
+    "compiler/linker",
+    "runtime",
+    "runtime/core",
+    "runtime/memory",
+    "runtime/platform",
+    "stdlib",
+    "stdlib/Core",
+    "tools",
+    "tools/arc-cli",
+    "tools/formatter",
+    "tools/test-runner",
+    "tests",
+    "tests/lexer",
+    "tests/parser",
+    "tests/compile-pass",
+    "tests/compile-fail",
+    "tests/runtime",
+    "tests/integration",
+    "tests/fuzz",
+    "examples",
+    "examples/hello",
+    "docs",
+    "scripts",
+    "release",
+)
 
 
 def verify_task_11_focused_tests() -> None:
@@ -237,6 +272,36 @@ def verify_task_22_focused_tests() -> None:
         )
 
 
+def verify_task_23_focused_tests() -> None:
+    """Require the complete Section 196 structure and README test."""
+    missing = []
+    for relative in TASK_23_DIRECTORIES:
+        directory = ROOT / relative
+        if not directory.is_dir():
+            missing.append(relative)
+        elif not (directory / "README.md").is_file():
+            missing.append(f"{relative}/README.md")
+    if missing:
+        raise RuntimeError(
+            "Task 23 cannot be marked verified while Section 196 paths are missing: "
+            + ", ".join(missing)
+        )
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_23_repository_structure", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 23 cannot be marked verified until its focused structure tests pass\n"
+            + details
+        )
+
+
 def parse_tasks() -> dict[int, dict[str, object]]:
     lines = SPEC.read_text(encoding="utf-8").splitlines()
     sections = [
@@ -296,6 +361,7 @@ def classify(
     task_18_verified: bool,
     task_21_verified: bool,
     task_22_verified: bool,
+    task_23_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -446,7 +512,10 @@ def classify(
         apply_range(records, 22, 22, "verified", "CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, SUPPORT.md, and CHANGELOG.md exist with the required workflow, conduct, security, support, and release-history content; tests/test_task_22_governance_docs.py passes and the generator requires that focused test before emitting this verified status.")
     else:
         apply_range(records, 22, 22, "partially_implemented", "CONTRIBUTING.md, SECURITY.md, and CHANGELOG.md exist.", "CODE_OF_CONDUCT.md, SUPPORT.md, or the focused Task 22 documentation verification is incomplete.")
-    apply_range(records, 23, 23, "partially_implemented", "Core directories exist, but the complete recommended repository structure and per-area documentation do not.")
+    if task_23_verified:
+        apply_range(records, 23, 23, "verified", "All Section 196 directories exist and each listed subsystem directory contains a short README.md; tests/test_task_23_repository_structure.py passes and the generator requires that focused structure test before emitting this verified status.")
+    else:
+        apply_range(records, 23, 23, "partially_implemented", "Core directories exist, but the complete Section 196 structure and per-area README documentation are incomplete.")
     apply_range(records, 24, 24, "verified", ".gitignore is present and tracked in the repository.")
     apply_range(records, 25, 25, "not_started", "No branch-protection, code-ownership, issue-template, or remote release-tagging evidence exists.")
     apply_range(records, 26, 26, "implemented_not_verified", ".github/workflows/arc-bootstrap.yml and tests/test_ci_config.py exist.", "No hosted CI run has supplied verification, and documentation-link/static checks are not complete.")
@@ -572,7 +641,8 @@ def main() -> int:
     verify_task_18_focused_tests()
     verify_task_21_focused_tests()
     verify_task_22_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True)
+    verify_task_23_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-29",

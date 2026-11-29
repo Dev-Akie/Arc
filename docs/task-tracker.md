@@ -63,14 +63,15 @@ and the generator gate. Its Windows bootstrap-host/x86-64 Linux target choice
 is documented, while native target availability remains false. Task 18 is also
 `verified` by its toolchain record, lock, executable checks, validator, and
 generator gate. Task 18 is also `verified` by its toolchain record, lock,
-executable checks, validator, and generator gate. Tasks 19–22 are verified
+executable checks, validator, and generator gate. Tasks 19–24 are verified
 repository/license/governance milestones; Task 21 adopted Apache-2.0 with its
 complete license, notice, dependency, and SPDX evidence, and Task 22 now has
 all five required governance/support records with focused documentation tests.
-The next global task is Task 23, which remains `partially_implemented` because
-the complete recommended repository structure and per-area documentation are
-incomplete. This sequence evidence does not claim that compiler implementation
-began from Task 1.
+Task 23 now has the complete Section 196 directory structure and a short
+README in each listed subsystem directory, with four focused structure tests
+and a generator gate. Task 24's ignore rules remain verified. The next global
+task is Task 25. This sequence evidence does not claim that compiler
+implementation began from Task 1.
 
 ## Official Part XL tasks 771–813
 
@@ -191,10 +192,10 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 23, because Tasks 1–22 are now
-   `verified`; Task 23 remains `partially_implemented` until the complete
-   recommended repository structure and per-area documentation are added and
-   verified. Task 21 is verified by its approved Apache-2.0 decision, complete
+1. **Earliest incomplete globally:** Task 25, because Tasks 1–24 are now
+   `verified`; Task 25 is `not_started`. Task 23 is verified by the complete
+   Section 196 directory structure, per-area README files, four focused
+   structure tests, and the generator gate. Task 21 is verified by its approved Apache-2.0 decision, complete
    official license, notice/dependency record, SPDX headers, and passing tests;
    Task 22 is verified by all five governance/support records and its focused
    tests. Task 18 is verified by its exact host-tool pinning record,
@@ -205,10 +206,9 @@ calculation is:
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 23 globally, because Tasks 1–22 are verified and no additional
-   prerequisite preceding Task 23 is recorded in `Arc.md`. Its repository
-   structure and per-area documentation can be completed without changing
-   compiler source. If work is intentionally
+   on:** Task 25 globally, because Tasks 1–24 are verified and no additional
+   prerequisite preceding Task 25 is recorded in `Arc.md`. Its governance
+   configuration can be prepared without changing compiler source. If work is intentionally
    limited to the active Part XL phase, Task 777 is the first workable Part XL
    task after the recorded 771–776 evidence.
 
@@ -220,8 +220,8 @@ justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
 verified, Task 7 is `verified` with an honest Windows PE/ELF boundary, Task 8
 is `verified` with an honest Windows/POSIX boundary, and Tasks 9 and 10 are
 `verified` as mathematics-foundations learning artifacts without changing
-compiler code. Tasks 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, and 22 are now
-`verified`; the next global task decision is Task 23, while the active Part XL
+compiler code. Tasks 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, and
+24 are now `verified`; the next global task decision is Task 25, while the active Part XL
 earliest incomplete remains Task 777;
 the selected Linux/ELF target limitation remains recorded without falsely
 treating it as a Task 7, Task 8, or Task 9 failure.
@@ -339,6 +339,6 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   `docs/toolchain-lock.json`. Its implementation commit and follow-up audit
   evidence include the focused lock/validator run (12 tests with the roadmap
   audit), the complete suite (110 tests), `lock_valid=true`, ten pinned host
-  tools, and `git diff --check`. The next global task after Task 22 is Task 23
-  because Tasks 1–22 are verified and Task 23 remains partially implemented
-  until its repository-structure documentation is added.
+  tools, and `git diff --check`. Task 23 then completed the Section 196
+  directory/README requirement and Task 24 remained verified by `.gitignore`;
+  the next global task is Task 25 because Tasks 1–24 are verified.

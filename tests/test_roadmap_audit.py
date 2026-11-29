@@ -162,6 +162,11 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(records[21]["status"], "verified")
         self.assertIn("CODE_OF_CONDUCT.md", records[21]["evidence"])
         self.assertIn("SUPPORT.md", records[21]["evidence"])
+        self.assertEqual(records[22]["status"], "verified")
+        self.assertIn("Section 196", records[22]["evidence"])
+        self.assertIn("tests/test_task_23_repository_structure.py", records[22]["evidence"])
+        self.assertEqual(records[23]["status"], "verified")
+        self.assertIn(".gitignore", records[23]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -182,25 +187,25 @@ class RoadmapAuditTests(unittest.TestCase):
         part_xl_audit = (ROOT / "docs" / "task-audit-771-812.md").read_text(encoding="utf-8")
         tracker = (ROOT / "docs" / "task-tracker.md").read_text(encoding="utf-8")
 
-        self.assertIn("Earliest incomplete task globally:** Task **23", global_audit)
+        self.assertIn("Earliest incomplete task globally:** Task **25", global_audit)
         self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
         self.assertIn("Task **777**", global_audit)
-        self.assertIn("Tasks **1–22**", global_audit)
-        self.assertIn("are now `verified`; Task 23 remains", global_audit)
+        self.assertIn("Tasks **1–24**", global_audit)
+        self.assertIn("are now `verified`; Task 25 is", global_audit)
         self.assertIn("partially_implemented", global_audit)
         self.assertIn("single global task sequence", global_audit)
         self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
-        self.assertIn("Earliest incomplete globally:** Task 23", tracker)
+        self.assertIn("Earliest incomplete globally:** Task 25", tracker)
         self.assertIn("Task 16 is now `verified`", tracker)
         self.assertIn("Task 7 is now", tracker)
         self.assertIn("Task 8 is now", tracker)
         self.assertIn("`verified`", tracker)
         self.assertIn("The next global task", tracker)
-        self.assertIn("decision is Task 23", tracker)
+        self.assertIn("decision is Task 25", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 
-    def test_generator_requires_focused_task_16_and_task_21_tests_before_verified_audit(self):
+    def test_generator_requires_focused_task_16_task_21_and_task_23_tests_before_verified_audit(self):
         result = subprocess.run(
             [sys.executable, "scripts/generate_task_audit.py"],
             cwd=ROOT,
@@ -217,6 +222,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(document["records"][17]["status"], "verified")
         self.assertEqual(document["records"][20]["status"], "verified")
         self.assertEqual(document["records"][21]["status"], "verified")
+        self.assertEqual(document["records"][22]["status"], "verified")
 
 
 if __name__ == "__main__":
