@@ -191,3 +191,6 @@ compiler code work.
   all existing examples pass formatter checks through the canonical loader.
 - `89b9498` — exact-definition learning records and verification tests for
   Tasks 1–3; the full suite passed 52 tests and the next global task is Task 4.
+- `8466f7e` — exact-definition Task 4 memory-foundations record and
+  verification test; the full suite passed 55 tests and the next global task is
+  Task 5.

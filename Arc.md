@@ -13296,7 +13296,8 @@ above.
   `docs/learning/task-004-memory-foundations.md`, including stack, heap,
   virtual memory, address spaces, pages, alignment, memory protection,
   diagrams, examples, misconceptions, knowledge checks, and a coverage matrix;
-  `tests/test_learning_task_4.py` verifies that evidence.
+  `tests/test_learning_task_4.py` verifies that evidence. The milestone is
+  committed in `8466f7e`.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,

@@ -102,6 +102,8 @@ verification questions. The Task 4 learning record adds the memory-foundations
 explanations, diagrams, practical examples, misconceptions, knowledge checks,
 and evidence matrix under `docs/learning/task-004-memory-foundations.md`, with
 coverage tests in `tests/test_learning_task_4.py`.
+The Task 4 milestone is committed in `8466f7e` (`feat: verify foundational
+memory task 4`); its complete suite result is 55 passing tests.
 
 The main front-end seams are real source code: `Lexer` in `lexer.py`, the
 recursive-descent `Parser` in `parser.py`, the checker in `semantics.py`, the
