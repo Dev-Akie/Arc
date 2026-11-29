@@ -1,4 +1,12 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
 # Contributing to Arc
+
+Arc-owned repository content is distributed under the Apache License, Version
+2.0. Read [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and
+[`docs/third-party-notices.md`](docs/third-party-notices.md) before copying,
+modifying, or redistributing repository content. Third-party tools and future
+bundled dependencies retain their own upstream terms.
 
 ## Change and pull-request workflow
 
@@ -8,6 +16,14 @@ Every language change and pull request must include:
 2. Positive and negative tests at a public compiler seam.
 3. Updated specification extracts and examples when user-visible behavior changes.
 4. A progress entry in the Obsidian project note at `E:\Gpt Obsidian\Projects\Arc Programming Language\Project.md`.
+5. The exact global task number and the narrowest honest status: verified,
+   implemented but not verified, partially implemented, blocked, deferred, or
+   completed out of sequence.
+
+For changes to governance or project policy, update the relevant decision
+record and link it from the change. Do not silently change the authoritative
+syntax, type-system, semantics, license, Python-bootstrap, evaluator, or
+self-hosting boundaries.
 
 Before requesting review, run the local bootstrap gates from the repository
 root:
@@ -36,6 +52,20 @@ native code generation or self-hosting that the evidence does not support.
 - Regressions in the lexer, parser, type checker, reference evaluator, IR
   verifier, or CLI block merge until a focused test and the complete suite
   pass.
+
+Reviewers should also confirm that new files carry the appropriate
+`SPDX-License-Identifier: Apache-2.0` when they are Arc-owned source files,
+that third-party notices are preserved, and that no author or copyright owner
+is invented. Do not add a third-party dependency without recording its source,
+version, license, notice, and removal or ownership boundary.
+
+## Community standards
+
+Participation is governed by the Arc [Code of Conduct](CODE_OF_CONDUCT.md).
+Security reports follow [`SECURITY.md`](SECURITY.md), and ordinary project
+questions follow [`SUPPORT.md`](SUPPORT.md). Do not put private vulnerability
+details in a public issue or pull request.
+Release history is recorded in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Release branching
 

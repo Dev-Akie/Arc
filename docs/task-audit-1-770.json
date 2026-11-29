@@ -185,17 +185,17 @@
       "task": 22,
       "definition": "Create `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, and `CHANGELOG.md`.",
       "spec_source": "Arc.md:7948",
-      "status": "partially_implemented",
-      "evidence": "CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, and the repository boundary README files exist.",
-      "limitation": "CODE_OF_CONDUCT.md, SUPPORT.md, and the complete Section 196 subsystem layout/governance are not complete."
+      "status": "verified",
+      "evidence": "CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, SUPPORT.md, and CHANGELOG.md exist with the required workflow, conduct, security, support, and release-history content; tests/test_task_22_governance_docs.py passes and the generator requires that focused test before emitting this verified status.",
+      "limitation": ""
     },
     {
       "task": 23,
       "definition": "Create the directory structure in Section 196 and add a short `README.md` inside each major subsystem directory.",
       "spec_source": "Arc.md:7949",
       "status": "partially_implemented",
-      "evidence": "CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, and the repository boundary README files exist.",
-      "limitation": "CODE_OF_CONDUCT.md, SUPPORT.md, and the complete Section 196 subsystem layout/governance are not complete."
+      "evidence": "Core directories exist, but the complete recommended repository structure and per-area documentation do not.",
+      "limitation": ""
     },
     {
       "task": 24,

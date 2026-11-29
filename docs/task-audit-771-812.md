@@ -82,9 +82,11 @@ focused public-artifact tests, the generator gate, and the corrected target
   `docs/task-018-toolchain-and-bootstrap-tools.md`, its focused lock tests, and
   the validator/generator gates. Task 21 is now verified: the approved Apache-
   2.0 decision, complete official license text, NOTICE/dependency boundary,
-  SPDX headers, and focused tests are present. Task 22 is now the earliest
-  incomplete global task because Tasks 1–21 are verified and Task 22 remains
-  partially implemented. Task 18 implementation/audit commit: `9e9887e`.
+  SPDX headers, and focused tests are present. Task 22 is also verified by all
+  five required governance/support documents and its focused test. Task 23 is
+  now the earliest incomplete global task because Tasks 1–22 are verified and
+  Task 23 remains partially implemented. Task 18 implementation/audit commit:
+  `9e9887e`.
 Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
 `completed_out_of_sequence`. The initial Task 7 evidence is committed in
@@ -169,10 +171,11 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 22, because Tasks 1–21 are `verified`
-  and Task 22 remains `partially_implemented` while `CODE_OF_CONDUCT.md` and
-  `SUPPORT.md` are missing. Task 21 is verified by its approved Apache-2.0
-  license decision and evidence gate.
+- **Global earliest incomplete:** Task 23, because Tasks 1–22 are `verified`
+  and Task 23 remains `partially_implemented` while the complete recommended
+  repository structure and per-area documentation are missing. Task 21 is
+  verified by its approved Apache-2.0 license decision and evidence gate; Task
+  22 is verified by its five governance/support documents and focused test.
   Task 18's exact host-tool pinning requirement is satisfied by its record,
   machine-readable lock, focused tool-existence tests, validator, generator
   gate, and generated-audit evidence. The selected x86-64 Linux/ELF target
@@ -181,9 +184,9 @@ Accordingly, the current calculation is:
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 22
-  globally, because Tasks 1–21 are verified and `Arc.md` records no additional
-  prerequisite preceding Task 22. Its governance and support documentation can
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 23
+  globally, because Tasks 1–22 are verified and `Arc.md` records no additional
+  prerequisite preceding Task 23. Its repository-structure documentation can
   be completed without changing compiler source. If work is intentionally scoped
   to the already active
   Part XL phase, Task 777 is the first workable Part XL task; this is scope

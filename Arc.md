@@ -13468,7 +13468,9 @@ above.
   native equivalence, or self-hosting. Task 21 is now verified with the approved
   Apache License, Version 2.0, complete official text, NOTICE, third-party
   dependency boundary, SPDX headers, and passing evidence tests. Task 22 is
-  now the next global task because Tasks 1–21 are verified; Task 18
+  also verified by the five required governance/support records and its focused
+  test. Task 23 is now the next global task because Tasks 1–22 are verified;
+  Task 18
   implementation/audit commit `9e9887e` records the toolchain artifact,
   focused tests, validator gate, and sequence update.
 - Official Task 773 is the host-language dependency register. It must not be
@@ -13493,11 +13495,12 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 22, because Tasks 1–21 are `verified` and Task 22 remains
-  `partially_implemented` for its missing governance/support files; active Part
-  XL earliest incomplete Task 777 (`implemented_not_verified`); Task 22 is the
-  earliest task whose preceding Tasks 1–21 are verified and which has no
-  additional recorded prerequisite, while Task 777 is the first workable task
+  Task 23, because Tasks 1–22 are `verified` and Task 23 remains
+  `partially_implemented` for its incomplete repository-structure
+  documentation; active Part XL earliest incomplete Task 777
+  (`implemented_not_verified`); Task 23 is the earliest task whose preceding
+  Tasks 1–22 are verified and which has no additional recorded prerequisite,
+  while Task 777 is the first workable task
   only if work is deliberately scoped to Part XL. Task 784 remains a later
   `partially_implemented` build-foundation gate.
 - The Task 784 partial work remains recorded: Python 3.13.17 is pinned for
@@ -13518,4 +13521,6 @@ above.
   complete official `LICENSE`, `NOTICE`, `docs/third-party-notices.md`, README
   links, and Arc-owned SPDX headers. `tests/test_task_21_license_comparison.py`
   and `tests/test_task_21_audit_status.py` verify the adoption evidence. Task
-  22 is now the next global task; its exact definition remains unchanged.
+  22 is verified with `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`,
+  `SUPPORT.md`, `CHANGELOG.md`, and `tests/test_task_22_governance_docs.py`.
+  Task 23 is now the next global task; its exact definition remains unchanged.
