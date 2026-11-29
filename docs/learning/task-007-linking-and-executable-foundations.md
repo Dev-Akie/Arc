@@ -13,12 +13,13 @@ work. It also records an actual inspection of a native Windows executable on
 the current host.
 
 The repository's first native target remains x86-64 Linux with ELF and the
-System V AMD64 ABI. The current host is Windows x64, and the selected Linux
-target environment is not installed. Therefore the repository audit status for
-this task is **partially_implemented**, not **verified**: the learning work and
-the honest current-host inspection are complete, but this record does not
-pretend that a Windows PE executable is a Linux ELF executable. The exact
-limitation and captured commands/output are in the inspection section below.
+System V AMD64 ABI. The current and documented chosen bootstrap host is
+Windows x64. Therefore the repository audit status for this host-scoped task
+is **verified**: the learning work and the honest current-host inspection are
+complete. The inspected file is not an x86-64 Linux ELF executable; it is a
+Windows PE executable, and this record never conflates the two formats. The
+target-specific limitation and captured commands/output are in the inspection
+section below.
 
 The Python 3.13.17 Stage 0 bootstrap, the separate reference evaluator, the
 compiler-owned IR boundary, the self-hosting policy, Task 812's
@@ -491,24 +492,31 @@ not a complete transitive dependency closure: the dependencies of those DLLs
 were not recursively inspected. It is also not Linux/ELF evidence, and it is
 not evidence that Arc can produce a native executable.
 
-### 9.5 Why this task is partial rather than verified
+### 9.5 Why this task is verified
 
 The Task 7 wording requires learning the linking distinction and inspecting a
-native executable on the chosen host. The current-host inspection is honest and
-complete for a Windows PE32+ artifact, but the project's chosen target is
-x86-64 Linux/ELF. The target-side inspection tools and environment are
-unavailable, and wsl --status explicitly reports that Linux is not installed.
-A Windows PE import directory cannot be relabeled as an ELF dynamic section,
-and a Windows DLL dependency cannot be presented as a Linux .so dependency.
+native executable on the chosen host. Windows is the documented bootstrap host
+for this project, and the current-host inspection is honest and complete for a
+Windows PE32+ artifact. Inspecting `C:\Windows\System32\where.exe` on that
+chosen Windows host therefore satisfies Task 7.
 
-The narrowest status is therefore:
+The project's intended native target remains x86-64 Linux/ELF. The target-side
+inspection tools and environment are unavailable, and `wsl --status` explicitly
+reports that Linux is not installed. A Windows PE import directory cannot be
+relabeled as an ELF dynamic section, and a Windows DLL dependency cannot be
+presented as a Linux `.so` dependency. This target-specific limitation is
+reserved for future Task 17/18 evidence; it is not a Task 7 failure. The
+inspection is Windows PE evidence, not Linux/ELF evidence, and it is not
+evidence that Arc can produce a native executable.
+
+The narrowest status for the exact host-scoped Task 7 definition is therefore:
 
 ```
-status: partially_implemented
+status: verified
 completed: linking concepts, object/symbol/relocation/library relationships,
            trade-offs, practical commands, and actual Windows PE inspection
-limitation: no honest x86-64 Linux/ELF executable inspection is possible on
-             the current host until a Linux/ELF environment is provisioned
+limitation: the intended x86-64 Linux/ELF target still needs separate
+            target-specific inspection evidence in future Tasks 17/18
 ```
 
 The missing target environment blocks only the target-specific part of this
@@ -641,13 +649,14 @@ For the short-form checks, the direct answers are:
    (machine=0x8664). It was a Windows PE file, not an x86-64 Linux ELF
    executable.
 
-8. **Question:** Why is the Task 7 audit status not verified here?
+8. **Question:** Why does the Task 7 audit retain a PE/ELF boundary even though its status is verified?
 
-   **Answer:** The learning and current-host inspection evidence is present, but
-   the project's chosen target is x86-64 Linux/ELF and that target environment
-   is not installed on the current Windows host. The narrowest honest status is
-   partially_implemented until an ELF executable can be inspected without
-   conflating it with PE.
+   **Answer:** Task 7 is host-scoped and the chosen host is Windows, so the
+   verified PE32+ inspection satisfies it. The project's intended target is
+   x86-64 Linux/ELF, but that target environment is not installed on the
+   current host; future Task 17/18 evidence must inspect ELF separately. The
+   PE evidence is not Linux/ELF evidence and does not claim Arc can emit a
+   native executable.
 
 9. **Question:** Does static linking remove the operating system and kernel?
 
@@ -687,7 +696,7 @@ For the short-form checks, the direct answers are:
 | Common misconceptions | “Common mistakes and misconceptions” | ten corrected claims, including PE versus ELF | same practical-example test |
 | Answered knowledge checks | “Knowledge-check questions and answers” | ten question/answer pairs | test_task_007_record_has_answered_checks_and_coverage_evidence |
 | Actual native inspection | “Actual native executable inspection” | Windows where.exe, PE32+, AMD64 headers, sections, import directory, direct DLLs, hash | test_task_007_record_preserves_honest_windows_inspection_boundary |
-| Target limitation and status | “Why this task is partial rather than verified” | Windows host versus chosen Linux/ELF target; WSL not installed; status partially_implemented | same honest-boundary test and roadmap audit assertions |
+| Target limitation and status | “Why this task is verified” | Windows is the chosen host, so PE inspection verifies Task 7; intended Linux/ELF limitation is reserved for future Tasks 17/18 and remains a PE/ELF boundary | same honest-boundary test and roadmap audit assertions |
 
 ## Verification record
 

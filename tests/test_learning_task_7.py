@@ -93,7 +93,10 @@ class Task7LinkingAndExecutableInspectionTests(unittest.TestCase):
         text = self.read_record()
 
         for evidence in (
-            "partially_implemented",
+            "status: verified",
+            "chosen host",
+            "windows is the chosen host",
+            "satisfies task 7",
             "c:\\windows\\system32\\where.exe",
             "pe32+",
             "machine=0x8664",
@@ -102,10 +105,16 @@ class Task7LinkingAndExecutableInspectionTests(unittest.TestCase):
             "msvcrt.dll",
             "kernel32.dll",
             "linux/elf",
+            "not linux/elf evidence",
             "not installed",
+            "future tasks 17/18",
         ):
             with self.subTest(evidence=evidence):
                 self.assertIn(evidence, text)
+
+        self.assertNotIn("status: partially_implemented", text)
+        self.assertIn("not an x86-64 linux elf executable", text)
+        self.assertIn("not evidence that arc can produce a native executable", text)
 
 
 if __name__ == "__main__":

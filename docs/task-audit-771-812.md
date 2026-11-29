@@ -50,15 +50,18 @@ preserved.
 
 ## Current global sequence context after Task 7
 
-Task 7 is now `partially_implemented`: the exact linking record, four passing
+Task 7 is now `verified`: the exact linking record, four passing
 public-artifact checks, reproducible Windows PE inspection, and current-host
-header/import/dependency evidence are present. The project target remains
-x86-64 Linux/ELF, but `wsl.exe --status` reports that Linux is not installed
-and no verified ELF inspection toolchain or executable is available. The
-Windows PE evidence is not relabelled as ELF evidence. Tasks 8+ remain
-`not_started`; Task 777 remains the earliest incomplete task in Part XL and
-Task 812 remains `completed_out_of_sequence`. The Task 7 evidence is committed
-in `3188d98` (`feat: record global task 7 linking foundations`).
+header/import/dependency evidence are present. Task 7 is host-scoped, and the
+documented chosen bootstrap host is Windows, so inspecting the native
+`C:\Windows\System32\where.exe` satisfies the literal requirement. The
+intended x86-64 Linux/ELF target remains a separate future Task 17/18
+limitation; `wsl.exe --status` reports that Linux is not installed, and the
+Windows PE evidence is not relabelled as ELF. Task 8 is now the earliest
+incomplete global task; Tasks 9+ remain `not_started`. Task 777 remains the
+earliest incomplete task in Part XL and Task 812 remains
+`completed_out_of_sequence`. The initial Task 7 evidence is committed in
+`3188d98`; the status correction is recorded in the follow-up commit.
 
 ## Individual task records
 
@@ -122,22 +125,22 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 7, status `partially_implemented`; its
-  linking record and current-host Windows PE inspection are present, but the
-  chosen x86-64 Linux/ELF target could not be inspected because WSL reports
-  that Linux is not installed. Tasks 1–6 are now `verified` by their learning
-  records and verification tests.
+- **Global earliest incomplete:** Task 8, because Task 7 is `verified`. Its
+  exact host-scoped requirement is satisfied by the complete linking record
+  and actual Windows PE inspection on the documented chosen Windows host.
+  The intended x86-64 Linux/ELF target limitation is preserved for future
+  Task 17/18 evidence and is not used to downgrade Task 7.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 7
-  globally, because Tasks 1–6 are verified and `Arc.md` records no additional
-  prerequisite preceding Task 7. If work is intentionally scoped to the
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 8
+  globally, because Tasks 1–7 are verified and `Arc.md` records no additional
+  prerequisite preceding Task 8. If work is intentionally scoped to the
   already active Part XL phase, Task 777 is the first workable Part XL task;
   this is scope selection, not a roadmap exception.
 
 Task 784 remains `partially_implemented`, but it is later than Task 777 and
-cannot be selected as the earliest incomplete task. Task 791 remains preserved
-as `implemented_not_verified` because global Tasks 7–770 remain incomplete,
-and Task 812 remains
+cannot be selected as the earliest incomplete task in Part XL. Task 791 remains
+preserved as `implemented_not_verified` because earlier global and active-phase
+obligations remain incomplete, and Task 812 remains
 `completed_out_of_sequence`; neither is used to advance the global sequence.

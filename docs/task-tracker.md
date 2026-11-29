@@ -40,11 +40,13 @@ records and coverage tests. Task 4 is now `verified` with its memory-foundations
 record and coverage tests. Task 5 is now `verified` with its process-foundations
 record and coverage tests. Task 6 is now `verified` by its exact operating-system
 and runtime-foundations record and public-artifact coverage test. Task 7 is now
-`partially_implemented`: its linking lesson, current-host PE inspection, and
-public-artifact evidence are present, but the chosen x86-64 Linux/ELF target
-could not be inspected because WSL reports Linux is not installed. The next
-global task remains Task 7, and Tasks 8+ remain `not_started`. This learning
-verification does not claim that compiler implementation began from Task 1.
+`verified`: its linking lesson and actual native PE inspection satisfy the
+host-scoped definition on the documented chosen Windows bootstrap host. The
+intended x86-64 Linux/ELF target remains a separate future Task 17/18
+limitation; PE evidence is not relabelled as ELF and does not claim Arc native
+output. The next global task is Task 8, and Tasks 9+ remain `not_started`. This
+learning verification does not claim that compiler implementation began from
+Task 1.
 
 ## Official Part XL tasks 771–813
 
@@ -165,24 +167,24 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 7, status `partially_implemented`; Tasks 1–6 are now `verified`, while the chosen Linux/ELF inspection remains unavailable.
+1. **Earliest incomplete globally:** Task 8, because Task 7 is now `verified` on the chosen Windows host; the future Linux/ELF target limitation is preserved for Task 17/18 and does not downgrade Task 7.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 7 globally, because Tasks 1–6 are verified and no additional
-   prerequisite preceding Task 7 is recorded in `Arc.md`. If work is
+   on:** Task 8 globally, because Tasks 1–7 are verified and no additional
+   prerequisite preceding Task 8 is recorded in `Arc.md`. If work is
    intentionally limited to the active Part XL phase, Task 777 is the first
    workable Part XL task after the recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 7 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 8 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
-verified, Task 7 is `partially_implemented` with an honest Windows PE boundary,
-and no Task 8 or later work is started by this milestone. The next global task decision is Task 7;
-it remains incomplete because the chosen Linux/ELF inspection is unavailable,
-and it is reported before further compiler code work.
+verified, Task 7 is `verified` with an honest Windows PE/ELF boundary, and no
+Task 8 or later work is started by this milestone. The next global task
+decision is Task 8; the future Linux/ELF target limitation remains recorded
+without falsely treating it as a Task 7 failure.
 
 ## Evidence commits
 

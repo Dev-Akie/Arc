@@ -187,7 +187,7 @@ tests prove only that subset.
 | 4 | `verified` | `docs/learning/task-004-memory-foundations.md` covers stack, heap, virtual memory, address spaces, pages, alignment, and memory protection with diagrams, examples, misconceptions, knowledge checks, and a coverage matrix; `tests/test_learning_task_4.py` passes. |
 | 5 | `verified` | `docs/learning/task-005-process-foundations.md` covers process startup, environment variables, arguments, standard input/output/error, and exit codes with a startup diagram, stream relationships, practical examples, misconceptions, knowledge checks, and a coverage matrix; `tests/test_learning_task_5.py` passes. |
 | 6 | `verified` | `docs/learning/task-006-operating-system-and-runtime-foundations.md` covers operating systems, kernels, system calls, loaders, linkers, runtime libraries, their relationships, diagrams, practical examples, misconceptions, answered knowledge checks, and an evidence coverage matrix; `tests/test_learning_task_6.py` passes 3 tests. |
-| 7 | `partially_implemented` | `docs/learning/task-007-linking-and-executable-foundations.md` and `tests/test_learning_task_7.py` provide the exact learning record, static/dynamic linking explanation, object/symbol/library/relocation coverage, diagrams, examples, misconceptions, answered checks, evidence matrix, and actual Windows PE32+ inspection of `C:\Windows\System32\where.exe` (`machine=0x8664`, x86-64/AMD64, import directory, `msvcrt.dll`, `KERNEL32.dll`). The project target is x86-64 Linux/ELF, but WSL reports Linux is not installed and no verified ELF inspection environment is available; the Windows PE evidence cannot be relabelled as ELF. Commit `3188d98`. |
+| 7 | `verified` | `docs/learning/task-007-linking-and-executable-foundations.md` and `tests/test_learning_task_7.py` provide the exact learning record, static/dynamic linking explanation, object/symbol/library/relocation coverage, diagrams, examples, misconceptions, answered checks, evidence matrix, and actual Windows PE32+ inspection of `C:\Windows\System32\where.exe` (`machine=0x8664`, x86-64/AMD64, import directory, `msvcrt.dll`, `KERNEL32.dll`). Task 7 is host-scoped; Windows is the documented chosen bootstrap host, so this native inspection satisfies the exact requirement. The intended x86-64 Linux/ELF target remains a separate future Task 17/18 limitation; PE evidence is not relabelled as ELF and does not claim Arc native output. Initial evidence is in `3188d98`; the status correction is recorded in the follow-up commit. |
 | 8–16 | `not_started` | These are the remaining learning and foundational knowledge prerequisites. No Task 8 or later learning record, completed checklist, or equivalent new evidence was started in the Task 7 milestone. |
 | 17 | `partially_implemented` | `decisions/0002-target-and-bootstrap.md` records a first host/target choice, but the recommended target environment is not available on the current Windows host. |
 | 18 | `partially_implemented` / `blocked` | Python 3.13.17 is documented and used for Stage 0, but the required native target toolchain is absent: no Rust/C/C++ compiler, GCC, Clang, or WSL was found. |
@@ -362,12 +362,14 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **7**, “Learn the difference
-   between static linking and dynamic linking, and inspect a native executable
-   on the chosen host.” Its audit status is `partially_implemented`; the
-   learning record and current-host Windows PE inspection are present, but the
-   chosen x86-64 Linux/ELF target could not be inspected. Tasks 1–6 are now
-   `verified` by their individual learning records and coverage tests.
+1. **Earliest incomplete task globally:** Task **8**, because Task **7** is
+   now `verified`. Task 7 is host-scoped: the learning record and current-host
+   Windows PE inspection are complete for the documented chosen Windows
+   bootstrap host. The intended x86-64 Linux/ELF target remains a separate
+   future Task 17/18 limitation; PE evidence is not relabelled as ELF and does
+   not claim Arc native output. Tasks 1–7 are now `verified` by their
+   individual learning records and coverage tests. Task **7** is now
+   `verified`; Task **8** is the next global learning task.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -375,8 +377,8 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **7** globally, because Tasks 1–6 are verified and
-   `Arc.md` records no additional prerequisite preceding Task 7. If work is
+   worked on:** Task **8** globally, because Tasks 1–7 are verified and
+   `Arc.md` records no additional prerequisite preceding Task 8. If work is
    deliberately scoped to the already active Part XL phase, Task **777** is
    the first workable Part XL task because its preceding tasks 771–776 are
    recorded as verified. That project-scope choice is not a global-roadmap
@@ -400,13 +402,13 @@ negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
 Tasks 1–7 learning records have now been completed to the narrowest honest
-status: Tasks 1–6 are `verified`, while Task 7 is `partially_implemented`
-because the current host supplied PE evidence but not the chosen Linux/ELF
-inspection. No Task 8 or later work is being started by this milestone. Before
-the next implementation decision, the corrected sequence is recorded as Task 7
-globally, Task 777 within the currently active Part XL phase, and Task 784 as a
-later unresolved build-foundation task. Task 791 and Task 812 remain preserved
-with their existing statuses; neither is used to advance the global sequence.
+status: Tasks 1–7 are `verified`; the Task 7 record explicitly preserves the
+PE/ELF boundary and does not claim Arc native output. No Task 8 or later work
+is being started by this milestone. Before the next implementation decision,
+the corrected sequence is recorded as Task 8 globally, Task 777 within the
+currently active Part XL phase, and Task 784 as a later unresolved
+build-foundation task. Task 791 and Task 812 remain preserved with their
+existing statuses; neither is used to advance the global sequence.
 
 At the next milestone, status will be reported with:
 
