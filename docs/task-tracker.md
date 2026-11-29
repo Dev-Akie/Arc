@@ -88,7 +88,10 @@ leading SPDX headers, and hosted runs `46253632805` for `5bc4d05` and
 in the `stage0` job. The focused Task 26/compiler slice passed 14
 tests, the complete local suite passed 142 tests, and the generator emitted the
 verified record. Task 27 is now verified by its six architecture decision
-records and public tests; Task 28 is now the next global task. This sequence evidence
+records and public tests. Task 28 is verified by `docs/task-028-project-board.md`,
+`docs/project-board.json`, `docs/project-board.md`, and five focused board tests
+covering all 64 phases and 860 task cards; Task 29 is now the next global task.
+This sequence evidence
 does not claim that compiler implementation began from Task 1.
 
 ## Official Part XL tasks 771–813
@@ -210,7 +213,7 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 28, because Tasks 1–27 are now
+1. **Earliest incomplete globally:** Task 29, because Tasks 1–28 are now
    `verified`. Task 25's exact hosted evidence is in
    `docs/task-025-governance-configuration.md` and
    `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -221,19 +224,21 @@ calculation is:
    hosted run `46253632805` for `5bc4d05` completed successfully in the
    `stage0` job after the formatter correction. Task 27 is also verified by
    `docs/task-027-architecture-decisions.md`, its six decision records, and
-   the 146-test complete suite. Task 28 is therefore the next globally
-   eligible task.
+   the 146-test complete suite. Task 28 is also verified by its repository-
+   controlled board with 64 phases and 860 task cards and its five focused tests.
+   Task 29 is therefore the next globally eligible task.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`. This phase-local answer does not outrank
    the global Task 28 answer.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 28 globally. Task 27 is verified, and `Arc.md` defines Task 28
-   immediately after it. If work is deliberately scoped to the active Part XL
+   on:** Task 29 globally. Task 28 is verified by the repository-controlled
+   board and focused tests, and `Arc.md` defines Task 29 immediately after it.
+   If work is deliberately scoped to the active Part XL
    phase instead, Task 777 is the first workable Part XL task after the
    recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 28 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 29 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
@@ -241,7 +246,8 @@ verified, Task 7 is `verified` with an honest Windows PE/ELF boundary, Task 8
 is `verified` with an honest Windows/POSIX boundary, and Tasks 9–27 are
 verified according to their individual evidence. Task 26 is verified by its
 local gates plus hosted run `46253632805`, and Task 27 is verified by its
-architecture records and tests. The selected Linux/ELF target
+architecture records and tests. Task 28 is verified by its complete
+repository-controlled board, task record, and five focused tests. The selected Linux/ELF target
 limitation remains recorded without falsely treating it as a Task 7, Task 8,
 or Task 9 failure.
 
@@ -422,8 +428,9 @@ or Task 9 failure.
   Actions runs `46253632805` and `46254155276`, both job `stage0`, as
   `success` for implementation commit `5bc4d05` and final evidence commit
   `29108d1`, respectively.
-  The generated 770-record audit now marks Task 26 `verified`; Task 27 is the
-  earliest incomplete global task. The workflow still proves only the current
+  The generated 770-record audit now marks Task 26 `verified`; Task 27 was the
+  preceding architecture milestone and Task 28 is now verified by the complete
+  project board. The workflow still proves only the current
   bootstrap/compiler-test seams: Python remains temporary, the reference
   evaluator remains separate, and no native or self-hosting claim is made.
 
@@ -437,7 +444,19 @@ or Task 9 failure.
   tests; the complete suite passed 146 tests; documentation links passed for
   93 Markdown files and 51 local links; the Stage 0 and toolchain gates
   passed; the generator emitted 770 records with Task 27 `verified`; and
-  `git diff --check` passed. Task 28 is the earliest incomplete global task.
+  `git diff --check` passed. Task 28 was the next global task at that milestone.
   The records are design evidence only: native code generation, a public
   package registry, full Arc 1.6 conformance, and self-hosting remain
   incomplete.
+
+- Task 28 verified — repository-controlled project board — the test-first red
+  run failed because the board artifacts did not exist. The generated board
+  now imports all 64 phase lanes and all 860 task IDs/definitions directly
+  from `Arc.md`, with current statuses sourced from the individual audit and
+  tracker. The focused Task 28 suite passed 5 tests; the focused roadmap-audit
+  suite passed 4 tests; the complete suite passed 151 tests; documentation
+  links passed with `checked=95 local_links=51 errors=0`; the generator emitted
+  770 records with Task 28 `verified`; the Stage 0 manifest and toolchain gates
+  passed with native status `blocked`; and `git diff --check` passed. No
+  external GitHub Projects board or hosted credentials are claimed. Task 29 is
+  the next global task.

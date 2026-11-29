@@ -233,9 +233,9 @@
       "task": 28,
       "definition": "Create a project board with all phases and task IDs from this roadmap; do not track the whole project as one issue.",
       "spec_source": "Arc.md:7954",
-      "status": "implemented_not_verified",
-      "evidence": "docs/task-tracker.md and docs/task-audit-1-770.json enumerate the global task IDs.",
-      "limitation": "No external project-board integration or dashboard exists."
+      "status": "verified",
+      "evidence": "docs/task-028-project-board.md records the exact definition and boundary; docs/project-board.json and docs/project-board.md are generated from Arc.md and contain all 64 roadmap phases and all 860 global task IDs as separate task cards; tests/test_task_28_project_board.py verifies the exact definition, phase/task coverage, definitions, and board boundaries.",
+      "limitation": "This is a repository-controlled board artifact. It does not claim that an external GitHub Projects board or hosted dashboard exists."
     },
     {
       "task": 29,

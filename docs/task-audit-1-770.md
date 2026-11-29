@@ -208,7 +208,7 @@ tests prove only that subset.
 | 25 | `verified` | The exact Task 25 definition is preserved in `Arc.md`. Repository-controlled governance artifacts, authorized public repository `Dev-Akie/Arc`, synchronized final `main` at `a71327b`, and `* @Dev-Akie` CODEOWNERS are evidenced by `docs/task-025-governance-configuration.md` and `docs/task-025-hosting-access-inspection.md`. GitHub independently confirmed the protected `main` rule with pull requests, one approval, stale-review dismissal, Code Owner review, required `stage0` status/up-to-date checks, and conversation resolution; the active ruleset `Arc v* release tags` targets `v*` and restricts updates/deletions and force pushes. `tests/test_task_25_governance_configuration.py` passes nine focused checks. The hosted `stage0` run for `a71327b` is recorded as failure; that observation does not claim Task 26 verification or native compilation. |
 | 26 | `verified` | `.github/workflows/arc-bootstrap.yml` declares formatting, documentation-link, repository-structure, deterministic Stage 0, complete-suite, valid-example, and invalid-fixture gates. `scripts/check_documentation_links.py`, `docs/task-026-ci-skeleton.md`, `tests/test_task_26_ci_skeleton.py`, the cross-platform Task 18 test boundary, and the formatter's leading-SPDX preservation fix are locally verified. The first hosted run at `a71327b` (`46252378458`) failed in the old host-specific suite checks; corrected run `46253167866` exposed the dropped SPDX header; hosted run `46253632805` for implementation commit `5bc4d05` and final synchronized run `46254155276` for evidence commit `29108d1` both completed successfully in the `stage0` job. The complete local suite passed 142 tests and the focused Task 26/compiler slice passed 14 tests. |
 | 27 | `verified` | `docs/task-027-architecture-decisions.md` maps all six required scopes. `decisions/0001-bootstrap-strategy.md` and `0007-self-hosting-policy.md` cover the temporary bootstrap, `0002-first-target.md` covers the initial target, `0011-compiler-architecture.md` covers the compiler pipeline and ownership boundary, `0012-language-edition.md` records the Arc 1.6 authority and Arc 0.1 subset boundary, `0005-license-status.md` records the approved Apache-2.0 decision, and `0013-package-trust-model.md` records signed metadata, digests, lockfiles, trust tiers, and capability-gated builds. `tests/test_task_27_architecture_decisions.py` passes four focused checks; the complete suite passes 146 tests; the generator emits the verified 770-record audit; and native/self-hosting/package-registry implementation is not claimed. |
-| 28 | `partially_implemented` | A continuation tracker exists, but the complete 1–770 evidence board was not present before this audit. |
+| 28 | `verified` | `docs/task-028-project-board.md` preserves the exact requirement and boundary. `docs/project-board.json` and `docs/project-board.md` are generated from `Arc.md` and contain all 64 roadmap phases and all 860 global task IDs as separate task cards. `tests/test_task_28_project_board.py` passes five focused checks, the roadmap-audit suite passes four tests, the complete suite passes 151 tests, the documentation-link gate reports `checked=95 local_links=51 errors=0`, the Stage 0/toolchain gates pass with native status `blocked`, and `git diff --check` passes. The generator emits the verified record. This is a repository-controlled board; no external GitHub Projects board is claimed. |
 | 29 | `partially_implemented` | Several architecture decisions are recorded; there is no complete deviation/exception log for the global roadmap. |
 | 30 | `partially_implemented` | Local tests and commands were run, but no clean-clone or CI reproducibility gate exists. |
 
@@ -370,7 +370,7 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **28**, because Tasks **1–27**
+1. **Earliest incomplete task globally:** Task **29**, because Tasks **1–28**
    are now `verified`. Task 25 is supported by its individual hosted evidence
    records, the nine-test focused suite, synchronized `Dev-Akie/Arc` `main`,
    GitHub's protected branch rule, Code Owner review, issue-template
@@ -390,7 +390,8 @@ distinctions are:
    that does not downgrade the verified host-tool requirement. PE evidence from
    Task 7 is not relabelled as ELF and none of Tasks 1–20 claims Arc native
    output. Tasks 1–12 are verified by their individual learning records and
-   coverage tests.
+   coverage tests. Task 28 is verified by the repository-controlled board,
+   task record, with 64 phases and 860 task cards and its five focused tests.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -398,8 +399,9 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **28** globally. Task 27 is verified and `Arc.md` defines
-   Task 28 immediately after it. If work is deliberately scoped to the active
+   worked on:** Task **29** globally. Task 28 is verified by the repository-
+   controlled board and its focused tests, and `Arc.md` defines Task 29
+   immediately after it. If work is deliberately scoped to the active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
    is not a global-roadmap exception.
@@ -421,8 +423,8 @@ terminators`), with Task 813's verifier obligations implemented alongside its
 negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
-Tasks 1–27 records have now been completed to the narrowest honest status:
-Tasks 1–27 are `verified`; the Task 7 record explicitly preserves the
+Tasks 1–28 records have now been completed to the narrowest honest status:
+Tasks 1–28 are `verified`; the Task 7 record explicitly preserves the
 PE/ELF boundary and the Task 8 record explicitly preserves the Windows/POSIX
 boundary; neither record claims Arc native output. Tasks 9–16 are mathematics/
 foundations artifacts and do not change compiler code. Tasks 17 and 18 are
@@ -433,7 +435,8 @@ evidence gates. Task 23 is verified with its Section 196 structure and
 per-area README evidence; Task 24 remains verified by its tracked ignore
 rules. Task 25 is verified by its hosted governance evidence, and Task 26 is
 verified by its local and hosted CI evidence. Task 27 is verified by its
-architecture records and tests. Task 28 is the next global task.
+architecture records and tests. Task 28 is verified by its repository-
+controlled board and tests. Task 29 is the next global task.
 The active Part XL earliest incomplete remains Task 777,
 and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with
