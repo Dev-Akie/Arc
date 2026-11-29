@@ -13453,8 +13453,8 @@ above.
   the current host. The generator requires the focused Task 17 test before
   emitting `verified`. This is selection/documentation evidence only: it does
   not claim native output, evaluator/native equivalence, or self-hosting. The
-  Task 17 implementation and evidence commit are recorded in the tracker and
-  audit; Task 18 is now the next global task.
+  Task 17 implementation and evidence commit is `8971385`; Task 18 is now the
+  next global task.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,

@@ -77,7 +77,8 @@ tests, and generator gate. Task 16 is now `verified` by its exact floating-point
 numerical-error record, focused public-artifact tests, and generator gate. Task
 17 is now `verified` by `docs/task-017-host-and-target-selection.md`, its
 focused public-artifact tests, the generator gate, and the corrected target
-configuration reference. Task 18 is now the earliest incomplete global task.
+  configuration reference. Commit `8971385`. Task 18 is now the earliest
+  incomplete global task.
 Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
 `completed_out_of_sequence`. The initial Task 7 evidence is committed in
@@ -97,7 +98,7 @@ remains the earliest incomplete task in Part XL and Task 812 remains
   is recorded in the current documentation update. Task 16's implementation
   commit is `40070384bec57580374775b8fefd0f5b3a045ffc`; its follow-up evidence
   is recorded in the current documentation update. Task 17's implementation
-  and evidence commit is recorded in the current documentation update.
+  and evidence commit is `8971385`.
 
 ## Individual task records
 
