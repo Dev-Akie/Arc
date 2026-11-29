@@ -80,4 +80,8 @@ def load_source_file(path_text: str | Path) -> SourceFile:
     except UnicodeDecodeError:
         raise SourceLoadError("ARC003", f"source file is not valid UTF-8: {requested_path}") from None
 
+    # Arc permits LF and CRLF input.  Keep one canonical in-memory newline
+    # form so spans, diagnostics, formatter checks, and every front-end entry
+    # point observe the same source buffer.
+    text = text.replace("\r\n", "\n")
     return SourceFile(requested_path, text)

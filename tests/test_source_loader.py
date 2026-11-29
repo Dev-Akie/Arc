@@ -25,6 +25,16 @@ class CanonicalSourceLoaderTests(unittest.TestCase):
         self.assertEqual(loaded.path, str(path))
         self.assertIn("hé", loaded.text)
 
+    def test_normalizes_allowed_crlf_input_for_the_canonical_source_buffer(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "CrLf.Arc"
+            path.write_bytes(b"public int main() {\r\n    return 0;\r\n};\r\n")
+
+            loaded = load_source_file(path)
+
+        self.assertNotIn("\r", loaded.text)
+        self.assertEqual(loaded.text, "public int main() {\n    return 0;\n};\n")
+
     def test_rejects_missing_source_with_stable_diagnostic_code(self):
         missing = Path(tempfile.gettempdir()) / "arc-source-loader-does-not-exist.Arc"
 
