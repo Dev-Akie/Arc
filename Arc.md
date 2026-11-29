@@ -13291,7 +13291,7 @@ above.
   hexadecimal, bit, byte, signed, unsigned, and two's-complement requirements
   are recorded in `docs/learning/task-001-binary-and-integer-representation.md`
   and verified by `tests/test_learning_tasks_1_3.py`; the individual audit now
-  marks Tasks 1–7 `verified`; Task 8 is the next incomplete global task.
+  marks Tasks 1–8 `verified`; Task 9 is the next incomplete global task.
 - Task 4's exact memory-foundations requirement is recorded in
   `docs/learning/task-004-memory-foundations.md`, including stack, heap,
   virtual memory, address spaces, pages, alignment, memory protection,
@@ -13333,6 +13333,17 @@ above.
   incomplete global task. The initial evidence is committed in `3188d98`; the
   status correction is recorded in `730deac` (`docs: verify task 7 on chosen
   host`).
+- Global Task 8 is recorded in
+  `docs/learning/task-008-terminal-filesystem-process-foundations.md` and
+  covered by the 4-test public-artifact check in
+  `tests/test_learning_task_8.py`. The record covers terminal use, filesystem
+  paths, permissions, processes, shell pipelines, Windows/PowerShell and POSIX
+  comparisons, relationships, diagrams, practical examples, misconceptions,
+  answered knowledge checks, and an evidence matrix. The hands-on evidence is
+  Windows/PowerShell; POSIX commands are comparison guidance only, and no
+  native Arc or self-hosting claim is made. Task 8 is `verified`; Task 9 is
+  the next incomplete global task. The milestone commit is recorded in the
+  follow-up evidence entry below.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13355,9 +13366,9 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 8, because Tasks 1–7 are `verified`; active Part XL earliest incomplete
-  Task 777 (`implemented_not_verified`); Task 8 is the earliest task whose
-  preceding Tasks 1–7 are verified and which has no additional recorded
+  Task 9, because Tasks 1–8 are `verified`; active Part XL earliest incomplete
+  Task 777 (`implemented_not_verified`); Task 9 is the earliest task whose
+  preceding Tasks 1–8 are verified and which has no additional recorded
   prerequisite, while Task 777 is the first workable task only if work is
   deliberately scoped to Part XL. Task 784 remains a later
   `partially_implemented` build-foundation gate.

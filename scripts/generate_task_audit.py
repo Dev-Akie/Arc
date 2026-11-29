@@ -71,7 +71,15 @@ def classify(records: dict[int, dict[str, object]]) -> None:
         "Task 7 is host-scoped: the documented bootstrap host is Windows, and docs/learning/task-007-linking-and-executable-foundations.md records the exact definition, static/dynamic linking, relocatable object files, symbol resolution, libraries, relocations, linker/loader relationships, trade-offs, practical examples, diagrams, misconceptions, answered knowledge checks, and an evidence coverage matrix. tests/test_learning_task_7.py passes all four public-artifact checks. The record and scripts/inspect_pe.py contain actual inspection evidence for C:\\Windows\\System32\\where.exe as a PE32+ x86-64/AMD64 executable with headers, an import-directory RVA/size, and dependencies including msvcrt.dll and KERNEL32.dll; inspecting that native executable on the chosen Windows host satisfies Task 7.",
         "The intended x86-64 Linux/ELF target remains a separate target-specific limitation for future Tasks 17/18 evidence: WSL reports that Linux is not installed and no verified Linux/ELF inspection toolchain or executable is available. The current evidence is Windows PE, not Linux ELF, and this is not a Task 7 failure.",
     )
-    apply_range(records, 8, 16, "not_started", "No learning record, completed checklist, source artifact, or test evidence was found for this task.")
+    apply_range(
+        records,
+        8,
+        8,
+        "verified",
+        "docs/learning/task-008-terminal-filesystem-process-foundations.md records the exact Task 8 definition, terminal use, filesystem paths, permissions, processes, shell pipelines, Windows/PowerShell and POSIX comparisons, relationships, diagrams, practical examples, misconceptions, answered knowledge checks, and an evidence coverage matrix. tests/test_learning_task_8.py passes all four public-artifact checks, and the bounded roadmap-audit run passes.",
+        "The reproducible hands-on evidence is Windows/PowerShell on the documented host. POSIX commands are comparison guidance; Linux tools, a native Arc executable, and self-hosting are not claimed by Task 8.",
+    )
+    apply_range(records, 9, 16, "not_started", "No learning record, completed checklist, source artifact, or test evidence was found for this task.")
     apply_range(records, 17, 17, "partially_implemented", "decisions/0002-target-and-bootstrap.md and decisions/0010-initial-subset-target-and-stage-plan.md record host/target choices.", "The intended native target environment is not available on the current Windows host.")
     apply_range(records, 18, 18, "blocked", "Python 3.13.17 and standard-library tests are available and recorded in docs/toolchain-lock.json.", "The specified native compiler, assembler, linker, debugger, and Linux/ELF toolchain are not available on the current host.")
     apply_range(records, 19, 20, "verified", "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; the latest repository commit is 40d2537.")

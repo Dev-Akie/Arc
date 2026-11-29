@@ -73,9 +73,9 @@
       "task": 8,
       "definition": "Learn basic terminal use, filesystem paths, permissions, processes, and shell pipelines.",
       "spec_source": "Arc.md:7928",
-      "status": "not_started",
-      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "docs/learning/task-008-terminal-filesystem-process-foundations.md records the exact Task 8 definition, terminal use, filesystem paths, permissions, processes, shell pipelines, Windows/PowerShell and POSIX comparisons, relationships, diagrams, practical examples, misconceptions, answered knowledge checks, and an evidence coverage matrix. tests/test_learning_task_8.py passes all four public-artifact checks, and the bounded roadmap-audit run passes.",
+      "limitation": "The reproducible hands-on evidence is Windows/PowerShell on the documented host. POSIX commands are comparison guidance; Linux tools, a native Arc executable, and self-hosting are not claimed by Task 8."
     },
     {
       "task": 9,
