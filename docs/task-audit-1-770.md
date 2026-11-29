@@ -196,7 +196,7 @@ tests prove only that subset.
 | 13 | `verified` | `docs/learning/task-013-algorithm-analysis-complexity.md` and `tests/test_learning_task_13.py` cover the exact definition, algorithm analysis, Big-O, Big-Theta, Big-Omega, time complexity, and space complexity, with relationships, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification. The focused test passes; the generator requires that focused pass before emitting `verified`. This is learning/audit evidence only; no compiler source changed. Implementation commit `62433c344241bf3b0507beda950906dcfd7e5acb`. |
 | 14 | `verified` | `docs/learning/task-014-algorithmic-techniques.md` and `tests/test_learning_task_14.py` cover the exact definition, sorting, searching, graph traversal, shortest paths, dynamic programming, greedy methods, and amortized analysis, with relationships, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification. The focused test passes; the generator requires that focused pass before emitting `verified`. This is learning/audit evidence only; no compiler source changed. Implementation commit `4e7ea79255e250ce202a551b91b0231dfaeaef93`. |
 | 15 | `verified` | `docs/learning/task-015-concurrency-basics.md` and `tests/test_learning_task_15.py` cover the exact definition, concurrency basics, race conditions, atomicity, mutual exclusion, deadlocks, starvation, and data races, with relationships, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification. The focused test passes; the generator requires that focused pass before emitting `verified`. This is learning/audit evidence only; no compiler source changed. Implementation commit `050ab9792320752d02ce8ad446e156beb014052e`. |
-| 16 | `not_started` | Task 16 remains the later learning prerequisite. No Task 16 learning record or test evidence is being claimed in the Task 15 milestone. |
+| 16 | `verified` | `docs/learning/task-016-floating-point-and-numerical-error.md` and `tests/test_learning_task_16.py` cover the exact definition, floating-point representation, rounding, precision, NaN, infinities, and numerical error, with relationships, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification. The focused test passes; the generator requires that focused pass before emitting `verified`. This is learning/audit evidence only; no compiler source changed. |
 | 17 | `partially_implemented` | `decisions/0002-target-and-bootstrap.md` records a first host/target choice, but the recommended target environment is not available on the current Windows host. |
 | 18 | `partially_implemented` / `blocked` | Python 3.13.17 is documented and used for Stage 0, but the required native target toolchain is absent: no Rust/C/C++ compiler, GCC, Clang, or WSL was found. |
 | 19 | `implemented` / `verified` for the historical repository deliverable | The Git repository, root specification, and first commit exist in `604d118`. This is the historical starter-queue Task 1, not authoritative global Task 1. |
@@ -370,9 +370,9 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **16**, because Tasks **1–15**
-   are now `verified`. Task 15 is evidenced by its exact concurrency-basics
-   record, its focused artifact suite, the generator gate, the
+1. **Earliest incomplete task globally:** Task **17**, because Tasks **1–16**
+   are now `verified`. Task 16 is evidenced by its exact floating-point/
+   numerical-error record, its focused artifact suite, the generator gate, the
    roadmap audit, and the generated 770-record audit. The intended x86-64
    Linux/ELF target remains a separate future Task 17/18 limitation; PE
    evidence from Task 7 is not relabelled as ELF and none of Tasks 1–12 claims
@@ -385,8 +385,8 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **16** globally, because Tasks 1–15 are verified and
-   `Arc.md` records no additional prerequisite preceding Task 16. If work is
+   worked on:** Task **17** globally, because Tasks 1–16 are verified and
+   `Arc.md` records no additional prerequisite preceding Task 17. If work is
    deliberately scoped to the already active Part XL phase, Task **777** is
    the first workable Part XL task because its preceding tasks 771–776 are
    recorded as verified. That project-scope choice is not a global-roadmap
@@ -409,13 +409,13 @@ terminators`), with Task 813's verifier obligations implemented alongside its
 negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
-Tasks 1–15 learning records have now been completed to the narrowest honest
-status: Tasks 1–15 are `verified`; the Task 7 record explicitly preserves the
+Tasks 1–16 learning records have now been completed to the narrowest honest
+status: Tasks 1–16 are `verified`; the Task 7 record explicitly preserves the
 PE/ELF boundary and the Task 8 record explicitly preserves the Windows/POSIX
-boundary; neither record claims Arc native output. Tasks 9–15 are mathematics/
-foundations artifacts and do not change compiler code. No Task 16 or later work
+boundary; neither record claims Arc native output. Tasks 9–16 are mathematics/
+foundations artifacts and do not change compiler code. No Task 17 or later work
 is being started by this milestone. Before the next implementation decision,
-the corrected sequence is recorded as Task 16 globally, Task 777 within the
+the corrected sequence is recorded as Task 17 globally, Task 777 within the
 currently active Part XL phase, and Task 784 as a later unresolved
 build-foundation task. Task 791 and Task 812 remain preserved with their
 existing statuses; neither is used to advance the global sequence.

@@ -55,8 +55,9 @@ record and 4-test public-artifact suite. Task 13 is now `verified` by its exact
 algorithm-analysis/complexity record and focused public-artifact suite. Task 14
 is now `verified` by its exact algorithmic-techniques record and focused
 public-artifact suite. Task 15 is now `verified` by its exact concurrency-basics
-record and focused public-artifact suite. The next global task is Task 16, and
-Task 16 remains `not_started`. This learning
+record and focused public-artifact suite. Task 16 is now `verified` by its
+exact floating-point/numerical-error record and focused public-artifact suite.
+The next global task is Task 17. This learning
 verification does not claim that compiler
 implementation began from Task 1.
 
@@ -179,8 +180,8 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 16, because Tasks 1–15 are now
-   `verified`. Task 15 is verified by its exact concurrency-basics record,
+1. **Earliest incomplete globally:** Task 17, because Tasks 1–16 are now
+   `verified`. Task 16 is verified by its exact floating-point/numerical-error record,
    focused public-artifact tests, the generator gate, roadmap-audit
    checks, and the generated 770-record audit.
    The future Linux/ELF target limitation is preserved for Task 17/18 and does
@@ -188,8 +189,8 @@ calculation is:
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 16 globally, because Tasks 1–15 are verified and no additional
-   prerequisite preceding Task 16 is recorded in `Arc.md`. If work is
+   on:** Task 17 globally, because Tasks 1–16 are verified and no additional
+   prerequisite preceding Task 17 is recorded in `Arc.md`. If work is
    intentionally limited to the active Part XL phase, Task 777 is the first
    workable Part XL task after the recorded 771–776 evidence.
 
@@ -201,8 +202,8 @@ justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
 verified, Task 7 is `verified` with an honest Windows PE/ELF boundary, Task 8
 is `verified` with an honest Windows/POSIX boundary, and Tasks 9 and 10 are
 `verified` as mathematics-foundations learning artifacts without changing
-compiler code. Tasks 11, 12, 13, 14, and 15 are now `verified`, and the next
-global task decision is Task 16;
+compiler code. Tasks 11, 12, 13, 14, 15, and 16 are now `verified`, and the
+next global task decision is Task 17;
 the future Linux/ELF target limitation remains recorded without falsely
 treating it as a Task 7, Task 8, or Task 9 failure.
 
@@ -297,4 +298,11 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   corrected global sequencing update. The focused Task 15 plus roadmap-audit
   run passed 8 tests; the complete suite passed 98 tests; the audit generator
   emitted 770 records; and `git diff --check` passed. The next
-  global task is Task 16.
+  global task was Task 16.
+- `TASK16_IMPLEMENTATION_COMMIT_PLACEHOLDER` — exact-definition Task 16
+  floating-point/numerical-error learning record, test-first public-artifact
+  test, focused-test gate in the audit generator, audit classification, and
+  corrected global sequencing update. The focused Task 16 plus roadmap-audit
+  run and complete-suite result are recorded in the follow-up evidence; the
+  audit generator emitted 770 records; and `git diff --check` passed. The next
+  global task is Task 17.
