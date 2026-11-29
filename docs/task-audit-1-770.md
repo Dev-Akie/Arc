@@ -197,7 +197,7 @@ tests prove only that subset.
 | 14 | `verified` | `docs/learning/task-014-algorithmic-techniques.md` and `tests/test_learning_task_14.py` cover the exact definition, sorting, searching, graph traversal, shortest paths, dynamic programming, greedy methods, and amortized analysis, with relationships, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification. The focused test passes; the generator requires that focused pass before emitting `verified`. This is learning/audit evidence only; no compiler source changed. Implementation commit `4e7ea79255e250ce202a551b91b0231dfaeaef93`. |
 | 15 | `verified` | `docs/learning/task-015-concurrency-basics.md` and `tests/test_learning_task_15.py` cover the exact definition, concurrency basics, race conditions, atomicity, mutual exclusion, deadlocks, starvation, and data races, with relationships, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification. The focused test passes; the generator requires that focused pass before emitting `verified`. This is learning/audit evidence only; no compiler source changed. Implementation commit `050ab9792320752d02ce8ad446e156beb014052e`. |
 | 16 | `verified` | `docs/learning/task-016-floating-point-and-numerical-error.md` and `tests/test_learning_task_16.py` cover the exact definition, floating-point representation, rounding, precision, NaN, infinities, and numerical error, with relationships, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification. The focused test passes; the generator requires that focused pass before emitting `verified`. This is learning/audit evidence only; no compiler source changed. Implementation commit `40070384bec57580374775b8fefd0f5b3a045ffc`. |
-| 17 | `partially_implemented` | `decisions/0002-target-and-bootstrap.md` records a first host/target choice, but the recommended target environment is not available on the current Windows host. |
+| 17 | `verified` | `docs/task-017-host-and-target-selection.md` records the exact Task 17 definition, the Windows x86-64 bootstrap host, and the x86-64 Linux/ELF/System V AMD64 first native target. `tests/test_task_17_host_target_selection.py` and `tests/test_toolchain_config.py` pass. The native target remains unavailable on the current Windows host, but that is a later native-compilation/toolchain limitation and does not invalidate Task 17's selection/documentation requirement. |
 | 18 | `partially_implemented` / `blocked` | Python 3.13.17 is documented and used for Stage 0, but the required native target toolchain is absent: no Rust/C/C++ compiler, GCC, Clang, or WSL was found. |
 | 19 | `implemented` / `verified` for the historical repository deliverable | The Git repository, root specification, and first commit exist in `604d118`. This is the historical starter-queue Task 1, not authoritative global Task 1. |
 | 20 | `implemented` / `verified` | `README.md` exists and documents the current bootstrap commands and limitations. |
@@ -370,14 +370,15 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **17**, because Tasks **1–16**
-   are now `verified`. Task 16 is evidenced by its exact floating-point/
-   numerical-error record, its focused artifact suite, the generator gate, the
-   roadmap audit, and the generated 770-record audit. The intended x86-64
-   Linux/ELF target remains a separate future Task 17/18 limitation; PE
-   evidence from Task 7 is not relabelled as ELF and none of Tasks 1–12 claims
-   Arc native output. Tasks 1–12 are verified by their
-   individual learning records and coverage tests.
+1. **Earliest incomplete task globally:** Task **18**, because Tasks **1–17**
+   are now `verified`. Task 17 is evidenced by its exact host/target selection
+   record, focused public-artifact tests, generator gate, roadmap-audit checks,
+   and generated 770-record audit. The selected x86-64 Linux/ELF target remains
+   unavailable on the current Windows host; that is Task 18's toolchain
+   limitation, not a failure of Task 17's documentation requirement. PE
+   evidence from Task 7 is not relabelled as ELF and none of Tasks 1–17 claims
+   Arc native output. Tasks 1–12 are verified by their individual learning
+   records and coverage tests.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -385,12 +386,14 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **17** globally, because Tasks 1–16 are verified and
-   `Arc.md` records no additional prerequisite preceding Task 17. If work is
-   deliberately scoped to the already active Part XL phase, Task **777** is
-   the first workable Part XL task because its preceding tasks 771–776 are
-   recorded as verified. That project-scope choice is not a global-roadmap
-   exception.
+   worked on:** Task **18** globally, because Task 17 is verified and `Arc.md`
+   records no additional prerequisite preceding Task 18. Task 18 can be
+   advanced by inventorying and pinning the available bootstrap tools, but its
+   complete selected-target toolchain requirement is currently blocked by the
+   missing Linux/ELF assembler-linker path. If work is deliberately scoped to
+   the already active Part XL phase, Task **777** is the first workable Part XL
+   task because its preceding tasks 771–776 are recorded as verified. That
+   project-scope choice is not a global-roadmap exception.
 
 Task 784 is later than Task 777 and therefore cannot be called the earliest
 incomplete task. It remains `partially_implemented` because its native
@@ -409,16 +412,16 @@ terminators`), with Task 813's verifier obligations implemented alongside its
 negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
-Tasks 1–16 learning records have now been completed to the narrowest honest
-status: Tasks 1–16 are `verified`; the Task 7 record explicitly preserves the
+Tasks 1–17 records have now been completed to the narrowest honest status:
+Tasks 1–17 are `verified`; the Task 7 record explicitly preserves the
 PE/ELF boundary and the Task 8 record explicitly preserves the Windows/POSIX
 boundary; neither record claims Arc native output. Tasks 9–16 are mathematics/
-foundations artifacts and do not change compiler code. No Task 17 or later work
-is being started by this milestone. Before the next implementation decision,
-the corrected sequence is recorded as Task 17 globally, Task 777 within the
-currently active Part XL phase, and Task 784 as a later unresolved
-build-foundation task. Task 791 and Task 812 remain preserved with their
-existing statuses; neither is used to advance the global sequence.
+foundations artifacts and do not change compiler code. Task 17 is a
+selection/documentation milestone and does not claim native output. Before the
+next implementation decision, the corrected sequence is recorded as Task 18
+globally, Task 777 within the currently active Part XL phase, and Task 784 as a
+later unresolved build-foundation task. Task 791 and Task 812 remain preserved
+with their existing statuses; neither is used to advance the global sequence.
 
 At the next milestone, status will be reported with:
 

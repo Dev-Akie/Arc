@@ -13444,6 +13444,17 @@ above.
   compilation or self-hosting. The implementation commit and follow-up
   implementation commit is `40070384bec57580374775b8fefd0f5b3a045ffc`; the
   follow-up evidence commit is recorded in the tracker and audit.
+- Global Task 17 is recorded in
+  `docs/task-017-host-and-target-selection.md` and covered by
+  `tests/test_task_17_host_target_selection.py` plus the related target
+  configuration tests. The record selects Windows x86-64 as the temporary
+  bootstrap host and x86-64 Linux/ELF/System V AMD64 as the first native
+  target, and explicitly records that native target availability is false on
+  the current host. The generator requires the focused Task 17 test before
+  emitting `verified`. This is selection/documentation evidence only: it does
+  not claim native output, evaluator/native equivalence, or self-hosting. The
+  Task 17 implementation and evidence commit are recorded in the tracker and
+  audit; Task 18 is now the next global task.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13466,9 +13477,9 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 17, because Tasks 1–16 are `verified`; active Part XL earliest incomplete
-  Task 777 (`implemented_not_verified`); Task 17 is the earliest task whose
-  preceding Tasks 1–16 are verified and which has no additional recorded
+  Task 18, because Tasks 1–17 are `verified`; active Part XL earliest incomplete
+  Task 777 (`implemented_not_verified`); Task 18 is the earliest task whose
+  preceding Tasks 1–17 are verified and which has no additional recorded
   prerequisite, while Task 777 is the first workable task only if work is
   deliberately scoped to Part XL. Task 784 remains a later
   `partially_implemented` build-foundation gate.

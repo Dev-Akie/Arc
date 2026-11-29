@@ -25,6 +25,10 @@ class ToolchainConfigTests(unittest.TestCase):
         self.assertEqual(target["first_native_target"]["os"], "linux")
         self.assertEqual(target["first_native_target"]["abi"], "System V AMD64")
         self.assertFalse(target["first_native_target"]["available"])
+        self.assertEqual(
+            target["first_native_target"]["selection_source"],
+            "Arc.md Part XL and decisions/0002-first-target.md",
+        )
 
 
 if __name__ == "__main__":

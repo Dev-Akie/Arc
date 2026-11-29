@@ -1,10 +1,14 @@
 # ADR 0002: First native target
 
-Status: Accepted as a future target; not yet implemented
+Status: Accepted for Task 17 selection/documentation; native target implementation remains future work
 
 ## Decision
 
 The first native target remains x86-64 Linux using ELF and the System V AMD64 ABI, as required by the supplied roadmap.
+
+This decision record satisfies the roadmap's Task 17 choice-and-documentation
+requirement. It does not claim that Arc already emits, links, or runs a native
+Linux executable; those are later native-target tasks.
 
 ## Current host constraint
 

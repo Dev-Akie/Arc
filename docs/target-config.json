@@ -11,7 +11,7 @@
     "object_format": "ELF",
     "abi": "System V AMD64",
     "available": false,
-    "selection_source": "Arc.md Part XL and decisions/0002-target-and-bootstrap.md"
+    "selection_source": "Arc.md Part XL and decisions/0002-first-target.md"
   },
   "selection_rule": "The host runs the temporary bootstrap; target selection remains explicit and must be validated before native code generation."
 }

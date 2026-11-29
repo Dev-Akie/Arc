@@ -145,9 +145,9 @@
       "task": 17,
       "definition": "Choose and document the first host environment and first target. Keep the first target to x86-64 Linux unless a documented constraint requires another choice.",
       "spec_source": "Arc.md:7943",
-      "status": "partially_implemented",
-      "evidence": "decisions/0002-target-and-bootstrap.md and decisions/0010-initial-subset-target-and-stage-plan.md record host/target choices.",
-      "limitation": "The intended native target environment is not available on the current Windows host."
+      "status": "verified",
+      "evidence": "docs/task-017-host-and-target-selection.md records the exact Task 17 definition and the selected Windows x86-64 bootstrap host plus x86-64 Linux/ELF/System V AMD64 first native target. decisions/0002-first-target.md, decisions/0009-bootstrap-selection-and-backend.md, decisions/0010-initial-subset-target-and-stage-plan.md, and docs/target-config.json corroborate the selection. tests/test_task_17_host_target_selection.py and tests/test_toolchain_config.py pass the focused public-artifact checks; scripts/generate_task_audit.py requires the Task 17 focused test before emitting this verified status.",
+      "limitation": "The native target remains unavailable on the current Windows host. This is a disclosed later native-compilation/toolchain limitation, not a failure of Task 17's selection-and-documentation requirement; no native output or self-hosting claim is made."
     },
     {
       "task": 18,

@@ -57,7 +57,11 @@ is now `verified` by its exact algorithmic-techniques record and focused
 public-artifact suite. Task 15 is now `verified` by its exact concurrency-basics
 record and focused public-artifact suite. Task 16 is now `verified` by its
 exact floating-point/numerical-error record and focused public-artifact suite.
-The next global task is Task 17. This learning
+Task 17 is now `verified` by `docs/task-017-host-and-target-selection.md`,
+`tests/test_task_17_host_target_selection.py`, the target configuration tests,
+and the generator gate. Its Windows bootstrap-host/x86-64 Linux target choice
+is documented, while native target availability remains false. The next global
+task is Task 18. This selection verification
 verification does not claim that compiler
 implementation began from Task 1.
 
@@ -180,19 +184,22 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 17, because Tasks 1–16 are now
-   `verified`. Task 16 is verified by its exact floating-point/numerical-error record,
-   focused public-artifact tests, the generator gate, roadmap-audit
-   checks, and the generated 770-record audit.
-   The future Linux/ELF target limitation is preserved for Task 17/18 and does
-   not downgrade the verified learning tasks.
+1. **Earliest incomplete globally:** Task 18, because Tasks 1–17 are now
+   `verified`. Task 17 is verified by its exact host/target selection record,
+   focused public-artifact tests, the generator gate, roadmap-audit checks, and
+   the generated 770-record audit. The selected Linux/ELF target remains
+   unavailable on the current Windows host; this is Task 18's toolchain
+   limitation and does not downgrade Task 17.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 17 globally, because Tasks 1–16 are verified and no additional
-   prerequisite preceding Task 17 is recorded in `Arc.md`. If work is
-   intentionally limited to the active Part XL phase, Task 777 is the first
-   workable Part XL task after the recorded 771–776 evidence.
+   on:** Task 18 globally, because Task 17 is verified and no additional
+   prerequisite preceding Task 18 is recorded in `Arc.md`. Task 18 can be
+   advanced by pinning available bootstrap tools and recording the missing
+   selected-target tools, but its complete requirement is currently blocked by
+   the absent Linux/ELF assembler-linker path. If work is intentionally limited
+   to the active Part XL phase, Task 777 is the first workable Part XL task
+   after the recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
 `implemented_not_verified`; neither can be used to skip Task 13 or Task 777.
@@ -202,9 +209,9 @@ justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
 verified, Task 7 is `verified` with an honest Windows PE/ELF boundary, Task 8
 is `verified` with an honest Windows/POSIX boundary, and Tasks 9 and 10 are
 `verified` as mathematics-foundations learning artifacts without changing
-compiler code. Tasks 11, 12, 13, 14, 15, and 16 are now `verified`, and the
-next global task decision is Task 17;
-the future Linux/ELF target limitation remains recorded without falsely
+compiler code. Tasks 11, 12, 13, 14, 15, 16, and 17 are now `verified`, and the
+next global task decision is Task 18;
+the selected Linux/ELF target limitation remains recorded without falsely
 treating it as a Task 7, Task 8, or Task 9 failure.
 
 ## Evidence commits
