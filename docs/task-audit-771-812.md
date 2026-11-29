@@ -66,8 +66,8 @@ remains the earliest incomplete task in Part XL and Task 812 remains
 `completed_out_of_sequence`. The initial Task 7 evidence is committed in
   `3188d98`; the status correction is recorded in `730deac`.
   Task 8's learning milestone is recorded in `0f3e25a`; Task 9's learning
-  milestone is recorded in the Task 9 implementation commit and follow-up
-  evidence commit.
+  milestone is recorded in implementation commit `6dce2aa`; the follow-up
+  evidence references are recorded in the subsequent documentation commit.
 
 ## Individual task records
 

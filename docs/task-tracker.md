@@ -242,3 +242,9 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   Task 8 plus roadmap-audit run passed 7 tests; the complete suite passed 69
   tests; the audit generator emitted 770 records; the bounded host probes and
   `git diff --check` passed. The next global task was Task 9.
+- `6dce2aa` — exact-definition Task 9 logic/sets/relations/functions/proofs
+  learning record, test-first public-artifact test, audit classification, and
+  corrected global sequencing update. The focused Task 9 plus roadmap-audit
+  run passed 7 tests; the complete suite passed 73 tests; the audit generator
+  emitted 770 records; and `git diff --check` passed. The next global task is
+  Task 10.

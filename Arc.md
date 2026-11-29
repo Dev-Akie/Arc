@@ -13354,8 +13354,8 @@ above.
   bounded reproducible commands. It is a learning artifact only: it does not
   implement Arc syntax, types, compiler code, native compilation, or
   self-hosting. Task 9 is `verified`; Task 10 is the next incomplete global
-  task. Its implementation and follow-up evidence commits are recorded in the
-  tracker and audit after verification.
+  task. The implementation commit is `6dce2aa`; follow-up evidence references
+  are recorded in the tracker and audit.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
