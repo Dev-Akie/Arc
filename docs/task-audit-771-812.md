@@ -25,9 +25,10 @@ Markdown companion contains readable range summaries only.
 
 All implementation evidence below is preserved in Git. The existing commits
 are `604d118` (Stage 0 bootstrap), `0f5e6ec` (typed straight-line IR),
-`40d2537` (Part XL records and CFG/MIR implementation), and `6493002`
-(individual audit, Task 784 lock validator, and the Task 791 loader slice).
-The later commit is not used as evidence that earlier tasks were complete.
+`40d2537` (Part XL records and CFG/MIR implementation), `6493002`
+(individual audit, Task 784 lock validator, and the Task 791 loader slice),
+and `89d0c0a` (canonical LF normalization for allowed CRLF source input).
+The later commits are not used as evidence that earlier tasks were complete.
 
 ## Individual task records
 
@@ -53,7 +54,7 @@ The later commit is not used as evidence that earlier tasks were complete.
 | 788 | Implement clean-build and reproducible-build checks for the bootstrap compiler. | `verified` | `scripts/check_reproducible_stage0.py`, `tests/test_reproducible_stage0.py`, and the recorded clean-copy result prove `clean_copy=true`, `manifest_match=true`, and `tests_passed=true`. This is bootstrap reproducibility, not native reproducibility. Commit `40d2537`. |
 | 789 | Add compiler version, target, feature, and build-configuration reporting. | `verified` | `compiler/stage0/arc0/config.py`, `cli.py`, `tests/test_cli.py`, and `tests/test_toolchain_config.py` cover human and JSON `version` reports. Reports explicitly say the native backend is unavailable and Python is temporary. Commit `40d2537`. |
 | 790 | Document contributor workflow, code review, issue triage, and release branching. | `verified` | `CONTRIBUTING.md` documents pull-request review, triage, release branching, exact local gates, and the self-hosting boundary; `tests/test_governance_docs.py` passes. Commit `40d2537`. |
-| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | Commit `6493002` adds `load_source_file` and stable `SourceLoadError` codes in `compiler/stage0/arc0/source.py`, routes `cli.py` through it, and adds `tests/test_source_loader.py` for valid UTF-8, missing files, invalid UTF-8, and JSON CLI diagnostics. The focused tests and current 47-test suite pass. It remains unverified because Task 784 is the earlier unresolved sequence gate and the complete front-end acceptance corpus is not present. |
+| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | Commits `6493002` and `89d0c0a` add `load_source_file`, stable `SourceLoadError` codes, allowed CRLF-to-LF normalization, CLI routing, and `tests/test_source_loader.py` for valid UTF-8, CRLF, missing files, invalid UTF-8, and JSON CLI diagnostics. The focused tests and current 48-test suite pass. It remains unverified because Task 784 is the earlier unresolved sequence gate and the complete front-end acceptance corpus is not present. |
 | 792 | Implement source buffers, file identities, line maps, and byte-offset source spans. | `partially_implemented` | `SourceFile`/`SourceSpan` and line/column spans exist in `compiler/stage0/arc0/source.py`, but offsets are Python text indices and there is no canonical file-identity or line-map object. No claim of completion. |
 | 793 | Implement the canonical token-kind inventory and token representation. | `implemented_not_verified` | `compiler/stage0/arc0/tokens.py` and `lexer.py` implement the declared initial token subset and `tests/test_compiler.py`/`tests/test_cli.py` exercise it. The complete Part XXXV inventory and golden corpus are absent. |
 | 794 | Implement the Arc lexer for the declared initial syntax subset. | `implemented_not_verified` | `compiler/stage0/arc0/lexer.py`, `spec/lexical-rules.md`, valid/invalid fixtures, and lexer tests cover the initial subset. Full authoritative lexical coverage is not complete. |

@@ -162,3 +162,6 @@ to Task 792 or to native/self-hosting work.
 - `6493002` — individual Tasks 1–770/771–812 audit artifacts, reconciled
   tracker, Task 784 lock validator, Task 791 source-loader slice, and their
   tests; the full suite passed 47 tests.
+- `89d0c0a` — canonical LF normalization for allowed CRLF source input in
+  the Task 791 loader; the focused loader suite now has 5 passing tests and
+  all existing examples pass formatter checks through the canonical loader.

@@ -13309,6 +13309,8 @@ above.
   blocker without claiming native toolchain completion.
 - A canonical Task 791 loader slice is preserved in
   `compiler/stage0/arc0/source.py`, routed through the CLI, and covered by
-  `tests/test_source_loader.py`. It remains `implemented_not_verified` until
-  the full verification record and the earlier Task 784 gate are reconciled;
-  it is not evidence that the global sequence skipped Task 784.
+  `tests/test_source_loader.py`; allowed CRLF input is normalized to the
+  canonical LF source buffer. It remains `implemented_not_verified` until the
+  full verification record and the earlier Task 784 gate are reconciled; it is
+  not evidence that the global sequence skipped Task 784. The newline fix is
+  preserved in commit `89d0c0a`.
