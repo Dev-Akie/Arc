@@ -1,11 +1,11 @@
-<!-- SPDX-License-Identifier: Apache-2.0 -->
-
 ---
 name: Bug report
 about: Report a reproducible Arc repository or Stage 0 behavior problem
 title: "[bug] "
 labels: bug
 ---
+
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 
 ## Description
 

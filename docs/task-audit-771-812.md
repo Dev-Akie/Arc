@@ -87,7 +87,8 @@ focused public-artifact tests, the generator gate, and the corrected target
   now verified by the complete Section 196 directory structure, per-area
   README files, and its four focused structure tests. Implementation commit
   `80b0362`. Task 24 remains verified by its tracked ignore rules; Task 25 is
-  now the earliest incomplete global task. Task 18 implementation/audit commit:
+  now verified by the authorized `Dev-Akie/Arc` hosted governance evidence.
+  Task 26 is the next global task. Task 18 implementation/audit commit:
   `9e9887e`.
 Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
@@ -130,7 +131,7 @@ remains the earliest incomplete task in Part XL and Task 812 remains
 | 783 | Establish a deterministic build-system entry point and documented build commands. | `verified` | `scripts/build_stage0.py --check`, `docs/build-stage0.md`, and `tests/test_build_stage0.py` prove repeated deterministic manifests and the bootstrap-only status. The command does not emit a native executable. Commit `40d2537`. |
 | 784 | Pin compiler, linker, backend, and build-tool versions. | `partially_implemented` | `docs/toolchain-lock.json` pins Python 3.13.17 and the standard-library test runner, and explicitly records native assembler/linker/backend entries as unavailable. `scripts/validate_toolchain_lock.py` and `tests/test_toolchain_lock_validator.py` validate that disclosure. Native tool versions are not pinned because no verified x86-64 Linux/ELF toolchain exists on the Windows host; this is a later unresolved build-foundation gate, not the global or active-phase earliest incomplete task. Commits `40d2537`, `6493002`. |
 | 785 | Add host-platform detection and explicit target selection. | `partially_implemented` | `compiler/stage0/arc0/config.py`, `docs/target-config.json`, and the CLI version report detect/report the current host and fixed intended target. There is not yet a user-selectable target option or pre-codegen target validation, so this is not verified. Commit `40d2537`. |
-| 786 | Add continuous integration for formatting, static checks, unit tests, integration tests, and compiler builds. | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` declares diff, deterministic build, byte-compile, unit/integration, example, fixture, formatter, and IR gates; `tests/test_ci_config.py` checks the workflow content. No hosted CI run is recorded in this repository. Commit `40d2537`. |
+| 786 | Add continuous integration for formatting, static checks, unit tests, integration tests, and compiler builds. | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` declares diff, deterministic build, byte-compile, unit/integration, example, fixture, formatter, and IR gates; `tests/test_ci_config.py` checks the workflow content. GitHub exposes the `stage0` check, but the runs for `f67118b` and `d481203` conclude `failure`, so the complete CI acceptance gate is not verified. Commit `40d2537`. |
 | 787 | Add source provenance and dependency inventory for bootstrap components. | `verified` | `docs/bootstrap-dependency-register.json` records source paths, purpose, language/version, ownership, boundary, replacement task, and removal criterion for every listed bootstrap component; `tests/test_bootstrap_register.py` validates the register. Commit `40d2537`. |
 | 788 | Implement clean-build and reproducible-build checks for the bootstrap compiler. | `verified` | `scripts/check_reproducible_stage0.py`, `tests/test_reproducible_stage0.py`, and the recorded clean-copy result prove `clean_copy=true`, `manifest_match=true`, and `tests_passed=true`. This is bootstrap reproducibility, not native reproducibility. Commit `40d2537`. |
 | 789 | Add compiler version, target, feature, and build-configuration reporting. | `verified` | `compiler/stage0/arc0/config.py`, `cli.py`, `tests/test_cli.py`, and `tests/test_toolchain_config.py` cover human and JSON `version` reports. Reports explicitly say the native backend is unavailable and Python is temporary. Commit `40d2537`. |
@@ -173,37 +174,23 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 25, because Tasks 1–24 are `verified`
-  and Task 25 is `partially_implemented` and externally blocked. Its local
-  review, issue-template, code-ownership-boundary, and release-tagging
-  artifacts pass eight focused checks, including the read-only hosting-access
-  and authenticated GitHub-inventory inspections. The authenticated account is
-  `@Dev-Akie`, but its admin-access inventory contains only the unrelated public
-  `Dev-Akie/CITE-Track` repository, not Arc. No Arc repository or creation
-  authorization is present, so actual branch protection and active code
-  ownership cannot be verified on an Arc destination. The local Task 25
-  artifact/test commit is `46f3d35`; inspection evidence is in
-  `docs/task-025-hosting-access-inspection.md`. Task 23 is verified by the complete Section 196 directory
-  structure, per-area README files, four focused structure tests, and the
-  generator gate. Task 21 is
-  verified by its approved Apache-2.0 license decision and evidence gate; Task
-  22 is verified by its five governance/support documents and focused test.
-  Task 18's exact host-tool pinning requirement is satisfied by its record,
-  machine-readable lock, focused tool-existence tests, validator, generator
-  gate, and generated-audit evidence. The selected x86-64 Linux/ELF target
-  remains unavailable, but that limitation does not downgrade Task 18's
-  bootstrap-host tool evidence.
+- **Global earliest incomplete:** Task 26, because Tasks 1–25 are now
+  `verified`. Task 25's exact hosted evidence is in
+  `docs/task-025-governance-configuration.md` and
+  `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
+  passes nine tests. GitHub independently confirms the public `Dev-Akie/Arc`
+  repository, synchronized `main`, protected branch rule, active Code Owner
+  review, hosted issue configuration, and active `v*` tag ruleset. The hosted
+  `stage0` runs currently fail, so Task 26 remains
+  `implemented_not_verified` until its own requirements and CI evidence pass.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 25
-  globally, because Tasks 1–24 are verified and `Arc.md` records no additional
-  prerequisite preceding Task 25. Its local governance configuration has been
-  prepared, but the external settings remain blocked and Task 26 must not
-  start until Task 25 is fully verified. If work is intentionally scoped
-  to the already active
-  Part XL phase, Task 777 is the first workable Part XL task; this is scope
-  selection, not a roadmap exception.
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 26
+  globally. Task 25 is verified and `Arc.md` defines Task 26 immediately
+  after it. If work is intentionally scoped to the already active Part XL
+  phase, Task 777 is the first workable Part XL task; this is scope selection,
+  not a roadmap exception.
 
 Task 784 remains `partially_implemented`, but it is later than Task 777 and
 cannot be selected as the earliest incomplete task in Part XL. Task 791 remains

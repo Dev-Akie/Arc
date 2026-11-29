@@ -7,76 +7,165 @@
 > Configure branch protection, pull-request review, code ownership, issue
 > templates, and release tagging policy.
 
-The quoted requirement is Global Task 25 in `Arc.md`. This record preserves
-the exact task boundary and does not claim that a hosted repository setting is
-configured merely because a policy document exists.
+This is the exact Global Task 25 definition from `Arc.md`. The task is now
+verified against both repository-controlled artifacts and the authorized
+`Dev-Akie/Arc` hosted settings. The hosted evidence below records what GitHub
+actually showed; it does not infer settings from local policy files.
 
-## Local repository evidence
+## Repository and authorization evidence
 
-The repository-controlled pieces are present:
+- Repository: `Dev-Akie/Arc`
+- URL: <https://github.com/Dev-Akie/Arc>
+- Visibility: public
+- Owner: `Dev-Akie`; the repository page identifies the signed-in account as
+  the owner and says it is not an organization member.
+- Default branch: `main`
+- Authorized maintainer and code-owner identity: `@Dev-Akie`
+- Local remote: `origin https://github.com/Dev-Akie/Arc.git` for fetch and push.
+- The initial push preserved the existing local history. Git reported
+  `main -> main`; after the `CODEOWNERS` commit, local `HEAD` and
+  `origin/main` both resolved to `d4812034c048b9c4a906f306e51d75cfd8f1ca6f`
+  with `git rev-list --left-right --count main...origin/main` equal to `0 0`.
+- The unrelated `Dev-Akie/CITE-Track` project was not used as Arc's
+  destination and was not modified by this Task 25 operation.
+
+## Repository-controlled governance artifacts
+
+The required local configuration is present and pushed to `main`:
 
 - `.github/pull_request_template.md` requires the global task number, decision
   record, positive and negative tests, full test suite, `git diff --check`,
-  record updates, and explicit Python/reference-evaluator/self-hosting bounds.
-- `.github/ISSUE_TEMPLATE/bug_report.md` and `feature_request.md` collect
-  description, reproduction, expected behavior, observed behavior, task
-  boundary, compatibility, and verification evidence.
-- `.github/ISSUE_TEMPLATE/config.yml` disables blank issues and invents no
-  support contact link.
-- `.github/CODEOWNERS` records that no active owner assignment exists. It does
-  not invent a maintainer identity or hosting-provider team.
-- [`task-025-hosting-access-inspection.md`](task-025-hosting-access-inspection.md)
-  records the read-only repository, app, connector, CLI, and metadata probes;
-  no authoritative hosting repository or connected account was found.
+  project-record updates, and explicit Python/reference-evaluator/self-hosting
+  boundaries.
+- `.github/ISSUE_TEMPLATE/bug_report.md` and `feature_request.md` contain
+  GitHub-compatible YAML front matter and collect description, reproduction,
+  expected behavior, observed behavior, task boundary, compatibility, and
+  verification evidence.
+- `.github/ISSUE_TEMPLATE/config.yml` disables blank issues and declares no
+  invented support contact.
+- `.github/CODEOWNERS` contains the authoritative Arc-owned rule `* @Dev-Akie`.
+  The identity was supplied by the user and is also active in the hosted
+  branch rule's code-owner review requirement.
 - [`release-tagging-policy.md`](release-tagging-policy.md) defines annotated
-  `v<major>.<minor>.<patch>` tags, release-commit and changelog evidence,
-  protected tag behavior, and no tag deletion or movement.
+  `v<major>.<minor>.<patch>` tags, release-commit and changelog evidence, and
+  immutable/no-deletion release behavior.
 
-## Intended branch-protection policy
+## Independently observed hosted branch protection
 
-When a repository host and maintainer team are available, the `main` branch
-must require pull requests, a required review approval from an eligible
-reviewer, dismissal of stale
-approvals after new commits, all declared status checks, conversation
-resolution, and an up-to-date branch. Force pushes and branch deletion must be
-disabled. The policy must require the active code-owner rule for owned paths;
-the owner must be a real project account or team, not an invented placeholder.
+GitHub's branch settings page reported **“Branch protection rule created.”**
+The rule pattern is `main` and the page reported that it currently applies to
+one branch:
 
-## Hosting-access inspection
+<https://github.com/Dev-Akie/Arc/settings/branches>
 
-The read-only inspection in
-[`task-025-hosting-access-inspection.md`](task-025-hosting-access-inspection.md)
-found no Git remote, no `remote.origin.url`, no `.openai/hosting.json`, no
-repository or pull-request attachment, and no authoritative repository URL in
-the tracked files. The authenticated GitHub web session now identifies
-`@Dev-Akie` and shows exactly one repository with admin access:
-`https://github.com/Dev-Akie/CITE-Track`, an unrelated public Web/IoT
-Attendance System with default branch `main`. The account is not a member of
-an organization. No Arc repository appears in the inventory, and no repository
-creation authorization, name, or visibility has been supplied.
+The rule was created with these settings enabled:
 
-## External blocker and status
+- Require a pull request before merging.
+- Require one approval before merging.
+- Require a required review approval from an eligible reviewer.
+- Dismiss stale pull-request approvals when new commits are pushed.
+- Require review from Code Owners.
+- Require status checks to pass before merging, with the hosted check
+  `stage0` selected.
+- Require branches to be up to date before merging.
+- Require conversation resolution before merging.
 
-The local Git repository has no Git remote configured (`git remote -v` is
-empty).
-Branch protection is a hosting-provider setting and cannot be applied or
-verified against an absent Arc remote. Code ownership also cannot be activated
-on an Arc destination until the user authorizes the real `@Dev-Akie` identity
-or supplies the appropriate team slug. The existing `CITE-Track` admin access
-must not be treated as Arc authorization.
+The “Allow force pushes” and “Allow deletions” controls were left disabled,
+which is the protected-branch setting that prevents those operations. The
+branch deletion operation is therefore disabled.
+The rule does not enable “Do not allow bypassing the above settings”; therefore
+this record does not claim that repository administrators are denied GitHub's
+separate bypass permission. Signed commits, linear history, deployments, and
+branch locking were not part of Task 25's required configuration and remain
+disabled.
 
-Therefore Task 25 is **partially implemented and externally blocked**. Its
-status is not verified. The repository-controlled review, issue-template, code-ownership
-boundary, and release-tag policy artifacts are implemented and tested; actual
-branch-protection enforcement and active ownership assignment remain
-unverified. Task 26 has a pre-existing CI workflow artifact, but no new Task
-26 work may start and that task must not be advanced or verified until this
-blocker is resolved or the authoritative project record explicitly records a
-permitted local-only governance interpretation.
+The public GitHub API independently reported `branches/main.protected: true`
+and the public repository metadata reported owner `Dev-Akie`, visibility
+`public`, and default branch `main`. The API cannot expose the complete
+administrator-only protection payload without an authenticated API token, so
+the UI confirmation above is the authoritative setting-by-setting evidence.
 
-## Boundary preservation
+## Independently observed hosted code ownership
+
+The public contents API for
+<https://github.com/Dev-Akie/Arc/blob/main/.github/CODEOWNERS> returned the
+committed file with SHA
+`bcbc03dbae7d4e5e340e08449a500999bf1e29fc` and the exact rule:
+
+```text
+* @Dev-Akie
+```
+
+The branch rule's “Require review from Code Owners” control was visibly
+enabled. This proves an active real-account ownership assignment without
+inventing an organization team slug.
+
+## Independently observed hosted issue templates
+
+After correcting the SPDX comment placement so that YAML front matter begins
+at byte zero, the hosted chooser at
+<https://github.com/Dev-Akie/Arc/issues/new/choose> renders the repository's
+issue configuration. The underlying `main` tree contains the two authored
+Markdown templates and `config.yml`; the chooser also exposes GitHub's
+security-policy link. The local focused test verifies the template content and
+the hosted page verifies that the configuration is reachable on the
+authorized repository.
+
+## Independently observed hosted release-tag protection
+
+GitHub's legacy protected-tags page reports that protected tags are
+deprecated. The current repository-ruleset UI was used instead:
+
+<https://github.com/Dev-Akie/Arc/settings/rules/28332066>
+
+The saved ruleset was visibly named `Arc v* release tags`, had enforcement
+status `Active`, and showed an inclusion target `v*` (`refs/tags/v*`). Its
+enabled rules were:
+
+- restrict updates;
+- restrict deletions; and
+- block force pushes.
+
+The bypass list is empty and tag creation is not restricted, so the authorized
+maintainer can create a correctly reviewed release tag while existing release
+tags cannot be moved, deleted, or force-updated through the protected ruleset.
+
+## Hosted CI observation and boundary
+
+The protected `main` rule requires the existing `stage0` check. GitHub's
+public Actions API independently showed the runs for `f67118b` and `d481203`
+as completed with conclusion `failure`:
+
+- <https://github.com/Dev-Akie/Arc/actions/runs/46251054795>
+- <https://github.com/Dev-Akie/Arc/actions/runs/46251151646>
+
+This is an honest CI observation, not a Task 26 verification claim. Task 26
+remains `implemented_not_verified`; no Task 26 implementation or status change
+is being smuggled into Task 25. The branch rule is configured to require the
+check, so a normal non-admin merge remains blocked until the pre-existing CI
+failure is resolved.
+
+## Verification and status
+
+`tests/test_task_25_governance_configuration.py` verifies the exact Task 25
+definition, every local governance artifact, the authorized owner rule, the
+recorded hosted repository/branch/tag settings, the issue-template boundary,
+and the Python/reference-evaluator/self-hosting boundaries. The focused run,
+full test suite, audit generator, Stage 0 check, toolchain validation, and
+`git diff --check` are recorded in the task tracker and project note.
+
+Task 25 is **verified**. The status is supported by the local artifacts,
+successful authenticated push, GitHub's branch-rule creation confirmation,
+public repository metadata/API checks, hosted issue-template inspection, and
+the saved active `v*` repository ruleset. Task 26 remains
+`implemented_not_verified` and is the next global task.
+
+Task 26 remains `implemented_not_verified` until its own official requirements
+and hosted CI evidence pass.
+
+## Architecture boundaries
 
 Arc-owned documents use Apache License, Version 2.0. Python remains only the
-temporary Stage 0 bootstrap, the reference evaluator remains a separate
-semantic oracle, and this governance work makes no native-compilation or
+temporary Stage 0 bootstrap; the reference evaluator remains a separate
+semantic oracle; and this governance milestone makes no native-compilation or
 self-hosting claim.

@@ -71,8 +71,16 @@ Task 23 now has the complete Section 196 directory structure and a short
 README in each listed subsystem directory, with four focused structure tests
 and a generator gate. Its implementation commit is `80b0362`; the complete
 suite passed 128 tests and the toolchain/native limitation remains explicit.
-Task 24's ignore rules remain verified. The next global task is Task 25. This sequence evidence does not claim that compiler
-implementation began from Task 1.
+Task 24's ignore rules remain verified. Task 25 is now `verified` because the
+authorized `Dev-Akie/Arc` repository has synchronized `main`, the required
+branch protection and Code Owner review settings, the hosted issue-template
+configuration, and the active `v*` release-tag ruleset. Evidence is in
+`docs/task-025-governance-configuration.md` and
+`docs/task-025-hosting-access-inspection.md`; the focused test and independent
+GitHub checks pass. Task 26 is now the next global task. The hosted `stage0`
+runs currently fail, so Task 26 remains `implemented_not_verified` and no
+Task 26 work is being claimed here. This sequence evidence does not claim that
+compiler implementation began from Task 1.
 
 ## Official Part XL tasks 771–813
 
@@ -97,7 +105,7 @@ official definitions and global numbering visible in the tracker.
 | 783 | Establish a deterministic build-system entry point and documented build commands. | `verified` | `scripts/build_stage0.py --check`, `docs/build-stage0.md`, `tests/test_build_stage0.py`; bootstrap manifest only. |
 | 784 | Pin compiler, linker, backend, and build-tool versions. | `partially_implemented` | Python 3.13.17/bootstrap test runner are pinned in `docs/toolchain-lock.json`; native tools are explicitly unavailable and unpinned on this Windows host. This is a later unresolved build-foundation gate, not the global or active-phase earliest incomplete task. |
 | 785 | Add host-platform detection and explicit target selection. | `partially_implemented` | `config.py`, target config, and version report detect/report host and intended target; no user-selectable target option or pre-codegen validation. |
-| 786 | Add continuous integration for formatting, static checks, unit tests, integration tests, and compiler builds. | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` and `tests/test_ci_config.py`; no hosted run is recorded. |
+| 786 | Add continuous integration for formatting, static checks, unit tests, integration tests, and compiler builds. | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` and `tests/test_ci_config.py`; GitHub exposes the `stage0` check, but the runs for `f67118b` and `d481203` conclude `failure`, and the complete CI acceptance gate is not yet verified. |
 | 787 | Add source provenance and dependency inventory for bootstrap components. | `verified` | Dependency register with paths/owners/replacement criteria; register test passes. |
 | 788 | Implement clean-build and reproducible-build checks for the bootstrap compiler. | `verified` | `scripts/check_reproducible_stage0.py`, reproducibility test, recorded clean-copy result. |
 | 789 | Add compiler version, target, feature, and build-configuration reporting. | `verified` | `config.py`, CLI version JSON/text, CLI/config tests; native availability is reported false. |
@@ -193,51 +201,34 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 25, because Tasks 1–24 are now
-   `verified`; Task 25 is `partially_implemented` and externally blocked. Its
-   local review, issue-template, code-ownership-boundary, and release-tagging
-   artifacts pass eight focused checks, including the read-only hosting-access
-   and authenticated GitHub-inventory inspections. The authenticated account is
-   `@Dev-Akie`, but its admin-access inventory contains only the unrelated public
-   `Dev-Akie/CITE-Track` repository, not Arc. No Arc repository or creation
-   authorization is present, so actual branch protection and active code
-   ownership cannot be verified on an Arc destination. Task 25's local
-   artifact/test commit is `46f3d35`; the inspection evidence is recorded in
-   `docs/task-025-hosting-access-inspection.md`. Task 26 has a pre-existing workflow artifact but remains `implemented_not_verified`; no new Task 26 work is being started. Task 23 is verified by the complete Section 196 directory
-   structure, per-area README files, four focused structure tests, and the
-   generator gate. Task 21 is verified by its approved Apache-2.0 decision, complete
-   official license, notice/dependency record, SPDX headers, and passing tests;
-   Task 22 is verified by all five governance/support records and its focused
-   tests. Task 18 is verified by its exact host-tool pinning record,
-   machine-readable lock, focused tool-existence tests, validator, generator
-   gate, and generated 770-record audit. The selected Linux/ELF target remains
-   unavailable on the current Windows host; this does not downgrade Task 18's
-   bootstrap-host evidence.
+1. **Earliest incomplete globally:** Task 26, because Tasks 1–25 are now
+   `verified`. Task 25's exact hosted evidence is in
+   `docs/task-025-governance-configuration.md` and
+   `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
+   passes nine tests. GitHub independently confirms the public `Dev-Akie/Arc`
+   repository, synchronized `main`, protected branch rule, active Code Owner
+   review, hosted issue configuration, and active `v*` tag ruleset. The
+   existing hosted `stage0` runs fail, so Task 26 remains
+   `implemented_not_verified` until its own requirements and CI evidence pass.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
-   status `implemented_not_verified`.
+   status `implemented_not_verified`. This phase-local answer does not outrank
+   the global Task 26 answer.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 25 globally, because Tasks 1–24 are verified and no additional
-   prerequisite preceding Task 25 is recorded in `Arc.md`. Its local governance
-   configuration has been prepared, but the external settings remain blocked;
-   Task 26 must not be advanced or verified, and no new Task 26 work may start,
-   until Task 25 is fully verified. If work is intentionally
-   limited to the active Part XL phase, Task 777 is the first workable Part XL
-   task after the recorded 771–776 evidence.
+   on:** Task 26 globally. Task 25 is verified, and `Arc.md` defines Task 26
+   immediately after it. If work is deliberately scoped to the active Part XL
+   phase instead, Task 777 is the first workable Part XL task after the
+   recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 13 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 26 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
 verified, Task 7 is `verified` with an honest Windows PE/ELF boundary, Task 8
-is `verified` with an honest Windows/POSIX boundary, and Tasks 9 and 10 are
-`verified` as mathematics-foundations learning artifacts without changing
-compiler code. Tasks 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, and
-24 are now `verified`; Task 25 is partially implemented and externally blocked;
-the next global task decision remains Task 25, while the active Part XL
-earliest incomplete remains Task 777;
-the selected Linux/ELF target limitation remains recorded without falsely
-treating it as a Task 7, Task 8, or Task 9 failure.
+is `verified` with an honest Windows/POSIX boundary, and Tasks 9–25 are
+verified according to their individual evidence. The selected Linux/ELF target
+limitation remains recorded without falsely treating it as a Task 7, Task 8,
+or Task 9 failure.
 
 ## Evidence commits
 

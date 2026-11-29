@@ -1,11 +1,11 @@
-<!-- SPDX-License-Identifier: Apache-2.0 -->
-
 ---
 name: Feature request
 about: Propose an Arc language, compiler, runtime, tooling, or documentation change
 title: "[feature] "
 labels: enhancement
 ---
+
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 
 ## Description
 

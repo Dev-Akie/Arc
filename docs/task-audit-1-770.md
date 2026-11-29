@@ -205,8 +205,8 @@ tests prove only that subset.
 | 22 | `verified` | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, and `CHANGELOG.md` exist with workflow, conduct, security, support, and release-history guidance. `tests/test_task_22_governance_docs.py` passes and `scripts/generate_task_audit.py` gates the verified status on that focused test. |
 | 23 | `verified` | The complete Section 196 directory structure exists, including the decisions, specification, compiler, runtime, stdlib, tools, tests, examples, docs, scripts, and release paths. Each listed subsystem directory contains a short `README.md`. `tests/test_task_23_repository_structure.py` passes four focused checks, and `scripts/generate_task_audit.py` gates the generated `verified` status on that test. Implementation commit `80b0362`. |
 | 24 | `implemented` / `verified` | `.gitignore` exists and is tracked. |
-| 25 | `partially_implemented` | Repository-controlled governance artifacts exist: pull-request template, issue templates, explicit no-active-owner `CODEOWNERS` boundary, branch-protection/governance record, hosting-access inspection, and release-tagging policy. `tests/test_task_25_governance_configuration.py` passes eight local-artifact checks. The authenticated GitHub account is `@Dev-Akie`; its admin-access inventory contains exactly one unrelated public repository, `Dev-Akie/CITE-Track` (Web/IoT Attendance System, default branch `main`). No Arc repository or creation authorization is present, so actual branch protection and active code ownership remain externally blocked. Task 25 is not verified and Task 26 must not be advanced or verified. Implementation commit `46f3d35`; inspection evidence is recorded in `docs/task-025-hosting-access-inspection.md`. |
-| 26 | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` exists and its content is locally tested, but no hosted branch-protection/CI run or complete documentation-link gate is recorded. This pre-existing artifact is not being advanced as new Task 26 work while Task 25 remains incomplete. |
+| 25 | `verified` | The exact Task 25 definition is preserved in `Arc.md`. Repository-controlled governance artifacts, authorized public repository `Dev-Akie/Arc`, synchronized `main`, and `* @Dev-Akie` CODEOWNERS are evidenced by `docs/task-025-governance-configuration.md` and `docs/task-025-hosting-access-inspection.md`. GitHub independently confirmed the protected `main` rule with pull requests, one approval, stale-review dismissal, Code Owner review, required `stage0` status/up-to-date checks, and conversation resolution; the active ruleset `Arc v* release tags` targets `v*` and restricts updates/deletions and force pushes. `tests/test_task_25_governance_configuration.py` passes nine focused checks. The hosted `stage0` runs currently fail; that observation does not advance Task 26 or claim native compilation. The local governance/codeowner commits are `46f3d35` and `d481203`; the final Task 25 evidence commit is recorded in the tracker. |
+| 26 | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` exists and its content is locally tested; GitHub now exposes the `stage0` check, but its hosted runs at `f67118b` and `d481203` conclude `failure`, and the complete Task 26 formatting/documentation-link/static/build gate is not verified. This pre-existing artifact is the next eligible task after verified Task 25; it has not yet been marked verified. |
 | 27 | `partially_implemented` | ADRs `0001`–`0006` cover important decisions, but they are not a complete decision set for the roadmap. |
 | 28 | `partially_implemented` | A continuation tracker exists, but the complete 1–770 evidence board was not present before this audit. |
 | 29 | `partially_implemented` | Several architecture decisions are recorded; there is no complete deviation/exception log for the global roadmap. |
@@ -370,24 +370,24 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **25**, because Tasks **1–24**
-   are now `verified`; Task 25 is `partially_implemented` and externally
-   blocked. Its local review, issue-template, code-ownership-boundary, and
-   release-tagging artifacts are tested, but actual branch protection and
-   active code ownership cannot be verified without a remote and project-host
-   authority. Task 26 has a pre-existing workflow artifact but remains
-   `implemented_not_verified`; no new Task 26 work is being started. Task 23 is verified by the
+1. **Earliest incomplete task globally:** Task **26**, because Tasks **1–25**
+   are now `verified`. Task 25 is supported by its individual hosted evidence
+   records, the nine-test focused suite, synchronized `Dev-Akie/Arc` `main`,
+   GitHub's protected branch rule, Code Owner review, issue-template
+   configuration, and active `v*` release-tag ruleset. The hosted `stage0`
+   runs currently fail, so Task 26 remains `implemented_not_verified` until
+   its own requirements and CI evidence pass. Task 23 is verified by the
    complete Section 196 directory structure, per-area README files, the four
-   focused structure tests, and the generator gate. Task 21 is
-   evidenced by its approved Apache-2.0 decision record, exact official
-   license text, notice/dependency boundary, SPDX headers, and passing focused
-   tests. Task 18 is evidenced by its exact toolchain record,
-   machine-readable pins, focused tool-existence tests, validator, generator
-   gate, and generated 770-record audit. Its selected Linux/ELF target remains
-   unavailable, but that does not downgrade the verified host-tool requirement.
-   PE evidence from Task 7 is not relabelled as ELF and none of Tasks 1–20
-   claims Arc native output. Tasks 1–12 are verified by their individual
-   learning records and coverage tests.
+   focused structure tests, and the generator gate. Task 21 is evidenced by
+   its approved Apache-2.0 decision record, exact official license text,
+   notice/dependency boundary, SPDX headers, and passing focused tests. Task
+   18 is evidenced by its exact toolchain record, machine-readable pins,
+   focused tool-existence tests, validator, generator gate, and generated
+   770-record audit. Its selected Linux/ELF target remains unavailable, but
+   that does not downgrade the verified host-tool requirement. PE evidence from
+   Task 7 is not relabelled as ELF and none of Tasks 1–20 claims Arc native
+   output. Tasks 1–12 are verified by their individual learning records and
+   coverage tests.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -395,11 +395,8 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **25** globally, because Tasks 1–24 are verified and
-   `Arc.md` records no additional prerequisite preceding Task 25. Its local
-   governance configuration has been prepared, but the external branch and
-   ownership settings remain blocked. Task 26 must not be advanced or verified,
-   and no new Task 26 work may start, until Task 25 is fully verified. If work is deliberately scoped to the already active
+   worked on:** Task **26** globally. Task 25 is verified and `Arc.md` defines
+   Task 26 immediately after it. If work is deliberately scoped to the active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
    is not a global-roadmap exception.
@@ -431,9 +428,9 @@ verified with the approved Apache-2.0 repository license and its evidence gate.
 Task 21 and Task 22 are verified with their Apache-2.0 and governance
 evidence gates. Task 23 is verified with its Section 196 structure and
 per-area README evidence; Task 24 remains verified by its tracked ignore
-rules. Task 25 is the next global task and is partially implemented/externally
-blocked. The
-active Part XL earliest incomplete remains Task 777, and Task 784 is a later
+rules. Task 25 is verified by its hosted governance evidence, and Task 26 is
+the next global task. The active Part XL earliest incomplete remains Task 777,
+and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with
 their existing statuses; neither is used to advance the global sequence.
 

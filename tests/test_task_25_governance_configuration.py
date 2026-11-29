@@ -66,7 +66,7 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
         self.assertIn("blank_issues_enabled: false", config)
         self.assertIn("contact_links: []", config)
 
-    def test_branch_and_release_policy_records_local_evidence_and_blocker(self) -> None:
+    def test_branch_and_release_policy_records_hosted_evidence(self) -> None:
         governance = self.documents["docs/task-025-governance-configuration.md"].lower()
         for phrase in (
             "branch protection",
@@ -75,9 +75,16 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
             "force push",
             "branch deletion",
             "code ownership",
-            "external blocker",
-            "no git remote",
-            "not verified",
+            "https://github.com/dev-akie/arc",
+            "require a pull request",
+            "require one approval",
+            "dismiss stale",
+            "require review from code owners",
+            "stage0",
+            "up to date",
+            "conversation resolution",
+            "task 25 is **verified**",
+            "task 26 remains `implemented_not_verified`",
         ):
             self.assertIn(phrase, governance, phrase)
 
@@ -92,16 +99,22 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
         ):
             self.assertIn(phrase, release, phrase)
 
-    def test_hosting_access_inspection_is_explicit_and_non_claiming(self) -> None:
+    def test_hosting_access_inspection_records_independent_hosted_checks(self) -> None:
         inspection = self.documents["docs/task-025-hosting-access-inspection.md"].lower()
         for phrase in (
             "git remote -v",
-            "no `.openai/hosting.json`",
-            "installed: false",
-            "gh_available=false",
-            "glab_available=false",
-            "no authoritative arc hosting repository",
-            "partially_implemented",
+            ".openai/hosting.json",
+            "https://github.com/dev-akie/arc",
+            "full_name       dev-akie/arc",
+            "main.protected  true",
+            "branch protection rule created",
+            "https://github.com/dev-akie/arc/settings/rules/28332066",
+            "active",
+            "v*",
+            "restrict updates",
+            "restrict deletions",
+            "block force pushes",
+            "task 25 is\n`verified`",
             "task 26 remains `implemented_not_verified`",
         ):
             self.assertIn(phrase, inspection, phrase)
@@ -110,15 +123,24 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
         inspection = self.documents["docs/task-025-hosting-access-inspection.md"].lower()
         for phrase in (
             "authenticated github account",
-            "dev-akie/cite-track",
-            "default branch: `main`",
-            "web/iot attendance system",
-            "not arc",
-            "not a member of any organizations",
-            "no arc repository exists",
-            "repository creation",
+            "dev-akie/arc",
+            "default_branch  main",
+            "visibility      public",
+            "owner           dev-akie",
+            "not used or modified",
+            "administrator capabilities",
         ):
             self.assertIn(phrase, inspection, phrase)
+
+    def test_issue_templates_start_with_github_front_matter(self) -> None:
+        for name in (
+            ".github/ISSUE_TEMPLATE/bug_report.md",
+            ".github/ISSUE_TEMPLATE/feature_request.md",
+        ):
+            text = self.documents[name]
+            self.assertTrue(text.startswith("---\n"), name)
+            self.assertIn("\n---\n", text, name)
+            self.assertIn("<!-- SPDX-License-Identifier: Apache-2.0 -->", text, name)
 
     def test_codeownership_assigns_the_authorized_arc_maintainer(self) -> None:
         owners = self.documents[".github/CODEOWNERS"]

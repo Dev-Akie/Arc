@@ -1,72 +1,162 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Global Task 25 — hosting-access inspection
+# Global Task 25 — hosting-access and hosted-configuration inspection
 
 ## Purpose
 
-This record captures the read-only hosting and repository-authority inspection
-performed while reconciling Global Task 25. It is evidence about the current
-environment, not evidence that a hosted repository or hosted governance rule
-is active.
+This record distinguishes the initial read-only environment audit from the
+authorized hosted configuration that was later applied to the dedicated Arc
+repository. It records actual observations and never treats a policy file as
+proof that GitHub applied a setting.
 
-## Authoritative repository probes
+## Initial local probes before authorization
 
 | Probe | Observed result | Consequence |
 |---|---|---|
-| `git remote -v` | No remotes printed | There is no configured authoritative Git hosting remote. |
-| `git config --get remote.origin.url` | No value | No origin URL can be used or inferred. |
-| `git config --show-origin --get-regexp "^(remote\\.|branch\\..*remote)"` | No remote or branch-tracking entry | The local checkout has no hosted branch association. |
-| `.openai/hosting.json` | No `.openai` directory exists; no `.openai/hosting.json` is present | No Codex/Sites repository-host metadata is present. |
-| Tracked repository URL scan | No authoritative GitHub, GitLab, or Bitbucket URL found | No repository identity may be inferred from project text. |
+| `git remote -v` | Empty before authorization | No destination was inferred or used. |
+| `git config --get remote.origin.url` | Empty before authorization | No remote URL was invented. |
+| `.openai/hosting.json` | No file | No project-host metadata was present. |
+| `gh` / `glab` availability | Neither CLI was installed | Browser authentication was used only after the user authorized it. |
+| tracked URL scan | No authoritative Arc host URL before creation | The unrelated project was not substituted. |
 
-The local Git identity is `Arc Local Bootstrap <arc-bootstrap@localhost>`;
-this is a bootstrap identity and is not a maintainer or code-owner identity.
+The initial inspection correctly kept Task 25 `partially_implemented`; it did
+not claim that repository-host settings were active.
 
-## Available-tool probes
+## Authenticated GitHub account, destination, and push evidence
 
-The available app/project inventory returned only the local `Gpt Obsidian`
-workspace (`isGitRepository=false`) and a ChatGPT project. It returned no Arc
-hosting project. The current chat has no pull-request or repository attachment.
+The authenticated web session identified the account as `@Dev-Akie` / Aki
+Kawahara. With the user's explicit authorization, the empty public repository
+`Dev-Akie/Arc` was created at:
 
-Plugin discovery found a GitHub connector that is enabled and available for
-installation, but its current state is `installed: false`. Therefore no
-connected GitHub account was available through that connector. No GitHub or
-GitLab CLI is installed (`gh_available=false`, `glab_available=false`). The
-environment-name probe exposed only `GH_PAGER`; it did not expose a
-credential-bearing GitHub/GitLab variable. Secret values were not inspected or
-recorded.
+<https://github.com/Dev-Akie/Arc>
 
-## Authenticated GitHub account and repository inventory
+GitHub's repository page confirmed the owner, public visibility, and default
+branch `main`. The local repository was connected as:
 
-The authenticated GitHub web session identifies the account as `Dev-Akie`
-(profile name Aki Kawahara). The account's repository inventory and its
-`Admin access` filter each show exactly one repository:
+```text
+origin https://github.com/Dev-Akie/Arc.git (fetch)
+origin https://github.com/Dev-Akie/Arc.git (push)
+```
 
-- URL: `https://github.com/Dev-Akie/CITE-Track`
-- owner: `Dev-Akie`
-- visibility: public
-- default branch: `main`
-- description: `Web/IoT Attendance System`
-- effective ownership: the repository page says `You own Dev-Akie/CITE-Track`
-- organization membership: the same page says the account is not a member of any organizations
+The existing local history was preserved. The push output was:
 
-`Dev-Akie/CITE-Track` is not Arc and must not be used as Arc's destination.
-The authenticated account is a real maintainer identity candidate (`@Dev-Akie`),
-but no Arc repository exists in the inspected inventory, and no repository creation
-authorization has been supplied to choose its name and visibility.
+```text
+To https://github.com/Dev-Akie/Arc.git
+ * [new branch]      main -> main
+```
 
-## Requirement conclusion
+The follow-up `CODEOWNERS` push was:
 
-No authoritative Arc hosting repository was found. The only repository with
-admin access is the unrelated `Dev-Akie/CITE-Track` project.
+```text
+To https://github.com/Dev-Akie/Arc.git
+   f67118b..d481203  main -> main
+```
 
-The repository can prepare and test the local pull-request template, issue
-templates, release-tagging policy, and an attribution-safe empty `CODEOWNERS`
-boundary. It cannot apply or independently verify hosted branch protection,
-required review enforcement, protected release tags, or an active code-owner
-team on an Arc destination without an authoritative Arc repository, hosting
-authorization, and authorization to use the real `@Dev-Akie` identity. No
-repository URL, team, credential, or hosting setting is invented here.
+At inspection time:
 
-Task 25 therefore remains `partially_implemented` and externally blocked.
-Task 26 remains `implemented_not_verified` and is not advanced.
+```text
+local HEAD       d4812034c048b9c4a906f306e51d75cfd8f1ca6f
+origin/main      d4812034c048b9c4a906f306e51d75cfd8f1ca6f
+divergence       0 0
+```
+
+The public repository API independently returned:
+
+```text
+full_name       Dev-Akie/Arc
+visibility      public
+default_branch  main
+owner           Dev-Akie
+main.protected  true
+```
+
+The successful authenticated creation, settings-page access, and push are
+the evidence that the signed-in account had the required repository and
+administrator capabilities. No credential or secret is recorded here.
+
+The separate `Dev-Akie/CITE-Track` project was not used or modified as Arc's
+destination. It is not evidence for any Arc hosted setting.
+
+## Hosted branch rule inspection
+
+GitHub visibly reported **“Branch protection rule created.”** at
+<https://github.com/Dev-Akie/Arc/settings/branches>. The saved pattern was
+`main`, applying to one branch. The inspected enabled controls were:
+
+- pull request required;
+- one required approval;
+- stale approvals dismissed on new commits;
+- Code Owner review required;
+- `stage0` status check required;
+- branch must be up to date;
+- conversation resolution required.
+
+Force pushes and deletions were not allowed. The administrator bypass control
+was not enabled, so the evidence does not claim administrator bypass removal.
+The branch rule's code-owner setting is meaningful because the repository's
+`.github/CODEOWNERS` contains `* @Dev-Akie`.
+
+## Hosted tag ruleset inspection
+
+The legacy tags page at
+<https://github.com/Dev-Akie/Arc/settings/tag_protection> visibly states that
+protected tags are deprecated and directs maintainers to repository rulesets.
+The current UI created and saved:
+
+- URL: <https://github.com/Dev-Akie/Arc/settings/rules/28332066>
+- name: `Arc v* release tags`;
+- enforcement: `Active`;
+- inclusion target: `v*` / `refs/tags/v*`;
+- rules: restrict updates, restrict deletions, block force pushes;
+- bypass list: empty.
+
+GitHub independently displayed “Ruleset created” after saving. No tag was
+created or moved during this configuration.
+
+## Hosted issue-template inspection
+
+The public tree API listed these files on the pushed `main` commit:
+
+```text
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/ISSUE_TEMPLATE/config.yml
+```
+
+After moving the SPDX comment below the required YAML front matter, the
+chooser at <https://github.com/Dev-Akie/Arc/issues/new/choose> rendered the
+repository configuration. This is the hosted reachability evidence; the
+content and required fields remain covered by the local Task 25 test.
+
+## Hosted CODEOWNERS inspection
+
+The public contents API for
+<https://github.com/Dev-Akie/Arc/blob/main/.github/CODEOWNERS> returned the
+committed file at SHA `bcbc03dbae7d4e5e340e08449a500999bf1e29fc`:
+
+```text
+* @Dev-Akie
+```
+
+This is an authorized real account, not an invented team or placeholder.
+
+## CI observation and non-claims
+
+The hosted workflow `Arc bootstrap checks` exists and exposes the check name
+`stage0`. The public Actions API returned completed `failure` conclusions for
+the pushes at `f67118b` and `d481203`:
+
+- <https://github.com/Dev-Akie/Arc/actions/runs/46251054795>
+- <https://github.com/Dev-Akie/Arc/actions/runs/46251151646>
+
+This record does not claim that CI passed, that Task 26 is verified, that the
+native backend exists, or that the Python bootstrap has become permanent.
+
+## Conclusion
+
+The original external blocker is resolved for the authorized destination.
+Task 25's local artifacts, remote push, branch protection, Code Owner review,
+issue-template configuration, release-tagging policy, and active `v*`
+repository ruleset are now independently evidenced. Task 25 is
+`verified`; Task 26 remains `implemented_not_verified` and is the next global
+task. No task was renumbered or skipped.

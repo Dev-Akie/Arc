@@ -379,7 +379,7 @@ def classify(
     task_21_verified: bool,
     task_22_verified: bool,
     task_23_verified: bool,
-    task_25_artifacts_verified: bool,
+    task_25_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -535,8 +535,10 @@ def classify(
     else:
         apply_range(records, 23, 23, "partially_implemented", "Core directories exist, but the complete Section 196 structure and per-area README documentation are incomplete.")
     apply_range(records, 24, 24, "verified", ".gitignore is present and tracked in the repository.")
-    if task_25_artifacts_verified:
-        apply_range(records, 25, 25, "partially_implemented", "The repository-controlled Task 25 artifacts exist: .github/pull_request_template.md, .github/CODEOWNERS with an explicit no-active-owner boundary, .github/ISSUE_TEMPLATE/bug_report.md, feature_request.md, and config.yml, docs/task-025-governance-configuration.md, docs/task-025-hosting-access-inspection.md, and docs/release-tagging-policy.md. tests/test_task_25_governance_configuration.py passes the eight local-artifact checks, including the read-only hosting-access and authenticated GitHub-inventory inspection records. The authenticated account is @Dev-Akie; its only admin-access repository is the unrelated Dev-Akie/CITE-Track project.", "Actual branch protection and active code ownership cannot be configured or verified because the local repository has no Arc remote or authoritative Arc repository, and no authorization has been supplied to create a repository or choose its owner, name, or visibility. The only admin-access repository, Dev-Akie/CITE-Track, is unrelated and must not be used as Arc's destination. Task 25 is not verified; Task 26 has a pre-existing workflow artifact but must not be advanced or verified, and no new Task 26 work may start until this external blocker is resolved or an authoritative local-only interpretation is approved.")
+    if task_25_verified:
+        apply_range(records, 25, 25, "verified", "The exact Task 25 definition is preserved in Arc.md. Repository-controlled governance artifacts are present and tested: .github/pull_request_template.md, .github/CODEOWNERS with * @Dev-Akie, .github/ISSUE_TEMPLATE/bug_report.md, feature_request.md, and config.yml, docs/task-025-governance-configuration.md, docs/task-025-hosting-access-inspection.md, and docs/release-tagging-policy.md. The authorized public repository is Dev-Akie/Arc with origin configured and main synchronized at d481203. GitHub independently confirmed the protected main rule with pull requests, one approval, stale-review dismissal, Code Owner review, required stage0 status/up-to-date checks, and conversation resolution; the active v* ruleset restricts updates/deletions and blocks force pushes. The focused Task 25 test passed before this record was emitted.", "The hosted stage0 Actions runs currently conclude failure; this is recorded honestly and keeps Task 26 implemented_not_verified. Task 25 verification does not claim that CI passed, native compilation exists, Python is permanent, the reference evaluator is a compiler, or Arc is self-hosting.")
+    elif task_25_verified is False:
+        apply_range(records, 25, 25, "partially_implemented", "The repository-controlled Task 25 artifacts exist, but the hosted configuration evidence or focused verification is not complete.", "Actual branch protection, active code ownership, protected release tags, or their independent verification remain incomplete. Task 26 must not be advanced or verified.")
     else:
         apply_range(records, 25, 25, "not_started", "The Task 25 focused local-artifact verification has not passed.")
     apply_range(records, 26, 26, "implemented_not_verified", ".github/workflows/arc-bootstrap.yml and tests/test_ci_config.py exist.", "No hosted CI run has supplied verification, and documentation-link/static checks are not complete.")
@@ -664,7 +666,7 @@ def main() -> int:
     verify_task_22_focused_tests()
     verify_task_23_focused_tests()
     verify_task_25_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_artifacts_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-29",

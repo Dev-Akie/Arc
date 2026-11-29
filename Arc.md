@@ -13472,11 +13472,15 @@ above.
   test. Task 23 is now verified by the complete Section 196 directory structure,
   per-area README files, four focused structure tests, and the generator gate.
   Implementation commit `80b0362`.
-  Task 24 remains verified by its tracked ignore rules. Task 25 is now the next
-  global task because Tasks 1–24 are verified;
-  Task 18
-  implementation/audit commit `9e9887e` records the toolchain artifact,
-  focused tests, validator gate, and sequence update.
+  Task 24 remains verified by its tracked ignore rules. Task 25 is verified by
+  the repository-controlled governance artifacts plus the authorized
+  `Dev-Akie/Arc` hosted branch rule, Code Owner enforcement, issue-template
+  configuration, and active `v*` release-tag ruleset. Its exact evidence is in
+  `docs/task-025-governance-configuration.md` and
+  `docs/task-025-hosting-access-inspection.md`; Task 26 is now the next global
+  task. The hosted `stage0` runs currently fail, so this status does not claim
+  Task 26 verification, native compilation, permanent Python, evaluator/native
+  equivalence, or self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13531,13 +13535,14 @@ above.
   Task 23 is verified with the complete Section 196 directory structure, the
   per-area README files, `tests/test_task_23_repository_structure.py`, and
   implementation commit `80b0362`.
-  Task 24 remains verified by `.gitignore`; Task 25 is now the next global task
-  and must not advance to Task 26 until its external governance blocker is
-  resolved. The local Task 25 artifact/test commit is `46f3d35`; it remains
-  `partially_implemented` rather than `verified`. The read-only hosting-access
-  inspection in `docs/task-025-hosting-access-inspection.md` now records the
-  authenticated `@Dev-Akie` account and its exact one-repository admin-access
-  inventory. `Dev-Akie/CITE-Track` is an unrelated public Web/IoT Attendance
-  System on `main`, not Arc. No Arc repository or repository-creation
-  authorization is present; the record does not invent a destination,
-  identity, credential, or hosted setting.
+  Task 24 remains verified by `.gitignore`. Task 25 is now `verified`: the
+  authorized public repository is `Dev-Akie/Arc` with synchronized `main`,
+  `* @Dev-Akie` is present in the pushed `CODEOWNERS`, GitHub reports `main` as
+  protected with the required pull-request/review/Code Owner/status/conversation
+  settings, and the active repository ruleset `Arc v* release tags` protects
+  `v*` from updates, deletions, and force pushes. The detailed evidence is in
+  `docs/task-025-governance-configuration.md` and
+  `docs/task-025-hosting-access-inspection.md`; the focused Task 25 test passes.
+  The separate `Dev-Akie/CITE-Track` project was not used or modified as Arc's
+  destination. Task 26 remains `implemented_not_verified` because the hosted
+  `stage0` runs fail and its own requirements have not been verified.
