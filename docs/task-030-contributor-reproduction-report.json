@@ -1,0 +1,26 @@
+{
+  "schema": "arc-contributor-reproduction-report-v1",
+  "clone_mode": "remote_git_clone",
+  "clone_reference": "https://github.com/Dev-Akie/Arc.git",
+  "branch": "main",
+  "revision": "98b44f347851e1c290f8dd7efb3a2e89f6522e4b",
+  "clean_git_clone": true,
+  "hidden_local_files": [],
+  "all_checks_passed": true,
+  "clean_tree_after_checks": true,
+  "checks": [
+    {"name": "required repository files", "command": "git status --porcelain", "returncode": 0, "passed": true, "summary": ""},
+    {"name": "git diff check", "command": "git diff --check", "returncode": 0, "passed": true, "summary": ""},
+    {"name": "documentation links", "command": "python scripts/check_documentation_links.py", "returncode": 0, "passed": true, "summary": "documentation_links: checked=98 local_links=51 errors=0"},
+    {"name": "repository layout", "command": "python -m unittest tests.test_repository_layout -q", "returncode": 0, "passed": true, "summary": "Ran 1 test; OK"},
+    {"name": "deterministic Stage 0 manifest", "command": "python scripts/build_stage0.py --check", "returncode": 0, "passed": true, "summary": "status=bootstrap_compiler"},
+    {"name": "bootstrap byte compilation", "command": "python -m compileall -q compiler", "returncode": 0, "passed": true, "summary": ""},
+    {"name": "bootstrap toolchain validation", "command": "python scripts/validate_toolchain_lock.py", "returncode": 0, "passed": true, "summary": "lock_valid=true; native status=blocked"},
+    {"name": "complete test suite", "command": "python -m unittest discover -s tests -q", "returncode": 0, "passed": true, "summary": "Ran 159 tests in 5.961s; OK (skipped=2)"},
+    {"name": "existing clean-build reproducibility", "command": "python scripts/check_reproducible_stage0.py", "returncode": 0, "passed": true, "summary": "clean_copy=true; manifest_match=true; tests_passed=true"},
+    {"name": "generated task audit", "command": "python scripts/generate_task_audit.py", "returncode": 0, "passed": true, "summary": "wrote task-audit-1-770.json with 770 individual task records"},
+    {"name": "valid examples", "command": "check, ir, and fmt --check for examples/control_flow/Main.Arc, examples/functions/Main.Arc, and examples/hello/Main.Arc", "returncode": 0, "passed": true, "summary": "all valid examples passed"},
+    {"name": "invalid fixtures", "command": "check fixtures/invalid/*.Arc", "returncode": 0, "passed": true, "summary": "all five invalid fixtures were rejected"},
+    {"name": "clean tree after checks", "command": "git status --porcelain", "returncode": 0, "passed": true, "summary": "empty"}
+  ]
+}

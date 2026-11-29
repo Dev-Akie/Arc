@@ -370,7 +370,7 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **30**, because Tasks **1–29**
+1. **Earliest incomplete task globally:** Task **32**, because Tasks **1–31**
    are now `verified`. Task 25 is supported by its individual hosted evidence
    records, the nine-test focused suite, synchronized `Dev-Akie/Arc` `main`,
    GitHub's protected branch rule, Code Owner review, issue-template
@@ -393,7 +393,11 @@ distinctions are:
    coverage tests. Task 28 is verified by the repository-controlled board,
    task record, with 64 phases and 860 task cards and its five focused tests.
    Task 29 is verified by its canonical deviation log, task record, and five
-   focused tests.
+   focused tests. Task 30 is verified by its clean remote clone report at
+   `docs/task-030-contributor-reproduction-report.json`, its three-test
+   focused suite, and the 159-test remote complete suite at revision
+   `98b44f3`. Task 31 is already verified by the existing lexer/parser source
+   and tests enforcing the Arc name, case sensitivity, and `.Arc` extension.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -401,9 +405,10 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **30** globally. Task 29 is verified by its canonical
-   deviation log and focused tests, and `Arc.md` defines Task 30 immediately
-   after it. If work is deliberately scoped to the active
+   worked on:** Task **32** globally. Task 30 is verified by its canonical
+   remote-clone report and focused tests; Task 31 is already verified by
+   existing source/tests; and `Arc.md` defines Task 32 immediately after it.
+   If work is deliberately scoped to the active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
    is not a global-roadmap exception.
@@ -439,7 +444,10 @@ rules. Task 25 is verified by its hosted governance evidence, and Task 26 is
 verified by its local and hosted CI evidence. Task 27 is verified by its
 architecture records and tests. Task 28 is verified by its repository-
 controlled board and tests. Task 29 is verified by its canonical deviation
-log and tests. Task 30 is the next global task.
+log and tests. Task 30 is verified by its clean-clone implementation, public
+report, focused tests, and remote complete-suite evidence. Task 31 is already
+verified by existing lexer/parser source and tests. Task 32 is now the next
+global task.
 The active Part XL earliest incomplete remains Task 777,
 and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with

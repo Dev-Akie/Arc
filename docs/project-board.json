@@ -216,21 +216,21 @@
         {
           "id": 28,
           "definition": "Create a project board with all phases and task IDs from this roadmap; do not track the whole project as one issue.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7954
         },
         {
           "id": 29,
           "definition": "Create a decision log explaining every deliberate deviation from this roadmap.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7955
         },
         {
           "id": 30,
           "definition": "Verify that a new contributor can clone the repository and reproduce all currently available checks without hidden local files.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7956
         }

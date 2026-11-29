@@ -13487,9 +13487,10 @@ above.
   architecture decision records and public tests. Task 28 is now verified by
   the repository-controlled board and focused tests covering all 64 phases and
   860 task cards. Task 29 is verified by its canonical deviation log and
-  focused tests. Task 30 now has an implemented clean-clone gate and focused
-  tests, but remains `implemented_not_verified` until the authoritative public
-  clone report and final verification gates pass. This status does not claim native compilation, permanent Python, evaluator/native
+  focused tests. Task 30 is now `verified` by its clean-clone implementation,
+  persisted public report, focused tests, and the 159-test remote run at
+  revision `98b44f3`. Task 31 is already `verified` by the existing lexer/parser
+  source and tests; Task 32 is the next global task. This status does not claim native compilation, permanent Python, evaluator/native
   equivalence, or self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
@@ -13513,8 +13514,8 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The current corrected calculation is: global earliest
-  incomplete Task 30, because Tasks 1–29 are `verified`; active Part XL
-  earliest incomplete Task 777 (`implemented_not_verified`); and Task 30 is
+  incomplete Task 32, because Tasks 1–31 are `verified`; active Part XL
+  earliest incomplete Task 777 (`implemented_not_verified`); and Task 32 is
   the earliest task whose prerequisites are satisfied in the single global
   sequence. Task 777 is the first workable task only if work is deliberately
   scoped to Part XL. Task 784 remains a later `partially_implemented`
@@ -13566,8 +13567,8 @@ above.
   hosted run exposed the dropped SPDX header before the correction. Task 27 is
   verified by its architecture records and tests. Task 28 is verified by the
   repository-controlled board and tests. Task 29 is verified by its canonical
-  deviation log and tests. Task 30 remains the earliest incomplete global task;
-  its clean-clone implementation is recorded in
-  `scripts/check_contributor_reproduction.py` and
-  `docs/task-030-contributor-reproduction.md`, but no public-clone verification
-  is claimed yet.
+  deviation log and tests. Task 30 is verified by its clean-clone implementation,
+  `docs/task-030-contributor-reproduction-report.json`, focused tests, and
+  remote complete-suite evidence. Task 31 is already verified by existing
+  lexer/parser source and tests. Task 32 is now the earliest incomplete global
+  task.

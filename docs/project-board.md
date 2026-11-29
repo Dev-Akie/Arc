@@ -249,19 +249,19 @@ Source: Part XXXI, `Arc.md:7915`. Task cards 1–30; 30 cards.
 - Source: `Arc.md:7953`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 28: `implemented_not_verified`
+### Task 28: `verified`
 
 - Definition: Create a project board with all phases and task IDs from this roadmap; do not track the whole project as one issue.
 - Source: `Arc.md:7954`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 29: `partially_implemented`
+### Task 29: `verified`
 
 - Definition: Create a decision log explaining every deliberate deviation from this roadmap.
 - Source: `Arc.md:7955`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 30: `implemented_not_verified`
+### Task 30: `verified`
 
 - Definition: Verify that a new contributor can clone the repository and reproduce all currently available checks without hidden local files.
 - Source: `Arc.md:7956`

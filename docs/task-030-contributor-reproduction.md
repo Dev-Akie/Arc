@@ -81,11 +81,17 @@ clean-clone gate did not yet exist. The implementation adds
 `scripts/check_contributor_reproduction.py` and
 `tests/test_task_30_contributor_reproduction.py`; the focused test exercises a
 temporary Git repository and invokes the public gate through a real local Git
-clone. The final verification record below is updated only after that test,
-the full suite, the actual public `origin` clone, the generated audit, the
-toolchain check, documentation-link check, and `git diff --check` all pass.
+clone.
 
-Current status: `implemented_not_verified`.
+The authoritative public clone was then verified at
+`https://github.com/Dev-Akie/Arc.git`, branch `main`, revision
+`98b44f347851e1c290f8dd7efb3a2e89f6522e4b`. The persisted report is
+`docs/task-030-contributor-reproduction-report.json`; it records
+`remote_git_clone`, an empty hidden-local-file set, all checks passing, and a
+clean post-check tree. The remote clone ran the complete 159-test suite,
+documentation links (`checked=98 local_links=51 errors=0`), the deterministic
+Stage 0 check, toolchain-lock validation (`lock_valid=true`, native status
+`blocked`), clean-build reproducibility, audit generation with 770 records,
+all valid examples, all five invalid fixtures, and `git diff --check`.
 
-After a successful public remote-clone report is persisted and accepted by
-the audit generator, this record will be changed to `Status: verified`.
+Status: `verified`.

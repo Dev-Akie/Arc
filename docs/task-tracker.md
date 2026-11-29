@@ -92,10 +92,13 @@ records and public tests. Task 28 is verified by `docs/task-028-project-board.md
 `docs/project-board.json`, `docs/project-board.md`, and five focused board tests
 covering all 64 phases and 860 task cards. Task 29 is verified by
 `docs/roadmap-deviation-log.md`, `docs/task-029-decision-log.md`, and five
-focused decision-log tests. Task 30 now has an implemented clean-clone gate and
-focused tests, but remains `implemented_not_verified` until the public remote
-clone report is persisted and the final audit/gates pass. Task 30 remains the
-next global task.
+focused decision-log tests. Task 30 is now `verified` by
+`docs/task-030-contributor-reproduction-report.json`, its focused tests, and
+the 159-test public-clone run at revision `98b44f3`. Task 31 is already
+`verified` by the existing lexer/parser source and tests; Task 32 is the
+earliest incomplete and next global task. The clean-clone evidence verifies the
+current bootstrap/repository gates only and does not claim native Arc output or
+self-hosting.
 This sequence evidence
 does not claim that compiler implementation began from Task 1.
 
@@ -218,7 +221,7 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 30, because Tasks 1–29 are now
+1. **Earliest incomplete globally:** Task 32, because Tasks 1–31 are now
    `verified`. Task 25's exact hosted evidence is in
    `docs/task-025-governance-configuration.md` and
    `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -232,19 +235,24 @@ calculation is:
    the 146-test complete suite. Task 28 is also verified by its repository-
    controlled board with 64 phases and 860 task cards and its five focused tests.
    Task 29 is also verified by its canonical deviation log, task record, and
-   five focused tests. Task 30 is therefore the next globally eligible task.
+   five focused tests. Task 30 is verified by its persisted public-clone
+   report, focused tests, and 159-test remote run at revision `98b44f3`. Task
+   31 is already verified by the Arc-name/case-sensitivity/source-extension
+   lexer/parser evidence. Task 32 is therefore the next globally eligible
+   task.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`. This phase-local answer does not outrank
-   the global Task 30 answer.
+   the global Task 32 answer.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 30 globally. Task 29 is verified by its canonical deviation log
-   and focused tests, and `Arc.md` defines Task 30 immediately after it. If
+   on:** Task 32 globally. Task 30 is verified by its public-clone report and
+   focused tests, Task 31 is already verified by existing source/tests, and
+   `Arc.md` defines Task 32 immediately after it. If
    work is deliberately scoped to the active Part XL
    phase instead, Task 777 is the first workable Part XL task after the
    recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 30 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 32 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
@@ -483,12 +491,14 @@ or Task 9 failure.
   native status `blocked`; and `git diff --check` passed. Task 30 is the next
   global task.
 
-- Task 30 implementation — contributor reproduction gate — the test-first red
-  run failed because the dedicated clean-clone gate and record were absent.
-  The implementation now provides `scripts/check_contributor_reproduction.py`,
+- Task 30 verified — contributor reproduction gate — the test-first red run
+  failed because the dedicated clean-clone gate and record were absent. The
+  final evidence provides `scripts/check_contributor_reproduction.py`,
   `docs/task-030-contributor-reproduction.md`, and
-  `tests/test_task_30_contributor_reproduction.py`. The focused suite passed 3
-  tests, including an isolated local Git clone that ran the current checks; the
-  full-suite gate and public remote-clone evidence remain required before the
-  status can become `verified`. The authoritative public clone is
-  `https://github.com/Dev-Akie/Arc.git`; no hosted result is claimed yet.
+  `docs/task-030-contributor-reproduction-report.json`. The focused suite
+  passed 3 tests, including an isolated local Git clone; the actual public
+  `https://github.com/Dev-Akie/Arc.git` clone at revision `98b44f3` passed all
+  checks, the complete 159-test suite, documentation links (`checked=98
+  local_links=51 errors=0`), audit generation, valid/invalid fixtures, and the
+  final clean-tree check. Task 31 is already verified by existing lexer/parser
+  source and tests; Task 32 is now the next global task.

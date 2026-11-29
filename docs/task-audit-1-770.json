@@ -249,9 +249,9 @@
       "task": 30,
       "definition": "Verify that a new contributor can clone the repository and reproduce all currently available checks without hidden local files.",
       "spec_source": "Arc.md:7956",
-      "status": "implemented_not_verified",
-      "evidence": "scripts/check_contributor_reproduction.py, docs/task-030-contributor-reproduction.md, and tests/test_task_30_contributor_reproduction.py implement and exercise the clean Git-clone contributor gate; the public remote-clone report has not yet been persisted.",
-      "limitation": "The focused/local clone evidence is present, but the authoritative public remote-clone report and final verification gates are still required."
+      "status": "verified",
+      "evidence": "scripts/check_contributor_reproduction.py performs a clean remote git clone and runs the repository's current documentation, layout, Stage 0, toolchain, audit, reproducibility, complete-suite, valid-example, invalid-fixture, and diff checks; docs/task-030-contributor-reproduction.md and docs/task-030-contributor-reproduction-report.json record the exact requirement and actual public-clone evidence; tests/test_task_30_contributor_reproduction.py verifies the public contract and a local git-clone reproduction.",
+      "limitation": "This verifies the currently available bootstrap/repository checks only. It does not claim native Arc output, a permanent Python compiler, evaluator/native equivalence, or Arc self-hosting; the selected Linux/ELF target remains unavailable."
     },
     {
       "task": 31,
