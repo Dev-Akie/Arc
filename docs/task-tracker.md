@@ -198,7 +198,7 @@ calculation is:
    local review, issue-template, code-ownership-boundary, and release-tagging
    artifacts pass six focused checks, but actual branch protection and active
    code ownership cannot be verified without a remote and project-host
-   authority. Task 23 is verified by the complete Section 196 directory
+   authority. Task 25's local artifact/test commit is `46f3d35`. Task 23 is verified by the complete Section 196 directory
    structure, per-area README files, four focused structure tests, and the
    generator gate. Task 21 is verified by its approved Apache-2.0 decision, complete
    official license, notice/dependency record, SPDX headers, and passing tests;
@@ -356,3 +356,12 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   emitted 770 records; the Stage 0 build manifest passed; the toolchain lock
   reported `lock_valid=true` with native status `blocked`; and the commit passed
   `git diff --check`. Task 24 remains verified and Task 25 is next.
+- `46f3d35` — recorded the repository-controlled Task 25 governance artifacts:
+  pull-request review template, issue templates, explicit no-active-owner
+  CODEOWNERS boundary, branch-protection record, and release-tagging policy.
+  The focused Task 25 plus roadmap-audit run passed 10 tests; the complete
+  suite passed 134 tests; the audit generator emitted 770 records with Task 25
+  `partially_implemented`; the Stage 0 build check passed; the toolchain lock
+  reported `lock_valid=true` with native status `blocked`; and the commit
+  passed `git diff --check`. Actual hosted branch protection and active code
+  ownership remain blocked by the absent remote; Task 26 must not start.

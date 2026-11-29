@@ -13533,4 +13533,5 @@ above.
   implementation commit `80b0362`.
   Task 24 remains verified by `.gitignore`; Task 25 is now the next global task
   and must not advance to Task 26 until its external governance blocker is
-  resolved.
+  resolved. The local Task 25 artifact/test commit is `46f3d35`; it remains
+  `partially_implemented` rather than `verified`.

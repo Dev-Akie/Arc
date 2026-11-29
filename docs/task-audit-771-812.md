@@ -178,7 +178,7 @@ Accordingly, the current calculation is:
   review, issue-template, code-ownership-boundary, and release-tagging
   artifacts pass six focused checks, but actual branch protection and active
   code ownership cannot be verified without a remote and project-host
-  authority. Task 23 is verified by the complete Section 196 directory
+  authority. The local Task 25 artifact/test commit is `46f3d35`. Task 23 is verified by the complete Section 196 directory
   structure, per-area README files, four focused structure tests, and the
   generator gate. Task 21 is
   verified by its approved Apache-2.0 license decision and evidence gate; Task
