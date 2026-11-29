@@ -25,6 +25,9 @@ The repository-controlled pieces are present:
   support contact link.
 - `.github/CODEOWNERS` records that no active owner assignment exists. It does
   not invent a maintainer identity or hosting-provider team.
+- [`task-025-hosting-access-inspection.md`](task-025-hosting-access-inspection.md)
+  records the read-only repository, app, connector, CLI, and metadata probes;
+  no authoritative hosting repository or connected account was found.
 - [`release-tagging-policy.md`](release-tagging-policy.md) defines annotated
   `v<major>.<minor>.<patch>` tags, release-commit and changelog evidence,
   protected tag behavior, and no tag deletion or movement.
@@ -38,6 +41,18 @@ approvals after new commits, all declared status checks, conversation
 resolution, and an up-to-date branch. Force pushes and branch deletion must be
 disabled. The policy must require the active code-owner rule for owned paths;
 the owner must be a real project account or team, not an invented placeholder.
+
+## Hosting-access inspection
+
+The read-only inspection in
+[`task-025-hosting-access-inspection.md`](task-025-hosting-access-inspection.md)
+found no Git remote, no `remote.origin.url`, no `.openai/hosting.json`, no
+repository or pull-request attachment, and no authoritative repository URL in
+the tracked files. The available project inventory exposed only the local
+non-Git `Gpt Obsidian` workspace and a ChatGPT project. The GitHub connector is
+available for installation but is not installed; `gh` and `glab` are not
+available. This confirms that no connected hosting account or repository can
+be used for Task 25 from the current environment.
 
 ## External blocker and status
 

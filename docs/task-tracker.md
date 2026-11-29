@@ -196,9 +196,13 @@ calculation is:
 1. **Earliest incomplete globally:** Task 25, because Tasks 1–24 are now
    `verified`; Task 25 is `partially_implemented` and externally blocked. Its
    local review, issue-template, code-ownership-boundary, and release-tagging
-   artifacts pass six focused checks, but actual branch protection and active
-   code ownership cannot be verified without a remote and project-host
-   authority. Task 25's local artifact/test commit is `46f3d35`. Task 26 has a pre-existing workflow artifact but remains `implemented_not_verified`; no new Task 26 work is being started. Task 23 is verified by the complete Section 196 directory
+   artifacts pass seven focused checks, including the read-only hosting-access
+   inspection. That inspection found no remote, authoritative repository
+   metadata, connected hosting account, or installed GitHub/GitLab CLI, so
+   actual branch protection and active code ownership cannot be verified
+   without project-host authority and a real maintainer/team identity. Task
+   25's local artifact/test commit is `46f3d35`; the inspection evidence is
+   recorded in `docs/task-025-hosting-access-inspection.md`. Task 26 has a pre-existing workflow artifact but remains `implemented_not_verified`; no new Task 26 work is being started. Task 23 is verified by the complete Section 196 directory
    structure, per-area README files, four focused structure tests, and the
    generator gate. Task 21 is verified by its approved Apache-2.0 decision, complete
    official license, notice/dependency record, SPDX headers, and passing tests;
@@ -366,3 +370,10 @@ treating it as a Task 7, Task 8, or Task 9 failure.
   reported `lock_valid=true` with native status `blocked`; and the commit
   passed `git diff --check`. Actual hosted branch protection and active code
   ownership remain blocked by the absent remote; Task 26 must not start.
+- Current Task 25 revalidation — the read-only project, attachment, hosting
+  metadata, connector, CLI, and URL probes are recorded in
+  `docs/task-025-hosting-access-inspection.md`. No authoritative repository or
+  connected GitHub account was found: the GitHub connector is available but
+  not installed, `gh`/`glab` are unavailable, and the repository remains
+  clean at `9b9dd81`. This adds evidence without changing Task 25's
+  `partially_implemented` status or starting Task 26.

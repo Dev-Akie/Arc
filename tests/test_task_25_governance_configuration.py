@@ -14,6 +14,7 @@ REQUIRED_FILES = (
     ".github/ISSUE_TEMPLATE/feature_request.md",
     ".github/ISSUE_TEMPLATE/config.yml",
     "docs/task-025-governance-configuration.md",
+    "docs/task-025-hosting-access-inspection.md",
     "docs/release-tagging-policy.md",
 )
 
@@ -90,6 +91,20 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
             "release commit",
         ):
             self.assertIn(phrase, release, phrase)
+
+    def test_hosting_access_inspection_is_explicit_and_non_claiming(self) -> None:
+        inspection = self.documents["docs/task-025-hosting-access-inspection.md"].lower()
+        for phrase in (
+            "git remote -v",
+            "no `.openai/hosting.json`",
+            "installed: false",
+            "gh_available=false",
+            "glab_available=false",
+            "no authoritative hosting repository",
+            "partially_implemented",
+            "task 26 remains `implemented_not_verified`",
+        ):
+            self.assertIn(phrase, inspection, phrase)
 
     def test_codeownership_does_not_invent_a_maintainer_identity(self) -> None:
         owners = self.documents[".github/CODEOWNERS"]
