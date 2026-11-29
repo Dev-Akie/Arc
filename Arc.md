@@ -13380,7 +13380,8 @@ above.
   exactly 770 records with Task 11 `verified` and Tasks 12–16 `not_started`.
   This is learning/audit evidence only: it does not change compiler source,
   start Task 12, or claim native compilation or self-hosting. Task 12 is now
-  the next incomplete global task.
+  the next incomplete global task. The implementation commit is `1fe48d2`;
+  follow-up evidence references are recorded in the tracker and audit.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,

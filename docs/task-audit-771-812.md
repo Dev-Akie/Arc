@@ -72,9 +72,8 @@ remains the earliest incomplete task in Part XL and Task 812 remains
   Task 8's learning milestone is recorded in `0f3e25a`; Task 9's learning
   milestone is recorded in implementation commit `6dce2aa`; Task 10's
   implementation is `265b480`, and its follow-up evidence references are
-  recorded in the prior documentation milestone. Task 11's implementation and
-  follow-up evidence are present in the current working-tree records; no
-  commit is being created for this task.
+  recorded in `92e2e57`. Task 11's implementation is `1fe48d2`; its follow-up
+  evidence references are recorded in the subsequent documentation commit.
 
 ## Individual task records
 
