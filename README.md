@@ -11,7 +11,8 @@ Implemented in this first slice:
 - Recursive-descent parser and deterministic AST printer.
 - Arc 0.1 semantic and type checks for functions, scopes, variables, control flow, expressions, arrays, and conversions.
 - Reference evaluator for `check`/`run` development and semantic tests.
-- CLI commands for `version`, `tokens`, `ast`, `check`, `run`, and `fmt`.
+- CLI commands for `version`, `tokens`, `ast`, `check`, `run`, `ir`, and `fmt`.
+- Compiler-owned typed IR v1 with a verifier and straight-line lowering for the current Task 772 slice.
 - Focused examples, invalid fixtures, and automated tests using only the Python standard library.
 
 Not yet implemented:
@@ -31,6 +32,7 @@ python -m compiler.stage0.arc0 tokens examples/hello/Main.Arc
 python -m compiler.stage0.arc0 ast examples/hello/Main.Arc
 python -m compiler.stage0.arc0 check examples/hello/Main.Arc
 python -m compiler.stage0.arc0 run examples/hello/Main.Arc
+python -m compiler.stage0.arc0 ir examples/hello/Main.Arc
 python -m compiler.stage0.arc0 fmt examples/hello/Main.Arc --check
 ```
 

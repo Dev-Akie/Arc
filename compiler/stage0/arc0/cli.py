@@ -8,6 +8,8 @@ from pathlib import Path
 from .ast import ast_to_data
 from .diagnostics import Diagnostic, DiagnosticBag, RuntimeFailure, format_diagnostic
 from .formatter import format_source
+from .ir import IRVerificationError, IRVerifier
+from .lowering import LoweringError, lower_program
 from .pipeline import compile_source, run_source
 
 
@@ -19,7 +21,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--json", action="store_true", dest="json_output", help="render diagnostics as JSON")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("version")
-    for name in ("tokens", "ast", "check", "run", "build"):
+    for name in ("tokens", "ast", "check", "run", "build", "ir"):
         command = sub.add_parser(name)
         command.add_argument("source", nargs="?", help="path to a .Arc source file")
     fmt = sub.add_parser("fmt")
@@ -100,6 +102,26 @@ def main(argv: list[str] | None = None) -> int:
         print("arc-seed: native backend is not implemented in Stage 0; use `run` for the reference evaluator", file=sys.stderr)
         return 2
     result = compile_source(text, args.source)
+    if args.command == "ir":
+        if not result.ok:
+            print_diagnostics(result.diagnostics, args.json_output)
+            return 1
+        try:
+            module = lower_program(result.program)
+            IRVerifier.assert_valid(module)
+        except LoweringError as failure:
+            diagnostics = DiagnosticBag()
+            diagnostics.add(failure.code, failure.message, failure.span)
+            print_diagnostics(diagnostics, args.json_output)
+            return 1
+        except IRVerificationError as failure:
+            diagnostics = DiagnosticBag()
+            diagnostics.add("ARC516", str(failure))
+            print_diagnostics(diagnostics, args.json_output)
+            return 1
+        print(module.render(), end="")
+        print("verified arc-ir-v1")
+        return 0
     if args.command == "tokens":
         for token in result.tokens:
             print(token.describe())

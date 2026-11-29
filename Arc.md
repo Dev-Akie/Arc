@@ -41,6 +41,7 @@
 - **Part XXXVII:** Arc 1.8 memory safety, secure systems design, and safety-preserving optimization.
 - **Part XXXVIII:** Arc 1.9 compiler soundness, type-system verification, optimizer correctness, and advanced optimization engineering.
 - **Part XXXIX:** Arc 2.0 unified master implementation roadmap and advanced optimization engine architecture.
+- **Part XL:** Arc Stage 0 implementation continuation from Task 771 onward.
 - **Part XXVIII–XXIX:** EBNF grammar baseline and official syntax quick reference.
 - **Part XXX:** Exact sequential plan for starting Arc development, from the first repository commit to public release.
 - **Part XXXI:** Complete Arc creation roadmap, every phase and workstream.
@@ -12937,4 +12938,45 @@ Arc 2.0 may be called implementation-ready only when:
 The next new task after this roadmap is **771**. Future Arc versions must continue from that number. Do not create a new task sequence starting at 1 for Arc 2.1, 2.2, or later. Add each future phase to the master index and preserve all earlier task IDs.
 
 **Final status:** Arc 2.0 defines a continuous roadmap and an implementation architecture for an advanced optimization engine. It is still a specification and plan. Actual completion requires source-code implementation, passing tests, verified builds, and release evidence.
+
+---
+
+# Part XL — Arc Stage 0 implementation continuation
+
+> **Normative status:** This local continuation preserves the global task numbering required by Part XXXIX. It begins at Task 771. It does not claim that the earlier tasks or the complete Arc 2.0 engine are implemented. Part XXXV remains the syntax authority; Parts XXXVI–XXXVIII remain the optimization, safety, and compiler-soundness authorities.
+
+## 405. Continuation rules
+
+1. Task numbers continue globally from 771; no task sequence restarts at 1.
+2. A task is `not_started`, `in_progress`, `blocked`, `implemented`, `verified`, `deferred`, or `superseded` only when the repository tracker records the evidence and limitations.
+3. Python is permitted only as the temporary Stage 0 bootstrap implementation. It is not Arc's permanent compiler implementation and cannot be used as a substitute for Arc-native compiler source.
+4. The reference evaluator remains separate from the compiler-owned IR and native backend. Evaluator execution is not native compilation evidence.
+5. Unsupported lowering must produce an explicit diagnostic or remain blocked; it must not be silently interpreted or marked complete.
+
+## 406. Phase BD — Stage 0 baseline and compiler-owned IR
+
+771. Re-run and record the existing lexer, parser, semantic/type checker, reference evaluator, formatter, and CLI baseline without changing their behavior. Create the continuation task tracker.
+    - Status: `verified` when the baseline tests, valid examples, invalid fixtures, and CLI evidence pass.
+    - Evidence: `docs/task-tracker.md`, `tests/test_compiler.py`, `tests/test_cli.py`.
+772. Add a compiler-owned typed IR v1, verifier, and straight-line AST lowering seam for literals, local slots, loads/stores, operators, conversions, calls, arrays, and returns.
+    - Status: `verified` when IR source exists, verifier-negative tests pass, and `arc-seed ir` emits deterministic verified IR.
+    - Evidence: `spec/ir-v1.md`, `compiler/stage0/arc0/ir.py`, `compiler/stage0/arc0/lowering.py`, `tests/test_ir.py`.
+
+**Exit gate BD:** Task 771 and Task 772 have source-code and passing-test evidence. Control-flow lowering is not included in this gate.
+
+## 407. Phase BE — Verified control-flow lowering
+
+773. Lower `if`, `switch`, `while`, `do while`, and `repeat` into compiler-owned basic blocks with explicit `branch`, `jump`, and `return` terminators. Preserve early exits and Arc evaluation order.
+774. Add deterministic IR snapshots, verifier-negative fixtures, and CLI regression tests for the control-flow IR.
+
+**Exit gate BE:** Arc control-flow examples lower to verifier-approved IR, and unsupported control-flow constructs are no longer reported as `ARC500`.
+
+## 408. Phase BF — Native lowering boundary
+
+775. Define the first native target lowering contract for x86-64 Linux/ELF/System V AMD64, including ABI metadata, startup, output, exit codes, and toolchain provenance.
+    - Current status: `blocked` until a reproducible target assembler/linker environment exists.
+776. Emit and run the first native `Hello.Arc` executable with the compiler-owned IR and a minimal runtime.
+777. Compare native results with the separate reference evaluator on the supported conformance corpus.
+
+**Exit gate BF:** A real native executable is produced and run on the declared target. The reference evaluator is used only for differential evidence; it is not the native runtime.
 
