@@ -13291,7 +13291,7 @@ above.
   hexadecimal, bit, byte, signed, unsigned, and two's-complement requirements
   are recorded in `docs/learning/task-001-binary-and-integer-representation.md`
   and verified by `tests/test_learning_tasks_1_3.py`; the individual audit now
-  marks Tasks 1–5 `verified` and identifies Task 6 as the next global task.
+  marks Tasks 1–6 `verified` and identifies Task 7 as the next global task.
 - Task 4's exact memory-foundations requirement is recorded in
   `docs/learning/task-004-memory-foundations.md`, including stack, heap,
   virtual memory, address spaces, pages, alignment, memory protection,
@@ -13304,6 +13304,15 @@ above.
   stream relationships, practical examples, misconceptions, knowledge checks,
   and a coverage matrix; `tests/test_learning_task_5.py` verifies that evidence.
   The milestone is committed in `c786ce5`.
+- Task 6's exact operating-system/runtime-foundations requirement is recorded
+  in `docs/learning/task-006-operating-system-and-runtime-foundations.md`,
+  including operating-system and kernel roles, system calls, loaders, linkers,
+  runtime libraries, relationships, diagrams, practical examples,
+  misconceptions, answered knowledge checks, and a coverage matrix.
+  `tests/test_learning_task_6.py` provides the 3-test public-artifact check;
+  the complete suite after this milestone is 61 tests passing. The red-first
+  run occurred before the record existed and failed with 3 expected missing-
+  artifact errors. No Task 7 or later learning evidence was created.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13326,9 +13335,9 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 6 (`not_started`); active Part XL earliest incomplete Task 777
-  (`implemented_not_verified`); Task 6 is the earliest task whose preceding
-  Tasks 1–5 are verified and which has no additional recorded prerequisite, while
+  Task 7 (`not_started`); active Part XL earliest incomplete Task 777
+  (`implemented_not_verified`); Task 7 is the earliest task whose preceding
+  Tasks 1–6 are verified and which has no additional recorded prerequisite, while
   Task 777 is the first workable task only if work is deliberately scoped to
   Part XL. Task 784 remains a later `partially_implemented` build-foundation
   gate.
@@ -13341,6 +13350,6 @@ above.
   `compiler/stage0/arc0/source.py`, routed through the CLI, and covered by
   `tests/test_source_loader.py`; allowed CRLF input is normalized to the
   canonical LF source buffer. It remains `implemented_not_verified` until the
-  full verification record and the earlier global Task 6 / active-phase Task
+  full verification record and the earlier global Task 7 / active-phase Task
   777 obligations are reconciled; it is not evidence that the global sequence
   skipped either task. The newline fix is preserved in commit `89d0c0a`.

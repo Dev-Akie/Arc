@@ -30,6 +30,23 @@ are `604d118` (Stage 0 bootstrap), `0f5e6ec` (typed straight-line IR),
 and `89d0c0a` (canonical LF normalization for allowed CRLF source input).
 The later commits are not used as evidence that earlier tasks were complete.
 
+## Global sequence context after Task 6
+
+Global Tasks 1–6 are now `verified` learning milestones. Task 6 is evidenced
+by `docs/learning/task-006-operating-system-and-runtime-foundations.md` and
+the 3 passing tests in `tests/test_learning_task_6.py`; its red-first check
+ran before the record existed and failed with 3 expected `FileNotFoundError`
+errors. The next global task is Task 7, which remains `not_started`; no Task 7
+or later learning evidence was created in this milestone. The complete suite
+after the milestone is 61 passing tests.
+
+This global update does not change the active Part XL calculation: Task 777
+remains `implemented_not_verified`, Task 791 remains
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Existing compiler source, the Python Stage 0
+boundary, the separate reference evaluator, and self-hosting decisions remain
+preserved.
+
 ## Individual task records
 
 | Task | Exact official definition | Status | Evidence, tests, and limitation |
@@ -54,7 +71,7 @@ The later commits are not used as evidence that earlier tasks were complete.
 | 788 | Implement clean-build and reproducible-build checks for the bootstrap compiler. | `verified` | `scripts/check_reproducible_stage0.py`, `tests/test_reproducible_stage0.py`, and the recorded clean-copy result prove `clean_copy=true`, `manifest_match=true`, and `tests_passed=true`. This is bootstrap reproducibility, not native reproducibility. Commit `40d2537`. |
 | 789 | Add compiler version, target, feature, and build-configuration reporting. | `verified` | `compiler/stage0/arc0/config.py`, `cli.py`, `tests/test_cli.py`, and `tests/test_toolchain_config.py` cover human and JSON `version` reports. Reports explicitly say the native backend is unavailable and Python is temporary. Commit `40d2537`. |
 | 790 | Document contributor workflow, code review, issue triage, and release branching. | `verified` | `CONTRIBUTING.md` documents pull-request review, triage, release branching, exact local gates, and the self-hosting boundary; `tests/test_governance_docs.py` passes. Commit `40d2537`. |
-| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | Commits `6493002` and `89d0c0a` add `load_source_file`, stable `SourceLoadError` codes, allowed CRLF-to-LF normalization, CLI routing, and `tests/test_source_loader.py` for valid UTF-8, CRLF, missing files, invalid UTF-8, and JSON CLI diagnostics. The focused tests and current 48-test suite pass. It remains unverified because the global Task 1 and active-phase Task 777 sequence obligations are not complete, and the complete front-end acceptance corpus is not present. |
+| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | Commits `6493002` and `89d0c0a` add `load_source_file`, stable `SourceLoadError` codes, allowed CRLF-to-LF normalization, CLI routing, and `tests/test_source_loader.py` for valid UTF-8, CRLF, missing files, invalid UTF-8, and JSON CLI diagnostics. The focused tests pass within the current 61-test suite. It remains unverified because the global Task 7 and active-phase Task 777 sequence obligations are not complete, and the complete front-end acceptance corpus is not present. |
 | 792 | Implement source buffers, file identities, line maps, and byte-offset source spans. | `partially_implemented` | `SourceFile`/`SourceSpan` and line/column spans exist in `compiler/stage0/arc0/source.py`, but offsets are Python text indices and there is no canonical file-identity or line-map object. No claim of completion. |
 | 793 | Implement the canonical token-kind inventory and token representation. | `implemented_not_verified` | `compiler/stage0/arc0/tokens.py` and `lexer.py` implement the declared initial token subset and `tests/test_compiler.py`/`tests/test_cli.py` exercise it. The complete Part XXXV inventory and golden corpus are absent. |
 | 794 | Implement the Arc lexer for the declared initial syntax subset. | `implemented_not_verified` | `compiler/stage0/arc0/lexer.py`, `spec/lexical-rules.md`, valid/invalid fixtures, and lexer tests cover the initial subset. Full authoritative lexical coverage is not complete. |
@@ -92,19 +109,19 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 6, status `not_started`; Tasks 1–5 are
+- **Global earliest incomplete:** Task 7, status `not_started`; Tasks 1–6 are
   now `verified` by their learning records and verification tests.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 6
-  globally, because Tasks 1–5 are verified and `Arc.md` records no additional
-  prerequisite preceding Task 6. If work is intentionally scoped to the
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 7
+  globally, because Tasks 1–6 are verified and `Arc.md` records no additional
+  prerequisite preceding Task 7. If work is intentionally scoped to the
   already active Part XL phase, Task 777 is the first workable Part XL task;
   this is scope selection, not a roadmap exception.
 
 Task 784 remains `partially_implemented`, but it is later than Task 777 and
 cannot be selected as the earliest incomplete task. Task 791 remains preserved
-as `implemented_not_verified` because global Tasks 6–770 remain incomplete,
+as `implemented_not_verified` because global Tasks 7–770 remain incomplete,
 and Task 812 remains
 `completed_out_of_sequence`; neither is used to advance the global sequence.

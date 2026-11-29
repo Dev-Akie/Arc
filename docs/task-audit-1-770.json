@@ -57,8 +57,8 @@
       "task": 6,
       "definition": "Learn the role of an operating system, kernel, system calls, loaders, linkers, and runtime libraries.",
       "spec_source": "Arc.md:7926",
-      "status": "not_started",
-      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
+      "status": "verified",
+      "evidence": "docs/learning/task-006-operating-system-and-runtime-foundations.md records the exact Task 6 definition, operating-system and kernel roles, system calls, loaders, linkers, runtime libraries, relationships, diagrams, practical examples, misconceptions, answered knowledge checks, and an evidence coverage matrix; tests/test_learning_task_6.py validates the required public artifact.",
       "limitation": ""
     },
     {
