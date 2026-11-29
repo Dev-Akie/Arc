@@ -13286,6 +13286,12 @@ above.
 - The first implementation history is a partial Python Stage 0 bootstrap in
   commit `604d118`; it did not prove sequential completion from authoritative
   Task 1. Commit `0f5e6ec` added the historical straight-line typed IR seam.
+- The first sequential learning milestone now has individual records for
+  authoritative Tasks 1–3 under `docs/learning/`. Task 1's exact binary,
+  hexadecimal, bit, byte, signed, unsigned, and two's-complement requirements
+  are recorded in `docs/learning/task-001-binary-and-integer-representation.md`
+  and verified by `tests/test_learning_tasks_1_3.py`; the individual audit now
+  marks Tasks 1–3 `verified` and identifies Task 2 as the next global task.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13306,12 +13312,14 @@ above.
   tasks “continue the single global task sequence” and “do not replace,
   renumber, or restart tasks 1–770”; Section 417 says “Tasks 1–770 remain
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
-  learning/audit tasks. The corrected calculation is: global earliest
-  incomplete Task 1 (`not_started`); active Part XL earliest incomplete Task
-  777 (`implemented_not_verified`); Task 1 is the earliest task with no
-  recorded preceding prerequisite, while Task 777 is the first workable task
-  only if work is deliberately scoped to Part XL. Task 784 remains a later
-  `partially_implemented` build-foundation gate.
+  learning/audit tasks. Task 1 is now verified by the learning record and
+  calculation test. The corrected calculation is: global earliest incomplete
+  Task 2 (`not_started`); active Part XL earliest incomplete Task 777
+  (`implemented_not_verified`); Task 2 is the earliest task whose preceding
+  Task 1 is verified and which has no additional recorded prerequisite, while
+  Task 777 is the first workable task only if work is deliberately scoped to
+  Part XL. Task 784 remains a later `partially_implemented` build-foundation
+  gate.
 - The Task 784 partial work remains recorded: Python 3.13.17 is pinned for
   Stage 0, but native compiler/linker/backend versions are unavailable on the
   current Windows host. `scripts/validate_toolchain_lock.py` and
@@ -13321,6 +13329,6 @@ above.
   `compiler/stage0/arc0/source.py`, routed through the CLI, and covered by
   `tests/test_source_loader.py`; allowed CRLF input is normalized to the
   canonical LF source buffer. It remains `implemented_not_verified` until the
-  full verification record and the earlier global Task 1 / active-phase Task
+  full verification record and the earlier global Task 2 / active-phase Task
   777 obligations are reconciled; it is not evidence that the global sequence
   skipped either task. The newline fix is preserved in commit `89d0c0a`.

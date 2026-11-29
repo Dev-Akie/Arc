@@ -17,24 +17,24 @@
       "task": 1,
       "definition": "Learn binary, hexadecimal, bits, bytes, signed numbers, unsigned numbers, and two's-complement representation.",
       "spec_source": "Arc.md:7921",
-      "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "status": "verified",
+      "evidence": "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.",
       "limitation": ""
     },
     {
       "task": 2,
       "definition": "Learn how CPU registers, arithmetic logic units, instruction sets, memory buses, caches, and RAM work at a high level.",
       "spec_source": "Arc.md:7922",
-      "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "status": "verified",
+      "evidence": "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.",
       "limitation": ""
     },
     {
       "task": 3,
       "definition": "Learn the difference between source code, assembly, machine code, object files, executable files, libraries, and processes.",
       "spec_source": "Arc.md:7923",
-      "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "status": "verified",
+      "evidence": "docs/learning/task-003-code-to-process-artifacts.md records the exact Task 3 definition, source/assembly/machine/object/executable/library/process distinctions, conceptual pipeline, worked example, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.",
       "limitation": ""
     },
     {
@@ -42,7 +42,7 @@
       "definition": "Learn stack memory, heap memory, virtual memory, address spaces, pages, alignment, and memory protection.",
       "spec_source": "Arc.md:7924",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -50,7 +50,7 @@
       "definition": "Learn process startup, environment variables, arguments, standard input, standard output, standard error, and exit codes.",
       "spec_source": "Arc.md:7925",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -58,7 +58,7 @@
       "definition": "Learn the role of an operating system, kernel, system calls, loaders, linkers, and runtime libraries.",
       "spec_source": "Arc.md:7926",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -66,7 +66,7 @@
       "definition": "Learn the difference between static linking and dynamic linking, and inspect a native executable on the chosen host.",
       "spec_source": "Arc.md:7927",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -74,7 +74,7 @@
       "definition": "Learn basic terminal use, filesystem paths, permissions, processes, and shell pipelines.",
       "spec_source": "Arc.md:7928",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -82,7 +82,7 @@
       "definition": "Study propositional logic, truth tables, predicates, sets, relations, functions, and basic proof techniques.",
       "spec_source": "Arc.md:7932",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -90,7 +90,7 @@
       "definition": "Study binary arithmetic, modular arithmetic, bitwise operations, and integer overflow.",
       "spec_source": "Arc.md:7933",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -98,7 +98,7 @@
       "definition": "Study functions, recursion, induction, invariants, and termination arguments.",
       "spec_source": "Arc.md:7934",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -106,7 +106,7 @@
       "definition": "Study data structures: arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs, and tries.",
       "spec_source": "Arc.md:7935",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -114,7 +114,7 @@
       "definition": "Study algorithm analysis, Big-O, Big-Theta, Big-Omega, time complexity, and space complexity.",
       "spec_source": "Arc.md:7936",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -122,7 +122,7 @@
       "definition": "Study sorting, searching, graph traversal, shortest paths, dynamic programming, greedy methods, and amortized analysis.",
       "spec_source": "Arc.md:7937",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -130,7 +130,7 @@
       "definition": "Study concurrency basics: race conditions, atomicity, mutual exclusion, deadlocks, starvation, and data races.",
       "spec_source": "Arc.md:7938",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {
@@ -138,7 +138,7 @@
       "definition": "Study floating-point representation, rounding, precision, NaN, infinities, and numerical error.",
       "spec_source": "Arc.md:7939",
       "status": "not_started",
-      "evidence": "No study record, completed checklist, source artifact, or test evidence was found in the repository or project note.",
+      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
       "limitation": ""
     },
     {

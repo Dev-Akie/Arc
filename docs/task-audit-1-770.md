@@ -31,8 +31,10 @@ the source loader, lexer, parser, semantic checker, evaluator, formatter,
 CLI, examples, fixtures, and tests. Those artifacts overlap with several
 early roadmap phases, but the commit does not contain evidence that the
 roadmap was executed in order from Task 1. In particular, the authoritative
-Task 1 is a learning prerequisite, and no learning record or completion
-artifact exists in the repository or the Arc Obsidian project note.
+Task 1 was originally only a learning prerequisite with no learning record or
+completion artifact. The current milestone now supplies that missing record;
+this changes Task 1's status but does not retroactively change the fact that
+the first compiler-code commit was not a Task 1 implementation.
 
 It is also not precise to say that the first implementation commit began
 directly at Task 771. Task 771 was added to a continuation tracker after the
@@ -69,12 +71,13 @@ must not be conflated:
 
 The required deliverable for authoritative Task 1 is a completed learning
 prerequisite. The roadmap does not prescribe a source file, compiler feature,
-or test command as its artifact. The repository has no study note, signed
-checklist, test, ADR, or project-record entry proving that learning task was
-completed. Its status is therefore `not_started` / `unevidenced`, not
-`implemented` and not `verified`. It was not superseded. The historical
-starter-queue repository task is separately evidenced by the Git repository
-and commit `604d118`, but that does not satisfy authoritative Task 1.
+or test command as its artifact. The current evidence is now
+[`docs/learning/task-001-binary-and-integer-representation.md`](learning/task-001-binary-and-integer-representation.md),
+with worked examples, verification questions, and
+[`tests/test_learning_tasks_1_3.py`](../tests/test_learning_tasks_1_3.py)
+covering the calculations and record contents. Task 1 is now `verified` as a
+learning task. This does not claim that compiler implementation began from
+Task 1, and it does not satisfy the historical starter-queue repository task.
 
 ## Evidence inventory
 
@@ -114,12 +117,11 @@ the current history.
 ### Project-record evidence
 
 `E:\Gpt Obsidian\Projects\Arc Programming Language\Project.md` records the
-Stage 0 bootstrap, the 13-test baseline, the 19-test IR milestone, and the
-known native-toolchain blocker. Before this audit it incorrectly treated the
-older local continuation numbering as the governing Task 771–773 sequence;
-that note is being updated to point to this audit and to the latest Part XL
-roadmap. It does not contain evidence of a completed Task 1 learning record or
-of Tasks 1–770 being completed.
+Stage 0 bootstrap, the 13-test baseline, the 19-test IR milestone, the
+Task 1–3 learning milestone, and the known native-toolchain blocker. Before
+this milestone it had no Task 1 learning evidence; it now links the learning
+records and verification result. It still does not contain evidence of Tasks
+4–770 being completed.
 
 ## Status definitions used here
 
@@ -146,7 +148,9 @@ tests prove only that subset.
 
 | Tasks | Status | Evidence and limitation |
 |---:|---|---|
-| 1–16 | `not_started` / `unevidenced` | These are learning and foundational knowledge prerequisites. No learning log, completed checklist, or equivalent project record exists. The source implementation cannot substitute for the required learning evidence. |
+| 1 | `verified` | `docs/learning/task-001-binary-and-integer-representation.md` and `tests/test_learning_tasks_1_3.py` provide the learning record, worked binary/hexadecimal/bit/byte/signed/unsigned/two's-complement examples, verification questions, and calculation checks. |
+| 2–3 | `verified` | Individual learning records and verification tests cover the CPU/memory foundations and source-to-process artifact distinctions. |
+| 4–16 | `not_started` | These are the remaining learning and foundational knowledge prerequisites. No learning log, completed checklist, or equivalent project record exists for them. |
 | 17 | `partially_implemented` | `decisions/0002-target-and-bootstrap.md` records a first host/target choice, but the recommended target environment is not available on the current Windows host. |
 | 18 | `partially_implemented` / `blocked` | Python 3.13.17 is documented and used for Stage 0, but the required native target toolchain is absent: no Rust/C/C++ compiler, GCC, Clang, or WSL was found. |
 | 19 | `implemented` / `verified` for the historical repository deliverable | The Git repository, root specification, and first commit exist in `604d118`. This is the historical starter-queue Task 1, not authoritative global Task 1. |
@@ -353,12 +357,12 @@ terminators`), with Task 813's verifier obligations implemented alongside its
 negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
-No new implementation task is being started by this correction. Before the
-next implementation decision, the corrected sequence is recorded as Task 1
-globally, Task 777 within the currently active Part XL phase, and Task 784 as
-a later unresolved build-foundation task. Task 791 and Task 812 remain
-preserved with their existing statuses; neither is used to advance the global
-sequence.
+Tasks 1–3 learning records have now been completed and verified; no later
+compiler implementation task is being started. Before the next implementation
+decision, the corrected sequence is recorded as Task 4 globally, Task 777
+within the currently active Part XL phase, and Task 784 as a later unresolved
+build-foundation task. Task 791 and Task 812 remain preserved with their
+existing statuses; neither is used to advance the global sequence.
 
 At the next milestone, status will be reported with:
 

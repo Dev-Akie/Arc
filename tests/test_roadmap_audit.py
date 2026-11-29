@@ -20,6 +20,9 @@ class RoadmapAuditTests(unittest.TestCase):
             records[0]["definition"],
             "Learn binary, hexadecimal, bits, bytes, signed numbers, unsigned numbers, and two's-complement representation.",
         )
+        self.assertEqual(records[0]["status"], "verified")
+        self.assertEqual(records[1]["status"], "verified")
+        self.assertEqual(records[2]["status"], "verified")
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -45,7 +48,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task **777**", global_audit)
         self.assertIn("single global task sequence", global_audit)
         self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
-        self.assertIn("Earliest incomplete globally:** Task 1", tracker)
+        self.assertIn("Earliest incomplete globally:** Task 2", tracker)
+        self.assertIn("The next global task decision is Task 4", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 
