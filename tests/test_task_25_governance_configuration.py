@@ -120,10 +120,10 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
         ):
             self.assertIn(phrase, inspection, phrase)
 
-    def test_codeownership_does_not_invent_a_maintainer_identity(self) -> None:
+    def test_codeownership_assigns_the_authorized_arc_maintainer(self) -> None:
         owners = self.documents[".github/CODEOWNERS"]
-        self.assertIn("no active owner assignment", owners.lower())
-        self.assertIn("maintainer identity", owners.lower())
+        self.assertIn("* @Dev-Akie", owners)
+        self.assertIn("authorized Arc maintainer", owners)
         self.assertNotIn("@example", owners.lower())
 
     def test_bootstrap_and_license_boundaries_are_preserved(self) -> None:

@@ -1,7 +1,4 @@
 # SPDX-License-Identifier: Apache-2.0
 
-# No active owner assignment is configured in this repository.
-# A maintainer identity or hosting-provider team must be established before
-# adding pattern owners. Do not invent a username or team name here.
-# The absence of an active rule is an explicit Task 25 blocker, not approval
-# for unreviewed changes.
+# The authorized Arc maintainer owns every repository path.
+* @Dev-Akie
