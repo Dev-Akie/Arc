@@ -93,7 +93,8 @@ focused public-artifact tests, the generator gate, and the corrected target
   `46253632805` for `5bc4d05` and `46254155276` for final evidence commit
   `29108d1`; Task 27 is verified by its six architecture decision records and
   public tests, and Task 28 is verified by its repository-controlled board
-  and focused tests. Task 29 is the next global task. Task 18
+  and focused tests. Task 29 is verified by its canonical deviation log and
+  five focused tests. Task 30 is the next global task. Task 18
   implementation/audit commit:
   `9e9887e`.
 Task 777
@@ -180,7 +181,7 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 29, because Tasks 1–28 are now
+- **Global earliest incomplete:** Task 30, because Tasks 1–29 are now
   `verified`. Task 25's exact hosted evidence is in
   `docs/task-025-governance-configuration.md` and
   `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -194,14 +195,15 @@ Accordingly, the current calculation is:
   its six decision records, and the 146-test complete suite. Task 28 is also
   verified by `docs/task-028-project-board.md`, `docs/project-board.json`,
   `docs/project-board.md`, and its five focused tests covering all 64 phases
-  and 860 task cards. Task 29 is
-  therefore the next global task.
+  and 860 task cards. Task 29 is also verified by its canonical deviation log,
+  task record, and five focused tests. Task 30 is therefore the next global
+  task.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 29
-  globally. Task 28 is verified by its repository-controlled board and
-  focused tests, and `Arc.md` defines Task 29 immediately after it. If work is
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 30
+  globally. Task 29 is verified by its canonical deviation log and focused
+  tests, and `Arc.md` defines Task 30 immediately after it. If work is
   intentionally scoped to the already active Part XL
   phase, Task 777 is the first workable Part XL task; this is scope selection,
   not a roadmap exception.

@@ -13486,7 +13486,8 @@ above.
   successfully in the `stage0` job. Task 27 is now verified by its six
   architecture decision records and public tests. Task 28 is now verified by
   the repository-controlled board and focused tests covering all 64 phases and
-  860 task cards; Task 29 is now the next global task. This status does not claim native compilation, permanent Python, evaluator/native
+  860 task cards. Task 29 is verified by its canonical deviation log and
+  focused tests; Task 30 is now the next global task. This status does not claim native compilation, permanent Python, evaluator/native
   equivalence, or self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
@@ -13510,8 +13511,8 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The current corrected calculation is: global earliest
-  incomplete Task 29, because Tasks 1–28 are `verified`; active Part XL
-  earliest incomplete Task 777 (`implemented_not_verified`); and Task 29 is
+  incomplete Task 30, because Tasks 1–29 are `verified`; active Part XL
+  earliest incomplete Task 777 (`implemented_not_verified`); and Task 30 is
   the earliest task whose prerequisites are satisfied in the single global
   sequence. Task 777 is the first workable task only if work is deliberately
   scoped to Part XL. Task 784 remains a later `partially_implemented`
@@ -13562,5 +13563,5 @@ above.
   first hosted `stage0` run failed on host-specific checks and the second
   hosted run exposed the dropped SPDX header before the correction. Task 27 is
   verified by its architecture records and tests. Task 28 is verified by the
-  repository-controlled board and tests; Task 29 is now the earliest
-  incomplete global task.
+  repository-controlled board and tests. Task 29 is verified by its canonical
+  deviation log and tests; Task 30 is now the earliest incomplete global task.

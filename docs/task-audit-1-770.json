@@ -241,9 +241,9 @@
       "task": 29,
       "definition": "Create a decision log explaining every deliberate deviation from this roadmap.",
       "spec_source": "Arc.md:7955",
-      "status": "partially_implemented",
-      "evidence": "ADRs and the task audit record several deviations and sequencing corrections.",
-      "limitation": "A complete deviation log for every roadmap exception is not complete."
+      "status": "verified",
+      "evidence": "docs/roadmap-deviation-log.md and docs/task-029-decision-log.md record nine deliberate deviations or interpretive choices with rationale, impact, evidence, and exit/correction rules; tests/test_task_29_decision_log.py verifies the exact requirement, entries, evidence references, and non-deviation boundaries.",
+      "limitation": "The log records project decisions and constraints; it does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 30,

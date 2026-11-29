@@ -90,7 +90,9 @@ tests, the complete local suite passed 142 tests, and the generator emitted the
 verified record. Task 27 is now verified by its six architecture decision
 records and public tests. Task 28 is verified by `docs/task-028-project-board.md`,
 `docs/project-board.json`, `docs/project-board.md`, and five focused board tests
-covering all 64 phases and 860 task cards; Task 29 is now the next global task.
+covering all 64 phases and 860 task cards. Task 29 is verified by
+`docs/roadmap-deviation-log.md`, `docs/task-029-decision-log.md`, and five
+focused decision-log tests; Task 30 is now the next global task.
 This sequence evidence
 does not claim that compiler implementation began from Task 1.
 
@@ -213,7 +215,7 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 29, because Tasks 1–28 are now
+1. **Earliest incomplete globally:** Task 30, because Tasks 1–29 are now
    `verified`. Task 25's exact hosted evidence is in
    `docs/task-025-governance-configuration.md` and
    `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -226,19 +228,20 @@ calculation is:
    `docs/task-027-architecture-decisions.md`, its six decision records, and
    the 146-test complete suite. Task 28 is also verified by its repository-
    controlled board with 64 phases and 860 task cards and its five focused tests.
-   Task 29 is therefore the next globally eligible task.
+   Task 29 is also verified by its canonical deviation log, task record, and
+   five focused tests. Task 30 is therefore the next globally eligible task.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`. This phase-local answer does not outrank
-   the global Task 28 answer.
+   the global Task 30 answer.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 29 globally. Task 28 is verified by the repository-controlled
-   board and focused tests, and `Arc.md` defines Task 29 immediately after it.
-   If work is deliberately scoped to the active Part XL
+   on:** Task 30 globally. Task 29 is verified by its canonical deviation log
+   and focused tests, and `Arc.md` defines Task 30 immediately after it. If
+   work is deliberately scoped to the active Part XL
    phase instead, Task 777 is the first workable Part XL task after the
    recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 29 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 30 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
@@ -247,7 +250,9 @@ is `verified` with an honest Windows/POSIX boundary, and Tasks 9–27 are
 verified according to their individual evidence. Task 26 is verified by its
 local gates plus hosted run `46253632805`, and Task 27 is verified by its
 architecture records and tests. Task 28 is verified by its complete
-repository-controlled board, task record, and five focused tests. The selected Linux/ELF target
+repository-controlled board, task record, and five focused tests. Task 29 is
+verified by its canonical deviation log, task record, and five focused tests.
+The selected Linux/ELF target
 limitation remains recorded without falsely treating it as a Task 7, Task 8,
 or Task 9 failure.
 
@@ -459,4 +464,18 @@ or Task 9 failure.
   770 records with Task 28 `verified`; the Stage 0 manifest and toolchain gates
   passed with native status `blocked`; and `git diff --check` passed. No
   external GitHub Projects board or hosted credentials are claimed. Task 29 is
-  the next global task.
+  verified by its decision log and focused tests. Task 30 is the next global
+  task.
+
+- Task 29 verified — roadmap deviation decision log — the test-first red run
+  failed because the canonical log and task record did not exist. The final
+  evidence adds `docs/roadmap-deviation-log.md` and
+  `docs/task-029-decision-log.md`; the log contains nine deliberate deviation
+  entries with rationale, impact, evidence, and exit/correction rules and a
+  separate boundary/constraint section. The focused Task 29 suite passed 5
+  tests; the focused roadmap-audit suite passed 4 tests; the complete suite
+  passed 156 tests; documentation links passed with
+  `checked=97 local_links=51 errors=0`; the generator emitted 770 records with
+  Task 29 `verified`; the Stage 0 manifest and toolchain gates passed with
+  native status `blocked`; and `git diff --check` passed. Task 30 is the next
+  global task.

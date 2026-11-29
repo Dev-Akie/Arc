@@ -70,6 +70,8 @@ TASK_27_RECORD = ROOT / "docs" / "task-027-architecture-decisions.md"
 TASK_28_BOARD_JSON = ROOT / "docs" / "project-board.json"
 TASK_28_BOARD_MARKDOWN = ROOT / "docs" / "project-board.md"
 TASK_28_RECORD = ROOT / "docs" / "task-028-project-board.md"
+TASK_29_LOG = ROOT / "docs" / "roadmap-deviation-log.md"
+TASK_29_RECORD = ROOT / "docs" / "task-029-decision-log.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -393,6 +395,27 @@ def verify_task_28_focused_tests() -> None:
         )
 
 
+def verify_task_29_focused_tests() -> None:
+    """Require the canonical deviation log and its public tests."""
+    for path in (TASK_29_LOG, TASK_29_RECORD):
+        if not path.is_file():
+            raise RuntimeError(f"missing Task 29 decision-log artifact: {path}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_29_decision_log", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 29 cannot be recorded until its focused decision-log tests pass\n"
+            + details
+        )
+
+
 def parse_tasks() -> dict[int, dict[str, object]]:
     lines = SPEC.read_text(encoding="utf-8").splitlines()
     sections = [
@@ -457,6 +480,7 @@ def classify(
     task_26_verified: bool,
     task_27_verified: bool,
     task_28_verified: bool,
+    task_29_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -630,7 +654,10 @@ def classify(
         apply_range(records, 28, 28, "verified", "docs/task-028-project-board.md records the exact definition and boundary; docs/project-board.json and docs/project-board.md are generated from Arc.md and contain all 64 roadmap phases and all 860 global task IDs as separate task cards; tests/test_task_28_project_board.py verifies the exact definition, phase/task coverage, definitions, and board boundaries.", "This is a repository-controlled board artifact. It does not claim that an external GitHub Projects board or hosted dashboard exists.")
     else:
         apply_range(records, 28, 28, "implemented_not_verified", "docs/task-tracker.md and docs/task-audit-1-770.json enumerate the global task IDs.", "The complete repository-controlled project board and focused verification are incomplete; no external project-board integration or dashboard is claimed.")
-    apply_range(records, 29, 29, "partially_implemented", "ADRs and the task audit record several deviations and sequencing corrections.", "A complete deviation log for every roadmap exception is not complete.")
+    if task_29_verified:
+        apply_range(records, 29, 29, "verified", "docs/roadmap-deviation-log.md and docs/task-029-decision-log.md record nine deliberate deviations or interpretive choices with rationale, impact, evidence, and exit/correction rules; tests/test_task_29_decision_log.py verifies the exact requirement, entries, evidence references, and non-deviation boundaries.", "The log records project decisions and constraints; it does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting.")
+    else:
+        apply_range(records, 29, 29, "partially_implemented", "ADRs and the task audit record several deviations and sequencing corrections.", "A complete deviation log for every roadmap exception is not complete.")
     apply_range(records, 30, 30, "implemented_not_verified", "scripts/check_reproducible_stage0.py copies the repository and runs the clean-copy tests.", "This is not yet a clean external clone/contributor workflow with all native tools.")
 
     apply_range(records, 31, 31, "verified", "Lexer/parser source and tests use the Arc name, case-sensitive identifiers, and .Arc files.")
@@ -755,7 +782,8 @@ def main() -> int:
     verify_task_26_focused_tests()
     verify_task_27_focused_tests()
     verify_task_28_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True)
+    verify_task_29_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-29",
