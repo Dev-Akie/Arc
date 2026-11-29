@@ -48,7 +48,7 @@ remains `implemented_not_verified`, Task 791 remains
 boundary, the separate reference evaluator, and self-hosting decisions remain
 preserved.
 
-## Current global sequence context after Task 9
+## Current global sequence context after Task 10
 
 Task 7 is now `verified`: the exact linking record, four passing
 public-artifact checks, reproducible Windows PE inspection, and current-host
@@ -60,14 +60,17 @@ limitation; `wsl.exe --status` reports that Linux is not installed, and the
 Windows PE evidence is not relabelled as ELF. Task 8 is now `verified` by its
 four focused artifact tests and Windows/PowerShell evidence. Task 9 is now
 `verified` by its exact-definition learning record, four focused public-artifact
-tests, and generated-audit evidence. Task 10 is now the earliest incomplete
-global task; Tasks 11+ remain `not_started`. Task 777
+tests, and generated-audit evidence. Task 10 is now `verified` by its exact
+binary/modular/bitwise/overflow record and four focused public-artifact tests.
+Task 11 is now the earliest incomplete global task; Tasks 12+ remain
+`not_started`. Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
 `completed_out_of_sequence`. The initial Task 7 evidence is committed in
   `3188d98`; the status correction is recorded in `730deac`.
   Task 8's learning milestone is recorded in `0f3e25a`; Task 9's learning
-  milestone is recorded in implementation commit `6dce2aa`; the follow-up
-  evidence references are recorded in the subsequent documentation commit.
+  milestone is recorded in implementation commit `6dce2aa`; Task 10's
+  implementation and its follow-up evidence references are recorded in the
+  current Task 10 commits.
 
 ## Individual task records
 
@@ -131,8 +134,8 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 10, because Tasks 1–9 are
-  `verified`. Task 9's exact logic/sets/relations/functions/proofs learning
+- **Global earliest incomplete:** Task 11, because Tasks 1–10 are
+  `verified`. Task 10's exact binary/modular/bitwise/overflow learning
   requirement is satisfied by its record, four focused artifact tests, and
   generated-audit evidence. The intended x86-64 Linux/ELF target limitation
   is preserved for future Task 17/18 evidence and is not used to downgrade
@@ -140,9 +143,9 @@ Accordingly, the current calculation is:
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 10
-  globally, because Tasks 1–9 are verified and `Arc.md` records no additional
-  prerequisite preceding Task 10. If work is intentionally scoped to the
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 11
+  globally, because Tasks 1–10 are verified and `Arc.md` records no additional
+  prerequisite preceding Task 11. If work is intentionally scoped to the
   already active Part XL phase, Task 777 is the first workable Part XL task;
   this is scope selection, not a roadmap exception.
 

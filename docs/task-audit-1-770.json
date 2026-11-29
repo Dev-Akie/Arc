@@ -89,9 +89,9 @@
       "task": 10,
       "definition": "Study binary arithmetic, modular arithmetic, bitwise operations, and integer overflow.",
       "spec_source": "Arc.md:7933",
-      "status": "not_started",
-      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "docs/learning/task-010-binary-modular-bitwise-overflow.md records the exact Task 10 definition and complete coverage of binary arithmetic, modular arithmetic, bitwise operations, and integer overflow, including relationships, worked calculations, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded verification evidence. tests/test_learning_task_10.py passes the public-artifact checks, and the roadmap-audit test validates the generated 770-record audit.",
+      "limitation": "This is a learning artifact and documentation/audit verification only; it does not implement Arc syntax, types, compiler architecture, native compilation, or self-hosting. Python remains the temporary Stage 0 boundary and the reference evaluator remains separate."
     },
     {
       "task": 11,

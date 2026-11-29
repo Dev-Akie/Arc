@@ -87,7 +87,15 @@ def classify(records: dict[int, dict[str, object]]) -> None:
         "docs/learning/task-009-logic-sets-relations-functions-proofs.md records the exact Task 9 definition and complete coverage of propositional logic, truth tables, predicates, sets, relations, functions, and basic proof techniques, including definitions, relationships, worked examples, truth tables, diagrams, common mistakes, answered knowledge checks, an evidence coverage matrix, and bounded verification evidence. tests/test_learning_task_9.py passes the public-artifact checks, and the roadmap-audit test validates the generated 770-record audit.",
         "This is a learning artifact and documentation/audit verification only; it does not implement Arc syntax, types, compiler architecture, native compilation, or self-hosting. Python remains the temporary Stage 0 boundary and the reference evaluator remains separate.",
     )
-    apply_range(records, 10, 16, "not_started", "No learning record, completed checklist, source artifact, or test evidence was found for this task.")
+    apply_range(
+        records,
+        10,
+        10,
+        "verified",
+        "docs/learning/task-010-binary-modular-bitwise-overflow.md records the exact Task 10 definition and complete coverage of binary arithmetic, modular arithmetic, bitwise operations, and integer overflow, including relationships, worked calculations, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded verification evidence. tests/test_learning_task_10.py passes the public-artifact checks, and the roadmap-audit test validates the generated 770-record audit.",
+        "This is a learning artifact and documentation/audit verification only; it does not implement Arc syntax, types, compiler architecture, native compilation, or self-hosting. Python remains the temporary Stage 0 boundary and the reference evaluator remains separate.",
+    )
+    apply_range(records, 11, 16, "not_started", "No learning record, completed checklist, source artifact, or test evidence was found for this task.")
     apply_range(records, 17, 17, "partially_implemented", "decisions/0002-target-and-bootstrap.md and decisions/0010-initial-subset-target-and-stage-plan.md record host/target choices.", "The intended native target environment is not available on the current Windows host.")
     apply_range(records, 18, 18, "blocked", "Python 3.13.17 and standard-library tests are available and recorded in docs/toolchain-lock.json.", "The specified native compiler, assembler, linker, debugger, and Linux/ELF toolchain are not available on the current host.")
     apply_range(records, 19, 20, "verified", "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; the latest repository commit is 40d2537.")

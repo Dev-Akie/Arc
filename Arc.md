@@ -13291,7 +13291,7 @@ above.
   hexadecimal, bit, byte, signed, unsigned, and two's-complement requirements
   are recorded in `docs/learning/task-001-binary-and-integer-representation.md`
   and verified by `tests/test_learning_tasks_1_3.py`; the individual audit now
-  marks Tasks 1–9 `verified`; Task 10 is the next incomplete global task.
+  marks Tasks 1–10 `verified`; Task 11 is the next incomplete global task.
 - Task 4's exact memory-foundations requirement is recorded in
   `docs/learning/task-004-memory-foundations.md`, including stack, heap,
   virtual memory, address spaces, pages, alignment, memory protection,
@@ -13353,9 +13353,10 @@ above.
   misconceptions, answered knowledge checks, an evidence coverage matrix, and
   bounded reproducible commands. It is a learning artifact only: it does not
   implement Arc syntax, types, compiler code, native compilation, or
-  self-hosting. Task 9 is `verified`; Task 10 is the next incomplete global
-  task. The implementation commit is `6dce2aa`; follow-up evidence references
-  are recorded in the tracker and audit.
+  self-hosting. Task 9 is `verified`; Task 10 is also `verified`; Task 11 is
+  the next incomplete global task. The Task 9 implementation commit is
+  `6dce2aa`; Task 10's implementation and follow-up evidence references are
+  recorded in the tracker and audit.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13378,9 +13379,9 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 10, because Tasks 1–9 are `verified`; active Part XL earliest incomplete
-  Task 777 (`implemented_not_verified`); Task 10 is the earliest task whose
-  preceding Tasks 1–9 are verified and which has no additional recorded
+  Task 11, because Tasks 1–10 are `verified`; active Part XL earliest incomplete
+  Task 777 (`implemented_not_verified`); Task 11 is the earliest task whose
+  preceding Tasks 1–10 are verified and which has no additional recorded
   prerequisite, while Task 777 is the first workable task only if work is
   deliberately scoped to Part XL. Task 784 remains a later
   `partially_implemented` build-foundation gate.

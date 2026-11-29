@@ -66,7 +66,16 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("tests/test_learning_task_9.py", records[8]["evidence"])
         self.assertIn("bounded verification evidence", records[8]["evidence"])
         self.assertIn("does not implement Arc syntax", records[8]["limitation"])
-        for record in records[9:16]:
+        self.assertEqual(
+            records[9]["definition"],
+            "Study binary arithmetic, modular arithmetic, bitwise operations, and integer overflow.",
+        )
+        self.assertEqual(records[9]["status"], "verified")
+        self.assertIn("docs/learning/task-010-binary-modular-bitwise-overflow.md", records[9]["evidence"])
+        self.assertIn("tests/test_learning_task_10.py", records[9]["evidence"])
+        self.assertIn("bounded verification evidence", records[9]["evidence"])
+        self.assertIn("does not implement Arc syntax", records[9]["limitation"])
+        for record in records[10:16]:
             with self.subTest(task=record["task"]):
                 self.assertEqual(record["status"], "not_started")
         self.assertEqual(records[-1]["task"], 770)
@@ -89,20 +98,20 @@ class RoadmapAuditTests(unittest.TestCase):
         part_xl_audit = (ROOT / "docs" / "task-audit-771-812.md").read_text(encoding="utf-8")
         tracker = (ROOT / "docs" / "task-tracker.md").read_text(encoding="utf-8")
 
-        self.assertIn("Earliest incomplete task globally:** Task **10", global_audit)
+        self.assertIn("Earliest incomplete task globally:** Task **11", global_audit)
         self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
         self.assertIn("Task **777**", global_audit)
-        self.assertIn("Tasks **1–9**", global_audit)
-        self.assertIn("Tasks 1–9 are verified", global_audit)
+        self.assertIn("Tasks **1–10**", global_audit)
+        self.assertIn("Tasks 1–10 are verified", global_audit)
         self.assertIn("partially_implemented", global_audit)
         self.assertIn("single global task sequence", global_audit)
         self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
-        self.assertIn("Earliest incomplete globally:** Task 10", tracker)
+        self.assertIn("Earliest incomplete globally:** Task 11", tracker)
         self.assertIn("Task 7 is now", tracker)
         self.assertIn("Task 8 is now", tracker)
         self.assertIn("`verified`", tracker)
         self.assertIn("The next global task", tracker)
-        self.assertIn("decision is Task 10", tracker)
+        self.assertIn("decision is Task 11", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 
