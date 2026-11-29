@@ -41,8 +41,8 @@
       "task": 4,
       "definition": "Learn stack memory, heap memory, virtual memory, address spaces, pages, alignment, and memory protection.",
       "spec_source": "Arc.md:7924",
-      "status": "not_started",
-      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
+      "status": "verified",
+      "evidence": "docs/learning/task-004-memory-foundations.md records the exact Task 4 definition, explanations of stack/heap/virtual memory/address spaces/pages/alignment/protection, diagrams, practical examples, misconceptions, knowledge-check answers, and an evidence matrix; tests/test_learning_task_4.py validates the required coverage.",
       "limitation": ""
     },
     {
