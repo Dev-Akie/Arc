@@ -48,7 +48,7 @@ remains `implemented_not_verified`, Task 791 remains
 boundary, the separate reference evaluator, and self-hosting decisions remain
 preserved.
 
-## Current global sequence context after Task 12
+## Current global sequence context after Task 13
 
 Task 7 is now `verified`: the exact linking record, four passing
 public-artifact checks, reproducible Windows PE inspection, and current-host
@@ -65,8 +65,10 @@ binary/modular/bitwise/overflow record and four focused public-artifact tests.
 Task 11 is now `verified` by its exact functions/recursion/induction/
 invariants/termination learning record, four focused public-artifact tests,
 and the generator gate. Task 12 is now `verified` by its exact data-structures
-record, four focused public-artifact tests, and its generator gate; Tasks 13–16
-remain `not_started`, so Task 13 is now the earliest incomplete global task. Task 777
+record, four focused public-artifact tests, and its generator gate. Task 13 is
+now `verified` by its exact algorithm-analysis/complexity record, focused
+public-artifact tests, and generator gate; Tasks 14–16 remain `not_started`, so
+Task 14 is now the earliest incomplete global task. Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
 `completed_out_of_sequence`. The initial Task 7 evidence is committed in
   `3188d98`; the status correction is recorded in `730deac`.
@@ -76,7 +78,8 @@ remains the earliest incomplete task in Part XL and Task 812 remains
   recorded in `92e2e57`. Task 11's implementation is `1fe48d2`; its follow-up
   evidence references are recorded in `1998fe1`. Task 12's implementation
   commit is `bf23ac472be2a72e457f1494d4e8449f105accd9`; its follow-up evidence
-  is recorded in the current documentation update.
+  is recorded in the current documentation update. Task 13's implementation
+  and follow-up evidence commits are recorded in the current Task 13 records.
 
 ## Individual task records
 
@@ -140,17 +143,17 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 13, because Tasks 1–12 are
-  `verified`. Task 12's exact data-structures requirement is satisfied by its record, four focused artifact
+- **Global earliest incomplete:** Task 14, because Tasks 1–13 are
+  `verified`. Task 13's exact algorithm-analysis/complexity requirement is satisfied by its record, focused artifact
   tests, the generator gate, and generated-audit evidence. The intended
   x86-64 Linux/ELF target limitation is preserved for future Task 17/18
   evidence and is not used to downgrade the verified learning tasks.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 13
-  globally, because Tasks 1–12 are verified and `Arc.md` records no additional
-  prerequisite preceding Task 13. If work is intentionally scoped to the
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 14
+  globally, because Tasks 1–13 are verified and `Arc.md` records no additional
+  prerequisite preceding Task 14. If work is intentionally scoped to the
   already active Part XL phase, Task 777 is the first workable Part XL task;
   this is scope selection, not a roadmap exception.
 

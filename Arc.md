@@ -13291,7 +13291,7 @@ above.
   hexadecimal, bit, byte, signed, unsigned, and two's-complement requirements
   are recorded in `docs/learning/task-001-binary-and-integer-representation.md`
   and verified by `tests/test_learning_tasks_1_3.py`; the individual audit now
-  marks Tasks 1–12 `verified`; Task 13 is the next incomplete global task.
+  marks Tasks 1–13 `verified`; Task 14 is the next incomplete global task.
 - Task 4's exact memory-foundations requirement is recorded in
   `docs/learning/task-004-memory-foundations.md`, including stack, heap,
   virtual memory, address spaces, pages, alignment, memory protection,
@@ -13353,8 +13353,8 @@ above.
   misconceptions, answered knowledge checks, an evidence coverage matrix, and
   bounded reproducible commands. It is a learning artifact only: it does not
   implement Arc syntax, types, compiler code, native compilation, or
-  self-hosting. Task 9 is `verified`; Task 10 is also `verified`; Task 11 and
-  Task 12 are now `verified`; Task 13 is the next incomplete global task. The Task 9 implementation commit is
+  self-hosting. Tasks 9–13 are now `verified`; Task 14 is the next incomplete
+  global task. The Task 9 implementation commit is
   `6dce2aa`; Task 10's implementation commit is `265b480`; its follow-up
   evidence references are recorded in the tracker and audit.
 - Global Task 10 is recorded in
@@ -13377,9 +13377,9 @@ above.
   answered knowledge checks, an evidence coverage matrix, and bounded
   reproducible verification evidence. `scripts/generate_task_audit.py` runs
   the focused Task 11 test before emitting `verified`; the generated audit has
-  exactly 770 records with Tasks 11–12 `verified` and Tasks 13–16 `not_started`.
+  exactly 770 records with Tasks 11–13 `verified` and Tasks 14–16 `not_started`.
   This is learning/audit evidence only: it does not change compiler source,
-  start Task 13, or claim native compilation or self-hosting. Task 13 is now
+  start Task 14, or claim native compilation or self-hosting. Task 14 is now
   the next incomplete global task. The implementation commit is `1fe48d2`;
   follow-up evidence references are recorded in the tracker and audit.
 - Global Task 12 is recorded in
@@ -13395,6 +13395,18 @@ above.
   compiler source, start Task 13, or claim native compilation or self-hosting.
   The implementation commit is `bf23ac472be2a72e457f1494d4e8449f105accd9`;
   the follow-up evidence commit is recorded in the tracker and audit.
+- Global Task 13 is recorded in
+  `docs/learning/task-013-algorithm-analysis-complexity.md` and covered by
+  `tests/test_learning_task_13.py`. The record covers algorithm analysis,
+  Big-O, Big-Theta, Big-Omega, time complexity, and space complexity, with
+  relationships, worked examples, diagrams, misconceptions, answered
+  knowledge checks, and an evidence matrix. `scripts/generate_task_audit.py`
+  requires the focused Task 13 test before emitting `verified`; the generated
+  audit has exactly 770 records with Task 13 `verified` and Tasks 14–16
+  `not_started`. This is learning/audit evidence only: it does not change
+  compiler source, start Task 14, or claim native compilation or self-hosting.
+  The implementation commit and follow-up evidence commit are recorded in the
+  tracker and audit.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13417,9 +13429,9 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 13, because Tasks 1–12 are `verified`; active Part XL earliest incomplete
-  Task 777 (`implemented_not_verified`); Task 13 is the earliest task whose
-  preceding Tasks 1–12 are verified and which has no additional recorded
+  Task 14, because Tasks 1–13 are `verified`; active Part XL earliest incomplete
+  Task 777 (`implemented_not_verified`); Task 14 is the earliest task whose
+  preceding Tasks 1–13 are verified and which has no additional recorded
   prerequisite, while Task 777 is the first workable task only if work is
   deliberately scoped to Part XL. Task 784 remains a later
   `partially_implemented` build-foundation gate.

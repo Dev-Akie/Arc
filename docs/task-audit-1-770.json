@@ -113,9 +113,9 @@
       "task": 13,
       "definition": "Study algorithm analysis, Big-O, Big-Theta, Big-Omega, time complexity, and space complexity.",
       "spec_source": "Arc.md:7936",
-      "status": "not_started",
-      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "docs/learning/task-013-algorithm-analysis-complexity.md records the exact Task 13 definition and complete coverage of algorithm analysis, Big-O, Big-Theta, Big-Omega, time complexity, and space complexity, including relationships, worked examples, diagrams, misconceptions, answered knowledge checks, an evidence coverage matrix, and bounded reproducible verification evidence. tests/test_learning_task_13.py passes all focused public-artifact tests; scripts/generate_task_audit.py requires that pass before emitting this verified status.",
+      "limitation": "This is a learning artifact and documentation/audit verification only; it does not implement Arc syntax, compiler source, native compilation, or self-hosting. Python remains temporary Stage 0 and the reference evaluator remains separate."
     },
     {
       "task": 14,
