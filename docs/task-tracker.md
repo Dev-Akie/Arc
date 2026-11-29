@@ -83,8 +83,9 @@ GitHub's hosted governance settings are active; the hosted `stage0` check is
 not a Task 25 success claim. Task 26 is now `verified`: its documentation-link,
 repository-structure, deterministic manifest, byte-compilation, complete-suite,
 valid-example, and invalid-fixture gates are present, the formatter preserves
-leading SPDX headers, and hosted run `46253632805` for `5bc4d05` completed
-successfully in the `stage0` job. The focused Task 26/compiler slice passed 14
+leading SPDX headers, and hosted runs `46253632805` for `5bc4d05` and
+`46254155276` for final evidence commit `29108d1` both completed successfully
+in the `stage0` job. The focused Task 26/compiler slice passed 14
 tests, the complete local suite passed 142 tests, and the generator emitted the
 verified record. Task 27 is now the next global task. This sequence evidence
 does not claim that compiler implementation began from Task 1.
@@ -414,7 +415,9 @@ or Task 9 failure.
   complete local suite passed 142 tests; documentation links passed for 89
   Markdown files and 51 local links; the Stage 0 manifest and toolchain-lock
   gates passed; and `git diff --check` passed. GitHub independently reports
-  Actions run `46253632805` and job `stage0` as `success` for `5bc4d05`.
+  Actions runs `46253632805` and `46254155276`, both job `stage0`, as
+  `success` for implementation commit `5bc4d05` and final evidence commit
+  `29108d1`, respectively.
   The generated 770-record audit now marks Task 26 `verified`; Task 27 is the
   earliest incomplete global task. The workflow still proves only the current
   bootstrap/compiler-test seams: Python remains temporary, the reference

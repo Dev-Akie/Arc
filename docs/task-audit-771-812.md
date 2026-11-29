@@ -89,8 +89,9 @@ focused public-artifact tests, the generator gate, and the corrected target
   `80b0362`. Task 24 remains verified by its tracked ignore rules; Task 25 is
   now verified by the authorized `Dev-Akie/Arc` hosted governance evidence;
   final synchronized `main` is `a71327b` and the public API reports it as
-  protected. Task 26 is now verified by its corrected hosted CI run
-  `46253632805` for `5bc4d05`; Task 27 is the next global task. Task 18
+  protected. Task 26 is now verified by corrected hosted CI runs
+  `46253632805` for `5bc4d05` and `46254155276` for final evidence commit
+  `29108d1`; Task 27 is the next global task. Task 18
   implementation/audit commit:
   `9e9887e`.
 Task 777
@@ -185,8 +186,9 @@ Accordingly, the current calculation is:
   repository, synchronized `main`, protected branch rule, active Code Owner
   review, hosted issue configuration, and active `v*` tag ruleset. The hosted
   Task 26's exact evidence is in `docs/task-026-ci-skeleton.md`; hosted run
-  `46253632805` for `5bc4d05` completed successfully in the `stage0` job after
-  the formatter correction. Task 27 is therefore the next global task.
+  `46253632805` for `5bc4d05` and final synchronized run `46254155276` for
+  `29108d1` completed successfully in the `stage0` job after the formatter
+  correction. Task 27 is therefore the next global task.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.

@@ -13481,7 +13481,8 @@ above.
   `a71327b` and GitHub's public API reports `main.protected: true`. Task 26 is
   now verified: its documentation-link, repository-structure, compiler-test,
   and valid/invalid-example gates are implemented, the formatter preserves
-  leading SPDX headers, and hosted run `46253632805` for `5bc4d05` completed
+  leading SPDX headers, and hosted runs `46253632805` for `5bc4d05` and
+  `46254155276` for final evidence commit `29108d1` both completed
   successfully in the `stage0` job. Task 27 is now the next global task. This
   status does not claim native compilation, permanent Python, evaluator/native
   equivalence, or self-hosting.
@@ -13548,9 +13549,10 @@ above.
   and the final hosted Actions run is recorded as `46252378458` failure. The
   Task 26 record is `docs/task-026-ci-skeleton.md`; its corrected workflow is
   locally green after the formatter now preserves leading SPDX headers, and
-  hosted run `46253632805` for `5bc4d05` independently completed successfully
-  in the `stage0` job. The focused Task 26/compiler slice passed 14 tests and
-  the complete local suite passed 142 tests.
+  hosted runs `46253632805` for `5bc4d05` and `46254155276` for final evidence
+  commit `29108d1` independently completed successfully in the `stage0` job.
+  The focused Task 26/compiler slice passed 14 tests and the complete local
+  suite passed 142 tests.
   The separate `Dev-Akie/CITE-Track` project was not used or modified as Arc's
   destination. Task 26 is `verified` against the corrected hosted run; the
   first hosted `stage0` run failed on host-specific checks and the second

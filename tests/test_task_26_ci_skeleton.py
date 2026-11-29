@@ -70,6 +70,7 @@ class Task26CISkeletonTests(unittest.TestCase):
             self.assertIn(phrase, text, phrase)
         self.assertIn("current status: `verified`", text)
         self.assertIn("46253632805", text)
+        self.assertIn("46254155276", text)
         self.assertIn("stage0", text)
         self.assertIn("green", text)
 

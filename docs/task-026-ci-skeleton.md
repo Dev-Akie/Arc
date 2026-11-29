@@ -74,7 +74,10 @@ formatter correction; the successful run is recorded below.
 
 The corrected workflow completed successfully on GitHub in run
 <https://github.com/Dev-Akie/Arc/actions/runs/46253632805>, job `stage0`, for
-commit `5bc4d05`. Its focused Task 26/compiler slice passed 14 tests locally;
+implementation commit `5bc4d05`; the final evidence/status commit `29108d1`
+also completed successfully in run
+<https://github.com/Dev-Akie/Arc/actions/runs/46254155276>, job `stage0`. Its
+focused Task 26/compiler slice passed 14 tests locally;
 the complete local suite passed 142 tests, the documentation checker reported
 89 Markdown files and 51 local links with zero errors, the deterministic Stage
 0 manifest check passed, the toolchain lock validator reported
