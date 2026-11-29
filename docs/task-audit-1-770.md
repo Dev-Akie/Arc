@@ -201,7 +201,7 @@ tests prove only that subset.
 | 18 | `verified` | `docs/task-018-toolchain-and-bootstrap-tools.md` and `docs/toolchain-lock.json` pin Python 3.13.17, LLVM 23.1.6 Clang/clang-integrated assembler/LLD/LLDB, CMake 4.4.4, Ninja 1.13.2, and Python `unittest` for the selected Windows x86-64 bootstrap host. `tests/test_task_18_toolchain_lock.py`, `tests/test_toolchain_lock_validator.py`, and `scripts/validate_toolchain_lock.py` pass; the complete selected Linux/ELF target remains unavailable and is not claimed. Commit `9e9887e`. |
 | 19 | `implemented` / `verified` for the historical repository deliverable | The Git repository, root specification, and first commit exist in `604d118`. This is the historical starter-queue Task 1, not authoritative global Task 1. |
 | 20 | `implemented` / `verified` | `README.md` exists and documents the current bootstrap commands and limitations. |
-| 21 | `deferred` | `LICENSE` is an explicit placeholder and `decisions/0005-license.md` records the unresolved license choice. |
+| 21 | `deferred` | `LICENSE` is an explicit placeholder and `decisions/0005-license-status.md` records the unresolved license choice. No final license has been selected. |
 | 22 | `partially_implemented` | `CONTRIBUTING.md`, `SECURITY.md`, and `CHANGELOG.md` exist; the full governance/support deliverable is not present. |
 | 23 | `partially_implemented` | Core directories exist, but the complete recommended repository structure and per-area documentation do not. |
 | 24 | `implemented` / `verified` | `.gitignore` exists and is tracked. |

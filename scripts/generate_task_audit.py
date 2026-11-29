@@ -379,7 +379,7 @@ def classify(
             "Task 18 focused host-tool verification has not passed, and the specified complete selected-target toolchain is not available on the current host.",
         )
     apply_range(records, 19, 20, "verified", "Git history commit 604d118 contains the repository/canonical Arc.md and README.md; later Task 17 and Task 18 commits preserve those files and the canonical repository history.")
-    apply_range(records, 21, 21, "deferred", "LICENSE and decisions/0005-license.md explicitly record an unresolved license choice.")
+    apply_range(records, 21, 21, "deferred", "LICENSE and decisions/0005-license-status.md explicitly record an unresolved license choice; no final license has been selected.")
     apply_range(records, 22, 23, "partially_implemented", "CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, and the repository boundary README files exist.", "CODE_OF_CONDUCT.md, SUPPORT.md, and the complete Section 196 subsystem layout/governance are not complete.")
     apply_range(records, 24, 24, "verified", ".gitignore is present and tracked in the repository.")
     apply_range(records, 25, 25, "not_started", "No branch-protection, code-ownership, issue-template, or remote release-tagging evidence exists.")

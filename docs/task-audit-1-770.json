@@ -178,7 +178,7 @@
       "definition": "Choose and record the project license after considering compiler, runtime, SDK, package-registry, documentation, and contribution goals.",
       "spec_source": "Arc.md:7947",
       "status": "deferred",
-      "evidence": "LICENSE and decisions/0005-license.md explicitly record an unresolved license choice.",
+      "evidence": "LICENSE and decisions/0005-license-status.md explicitly record an unresolved license choice; no final license has been selected.",
       "limitation": ""
     },
     {

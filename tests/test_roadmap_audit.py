@@ -154,6 +154,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(records[18]["status"], "verified")
         self.assertEqual(records[19]["status"], "verified")
         self.assertEqual(records[20]["status"], "deferred")
+        self.assertIn("decisions/0005-license-status.md", records[20]["evidence"])
+        self.assertNotIn("decisions/0005-license.md", records[20]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
