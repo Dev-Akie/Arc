@@ -14,6 +14,13 @@ Linux executable; those are later native-target tasks.
 
 The active host is Windows. No Rust, C/C++, Linux/WSL, assembler, or linker toolchain suitable for the target was found during the initial environment check. The current implementation therefore stops at the reference evaluator and does not claim a native executable.
 
+## Consequences
+
+The bootstrap host and the first native target remain separate decisions. The
+Windows host can validate Stage 0 behavior, but it does not provide evidence
+that Arc emits or runs the selected Linux/ELF target. Native-target work must
+wait for a reproducible assembler, linker, runtime, and execution path.
+
 ## Exit evidence required
 
 A future native milestone must compile `examples/hello/Main.Arc`, run the resulting executable, print `Hello, Arc!`, return exit code `0`, and compare native results against the evaluator corpus.

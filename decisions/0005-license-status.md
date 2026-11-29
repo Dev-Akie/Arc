@@ -301,6 +301,22 @@ If Arc later considers a relicensing or component-specific exception, it must
 be recorded in a new decision record and must not silently replace this
 project-wide Apache-2.0 decision.
 
+## Decision
+
+The approved project license is Apache License, Version 2.0 for Arc-owned
+repository content. This section makes the Task 27 architecture-record scope
+explicit; the detailed comparison, adoption evidence, and third-party boundary
+above and below remain part of the Task 21 decision.
+
+## Consequences
+
+Arc must preserve the official license text, applicable notices, modification
+and attribution information, and separate upstream licenses for third-party
+material. The Apache-2.0 decision provides a permissive copyright and patent
+framework but does not grant Arc trademarks, prove legal clearance, or decide
+the licensing of generated programs or future dependencies. Those boundaries
+must remain explicit in release and package metadata.
+
 ## Adoption and compliance checklist
 
 The following adoption evidence is now present:

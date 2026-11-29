@@ -91,7 +91,8 @@ focused public-artifact tests, the generator gate, and the corrected target
   final synchronized `main` is `a71327b` and the public API reports it as
   protected. Task 26 is now verified by corrected hosted CI runs
   `46253632805` for `5bc4d05` and `46254155276` for final evidence commit
-  `29108d1`; Task 27 is the next global task. Task 18
+  `29108d1`; Task 27 is verified by its six architecture decision records and
+  public tests, and Task 28 is the next global task. Task 18
   implementation/audit commit:
   `9e9887e`.
 Task 777
@@ -178,7 +179,7 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 27, because Tasks 1–26 are now
+- **Global earliest incomplete:** Task 28, because Tasks 1–27 are now
   `verified`. Task 25's exact hosted evidence is in
   `docs/task-025-governance-configuration.md` and
   `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -188,12 +189,14 @@ Accordingly, the current calculation is:
   Task 26's exact evidence is in `docs/task-026-ci-skeleton.md`; hosted run
   `46253632805` for `5bc4d05` and final synchronized run `46254155276` for
   `29108d1` completed successfully in the `stage0` job after the formatter
-  correction. Task 27 is therefore the next global task.
+  correction. Task 27 is verified by `docs/task-027-architecture-decisions.md`,
+  its six decision records, and the 146-test complete suite. Task 28 is
+  therefore the next global task.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 27
-  globally. Task 26 is verified and `Arc.md` defines Task 27 immediately
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 28
+  globally. Task 27 is verified and `Arc.md` defines Task 28 immediately
   after it. If work is intentionally scoped to the already active Part XL
   phase, Task 777 is the first workable Part XL task; this is scope selection,
   not a roadmap exception.

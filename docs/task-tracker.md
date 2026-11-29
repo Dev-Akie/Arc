@@ -87,7 +87,8 @@ leading SPDX headers, and hosted runs `46253632805` for `5bc4d05` and
 `46254155276` for final evidence commit `29108d1` both completed successfully
 in the `stage0` job. The focused Task 26/compiler slice passed 14
 tests, the complete local suite passed 142 tests, and the generator emitted the
-verified record. Task 27 is now the next global task. This sequence evidence
+verified record. Task 27 is now verified by its six architecture decision
+records and public tests; Task 28 is now the next global task. This sequence evidence
 does not claim that compiler implementation began from Task 1.
 
 ## Official Part XL tasks 771–813
@@ -209,7 +210,7 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 27, because Tasks 1–26 are now
+1. **Earliest incomplete globally:** Task 28, because Tasks 1–27 are now
    `verified`. Task 25's exact hosted evidence is in
    `docs/task-025-governance-configuration.md` and
    `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -218,26 +219,29 @@ calculation is:
    review, hosted issue configuration, and active `v*` tag ruleset. Task 26's
    exact evidence is in `docs/task-026-ci-skeleton.md`; corrected
    hosted run `46253632805` for `5bc4d05` completed successfully in the
-   `stage0` job after the formatter correction. Task 27 is therefore the next
-   globally eligible task.
+   `stage0` job after the formatter correction. Task 27 is also verified by
+   `docs/task-027-architecture-decisions.md`, its six decision records, and
+   the 146-test complete suite. Task 28 is therefore the next globally
+   eligible task.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
    status `implemented_not_verified`. This phase-local answer does not outrank
-   the global Task 27 answer.
+   the global Task 28 answer.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 27 globally. Task 26 is verified, and `Arc.md` defines Task 27
+   on:** Task 28 globally. Task 27 is verified, and `Arc.md` defines Task 28
    immediately after it. If work is deliberately scoped to the active Part XL
    phase instead, Task 777 is the first workable Part XL task after the
    recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 27 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 28 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now
 verified, Task 7 is `verified` with an honest Windows PE/ELF boundary, Task 8
-is `verified` with an honest Windows/POSIX boundary, and Tasks 9–26 are
-verified according to their individual evidence, and Task 26 is verified by
-its local gates plus hosted run `46253632805`. The selected Linux/ELF target
+is `verified` with an honest Windows/POSIX boundary, and Tasks 9–27 are
+verified according to their individual evidence. Task 26 is verified by its
+local gates plus hosted run `46253632805`, and Task 27 is verified by its
+architecture records and tests. The selected Linux/ELF target
 limitation remains recorded without falsely treating it as a Task 7, Task 8,
 or Task 9 failure.
 
@@ -422,3 +426,18 @@ or Task 9 failure.
   earliest incomplete global task. The workflow still proves only the current
   bootstrap/compiler-test seams: Python remains temporary, the reference
   evaluator remains separate, and no native or self-hosting claim is made.
+
+- Task 27 verified — architecture decision records — the test-first red run
+  found the missing dedicated compiler-architecture, language-edition, and
+  package-trust records. The final evidence adds `decisions/0011-compiler-architecture.md`,
+  `decisions/0012-language-edition.md`, `decisions/0013-package-trust-model.md`,
+  and `docs/task-027-architecture-decisions.md`, while preserving and
+  extending the existing bootstrap, target, and Apache-2.0 records. The
+  focused Task 27 suite passed 4 tests; the roadmap-audit suite passed 4
+  tests; the complete suite passed 146 tests; documentation links passed for
+  93 Markdown files and 51 local links; the Stage 0 and toolchain gates
+  passed; the generator emitted 770 records with Task 27 `verified`; and
+  `git diff --check` passed. Task 28 is the earliest incomplete global task.
+  The records are design evidence only: native code generation, a public
+  package registry, full Arc 1.6 conformance, and self-hosting remain
+  incomplete.

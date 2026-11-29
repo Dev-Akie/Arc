@@ -225,9 +225,9 @@
       "task": 27,
       "definition": "Create architecture decision records for bootstrap, initial target, compiler architecture, language edition, license, and package trust model.",
       "spec_source": "Arc.md:7953",
-      "status": "partially_implemented",
-      "evidence": "decisions/0001–0010 record bootstrap, target, IR, self-hosting, backend, and subset decisions.",
-      "limitation": "A complete roadmap-wide language-edition, license, and package-trust decision set is not complete."
+      "status": "verified",
+      "evidence": "Global Task 27 is evidenced by decisions/0001-bootstrap-strategy.md and decisions/0007-self-hosting-policy.md for bootstrap, decisions/0002-first-target.md for the initial target, decisions/0011-compiler-architecture.md for the compiler architecture, decisions/0012-language-edition.md and decisions/0003-arc-0.1-language-subset.md for the language edition, decisions/0005-license-status.md for the approved license, and decisions/0013-package-trust-model.md for package trust. docs/task-027-architecture-decisions.md maps all six scopes and tests/test_task_27_architecture_decisions.py passes the public artifact checks.",
+      "limitation": "These are architecture decisions and evidence boundaries, not claims that typed HIR, native code generation, a public package registry, full Arc 1.6 conformance, or self-hosting are implemented."
     },
     {
       "task": 28,

@@ -13483,8 +13483,9 @@ above.
   and valid/invalid-example gates are implemented, the formatter preserves
   leading SPDX headers, and hosted runs `46253632805` for `5bc4d05` and
   `46254155276` for final evidence commit `29108d1` both completed
-  successfully in the `stage0` job. Task 27 is now the next global task. This
-  status does not claim native compilation, permanent Python, evaluator/native
+  successfully in the `stage0` job. Task 27 is now verified by its six
+  architecture decision records and public tests; Task 28 is now the next
+  global task. This status does not claim native compilation, permanent Python, evaluator/native
   equivalence, or self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
@@ -13508,13 +13509,15 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The current corrected calculation is: global earliest
-  incomplete Task 27, because Tasks 1–26 are `verified`; active Part XL
-  earliest incomplete Task 777 (`implemented_not_verified`); and Task 27 is
+  incomplete Task 28, because Tasks 1–27 are `verified`; active Part XL
+  earliest incomplete Task 777 (`implemented_not_verified`); and Task 28 is
   the earliest task whose prerequisites are satisfied in the single global
   sequence. Task 777 is the first workable task only if work is deliberately
   scoped to Part XL. Task 784 remains a later `partially_implemented`
   build-foundation gate. Task 26's hosted verification is GitHub Actions run
-  `46253632805` for `5bc4d05`.
+  `46253632805` for `5bc4d05`. Task 27 is evidenced by
+  `docs/task-027-architecture-decisions.md`, its six decision records, and
+  the 146-test complete suite.
 - The Task 784 partial work remains recorded: Python 3.13.17 is pinned for
   Stage 0, but native compiler/linker/backend versions are unavailable on the
   current Windows host. `scripts/validate_toolchain_lock.py` and
@@ -13557,4 +13560,5 @@ above.
   destination. Task 26 is `verified` against the corrected hosted run; the
   first hosted `stage0` run failed on host-specific checks and the second
   hosted run exposed the dropped SPDX header before the correction. Task 27 is
-  now the earliest incomplete global task.
+  verified by its architecture records and tests; Task 28 is now the earliest
+  incomplete global task.
