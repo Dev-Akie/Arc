@@ -13342,8 +13342,8 @@ above.
   answered knowledge checks, and an evidence matrix. The hands-on evidence is
   Windows/PowerShell; POSIX commands are comparison guidance only, and no
   native Arc or self-hosting claim is made. Task 8 is `verified`; Task 9 is
-  the next incomplete global task. The milestone commit is recorded in the
-  follow-up evidence entry below.
+  the next incomplete global task. The milestone commit is `0f3e25a`
+  (`feat: verify terminal foundations task 8`).
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,

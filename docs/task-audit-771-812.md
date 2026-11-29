@@ -63,7 +63,7 @@ earliest incomplete global task; Tasks 10+ remain `not_started`. Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains
 `completed_out_of_sequence`. The initial Task 7 evidence is committed in
   `3188d98`; the status correction is recorded in `730deac`.
-  Task 8's learning milestone is recorded in the follow-up commit.
+  Task 8's learning milestone is recorded in `0f3e25a`.
 
 ## Individual task records
 

@@ -232,3 +232,9 @@ treating it as a Task 7 or Task 8 failure.
   Task 7 plus roadmap-audit run passed 7 tests; the complete suite passed 65
   tests; the audit generator emitted 770 records; the PE inspection and
   `git diff --check` passed.
+- `0f3e25a` — exact-definition Task 8 terminal/filesystem/permissions/
+  processes/pipelines learning record, Windows/PowerShell evidence, public
+  artifact test, audit classification, and sequencing update. The focused
+  Task 8 plus roadmap-audit run passed 7 tests; the complete suite passed 69
+  tests; the audit generator emitted 770 records; the bounded host probes and
+  `git diff --check` passed. The next global task is Task 9.
