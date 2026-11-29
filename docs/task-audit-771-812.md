@@ -174,9 +174,13 @@ earlier global roadmap.
 Accordingly, the current calculation is:
 
 - **Global earliest incomplete:** Task 25, because Tasks 1–24 are `verified`
-  and Task 25 is `not_started`. Task 23 is verified by the complete Section
-  196 directory structure, per-area README files, four focused structure tests,
-  and the generator gate. Task 21 is
+  and Task 25 is `partially_implemented` and externally blocked. Its local
+  review, issue-template, code-ownership-boundary, and release-tagging
+  artifacts pass six focused checks, but actual branch protection and active
+  code ownership cannot be verified without a remote and project-host
+  authority. Task 23 is verified by the complete Section 196 directory
+  structure, per-area README files, four focused structure tests, and the
+  generator gate. Task 21 is
   verified by its approved Apache-2.0 license decision and evidence gate; Task
   22 is verified by its five governance/support documents and focused test.
   Task 18's exact host-tool pinning requirement is satisfied by its record,
@@ -189,8 +193,9 @@ Accordingly, the current calculation is:
   evidence.
 - **Earliest prerequisite-satisfied task that can be worked on:** Task 25
   globally, because Tasks 1–24 are verified and `Arc.md` records no additional
-  prerequisite preceding Task 25. Its governance configuration can be prepared
-  without changing compiler source. If work is intentionally scoped
+  prerequisite preceding Task 25. Its local governance configuration has been
+  prepared, but the external settings remain blocked and Task 26 must not
+  start until Task 25 is fully verified. If work is intentionally scoped
   to the already active
   Part XL phase, Task 777 is the first workable Part XL task; this is scope
   selection, not a roadmap exception.

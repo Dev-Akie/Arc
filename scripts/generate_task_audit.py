@@ -302,6 +302,23 @@ def verify_task_23_focused_tests() -> None:
         )
 
 
+def verify_task_25_focused_tests() -> None:
+    """Require the repository-controlled Task 25 artifacts to be tested."""
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_25_governance_configuration", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 25 local governance artifacts cannot be recorded until their focused tests pass\n"
+            + details
+        )
+
+
 def parse_tasks() -> dict[int, dict[str, object]]:
     lines = SPEC.read_text(encoding="utf-8").splitlines()
     sections = [
@@ -362,6 +379,7 @@ def classify(
     task_21_verified: bool,
     task_22_verified: bool,
     task_23_verified: bool,
+    task_25_artifacts_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -517,7 +535,10 @@ def classify(
     else:
         apply_range(records, 23, 23, "partially_implemented", "Core directories exist, but the complete Section 196 structure and per-area README documentation are incomplete.")
     apply_range(records, 24, 24, "verified", ".gitignore is present and tracked in the repository.")
-    apply_range(records, 25, 25, "not_started", "No branch-protection, code-ownership, issue-template, or remote release-tagging evidence exists.")
+    if task_25_artifacts_verified:
+        apply_range(records, 25, 25, "partially_implemented", "The repository-controlled Task 25 artifacts exist: .github/pull_request_template.md, .github/CODEOWNERS with an explicit no-active-owner boundary, .github/ISSUE_TEMPLATE/bug_report.md, feature_request.md, and config.yml, docs/task-025-governance-configuration.md, and docs/release-tagging-policy.md. tests/test_task_25_governance_configuration.py passes the six local-artifact checks.", "Actual branch protection and active code ownership cannot be configured or verified because git remote -v is empty and no hosting credentials or maintainer identity/team are available. Task 25 is not verified; Task 26 must not start until this external blocker is resolved or an authoritative local-only interpretation is approved.")
+    else:
+        apply_range(records, 25, 25, "not_started", "The Task 25 focused local-artifact verification has not passed.")
     apply_range(records, 26, 26, "implemented_not_verified", ".github/workflows/arc-bootstrap.yml and tests/test_ci_config.py exist.", "No hosted CI run has supplied verification, and documentation-link/static checks are not complete.")
     apply_range(records, 27, 27, "partially_implemented", "decisions/0001–0010 record bootstrap, target, IR, self-hosting, backend, and subset decisions.", "A complete roadmap-wide language-edition, license, and package-trust decision set is not complete.")
     apply_range(records, 28, 28, "implemented_not_verified", "docs/task-tracker.md and docs/task-audit-1-770.json enumerate the global task IDs.", "No external project-board integration or dashboard exists.")
@@ -642,7 +663,8 @@ def main() -> int:
     verify_task_21_focused_tests()
     verify_task_22_focused_tests()
     verify_task_23_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True)
+    verify_task_25_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_artifacts_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-29",

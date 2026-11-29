@@ -167,6 +167,9 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("tests/test_task_23_repository_structure.py", records[22]["evidence"])
         self.assertEqual(records[23]["status"], "verified")
         self.assertIn(".gitignore", records[23]["evidence"])
+        self.assertEqual(records[24]["status"], "partially_implemented")
+        self.assertIn("branch protection", records[24]["limitation"])
+        self.assertIn("Task 26 must not start", records[24]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -201,7 +204,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task 8 is now", tracker)
         self.assertIn("`verified`", tracker)
         self.assertIn("The next global task", tracker)
-        self.assertIn("decision is Task 25", tracker)
+        self.assertIn("next global task decision remains Task 25", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 
@@ -223,6 +226,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(document["records"][20]["status"], "verified")
         self.assertEqual(document["records"][21]["status"], "verified")
         self.assertEqual(document["records"][22]["status"], "verified")
+        self.assertEqual(document["records"][23]["status"], "verified")
+        self.assertEqual(document["records"][24]["status"], "partially_implemented")
 
 
 if __name__ == "__main__":

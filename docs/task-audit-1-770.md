@@ -205,7 +205,7 @@ tests prove only that subset.
 | 22 | `verified` | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, and `CHANGELOG.md` exist with workflow, conduct, security, support, and release-history guidance. `tests/test_task_22_governance_docs.py` passes and `scripts/generate_task_audit.py` gates the verified status on that focused test. |
 | 23 | `verified` | The complete Section 196 directory structure exists, including the decisions, specification, compiler, runtime, stdlib, tools, tests, examples, docs, scripts, and release paths. Each listed subsystem directory contains a short `README.md`. `tests/test_task_23_repository_structure.py` passes four focused checks, and `scripts/generate_task_audit.py` gates the generated `verified` status on that test. Implementation commit `80b0362`. |
 | 24 | `implemented` / `verified` | `.gitignore` exists and is tracked. |
-| 25 | `not_started` | No branch-protection, review-policy, or remote repository evidence is present. |
+| 25 | `partially_implemented` | Repository-controlled governance artifacts exist: pull-request template, issue templates, explicit no-active-owner `CODEOWNERS` boundary, branch-protection/governance record, and release-tagging policy. `tests/test_task_25_governance_configuration.py` passes six local-artifact checks. Actual branch protection and active code ownership remain externally blocked because `git remote -v` is empty and no hosting credentials or maintainer identity/team are available; Task 25 is not verified and Task 26 must not start. |
 | 26 | `not_started` | No CI workflow or hosted CI evidence is present. |
 | 27 | `partially_implemented` | ADRs `0001`–`0006` cover important decisions, but they are not a complete decision set for the roadmap. |
 | 28 | `partially_implemented` | A continuation tracker exists, but the complete 1–770 evidence board was not present before this audit. |
@@ -371,7 +371,11 @@ Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
 1. **Earliest incomplete task globally:** Task **25**, because Tasks **1–24**
-   are now `verified`; Task 25 is `not_started`. Task 23 is verified by the
+   are now `verified`; Task 25 is `partially_implemented` and externally
+   blocked. Its local review, issue-template, code-ownership-boundary, and
+   release-tagging artifacts are tested, but actual branch protection and
+   active code ownership cannot be verified without a remote and project-host
+   authority. Task 23 is verified by the
    complete Section 196 directory structure, per-area README files, the four
    focused structure tests, and the generator gate. Task 21 is
    evidenced by its approved Apache-2.0 decision record, exact official
@@ -391,9 +395,10 @@ distinctions are:
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
    worked on:** Task **25** globally, because Tasks 1–24 are verified and
-   `Arc.md` records no additional prerequisite preceding Task 25. Task 25's
-   governance configuration can be prepared without changing the compiler
-   implementation. If work is deliberately scoped to the already active
+   `Arc.md` records no additional prerequisite preceding Task 25. Its local
+   governance configuration has been prepared, but the external branch and
+   ownership settings remain blocked. Task 26 must not start until Task 25 is
+   fully verified. If work is deliberately scoped to the already active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
    is not a global-roadmap exception.
@@ -425,7 +430,8 @@ verified with the approved Apache-2.0 repository license and its evidence gate.
 Task 21 and Task 22 are verified with their Apache-2.0 and governance
 evidence gates. Task 23 is verified with its Section 196 structure and
 per-area README evidence; Task 24 remains verified by its tracked ignore
-rules. Task 25 is the next global task. The
+rules. Task 25 is the next global task and is partially implemented/externally
+blocked. The
 active Part XL earliest incomplete remains Task 777, and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with
 their existing statuses; neither is used to advance the global sequence.

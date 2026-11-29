@@ -64,8 +64,14 @@ version, license, notice, and removal or ownership boundary.
 Participation is governed by the Arc [Code of Conduct](CODE_OF_CONDUCT.md).
 Security reports follow [`SECURITY.md`](SECURITY.md), and ordinary project
 questions follow [`SUPPORT.md`](SUPPORT.md). Do not put private vulnerability
-details in a public issue or pull request.
-Release history is recorded in [`CHANGELOG.md`](CHANGELOG.md).
+details in a public issue or pull request. Use the repository's issue templates
+for bug reports and feature requests, and follow the [pull-request
+template](.github/pull_request_template.md).
+Release history is recorded in [`CHANGELOG.md`](CHANGELOG.md), and release
+tags follow [`docs/release-tagging-policy.md`](docs/release-tagging-policy.md).
+The current branch-protection and code-owner blocker is recorded in
+[`docs/task-025-governance-configuration.md`](docs/task-025-governance-configuration.md);
+do not infer hosted enforcement from local policy files.
 
 ## Release branching
 

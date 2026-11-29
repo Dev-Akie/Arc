@@ -13499,7 +13499,9 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 25, because Tasks 1–24 are `verified` and Task 25 is `not_started`;
+  Task 25, because Tasks 1–24 are `verified` and Task 25 is
+  `partially_implemented`/externally blocked by the absent remote and
+  unavailable project-host authority;
   active Part XL earliest incomplete Task 777
   (`implemented_not_verified`); Task 25 is the earliest task whose preceding
   Tasks 1–24 are verified and which has no additional recorded prerequisite,
@@ -13529,4 +13531,6 @@ above.
   Task 23 is verified with the complete Section 196 directory structure, the
   per-area README files, `tests/test_task_23_repository_structure.py`, and
   implementation commit `80b0362`.
-  Task 24 remains verified by `.gitignore`; Task 25 is now the next global task.
+  Task 24 remains verified by `.gitignore`; Task 25 is now the next global task
+  and must not advance to Task 26 until its external governance blocker is
+  resolved.
