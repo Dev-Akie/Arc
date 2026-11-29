@@ -280,17 +280,68 @@ and created the 771/772 tracker around the existing code. That was a sequencing
 assumption, not a completed-task audit.
 
 The correction is not to delete or restart the working code. The correction is
-to retain both commits, record this audit, adopt the latest Part XL numbering,
-and require source plus passing evidence for every future status change. The
-official latest sequence therefore proceeds through the self-hosting policy
-tasks (771–780), then the front end/semantic/IR tasks, with the requested
-explicit CFG/MIR milestone implemented under official Task 812.
+to retain the existing commits, record this audit, adopt the latest Part XL
+numbering, and require source plus passing evidence for every future status
+change. Part XL is a continuation of the same global sequence; it is not a
+permission to skip the unevidenced tasks in this audit. The requested explicit
+CFG/MIR milestone remains implemented under official Task 812, out of
+sequence.
 
 The individual Part XL reconciliation is in
 [`task-audit-771-812.md`](task-audit-771-812.md). It records Tasks 774–782,
 783–790, and 791–811 separately, and marks Task 812 as
 `completed_out_of_sequence`. No completion of Task 812 is used to mark any
 earlier task complete.
+
+## Corrected sequencing calculation
+
+The previous conclusion that Task 784 was the earliest incomplete task was
+incorrect. It treated the Part XL bootstrap phase as if it excluded the
+earlier global roadmap and also skipped the earlier incomplete Task 777 within
+Part XL.
+
+The latest `Arc.md` contains an explicit contrary rule in Part XL, Section
+415:
+
+> “The following tasks continue the single global task sequence. They do not
+> replace, renumber, or restart tasks 1–770. Task status defaults to
+> `not_started` until implementation evidence is recorded.”
+
+Section 417 repeats the same constraint:
+
+> “Tasks 1–770 remain preserved. Part XL adds tasks 771–860.”
+
+It also states:
+
+> “The implementation status remains `not_started` unless actual source code
+> and passing evidence are supplied.”
+
+There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
+Tasks 1–770 from the active global sequence. Therefore the corrected
+distinctions are:
+
+1. **Earliest incomplete task globally:** Task **1**, “Learn binary,
+   hexadecimal, bits, bytes, signed numbers, unsigned numbers, and
+   two's-complement representation.” Its audit status is `not_started`.
+2. **Earliest incomplete task in the currently active Part XL phase:** Task
+   **777**, “Define the first supported Arc language subset that is sufficient
+   to build useful native programs.” Its status is
+   `implemented_not_verified`. Tasks 771–776 have the recorded architecture
+   evidence, while Task 777 still lacks complete useful-native-program
+   evidence.
+3. **Earliest task whose prerequisites are satisfied and that can actually be
+   worked on:** Task **1** globally, because `Arc.md` records no prerequisite
+   that precedes it. If work is deliberately scoped to the already active
+   Part XL phase, Task **777** is the first workable Part XL task because its
+   preceding tasks 771–776 are recorded as verified. That project-scope choice
+   is not a global-roadmap exception.
+
+Task 784 is later than Task 777 and therefore cannot be called the earliest
+incomplete task. It remains `partially_implemented` because its native
+toolchain portion is unavailable, but it is a later build-foundation gate, not
+the global or active-phase next task. Task 791 remains preserved as
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`.
 
 ## Consequence for the next implementation step
 
@@ -302,6 +353,13 @@ terminators`), with Task 813's verifier obligations implemented alongside its
 negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
+No new implementation task is being started by this correction. Before the
+next implementation decision, the corrected sequence is recorded as Task 1
+globally, Task 777 within the currently active Part XL phase, and Task 784 as
+a later unresolved build-foundation task. Task 791 and Task 812 remain
+preserved with their existing statuses; neither is used to advance the global
+sequence.
+
 At the next milestone, status will be reported with:
 
 - the exact official task number;
@@ -309,4 +367,4 @@ At the next milestone, status will be reported with:
 - the positive and negative test commands and their counts;
 - the reference-evaluator comparison evidence;
 - explicit native/self-hosting limitations; and
-- the next incomplete official task.
+- the global, active-phase, and prerequisite-satisfied next-task calculation.

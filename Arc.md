@@ -13301,16 +13301,26 @@ above.
   783–790, and 791–811 are not represented by grouped completion claims.
   Task 812 is explicitly `completed_out_of_sequence`; its CFG/MIR work does
   not complete or supersede Tasks 791–811.
-- The audit confirms that the earliest unresolved official gate is Task 784:
-  Python 3.13.17 is pinned for Stage 0, but the native compiler/linker/backend
-  versions are unavailable on the current Windows host. The new
-  `scripts/validate_toolchain_lock.py` and
+- The previous repository appendix incorrectly called Task 784 the earliest
+  unresolved official task. Part XL, Section 415 explicitly says that its
+  tasks “continue the single global task sequence” and “do not replace,
+  renumber, or restart tasks 1–770”; Section 417 says “Tasks 1–770 remain
+  preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
+  learning/audit tasks. The corrected calculation is: global earliest
+  incomplete Task 1 (`not_started`); active Part XL earliest incomplete Task
+  777 (`implemented_not_verified`); Task 1 is the earliest task with no
+  recorded preceding prerequisite, while Task 777 is the first workable task
+  only if work is deliberately scoped to Part XL. Task 784 remains a later
+  `partially_implemented` build-foundation gate.
+- The Task 784 partial work remains recorded: Python 3.13.17 is pinned for
+  Stage 0, but native compiler/linker/backend versions are unavailable on the
+  current Windows host. `scripts/validate_toolchain_lock.py` and
   `tests/test_toolchain_lock_validator.py` validate the lock and report that
   blocker without claiming native toolchain completion.
 - A canonical Task 791 loader slice is preserved in
   `compiler/stage0/arc0/source.py`, routed through the CLI, and covered by
   `tests/test_source_loader.py`; allowed CRLF input is normalized to the
   canonical LF source buffer. It remains `implemented_not_verified` until the
-  full verification record and the earlier Task 784 gate are reconciled; it is
-  not evidence that the global sequence skipped Task 784. The newline fix is
-  preserved in commit `89d0c0a`.
+  full verification record and the earlier global Task 1 / active-phase Task
+  777 obligations are reconciled; it is not evidence that the global sequence
+  skipped either task. The newline fix is preserved in commit `89d0c0a`.

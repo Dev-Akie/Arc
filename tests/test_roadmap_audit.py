@@ -35,6 +35,20 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("| 812 | Implement MIR construction with explicit control-flow blocks and terminators. | `completed_out_of_sequence`", text)
         self.assertIn("does not satisfy, supersede, or justify skipping", text)
 
+    def test_sequencing_calculation_keeps_global_and_active_phase_distinct(self):
+        global_audit = (ROOT / "docs" / "task-audit-1-770.md").read_text(encoding="utf-8")
+        part_xl_audit = (ROOT / "docs" / "task-audit-771-812.md").read_text(encoding="utf-8")
+        tracker = (ROOT / "docs" / "task-tracker.md").read_text(encoding="utf-8")
+
+        self.assertIn("Earliest incomplete task globally:** Task **1", global_audit)
+        self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
+        self.assertIn("Task **777**", global_audit)
+        self.assertIn("single global task sequence", global_audit)
+        self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
+        self.assertIn("Earliest incomplete globally:** Task 1", tracker)
+        self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
+        self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
+
 
 if __name__ == "__main__":
     unittest.main()

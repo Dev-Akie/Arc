@@ -58,14 +58,14 @@ official definitions and global numbering visible in the tracker.
 | 781 | Create the canonical Arc compiler repository layout. | `verified` | `docs/compiler-repository-layout.md`; `tests/test_repository_layout.py`. |
 | 782 | Separate compiler source, runtime source, standard library, tests, documentation, tools, and generated artifacts. | `verified` | Boundary READMEs and layout test; runtime/stdlib implementation remains future work. |
 | 783 | Establish a deterministic build-system entry point and documented build commands. | `verified` | `scripts/build_stage0.py --check`, `docs/build-stage0.md`, `tests/test_build_stage0.py`; bootstrap manifest only. |
-| 784 | Pin compiler, linker, backend, and build-tool versions. | `partially_implemented` | Python 3.13.17/bootstrap test runner are pinned in `docs/toolchain-lock.json`; native tools are explicitly unavailable and unpinned on this Windows host. This is the earliest unresolved foundation gate. |
+| 784 | Pin compiler, linker, backend, and build-tool versions. | `partially_implemented` | Python 3.13.17/bootstrap test runner are pinned in `docs/toolchain-lock.json`; native tools are explicitly unavailable and unpinned on this Windows host. This is a later unresolved build-foundation gate, not the global or active-phase earliest incomplete task. |
 | 785 | Add host-platform detection and explicit target selection. | `partially_implemented` | `config.py`, target config, and version report detect/report host and intended target; no user-selectable target option or pre-codegen validation. |
 | 786 | Add continuous integration for formatting, static checks, unit tests, integration tests, and compiler builds. | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` and `tests/test_ci_config.py`; no hosted run is recorded. |
 | 787 | Add source provenance and dependency inventory for bootstrap components. | `verified` | Dependency register with paths/owners/replacement criteria; register test passes. |
 | 788 | Implement clean-build and reproducible-build checks for the bootstrap compiler. | `verified` | `scripts/check_reproducible_stage0.py`, reproducibility test, recorded clean-copy result. |
 | 789 | Add compiler version, target, feature, and build-configuration reporting. | `verified` | `config.py`, CLI version JSON/text, CLI/config tests; native availability is reported false. |
 | 790 | Document contributor workflow, code review, issue triage, and release branching. | `verified` | `CONTRIBUTING.md`; `tests/test_governance_docs.py`. |
-| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | `source.py` now has `load_source_file` and stable errors; `tests/test_source_loader.py` passes focused checks. Full-suite/evidence reconciliation is pending; it does not hide the Task 784 gate. |
+| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | `source.py` now has `load_source_file` and stable errors; `tests/test_source_loader.py` passes focused checks. Full-suite/evidence reconciliation is pending; the implementation is preserved but does not make global Task 1 or active-phase Task 777 complete. |
 | 792 | Implement source buffers, file identities, line maps, and byte-offset source spans. | `partially_implemented` | `SourceFile`/`SourceSpan` exist; canonical file identities, line maps, and byte offsets are missing. |
 | 793 | Implement the canonical token-kind inventory and token representation. | `implemented_not_verified` | `tokens.py`/`lexer.py` cover the initial subset; full inventory/golden corpus absent. |
 | 794 | Implement the Arc lexer for the declared initial syntax subset. | `implemented_not_verified` | `lexer.py`, lexical spec, fixtures, and tests cover the initial subset; full authority not proven. |
@@ -143,15 +143,35 @@ official definitions and global numbering visible in the tracker.
 
 ## Sequencing and next implementation gate
 
+The previous tracker statement that Task 784 was the earliest incomplete task
+was incorrect. Part XL, Section 415 of `Arc.md` says:
+
+> “The following tasks continue the single global task sequence. They do not
+> replace, renumber, or restart tasks 1–770.”
+
+Section 417 further says:
+
+> “Tasks 1–770 remain preserved. Part XL adds tasks 771–860.”
+
+There is no explicit exception excluding Tasks 1–770. The corrected sequence
+calculation is:
+
+1. **Earliest incomplete globally:** Task 1, status `not_started`.
+2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
+   status `implemented_not_verified`.
+3. **Earliest task whose prerequisites are satisfied and that can be worked
+   on:** Task 1 globally, because no prerequisite preceding Task 1 is recorded
+   in `Arc.md`. If work is intentionally limited to the active Part XL phase,
+   Task 777 is the first workable Part XL task after the recorded 771–776
+   evidence.
+
+Task 784 remains `partially_implemented` and Task 791 remains
+`implemented_not_verified`; neither can be used to skip Task 1 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
-working code and commit are not being rewritten or discarded. It does not
-justify marking Tasks 791–811 complete. The earliest incomplete official task
-is Task 784 because the bootstrap version is pinned but the required native
-compiler/linker/backend versions cannot be pinned on the current host. Task
-791's loader change is preserved as `implemented_not_verified` until that
-earlier gate is reconciled. The next implementation work must therefore
-address Task 784 or document an external-toolchain blocker; it must not skip
-to Task 792 or to native/self-hosting work.
+working code and commit are not being rewritten or discarded, and it does not
+justify marking Tasks 791–811 complete. No new implementation task is started
+by this correction; the next task decision is now reported before any further
+code work.
 
 ## Evidence commits
 
