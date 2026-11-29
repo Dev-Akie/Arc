@@ -1,0 +1,128 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .ast import ast_to_data
+from .diagnostics import Diagnostic, DiagnosticBag, RuntimeFailure, format_diagnostic
+from .formatter import format_source
+from .pipeline import compile_source, run_source
+
+
+VERSION = "arc-seed 0.1.0-stage0"
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="arc-seed", description="Arc 0.1 Stage 0 compiler and reference evaluator")
+    parser.add_argument("--json", action="store_true", dest="json_output", help="render diagnostics as JSON")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("version")
+    for name in ("tokens", "ast", "check", "run", "build"):
+        command = sub.add_parser(name)
+        command.add_argument("source", nargs="?", help="path to a .Arc source file")
+    fmt = sub.add_parser("fmt")
+    fmt.add_argument("source", help="path to a .Arc source file")
+    fmt.add_argument("--check", action="store_true", help="fail if the file is not formatted")
+    return parser
+
+
+def read_source(path_text: str | None, diagnostics: DiagnosticBag):
+    if not path_text:
+        diagnostics.add("ARC001", "a source file path is required")
+        return None
+    path = Path(path_text)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        diagnostics.add("ARC002", f"source file not found: {path_text}")
+        return None
+    except UnicodeDecodeError:
+        diagnostics.add("ARC003", f"source file is not valid UTF-8: {path_text}")
+        return None
+    except OSError as error:
+        diagnostics.add("ARC004", f"cannot read source file: {error}")
+        return None
+    return text
+
+
+def print_diagnostics(diagnostics: DiagnosticBag, as_json: bool) -> None:
+    if not diagnostics.items:
+        return
+    if as_json:
+        print(diagnostics.as_json())
+    else:
+        for diagnostic in diagnostics.items:
+            print(format_diagnostic(diagnostic), file=sys.stderr)
+
+
+def print_runtime_failure(failure: RuntimeFailure, as_json: bool) -> None:
+    diagnostic = Diagnostic(failure.code, "error", failure.message, failure.span)
+    if as_json:
+        print(json.dumps([diagnostic.to_dict()], indent=2, sort_keys=True), file=sys.stderr)
+    else:
+        print(format_diagnostic(diagnostic), file=sys.stderr)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.command == "version":
+        print(VERSION)
+        return 0
+
+    if args.command == "fmt":
+        diagnostics = DiagnosticBag()
+        text = read_source(args.source, diagnostics)
+        if text is None:
+            print_diagnostics(diagnostics, args.json_output)
+            return 2
+        formatted, result = format_source(text, args.source)
+        if formatted is None:
+            print_diagnostics(result, args.json_output)
+            return 1
+        if args.check:
+            if formatted != text:
+                print(f"{args.source}: not formatted")
+                return 1
+            print(f"{args.source}: formatted")
+            return 0
+        Path(args.source).write_text(formatted, encoding="utf-8")
+        print(f"formatted {args.source}")
+        return 0
+
+    diagnostics = DiagnosticBag()
+    text = read_source(args.source, diagnostics)
+    if text is None:
+        print_diagnostics(diagnostics, args.json_output)
+        return 2
+    if args.command == "build":
+        print("arc-seed: native backend is not implemented in Stage 0; use `run` for the reference evaluator", file=sys.stderr)
+        return 2
+    result = compile_source(text, args.source)
+    if args.command == "tokens":
+        for token in result.tokens:
+            print(token.describe())
+        print_diagnostics(result.diagnostics, args.json_output)
+        return 1 if result.diagnostics.has_errors else 0
+    if args.command == "ast":
+        print(json.dumps(ast_to_data(result.program), indent=2, sort_keys=True))
+        print_diagnostics(result.diagnostics, args.json_output)
+        return 1 if result.diagnostics.has_errors else 0
+    if args.command == "check":
+        print_diagnostics(result.diagnostics, args.json_output)
+        if result.ok:
+            print(f"ok {args.source}")
+            return 0
+        return 1
+    if args.command == "run":
+        if not result.ok:
+            print_diagnostics(result.diagnostics, args.json_output)
+            return 1
+        evaluator_result, execution, failure = run_source(text, args.source, output=sys.stdout)
+        if failure is not None:
+            print_runtime_failure(failure, args.json_output)
+            return 1
+        assert execution is not None
+        return execution.exit_code
+    return 2

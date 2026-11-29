@@ -1,0 +1,67 @@
+(* Arc 0.1 Stage 0 grammar. This is the frozen implementable subset, not the complete Arc 2.0 grammar. *)
+
+Program              = { Declaration } ;
+Declaration          = FunctionDeclaration | VariableDeclaration ;
+FunctionDeclaration  = [ Visibility ] Type Identifier "(" [ ParameterList ] ")" Block ";" ;
+ParameterList        = Parameter { "," Parameter } ;
+Parameter            = Type Identifier ;
+Visibility            = "public" | "private" | "protected" | "internal" ;
+VariableDeclaration  = ( "var" | "const" ) Identifier [ ":" Type ] "=" Expression ";"
+                     | Type Identifier "=" Expression ";" ;
+
+Statement            = VariableDeclaration
+                     | Expression ";"
+                     | "return" [ Expression ] ";"
+                     | IfStatement
+                     | SwitchStatement
+                     | RepeatStatement
+                     | WhileStatement
+                     | DoWhileStatement
+                     | "break" ";"
+                     | "continue" ";" ;
+Block                = "{" { Statement } "}" ;
+IfStatement          = "if" "(" Expression ")" Block
+                       { "else" "if" "(" Expression ")" Block }
+                       [ "else" Block ] ";" ;
+SwitchStatement      = "switch" "(" Expression ")" "{"
+                       { OptionClause } [ DefaultClause ] "}" ";" ;
+OptionClause         = "option" Expression { "," Expression } [ "if" Expression ] Block ;
+DefaultClause        = "default" Block ;
+RepeatStatement      = "repeat" Identifier "from" Expression "to" Expression
+                       [ "step" Expression ] Block ";"
+                       | "repeat" "each" [ "(" Identifier "," Identifier ")" ] Identifier
+                         "in" Expression Block ";" ;
+WhileStatement       = "while" "(" Expression ")" Block ";" ;
+DoWhileStatement     = "do" Block "while" "(" Expression ")" ";" ;
+
+Expression           = AssignmentExpression ;
+AssignmentExpression = LogicalOrExpression [ AssignmentOperator AssignmentExpression ] ;
+AssignmentOperator   = "=" | "+=" | "-=" | "*=" | "/=" | "%=" ;
+LogicalOrExpression  = LogicalAndExpression { ( "||" | "or" ) LogicalAndExpression } ;
+LogicalAndExpression = EqualityExpression { ( "&&" | "and" ) EqualityExpression } ;
+EqualityExpression   = RelationalExpression { ( "==" | "!=" ) RelationalExpression } ;
+RelationalExpression = AdditiveExpression { ( "<" | "<=" | ">" | ">=" ) AdditiveExpression } ;
+AdditiveExpression   = MultiplicativeExpression { ( "+" | "-" ) MultiplicativeExpression } ;
+MultiplicativeExpression = UnaryExpression { ( "*" | "/" | "%" ) UnaryExpression } ;
+UnaryExpression      = ( "!" | "+" | "-" ) UnaryExpression | PostfixExpression ;
+PostfixExpression    = PrimaryExpression { Call | Index | Member | Conversion } ;
+Call                 = "(" [ ArgumentList ] ")" ;
+ArgumentList         = Expression { "," Expression } ;
+Index                = "[" Expression "]" ;
+Member               = "." Identifier ;
+Conversion           = "->" Type ;
+PrimaryExpression    = IntegerLiteral | FloatLiteral | StringLiteral | CharacterLiteral
+                     | "true" | "false" | Identifier | "(" Expression ")" | ArrayLiteral ;
+ArrayLiteral         = "[" [ Expression { "," Expression } ] "]" ;
+
+Type                 = TypeName [ "[" "]" ] ;
+TypeName             = "int" | "float" | "bool" | "string" | "char" | "void" ;
+Identifier           = letter { letter | digit | "_" } ;
+IntegerLiteral       = digit { digit } ;
+FloatLiteral         = digit { digit } "." { digit } [ Exponent ]
+                     | "." digit { digit } [ Exponent ]
+                     | digit { digit } Exponent ;
+Exponent              = ( "e" | "E" ) [ "+" | "-" ] digit { digit } ;
+StringLiteral        = '"' { StringCharacter | Escape } '"' ;
+CharacterLiteral     = "'" Character "'" ;
+Escape               = "\\" ( "n" | "r" | "t" | "\\" | "\"" | "{" | "}" ) ;

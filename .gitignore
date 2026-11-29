@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
+out/
+.arc-cache/
+.venv/
+*.arcbin
+*.arclib
+*.arcpkg
+.idea/
+.vscode/
+*.user
+*.suo
+*.tmp
