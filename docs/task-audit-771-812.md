@@ -87,8 +87,10 @@ focused public-artifact tests, the generator gate, and the corrected target
   now verified by the complete Section 196 directory structure, per-area
   README files, and its four focused structure tests. Implementation commit
   `80b0362`. Task 24 remains verified by its tracked ignore rules; Task 25 is
-  now verified by the authorized `Dev-Akie/Arc` hosted governance evidence.
-  Task 26 is the next global task. Task 18 implementation/audit commit:
+  now verified by the authorized `Dev-Akie/Arc` hosted governance evidence;
+  final synchronized `main` is `a71327b` and the public API reports it as
+  protected. Task 26 is the next global task and is now being implemented.
+  Task 18 implementation/audit commit:
   `9e9887e`.
 Task 777
 remains the earliest incomplete task in Part XL and Task 812 remains

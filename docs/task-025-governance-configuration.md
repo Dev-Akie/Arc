@@ -26,6 +26,10 @@ actually showed; it does not infer settings from local policy files.
   `main -> main`; after the `CODEOWNERS` commit, local `HEAD` and
   `origin/main` both resolved to `d4812034c048b9c4a906f306e51d75cfd8f1ca6f`
   with `git rev-list --left-right --count main...origin/main` equal to `0 0`.
+- The final Task 25 evidence commit
+  `a71327bef7a3696fb3cadc9a42992bea19b06fa4` was pushed without rewriting
+  history. The final local `main` and `origin/main` both resolve to that SHA
+  with divergence `0 0`.
 - The unrelated `Dev-Akie/CITE-Track` project was not used as Arc's
   destination and was not modified by this Task 25 operation.
 
@@ -79,7 +83,8 @@ separate bypass permission. Signed commits, linear history, deployments, and
 branch locking were not part of Task 25's required configuration and remain
 disabled.
 
-The public GitHub API independently reported `branches/main.protected: true`
+The public GitHub API independently reported the final `main` commit as
+`a71327bef7a3696fb3cadc9a42992bea19b06fa4`, `branches/main.protected: true`,
 and the public repository metadata reported owner `Dev-Akie`, visibility
 `public`, and default branch `main`. The API cannot expose the complete
 administrator-only protection payload without an authenticated API token, so
@@ -105,11 +110,11 @@ inventing an organization team slug.
 After correcting the SPDX comment placement so that YAML front matter begins
 at byte zero, the hosted chooser at
 <https://github.com/Dev-Akie/Arc/issues/new/choose> renders the repository's
-issue configuration. The underlying `main` tree contains the two authored
-Markdown templates and `config.yml`; the chooser also exposes GitHub's
-security-policy link. The local focused test verifies the template content and
-the hosted page verifies that the configuration is reachable on the
-authorized repository.
+issue configuration. The final public contents API lists `bug_report.md`,
+`feature_request.md`, and `config.yml` under `.github/ISSUE_TEMPLATE`; the
+chooser also exposes GitHub's security-policy link. The local focused test
+verifies the template content and the hosted page verifies that the
+configuration is reachable on the authorized repository.
 
 ## Independently observed hosted release-tag protection
 
@@ -133,11 +138,18 @@ tags cannot be moved, deleted, or force-updated through the protected ruleset.
 ## Hosted CI observation and boundary
 
 The protected `main` rule requires the existing `stage0` check. GitHub's
-public Actions API independently showed the runs for `f67118b` and `d481203`
-as completed with conclusion `failure`:
+public Actions API independently showed the runs for `f67118b`, `d481203`, and
+the final Task 25 evidence commit `a71327b` as completed with conclusion
+`failure`:
 
 - <https://github.com/Dev-Akie/Arc/actions/runs/46251054795>
 - <https://github.com/Dev-Akie/Arc/actions/runs/46251151646>
+- <https://github.com/Dev-Akie/Arc/actions/runs/46252378458>
+
+The final run's job URL is
+<https://github.com/Dev-Akie/Arc/actions/runs/46252378458/job/141313307105>.
+Its hosted log shows the workflow reached the complete suite and failed on
+host-specific checks; Task 26 owns that correction.
 
 This is an honest CI observation, not a Task 26 verification claim. Task 26
 remains `implemented_not_verified`; no Task 26 implementation or status change

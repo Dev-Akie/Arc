@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import unittest
 from pathlib import Path
 
@@ -87,6 +88,10 @@ class Task18ToolchainLockTests(unittest.TestCase):
             "not_available_on_current_host",
         )
 
+    @unittest.skipUnless(
+        os.name == "nt",
+        "pinned host executables are verified on the selected Windows bootstrap host",
+    )
     def test_pinned_host_executables_exist(self):
         lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
         paths = [lock["bootstrap"]["executable_path"]]

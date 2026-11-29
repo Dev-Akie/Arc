@@ -52,11 +52,18 @@ To https://github.com/Dev-Akie/Arc.git
    f67118b..d481203  main -> main
 ```
 
+The final Task 25 evidence push was:
+
+```text
+To https://github.com/Dev-Akie/Arc.git
+   d481203..a71327b  main -> main
+```
+
 At inspection time:
 
 ```text
-local HEAD       d4812034c048b9c4a906f306e51d75cfd8f1ca6f
-origin/main      d4812034c048b9c4a906f306e51d75cfd8f1ca6f
+local HEAD       a71327bef7a3696fb3cadc9a42992bea19b06fa4
+origin/main      a71327bef7a3696fb3cadc9a42992bea19b06fa4
 divergence       0 0
 ```
 
@@ -67,6 +74,7 @@ full_name       Dev-Akie/Arc
 visibility      public
 default_branch  main
 owner           Dev-Akie
+main_sha        a71327bef7a3696fb3cadc9a42992bea19b06fa4
 main.protected  true
 ```
 
@@ -115,7 +123,7 @@ created or moved during this configuration.
 
 ## Hosted issue-template inspection
 
-The public tree API listed these files on the pushed `main` commit:
+The public tree API listed these files on the final pushed `main` commit:
 
 ```text
 .github/ISSUE_TEMPLATE/bug_report.md
@@ -144,10 +152,18 @@ This is an authorized real account, not an invented team or placeholder.
 
 The hosted workflow `Arc bootstrap checks` exists and exposes the check name
 `stage0`. The public Actions API returned completed `failure` conclusions for
-the pushes at `f67118b` and `d481203`:
+the pushes at `f67118b`, `d481203`, and the final Task 25 evidence commit
+`a71327b`:
 
 - <https://github.com/Dev-Akie/Arc/actions/runs/46251054795>
 - <https://github.com/Dev-Akie/Arc/actions/runs/46251151646>
+- <https://github.com/Dev-Akie/Arc/actions/runs/46252378458>
+
+The final hosted job is
+<https://github.com/Dev-Akie/Arc/actions/runs/46252378458/job/141313307105>.
+The authenticated UI log shows steps through the complete suite; its
+host-specific failures are the Task 26 correction target, not a hidden CI
+success claim for Task 25.
 
 This record does not claim that CI passed, that Task 26 is verified, that the
 native backend exists, or that the Python bootstrap has become permanent.

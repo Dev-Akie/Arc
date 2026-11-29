@@ -14,6 +14,8 @@ class CIConfigTests(unittest.TestCase):
         workflow = (ROOT / ".github" / "workflows" / "arc-bootstrap.yml").read_text(encoding="utf-8")
         for command in (
             "python scripts/build_stage0.py --check",
+            "python scripts/check_documentation_links.py",
+            "python -m unittest tests.test_repository_layout -v",
             "python -m unittest discover -s tests -v",
             "python -m compileall -q compiler",
             "git diff --check",

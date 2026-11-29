@@ -107,6 +107,7 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
             "https://github.com/dev-akie/arc",
             "full_name       dev-akie/arc",
             "main.protected  true",
+            "main_sha        a71327bef7a3696fb3cadc9a42992bea19b06fa4",
             "branch protection rule created",
             "https://github.com/dev-akie/arc/settings/rules/28332066",
             "active",
@@ -114,6 +115,7 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
             "restrict updates",
             "restrict deletions",
             "block force pushes",
+            "46252378458",
             "task 25 is\n`verified`",
             "task 26 remains `implemented_not_verified`",
         ):

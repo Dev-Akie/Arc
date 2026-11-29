@@ -18,6 +18,10 @@ jobs:
           python-version: "3.13"
       - name: Check repository diff formatting
         run: git diff --check
+      - name: Check documentation links
+        run: python scripts/check_documentation_links.py
+      - name: Check canonical repository structure
+        run: python -m unittest tests.test_repository_layout -v
       - name: Check deterministic Stage 0 manifest
         run: python scripts/build_stage0.py --check
       - name: Byte-compile bootstrap source

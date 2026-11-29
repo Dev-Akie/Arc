@@ -210,16 +210,16 @@
       "definition": "Configure branch protection, pull-request review, code ownership, issue templates, and release tagging policy.",
       "spec_source": "Arc.md:7951",
       "status": "verified",
-      "evidence": "The exact Task 25 definition is preserved in Arc.md. Repository-controlled governance artifacts are present and tested: .github/pull_request_template.md, .github/CODEOWNERS with * @Dev-Akie, .github/ISSUE_TEMPLATE/bug_report.md, feature_request.md, and config.yml, docs/task-025-governance-configuration.md, docs/task-025-hosting-access-inspection.md, and docs/release-tagging-policy.md. The authorized public repository is Dev-Akie/Arc with origin configured and main synchronized at d481203. GitHub independently confirmed the protected main rule with pull requests, one approval, stale-review dismissal, Code Owner review, required stage0 status/up-to-date checks, and conversation resolution; the active v* ruleset restricts updates/deletions and blocks force pushes. The focused Task 25 test passed before this record was emitted.",
-      "limitation": "The hosted stage0 Actions runs currently conclude failure; this is recorded honestly and keeps Task 26 implemented_not_verified. Task 25 verification does not claim that CI passed, native compilation exists, Python is permanent, the reference evaluator is a compiler, or Arc is self-hosting."
+      "evidence": "The exact Task 25 definition is preserved in Arc.md. Repository-controlled governance artifacts are present and tested: .github/pull_request_template.md, .github/CODEOWNERS with * @Dev-Akie, .github/ISSUE_TEMPLATE/bug_report.md, feature_request.md, and config.yml, docs/task-025-governance-configuration.md, docs/task-025-hosting-access-inspection.md, and docs/release-tagging-policy.md. The authorized public repository is Dev-Akie/Arc with origin configured and main synchronized at a71327b. GitHub independently confirmed the protected main rule with pull requests, one approval, stale-review dismissal, Code Owner review, required stage0 status/up-to-date checks, and conversation resolution; the active v* ruleset restricts updates/deletions and blocks force pushes. The final hosted metadata/API recheck reports main.protected=true and the final a71327b commit; the focused Task 25 test passed before this record was emitted.",
+      "limitation": "The hosted stage0 Actions runs currently conclude failure, including the final Task 25 run 46252378458; this is recorded honestly and keeps Task 26 implemented_not_verified. Task 25 verification does not claim that CI passed, native compilation exists, Python is permanent, the reference evaluator is a compiler, or Arc is self-hosting."
     },
     {
       "task": 26,
       "definition": "Create a continuous-integration skeleton that checks formatting, documentation links, repository structure, and later compiler tests.",
       "spec_source": "Arc.md:7952",
       "status": "implemented_not_verified",
-      "evidence": ".github/workflows/arc-bootstrap.yml and tests/test_ci_config.py exist.",
-      "limitation": "No hosted CI run has supplied verification, and documentation-link/static checks are not complete."
+      "evidence": ".github/workflows/arc-bootstrap.yml now runs git diff --check, scripts/check_documentation_links.py, tests.test_repository_layout, deterministic Stage 0 validation, compileall, the complete unittest suite, valid-example check/IR/fmt gates, and invalid-fixture rejection. scripts/check_documentation_links.py, docs/task-026-ci-skeleton.md, tests/test_task_26_ci_skeleton.py, and the platform-aware Task 18 test boundary are present and locally passing.",
+      "limitation": "The first hosted run for a71327b (GitHub Actions run 46252378458) failed in the old host-specific full-suite checks. A green hosted run of the corrected workflow is required before Task 26 is verified; the task does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 27,

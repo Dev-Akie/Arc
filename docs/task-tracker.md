@@ -74,12 +74,17 @@ suite passed 128 tests and the toolchain/native limitation remains explicit.
 Task 24's ignore rules remain verified. Task 25 is now `verified` because the
 authorized `Dev-Akie/Arc` repository has synchronized `main`, the required
 branch protection and Code Owner review settings, the hosted issue-template
-configuration, and the active `v*` release-tag ruleset. Evidence is in
+configuration, and the active `v*` release-tag ruleset. The final synchronized
+commit is `a71327b`; GitHub's final public API recheck reports
+`main.protected: true` and its final Actions run is recorded as failure. Evidence is in
 `docs/task-025-governance-configuration.md` and
 `docs/task-025-hosting-access-inspection.md`; the focused test and independent
-GitHub checks pass. Task 26 is now the next global task. The hosted `stage0`
-runs currently fail, so Task 26 remains `implemented_not_verified` and no
-Task 26 work is being claimed here. This sequence evidence does not claim that
+GitHub's hosted governance settings are active; the hosted `stage0` check is
+not a Task 25 success claim. Task 26 is now the next global task and is being
+implemented with a documentation-link checker, repository-structure gate,
+cross-platform toolchain test boundary, and the existing compiler gates. Its
+first hosted run failed before the correction, so Task 26 remains
+`implemented_not_verified`. This sequence evidence does not claim that
 compiler implementation began from Task 1.
 
 ## Official Part XL tasks 771–813
@@ -375,3 +380,19 @@ or Task 9 failure.
   `main`. No Arc repository or repository-creation authorization is present;
   the account identity is recorded as a real candidate, not silently assigned
   to Arc `CODEOWNERS`. Task 25 remains partial and Task 26 remains untouched.
+
+- Task 25 hosted completion and Task 26 start — the authorized public
+  `Dev-Akie/Arc` repository was rechecked through GitHub's public API and UI:
+  final `main` is `a71327b` with `main.protected: true`, the active ruleset is
+  `Arc v* release tags` targeting `v*`, and the issue-template chooser renders
+  the authored templates. The final hosted run is `46252378458`, which fails in
+  the pre-existing host-specific full-suite checks. Task 26 then added
+  `scripts/check_documentation_links.py`, the repository-structure workflow
+  gate, the exact Task 26 record, and an explicit Windows-only Task 18 path
+  check boundary. The red Task 26 focused run failed four expected checks
+  before implementation; the green focused Task 26/Task 18/CI run passed 9
+  tests, the focused Task 25/Task 26/roadmap-audit run passed 17 tests, the
+  complete local suite passed 141 tests, the link checker passed for 89
+  Markdown files and 51 local links, and the toolchain validator still reports
+  `lock_valid=true` with native status `blocked`. Task 26 remains
+  `implemented_not_verified` pending a green hosted run.

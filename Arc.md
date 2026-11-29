@@ -13477,9 +13477,13 @@ above.
   `Dev-Akie/Arc` hosted branch rule, Code Owner enforcement, issue-template
   configuration, and active `v*` release-tag ruleset. Its exact evidence is in
   `docs/task-025-governance-configuration.md` and
-  `docs/task-025-hosting-access-inspection.md`; Task 26 is now the next global
-  task. The hosted `stage0` runs currently fail, so this status does not claim
-  Task 26 verification, native compilation, permanent Python, evaluator/native
+  `docs/task-025-hosting-access-inspection.md`; final synchronized `main` is
+  `a71327b` and GitHub's public API reports `main.protected: true`. Task 26 is
+  now the next global task and its implementation has started with a
+  documentation-link checker, repository-structure gate, compiler-test gates,
+  and a platform-aware Task 18 test boundary. The first hosted `stage0` run
+  failed on host-specific tests; this status does not claim Task 26
+  verification, native compilation, permanent Python, evaluator/native
   equivalence, or self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
@@ -13542,7 +13546,11 @@ above.
   settings, and the active repository ruleset `Arc v* release tags` protects
   `v*` from updates, deletions, and force pushes. The detailed evidence is in
   `docs/task-025-governance-configuration.md` and
-  `docs/task-025-hosting-access-inspection.md`; the focused Task 25 test passes.
+  `docs/task-025-hosting-access-inspection.md`; the focused Task 25 test passes
+  and the final hosted Actions run is recorded as `46252378458` failure. The
+  Task 26 record is `docs/task-026-ci-skeleton.md`; its corrected workflow is
+  locally green but still awaits a green hosted run before verification.
   The separate `Dev-Akie/CITE-Track` project was not used or modified as Arc's
-  destination. Task 26 remains `implemented_not_verified` because the hosted
-  `stage0` runs fail and its own requirements have not been verified.
+  destination. Task 26 remains `implemented_not_verified` because the first
+  hosted `stage0` run failed on host-specific checks and its corrected workflow
+  still requires independent hosted verification.
