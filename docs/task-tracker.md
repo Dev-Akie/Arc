@@ -159,7 +159,6 @@ to Task 792 or to native/self-hosting work.
 - `0f5e6ec` — compiler-owned typed straight-line IR and verifier.
 - `40d2537` — latest Part XL records, audit/tracker foundation, CFG/MIR
   implementation, verifier tests, and governance/build evidence.
-
-The current working tree additionally contains the Task 791 source-loader
-tests and implementation; its final commit hash is recorded in the next
-project update only after the complete verification command passes.
+- `6493002` — individual Tasks 1–770/771–812 audit artifacts, reconciled
+  tracker, Task 784 lock validator, Task 791 source-loader slice, and their
+  tests; the full suite passed 47 tests.

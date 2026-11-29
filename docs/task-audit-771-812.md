@@ -24,10 +24,10 @@ Markdown companion contains readable range summaries only.
   completed before earlier official tasks and therefore does not close them.
 
 All implementation evidence below is preserved in Git. The existing commits
-are `604d118` (Stage 0 bootstrap), `0f5e6ec` (typed straight-line IR), and
-`40d2537` (Part XL records and CFG/MIR implementation). The Task 791 working
-change is recorded separately in the current Git history after this audit is
-committed; it is not used as evidence that earlier tasks were complete.
+are `604d118` (Stage 0 bootstrap), `0f5e6ec` (typed straight-line IR),
+`40d2537` (Part XL records and CFG/MIR implementation), and `6493002`
+(individual audit, Task 784 lock validator, and the Task 791 loader slice).
+The later commit is not used as evidence that earlier tasks were complete.
 
 ## Individual task records
 
@@ -46,14 +46,14 @@ committed; it is not used as evidence that earlier tasks were complete.
 | 781 | Create the canonical Arc compiler repository layout. | `verified` | `docs/compiler-repository-layout.md`, `compiler/`, `runtime/`, `stdlib/`, `spec/`, `tests/`, `tools/`, `docs/`, `decisions/`, and `generated/` exist. `tests/test_repository_layout.py` passes. Commit `40d2537`. |
 | 782 | Separate compiler source, runtime source, standard library, tests, documentation, tools, and generated artifacts. | `verified` | Boundary README files and `tests/test_repository_layout.py` establish separate directories. Runtime and stdlib contents are intentionally reserved, so this status means structural separation, not completed runtime/library implementation. Commit `40d2537`. |
 | 783 | Establish a deterministic build-system entry point and documented build commands. | `verified` | `scripts/build_stage0.py --check`, `docs/build-stage0.md`, and `tests/test_build_stage0.py` prove repeated deterministic manifests and the bootstrap-only status. The command does not emit a native executable. Commit `40d2537`. |
-| 784 | Pin compiler, linker, backend, and build-tool versions. | `partially_implemented` | `docs/toolchain-lock.json` pins Python 3.13.17 and the standard-library test runner, and explicitly records native assembler/linker/backend entries as unavailable. `tests/test_toolchain_config.py` checks that disclosure. Native tool versions are not pinned because no verified x86-64 Linux/ELF toolchain exists on the Windows host; this is the earliest unresolved build-foundation gate. Commit `40d2537`. |
+| 784 | Pin compiler, linker, backend, and build-tool versions. | `partially_implemented` | `docs/toolchain-lock.json` pins Python 3.13.17 and the standard-library test runner, and explicitly records native assembler/linker/backend entries as unavailable. `scripts/validate_toolchain_lock.py` and `tests/test_toolchain_lock_validator.py` validate that disclosure. Native tool versions are not pinned because no verified x86-64 Linux/ELF toolchain exists on the Windows host; this is the earliest unresolved build-foundation gate. Commits `40d2537`, `6493002`. |
 | 785 | Add host-platform detection and explicit target selection. | `partially_implemented` | `compiler/stage0/arc0/config.py`, `docs/target-config.json`, and the CLI version report detect/report the current host and fixed intended target. There is not yet a user-selectable target option or pre-codegen target validation, so this is not verified. Commit `40d2537`. |
 | 786 | Add continuous integration for formatting, static checks, unit tests, integration tests, and compiler builds. | `implemented_not_verified` | `.github/workflows/arc-bootstrap.yml` declares diff, deterministic build, byte-compile, unit/integration, example, fixture, formatter, and IR gates; `tests/test_ci_config.py` checks the workflow content. No hosted CI run is recorded in this repository. Commit `40d2537`. |
 | 787 | Add source provenance and dependency inventory for bootstrap components. | `verified` | `docs/bootstrap-dependency-register.json` records source paths, purpose, language/version, ownership, boundary, replacement task, and removal criterion for every listed bootstrap component; `tests/test_bootstrap_register.py` validates the register. Commit `40d2537`. |
 | 788 | Implement clean-build and reproducible-build checks for the bootstrap compiler. | `verified` | `scripts/check_reproducible_stage0.py`, `tests/test_reproducible_stage0.py`, and the recorded clean-copy result prove `clean_copy=true`, `manifest_match=true`, and `tests_passed=true`. This is bootstrap reproducibility, not native reproducibility. Commit `40d2537`. |
 | 789 | Add compiler version, target, feature, and build-configuration reporting. | `verified` | `compiler/stage0/arc0/config.py`, `cli.py`, `tests/test_cli.py`, and `tests/test_toolchain_config.py` cover human and JSON `version` reports. Reports explicitly say the native backend is unavailable and Python is temporary. Commit `40d2537`. |
 | 790 | Document contributor workflow, code review, issue triage, and release branching. | `verified` | `CONTRIBUTING.md` documents pull-request review, triage, release branching, exact local gates, and the self-hosting boundary; `tests/test_governance_docs.py` passes. Commit `40d2537`. |
-| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | The working change adds `load_source_file` and stable `SourceLoadError` codes in `compiler/stage0/arc0/source.py`, routes `cli.py` through it, and adds `tests/test_source_loader.py` for valid UTF-8, missing files, invalid UTF-8, and JSON CLI diagnostics. The focused tests pass. It is not marked verified until the complete suite and the earlier build-foundation reconciliation are recorded. |
+| 791 | Implement the canonical source-file loader and encoding validation. | `implemented_not_verified` | Commit `6493002` adds `load_source_file` and stable `SourceLoadError` codes in `compiler/stage0/arc0/source.py`, routes `cli.py` through it, and adds `tests/test_source_loader.py` for valid UTF-8, missing files, invalid UTF-8, and JSON CLI diagnostics. The focused tests and current 47-test suite pass. It remains unverified because Task 784 is the earlier unresolved sequence gate and the complete front-end acceptance corpus is not present. |
 | 792 | Implement source buffers, file identities, line maps, and byte-offset source spans. | `partially_implemented` | `SourceFile`/`SourceSpan` and line/column spans exist in `compiler/stage0/arc0/source.py`, but offsets are Python text indices and there is no canonical file-identity or line-map object. No claim of completion. |
 | 793 | Implement the canonical token-kind inventory and token representation. | `implemented_not_verified` | `compiler/stage0/arc0/tokens.py` and `lexer.py` implement the declared initial token subset and `tests/test_compiler.py`/`tests/test_cli.py` exercise it. The complete Part XXXV inventory and golden corpus are absent. |
 | 794 | Implement the Arc lexer for the declared initial syntax subset. | `implemented_not_verified` | `compiler/stage0/arc0/lexer.py`, `spec/lexical-rules.md`, valid/invalid fixtures, and lexer tests cover the initial subset. Full authoritative lexical coverage is not complete. |
@@ -84,5 +84,5 @@ complete when Task 812 was implemented. The first unresolved official
 build-foundation gate is Task 784: the repository can pin and test the
 temporary Python bootstrap, but the native compiler/linker/backend versions
 cannot be pinned on this host because the required x86-64 Linux/ELF toolchain
-is absent. Task 791's loader change is preserved as an `implemented_not_verified`
-working change and is not used to hide that prerequisite gap.
+is absent. Task 791's loader change is preserved in commit `6493002` as
+`implemented_not_verified` and is not used to hide that prerequisite gap.
