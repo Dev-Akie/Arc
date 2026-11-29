@@ -72,6 +72,9 @@ TASK_28_BOARD_MARKDOWN = ROOT / "docs" / "project-board.md"
 TASK_28_RECORD = ROOT / "docs" / "task-028-project-board.md"
 TASK_29_LOG = ROOT / "docs" / "roadmap-deviation-log.md"
 TASK_29_RECORD = ROOT / "docs" / "task-029-decision-log.md"
+TASK_30_GATE = ROOT / "scripts" / "check_contributor_reproduction.py"
+TASK_30_RECORD = ROOT / "docs" / "task-030-contributor-reproduction.md"
+TASK_30_REPORT = ROOT / "docs" / "task-030-contributor-reproduction-report.json"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -416,6 +419,48 @@ def verify_task_29_focused_tests() -> None:
         )
 
 
+def verify_task_30_focused_tests() -> None:
+    """Require the clean-clone contributor gate and its public artifact tests."""
+    for path in (TASK_30_GATE, TASK_30_RECORD):
+        if not path.is_file():
+            raise RuntimeError(f"missing Task 30 contributor-reproduction artifact: {path}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_30_contributor_reproduction", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 30 cannot be recorded until its focused contributor-reproduction tests pass\n"
+            + details
+        )
+
+
+def task_30_remote_report_is_verified() -> bool:
+    """Return true only after an actual public remote clone report is present."""
+    if not TASK_30_REPORT.is_file():
+        return False
+    try:
+        report = json.loads(TASK_30_REPORT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    return (
+        report.get("schema") == "arc-contributor-reproduction-report-v1"
+        and report.get("clone_mode") == "remote_git_clone"
+        and report.get("clone_reference") == "https://github.com/Dev-Akie/Arc.git"
+        and report.get("branch") == "main"
+        and bool(report.get("revision"))
+        and report.get("clean_git_clone") is True
+        and report.get("all_checks_passed") is True
+        and report.get("clean_tree_after_checks") is True
+        and report.get("hidden_local_files") == []
+    )
+
+
 def parse_tasks() -> dict[int, dict[str, object]]:
     lines = SPEC.read_text(encoding="utf-8").splitlines()
     sections = [
@@ -481,6 +526,7 @@ def classify(
     task_27_verified: bool,
     task_28_verified: bool,
     task_29_verified: bool,
+    task_30_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -658,7 +704,10 @@ def classify(
         apply_range(records, 29, 29, "verified", "docs/roadmap-deviation-log.md and docs/task-029-decision-log.md record nine deliberate deviations or interpretive choices with rationale, impact, evidence, and exit/correction rules; tests/test_task_29_decision_log.py verifies the exact requirement, entries, evidence references, and non-deviation boundaries.", "The log records project decisions and constraints; it does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting.")
     else:
         apply_range(records, 29, 29, "partially_implemented", "ADRs and the task audit record several deviations and sequencing corrections.", "A complete deviation log for every roadmap exception is not complete.")
-    apply_range(records, 30, 30, "implemented_not_verified", "scripts/check_reproducible_stage0.py copies the repository and runs the clean-copy tests.", "This is not yet a clean external clone/contributor workflow with all native tools.")
+    if task_30_verified:
+        apply_range(records, 30, 30, "verified", "scripts/check_contributor_reproduction.py performs a clean remote git clone and runs the repository's current documentation, layout, Stage 0, toolchain, audit, reproducibility, complete-suite, valid-example, invalid-fixture, and diff checks; docs/task-030-contributor-reproduction.md and docs/task-030-contributor-reproduction-report.json record the exact requirement and actual public-clone evidence; tests/test_task_30_contributor_reproduction.py verifies the public contract and a local git-clone reproduction.", "This verifies the currently available bootstrap/repository checks only. It does not claim native Arc output, a permanent Python compiler, evaluator/native equivalence, or Arc self-hosting; the selected Linux/ELF target remains unavailable.")
+    else:
+        apply_range(records, 30, 30, "implemented_not_verified", "scripts/check_contributor_reproduction.py, docs/task-030-contributor-reproduction.md, and tests/test_task_30_contributor_reproduction.py implement and exercise the clean Git-clone contributor gate; the public remote-clone report has not yet been persisted.", "The focused/local clone evidence is present, but the authoritative public remote-clone report and final verification gates are still required.")
 
     apply_range(records, 31, 31, "verified", "Lexer/parser source and tests use the Arc name, case-sensitive identifiers, and .Arc files.")
     apply_range(records, 32, 32, "implemented_not_verified", "CLI/source loading validates UTF-8; source.py and tests provide source text handling.", "The complete newline policy and conformance corpus are not frozen.")
@@ -783,7 +832,8 @@ def main() -> int:
     verify_task_27_focused_tests()
     verify_task_28_focused_tests()
     verify_task_29_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True)
+    verify_task_30_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-29",

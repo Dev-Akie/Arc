@@ -92,7 +92,10 @@ records and public tests. Task 28 is verified by `docs/task-028-project-board.md
 `docs/project-board.json`, `docs/project-board.md`, and five focused board tests
 covering all 64 phases and 860 task cards. Task 29 is verified by
 `docs/roadmap-deviation-log.md`, `docs/task-029-decision-log.md`, and five
-focused decision-log tests; Task 30 is now the next global task.
+focused decision-log tests. Task 30 now has an implemented clean-clone gate and
+focused tests, but remains `implemented_not_verified` until the public remote
+clone report is persisted and the final audit/gates pass. Task 30 remains the
+next global task.
 This sequence evidence
 does not claim that compiler implementation began from Task 1.
 
@@ -479,3 +482,13 @@ or Task 9 failure.
   Task 29 `verified`; the Stage 0 manifest and toolchain gates passed with
   native status `blocked`; and `git diff --check` passed. Task 30 is the next
   global task.
+
+- Task 30 implementation — contributor reproduction gate — the test-first red
+  run failed because the dedicated clean-clone gate and record were absent.
+  The implementation now provides `scripts/check_contributor_reproduction.py`,
+  `docs/task-030-contributor-reproduction.md`, and
+  `tests/test_task_30_contributor_reproduction.py`. The focused suite passed 3
+  tests, including an isolated local Git clone that ran the current checks; the
+  full-suite gate and public remote-clone evidence remain required before the
+  status can become `verified`. The authoritative public clone is
+  `https://github.com/Dev-Akie/Arc.git`; no hosted result is claimed yet.

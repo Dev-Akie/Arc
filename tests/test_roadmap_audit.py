@@ -184,6 +184,12 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("860 global task IDs", records[27]["evidence"])
         self.assertEqual(records[28]["status"], "verified")
         self.assertIn("docs/roadmap-deviation-log.md", records[28]["evidence"])
+        self.assertEqual(
+            records[29]["definition"],
+            "Verify that a new contributor can clone the repository and reproduce all currently available checks without hidden local files.",
+        )
+        report = ROOT / "docs" / "task-030-contributor-reproduction-report.json"
+        self.assertEqual(records[29]["status"], "verified" if report.is_file() else "implemented_not_verified")
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -220,7 +226,9 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("The next global task", tracker)
         self.assertIn("Task 28 is verified", tracker)
         self.assertIn("Task 29 is verified", tracker)
-        self.assertIn("Task 30 is now the next global task", tracker)
+        self.assertIn("Task 30 now has an implemented clean-clone gate", tracker)
+        self.assertIn("Task 30 remains", tracker)
+        self.assertIn("next global task.", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 
