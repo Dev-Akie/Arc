@@ -36,17 +36,37 @@ environment-name probe exposed only `GH_PAGER`; it did not expose a
 credential-bearing GitHub/GitLab variable. Secret values were not inspected or
 recorded.
 
+## Authenticated GitHub account and repository inventory
+
+The authenticated GitHub web session identifies the account as `Dev-Akie`
+(profile name Aki Kawahara). The account's repository inventory and its
+`Admin access` filter each show exactly one repository:
+
+- URL: `https://github.com/Dev-Akie/CITE-Track`
+- owner: `Dev-Akie`
+- visibility: public
+- default branch: `main`
+- description: `Web/IoT Attendance System`
+- effective ownership: the repository page says `You own Dev-Akie/CITE-Track`
+- organization membership: the same page says the account is not a member of any organizations
+
+`Dev-Akie/CITE-Track` is not Arc and must not be used as Arc's destination.
+The authenticated account is a real maintainer identity candidate (`@Dev-Akie`),
+but no Arc repository exists in the inspected inventory, and no repository creation
+authorization has been supplied to choose its name and visibility.
+
 ## Requirement conclusion
 
-No authoritative hosting repository was found.
+No authoritative Arc hosting repository was found. The only repository with
+admin access is the unrelated `Dev-Akie/CITE-Track` project.
 
 The repository can prepare and test the local pull-request template, issue
 templates, release-tagging policy, and an attribution-safe empty `CODEOWNERS`
 boundary. It cannot apply or independently verify hosted branch protection,
 required review enforcement, protected release tags, or an active code-owner
-team without an authoritative repository, hosting authorization, and a real
-maintainer/team identity. No repository URL, team, credential, or hosting
-setting is invented here.
+team on an Arc destination without an authoritative Arc repository, hosting
+authorization, and authorization to use the real `@Dev-Akie` identity. No
+repository URL, team, credential, or hosting setting is invented here.
 
 Task 25 therefore remains `partially_implemented` and externally blocked.
 Task 26 remains `implemented_not_verified` and is not advanced.

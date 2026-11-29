@@ -176,12 +176,13 @@ Accordingly, the current calculation is:
 - **Global earliest incomplete:** Task 25, because Tasks 1–24 are `verified`
   and Task 25 is `partially_implemented` and externally blocked. Its local
   review, issue-template, code-ownership-boundary, and release-tagging
-  artifacts pass seven focused checks, including the read-only hosting-access
-  inspection. That inspection found no remote, authoritative repository
-  metadata, connected hosting account, or installed GitHub/GitLab CLI, so
-  actual branch protection and active code ownership cannot be verified
-  without project-host authority and a real maintainer/team identity. The
-  local Task 25 artifact/test commit is `46f3d35`; inspection evidence is in
+  artifacts pass eight focused checks, including the read-only hosting-access
+  and authenticated GitHub-inventory inspections. The authenticated account is
+  `@Dev-Akie`, but its admin-access inventory contains only the unrelated public
+  `Dev-Akie/CITE-Track` repository, not Arc. No Arc repository or creation
+  authorization is present, so actual branch protection and active code
+  ownership cannot be verified on an Arc destination. The local Task 25
+  artifact/test commit is `46f3d35`; inspection evidence is in
   `docs/task-025-hosting-access-inspection.md`. Task 23 is verified by the complete Section 196 directory
   structure, per-area README files, four focused structure tests, and the
   generator gate. Task 21 is

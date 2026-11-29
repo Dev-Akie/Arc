@@ -48,20 +48,22 @@ The read-only inspection in
 [`task-025-hosting-access-inspection.md`](task-025-hosting-access-inspection.md)
 found no Git remote, no `remote.origin.url`, no `.openai/hosting.json`, no
 repository or pull-request attachment, and no authoritative repository URL in
-the tracked files. The available project inventory exposed only the local
-non-Git `Gpt Obsidian` workspace and a ChatGPT project. The GitHub connector is
-available for installation but is not installed; `gh` and `glab` are not
-available. This confirms that no connected hosting account or repository can
-be used for Task 25 from the current environment.
+the tracked files. The authenticated GitHub web session now identifies
+`@Dev-Akie` and shows exactly one repository with admin access:
+`https://github.com/Dev-Akie/CITE-Track`, an unrelated public Web/IoT
+Attendance System with default branch `main`. The account is not a member of
+an organization. No Arc repository appears in the inventory, and no repository
+creation authorization, name, or visibility has been supplied.
 
 ## External blocker and status
 
 The local Git repository has no Git remote configured (`git remote -v` is
 empty).
 Branch protection is a hosting-provider setting and cannot be applied or
-verified against an absent remote. Code ownership also cannot be activated
-without an established maintainer identity or hosting-provider team. No
-credentials or external repository authority are available in this workspace.
+verified against an absent Arc remote. Code ownership also cannot be activated
+on an Arc destination until the user authorizes the real `@Dev-Akie` identity
+or supplies the appropriate team slug. The existing `CITE-Track` admin access
+must not be treated as Arc authorization.
 
 Therefore Task 25 is **partially implemented and externally blocked**. Its
 status is not verified. The repository-controlled review, issue-template, code-ownership

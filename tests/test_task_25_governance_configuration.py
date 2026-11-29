@@ -100,9 +100,23 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
             "installed: false",
             "gh_available=false",
             "glab_available=false",
-            "no authoritative hosting repository",
+            "no authoritative arc hosting repository",
             "partially_implemented",
             "task 26 remains `implemented_not_verified`",
+        ):
+            self.assertIn(phrase, inspection, phrase)
+
+    def test_authenticated_github_inventory_rejects_unrelated_repository(self) -> None:
+        inspection = self.documents["docs/task-025-hosting-access-inspection.md"].lower()
+        for phrase in (
+            "authenticated github account",
+            "dev-akie/cite-track",
+            "default branch: `main`",
+            "web/iot attendance system",
+            "not arc",
+            "not a member of any organizations",
+            "no arc repository exists",
+            "repository creation",
         ):
             self.assertIn(phrase, inspection, phrase)
 
