@@ -13291,7 +13291,7 @@ above.
   hexadecimal, bit, byte, signed, unsigned, and two's-complement requirements
   are recorded in `docs/learning/task-001-binary-and-integer-representation.md`
   and verified by `tests/test_learning_tasks_1_3.py`; the individual audit now
-  marks Tasks 1–8 `verified`; Task 9 is the next incomplete global task.
+  marks Tasks 1–9 `verified`; Task 10 is the next incomplete global task.
 - Task 4's exact memory-foundations requirement is recorded in
   `docs/learning/task-004-memory-foundations.md`, including stack, heap,
   virtual memory, address spaces, pages, alignment, memory protection,
@@ -13329,8 +13329,8 @@ above.
   the exact requirement. The intended x86-64 Linux/ELF target remains a
   separate future Task 17/18 limitation: WSL reports that Linux is not
   installed, and the Windows PE inspection is not relabelled as ELF or as
-  evidence of Arc native output. Task 7 is `verified`, and Task 8 is the next
-  incomplete global task. The initial evidence is committed in `3188d98`; the
+  evidence of Arc native output. Task 7 is `verified`, and Task 8 was the next
+  incomplete global task at that milestone. The initial evidence is committed in `3188d98`; the
   status correction is recorded in `730deac` (`docs: verify task 7 on chosen
   host`).
 - Global Task 8 is recorded in
@@ -13341,9 +13341,21 @@ above.
   comparisons, relationships, diagrams, practical examples, misconceptions,
   answered knowledge checks, and an evidence matrix. The hands-on evidence is
   Windows/PowerShell; POSIX commands are comparison guidance only, and no
-  native Arc or self-hosting claim is made. Task 8 is `verified`; Task 9 is
-  the next incomplete global task. The milestone commit is `0f3e25a`
+  native Arc or self-hosting claim is made. Task 8 is `verified`; Task 9 was
+  the next incomplete global task at that milestone. The milestone commit is `0f3e25a`
   (`feat: verify terminal foundations task 8`).
+- Global Task 9 is recorded in
+  `docs/learning/task-009-logic-sets-relations-functions-proofs.md` and
+  covered by the 4-test public-artifact check in
+  `tests/test_learning_task_9.py`. The record covers propositional logic,
+  truth tables, predicates, sets, relations, functions, and basic proof
+  techniques, with definitions, relationships, worked examples, diagrams,
+  misconceptions, answered knowledge checks, an evidence coverage matrix, and
+  bounded reproducible commands. It is a learning artifact only: it does not
+  implement Arc syntax, types, compiler code, native compilation, or
+  self-hosting. Task 9 is `verified`; Task 10 is the next incomplete global
+  task. Its implementation and follow-up evidence commits are recorded in the
+  tracker and audit after verification.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13366,9 +13378,9 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The corrected calculation is: global earliest incomplete
-  Task 9, because Tasks 1–8 are `verified`; active Part XL earliest incomplete
-  Task 777 (`implemented_not_verified`); Task 9 is the earliest task whose
-  preceding Tasks 1–8 are verified and which has no additional recorded
+  Task 10, because Tasks 1–9 are `verified`; active Part XL earliest incomplete
+  Task 777 (`implemented_not_verified`); Task 10 is the earliest task whose
+  preceding Tasks 1–9 are verified and which has no additional recorded
   prerequisite, while Task 777 is the first workable task only if work is
   deliberately scoped to Part XL. Task 784 remains a later
   `partially_implemented` build-foundation gate.

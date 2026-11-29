@@ -81,9 +81,9 @@
       "task": 9,
       "definition": "Study propositional logic, truth tables, predicates, sets, relations, functions, and basic proof techniques.",
       "spec_source": "Arc.md:7932",
-      "status": "not_started",
-      "evidence": "No learning record, completed checklist, source artifact, or test evidence was found for this task.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "docs/learning/task-009-logic-sets-relations-functions-proofs.md records the exact Task 9 definition and complete coverage of propositional logic, truth tables, predicates, sets, relations, functions, and basic proof techniques, including definitions, relationships, worked examples, truth tables, diagrams, common mistakes, answered knowledge checks, an evidence coverage matrix, and bounded verification evidence. tests/test_learning_task_9.py passes the public-artifact checks, and the roadmap-audit test validates the generated 770-record audit.",
+      "limitation": "This is a learning artifact and documentation/audit verification only; it does not implement Arc syntax, types, compiler architecture, native compilation, or self-hosting. Python remains the temporary Stage 0 boundary and the reference evaluator remains separate."
     },
     {
       "task": 10,
