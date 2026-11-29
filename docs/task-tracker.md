@@ -210,3 +210,9 @@ and it is reported before further compiler code work.
   passed 61 tests, the audit generator emitted 770 records, and the next
   global task is Task 7. Full commit:
   `b9b58fcca4f6a28f248e8ea6ff4f2b81ffb7ccb6`.
+- `3188d98` — exact-definition Task 7 linking record, reproducible PE
+  inspection helper, public-artifact verification test, audit classification,
+  and global sequencing update; the focused Task 7 checks passed 4 tests, the
+  complete suite passed 65 tests, the audit generator emitted 770 records, and
+  the honest status is `partially_implemented` because Linux/ELF is unavailable
+  on the current Windows host.

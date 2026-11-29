@@ -57,7 +57,8 @@ x86-64 Linux/ELF, but `wsl.exe --status` reports that Linux is not installed
 and no verified ELF inspection toolchain or executable is available. The
 Windows PE evidence is not relabelled as ELF evidence. Tasks 8+ remain
 `not_started`; Task 777 remains the earliest incomplete task in Part XL and
-Task 812 remains `completed_out_of_sequence`.
+Task 812 remains `completed_out_of_sequence`. The Task 7 evidence is committed
+in `3188d98` (`feat: record global task 7 linking foundations`).
 
 ## Individual task records
 

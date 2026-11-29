@@ -13327,7 +13327,8 @@ above.
   dependencies including `msvcrt.dll` and `KERNEL32.dll`. Because the project
   target is x86-64 Linux/ELF but WSL reports that Linux is not installed, the
   Windows PE inspection cannot be relabelled as ELF evidence; Task 7 is
-  `partially_implemented`, and Tasks 8+ remain `not_started`.
+  `partially_implemented`, and Tasks 8+ remain `not_started`. The milestone is
+  committed in `3188d98` (`feat: record global task 7 linking foundations`).
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
