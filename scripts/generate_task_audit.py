@@ -90,6 +90,7 @@ TASK_44_RECORD = ROOT / "docs" / "task-044-precedence-policy.md"
 TASK_45_RECORD = ROOT / "docs" / "task-045-evaluation-order-policy.md"
 TASK_47_RECORD = ROOT / "docs" / "task-047-numeric-semantics-policy.md"
 TASK_48_RECORD = ROOT / "docs" / "task-048-floating-point-policy.md"
+TASK_49_RECORD = ROOT / "docs" / "task-049-assignment-initialization-policy.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -872,6 +873,34 @@ def verify_task_48_focused_tests() -> None:
         )
 
 
+def verify_task_49_focused_tests() -> None:
+    """Require the assignment/lvalue policy and initialization edge tests."""
+    if not TASK_49_RECORD.is_file():
+        raise RuntimeError(f"missing Task 49 assignment record: {TASK_49_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_49_assignment_initialization",
+            "tests.test_compiler",
+            "tests.test_ir",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 49 cannot be marked verified until its assignment and initialization tests pass\n"
+            + details
+        )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -974,6 +1003,7 @@ def classify(
     task_45_verified: bool,
     task_47_verified: bool,
     task_48_verified: bool,
+    task_49_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -1317,7 +1347,18 @@ def classify(
         )
     else:
         apply_range(records, 48, 48, "partially_implemented", "Basic floating operations and conversions exist in the reference evaluator.", "The complete Task 48 format, NaN/infinity, conversion, comparison, and focused verification record is incomplete.")
-    apply_range(records, 49, 50, "partially_implemented", "Scopes, assignments, and type/name checks exist.", "Definite initialization, visibility, and complete name-resolution rules are incomplete.")
+    if task_49_verified:
+        apply_range(
+            records,
+            49,
+            49,
+            "verified",
+            "docs/task-049-assignment-initialization-policy.md and spec/binding-policy.md freeze right-associative assignment, named and array-index lvalues, mutable versus immutable bindings, required declaration initializers, self-read-before-initialization diagnostic ARC353, parser ARC254 invalid-target handling, ARC344/ARC345 target diagnostics, and ARC346 read-only member/string assignment boundaries. compiler/stage0/arc0/semantics.py tracks active initializers; evaluator.py executes the accepted named/index subset; tests/test_task_49_assignment_initialization.py plus compiler/IR regression tests pass.",
+            "This verifies the Arc 0.1 assignment and initialization policy through the temporary Python Stage 0 front-end/reference evaluator. Task 50 retains the broader declaration-before-use/name-resolution precedence corpus; no native backend, permanent Python compiler, evaluator/native equivalence, or self-hosting claim is made.",
+        )
+    else:
+        apply_range(records, 49, 49, "partially_implemented", "Scopes, assignments, and type/name checks exist.", "The complete assignment/lvalue, definite-initialization, and read-before-initialization policy and focused verification are incomplete.")
+    apply_range(records, 50, 50, "partially_implemented", "Scopes and type/name checks exist.", "Visibility, declaration-before-use, and complete name-resolution precedence rules are incomplete.")
     apply_range(records, 51, 55, "implemented_not_verified", "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.", "The full Arc 0.1 conformance and semantics corpus is not present.")
     apply_range(records, 56, 56, "deferred", "Overloading is outside the documented Stage 0 subset and is explicitly deferred.")
     apply_range(records, 57, 58, "partially_implemented", "Evaluator has recursion/step limits and print/input behavior.", "No native stack-exhaustion contract or complete I/O/error surface exists.")
@@ -1443,8 +1484,9 @@ def main() -> int:
     verify_task_45_focused_tests()
     verify_task_47_focused_tests()
     verify_task_48_focused_tests()
+    verify_task_49_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

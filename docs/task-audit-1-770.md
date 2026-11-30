@@ -698,3 +698,31 @@ not complete, supersede, or justify skipping Task 49 or any earlier task. Task
 791 remains `implemented_not_verified`. Task 48 implementation commit is
 `0ba0e282a063023c32783134ab56b1e8bf2ed8fb`; synchronized evidence commit is
 `2045dfb46509d3c636acc096ba24053a53df798a`.
+
+## Current authoritative sequencing after Global Task 49
+
+Global Task 49 is now `verified` against the exact definition at `Arc.md:7989`:
+“Freeze assignment rules, lvalue rules, mutability, definite initialization,
+and reading-before-initialization diagnostics.” The policy is recorded in
+`docs/task-049-assignment-initialization-policy.md` and
+`spec/binding-policy.md`. It preserves Task 41's initialized `var`/`const`
+contract, freezes right-associative assignment, named and array-index lvalues,
+mutable versus immutable targets, the no-uninitialized-declaration rule, and
+the `ARC353` self-read-before-initialization diagnostic. Parser `ARC254`,
+semantic `ARC344`/`ARC345`/`ARC346`, and exact type checks remain explicit.
+
+The reference evaluator remains separate from compiler/native compilation;
+Python remains only the temporary Stage 0 bootstrap. The focused Task 49 suite
+passes 4 tests and the Task 49/compiler/IR regression slice passes 26 tests;
+the complete-suite and generated-audit/project-board counts are recorded after
+the final Task 49 verification cycle.
+
+- **Earliest incomplete task globally:** Task **50**; Tasks **1–49** are
+  verified in the individual generated records.
+- **Earliest incomplete task in the currently active Part XL phase:** Task
+  **777**, still `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **50** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation does
+not complete, supersede, or justify skipping Task 50 or any earlier task. Task
+791 remains `implemented_not_verified`.

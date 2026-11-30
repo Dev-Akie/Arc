@@ -374,7 +374,7 @@
         {
           "id": 49,
           "definition": "Freeze assignment rules, lvalue rules, mutability, definite initialization, and reading-before-initialization diagnostics.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7989
         },

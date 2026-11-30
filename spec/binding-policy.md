@@ -109,3 +109,47 @@ self-hosting claim follows.
 required initializer diagnostics, mutable reassignment, immutable rejection,
 same-scope duplicate rejection, positive shadowing, initializer lookup of the
 outer binding, and the corresponding reference-evaluator results.
+
+## Global Task 49 — assignment and definite-initialization policy
+
+The authoritative Task 49 definition is:
+
+> Freeze assignment rules, lvalue rules, mutability, definite initialization, and reading-before-initialization diagnostics.
+
+Arc 0.1 applies the following rules on top of the Task 41 binding contract:
+
+- Assignment expressions use the Task 44 assignment row and are
+  right-associative. The right-hand side must have the target's exact type;
+  compound assignment applies the corresponding frozen operator and then
+  stores the result.
+- A named lvalue is a binding resolved by lexical lookup. It must be mutable;
+  `var` bindings and function parameters are mutable, while `const` bindings
+  and repeat-iteration bindings are not. Assignment changes the nearest
+  existing binding and never creates a new binding.
+- An array index is an lvalue when the collection is an array and the assigned
+  value has the element type. String indexing is read-only, and user-defined
+  member assignment is outside the Arc 0.1 subset and reports `ARC346`.
+  Invalid assignment syntax is rejected by the parser with `ARC254`; unknown
+  named targets use `ARC344`; immutable targets use `ARC345`.
+- Every Arc 0.1 declaration has exactly one initializer. There is no
+  uninitialized local slot or implicit zero/empty/null value, so the checker
+  establishes definite initialization at declaration and does not allow a
+  later assignment to retroactively declare a name.
+- A binding cannot be read from its own initializer when no initialized
+  enclosing binding exists. The checker reports `ARC353` (`binding ... is read
+  before initialization`) for that case. A nested declaration may still read
+  an already initialized enclosing binding with the same spelling, as frozen
+  by Task 41. The broader declaration-before-use and name-resolution
+  precedence corpus remains Task 50.
+- A rejected assignment has no observable mutation. The semantic checker
+  rejects invalid assignments before the reference evaluator runs; the
+  evaluator's `Binding`/environment path is evidence for the valid subset and
+  is not native compilation.
+
+The implementation boundary is explicit: `semantics.py` tracks a declaration's
+initializer while checking it and emits `ARC353` for a self-read without an
+enclosing initialized symbol. `parser.py` enforces assignment lvalue syntax,
+and `evaluator.py` executes the accepted named and array-index assignments.
+Python remains the temporary Stage 0 bootstrap; the reference evaluator remains
+separate from compiler/native compilation, and this policy does not claim
+native compilation, evaluator/native equivalence, or self-hosting.

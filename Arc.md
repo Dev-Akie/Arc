@@ -13788,3 +13788,30 @@ gate; the project-board generator emitted 64 phases and 860 tasks; and
 `git diff --check` passed. Implementation commit:
 `0ba0e282a063023c32783134ab56b1e8bf2ed8fb`; synchronized evidence commit:
 `2045dfb46509d3c636acc096ba24053a53df798a`.
+
+## Current authoritative sequence after Global Task 49
+
+Global Task 49 is now `verified` against the exact definition at `Arc.md:7989`:
+“Freeze assignment rules, lvalue rules, mutability, definite initialization,
+and reading-before-initialization diagnostics.” The decision is recorded in
+`docs/task-049-assignment-initialization-policy.md` and
+`spec/binding-policy.md`. It preserves Task 41's initialized binding contract,
+freezes assignment and lvalue categories, mutability, required declaration
+initializers, and `ARC353` self-read-before-initialization diagnostics. The
+focused `tests/test_task_49_assignment_initialization.py` suite and the
+compiler/IR regression slice exercise the executable reference path.
+
+This is evidence for the separate reference evaluator and temporary Python
+Stage 0 bootstrap only; it is not native compilation, a permanent Python
+compiler, evaluator/native equivalence, or self-hosting.
+
+- **Earliest incomplete task globally:** Task **50**; Tasks **1–49** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied:** Task **50** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
+preserved and does not complete, supersede, or justify skipping Task 50 or any
+earlier task. Task 791 remains `implemented_not_verified`. Task 50 is the next
+global task after the final Task 49 verification commit.

@@ -397,3 +397,23 @@ global sequence. Task 48 implementation commit is
 `0ba0e282a063023c32783134ab56b1e8bf2ed8fb`; the focused suite passed 5 tests,
 the compiler/IR slice passed 27, and the complete suite passed 239 with 2
 expected skips.
+
+## Global sequence after Task 49
+
+Task 49 is now individually `verified` in the global audit. Its exact
+definition, assignment/lvalue policy, reference-evaluator evidence, and
+focused tests are recorded in
+`docs/task-049-assignment-initialization-policy.md`,
+`spec/binding-policy.md`, and `tests/test_task_49_assignment_initialization.py`.
+The policy evidence does not describe interpretation as native compilation,
+does not make Python permanent, and does not claim evaluator/native
+equivalence or self-hosting.
+
+- **Earliest incomplete globally:** Task **50**; Tasks **1–49** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**.
+- **Earliest prerequisite-satisfied task:** Task **50** globally.
+
+Task 791 remains `implemented_not_verified`, Task 812 remains
+`completed_out_of_sequence`, and Task 784 remains its own later partial
+toolchain gate. None of these Part XL classifications is used to skip the
+global sequence.

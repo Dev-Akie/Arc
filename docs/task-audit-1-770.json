@@ -401,17 +401,17 @@
       "task": 49,
       "definition": "Freeze assignment rules, lvalue rules, mutability, definite initialization, and reading-before-initialization diagnostics.",
       "spec_source": "Arc.md:7989",
-      "status": "partially_implemented",
-      "evidence": "Scopes, assignments, and type/name checks exist.",
-      "limitation": "Definite initialization, visibility, and complete name-resolution rules are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-049-assignment-initialization-policy.md and spec/binding-policy.md freeze right-associative assignment, named and array-index lvalues, mutable versus immutable bindings, required declaration initializers, self-read-before-initialization diagnostic ARC353, parser ARC254 invalid-target handling, ARC344/ARC345 target diagnostics, and ARC346 read-only member/string assignment boundaries. compiler/stage0/arc0/semantics.py tracks active initializers; evaluator.py executes the accepted named/index subset; tests/test_task_49_assignment_initialization.py plus compiler/IR regression tests pass.",
+      "limitation": "This verifies the Arc 0.1 assignment and initialization policy through the temporary Python Stage 0 front-end/reference evaluator. Task 50 retains the broader declaration-before-use/name-resolution precedence corpus; no native backend, permanent Python compiler, evaluator/native equivalence, or self-hosting claim is made."
     },
     {
       "task": 50,
       "definition": "Freeze scope nesting, visibility, declaration-before-use rules, and name-resolution precedence.",
       "spec_source": "Arc.md:7990",
       "status": "partially_implemented",
-      "evidence": "Scopes, assignments, and type/name checks exist.",
-      "limitation": "Definite initialization, visibility, and complete name-resolution rules are incomplete."
+      "evidence": "Scopes and type/name checks exist.",
+      "limitation": "Visibility, declaration-before-use, and complete name-resolution precedence rules are incomplete."
     },
     {
       "task": 51,

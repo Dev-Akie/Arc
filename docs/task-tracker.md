@@ -725,3 +725,26 @@ Task 812 remains `completed_out_of_sequence`; Task 791 remains
 `implemented_not_verified`; and neither later Part XL work nor the Task 812
 CFG/MIR implementation justifies skipping Task 49. Task 49 is the next global
 task.
+
+## Current authoritative sequencing after Global Task 49
+
+Task 49 is verified against its exact `Arc.md:7989` definition:
+“Freeze assignment rules, lvalue rules, mutability, definite initialization,
+and reading-before-initialization diagnostics.” The policy is recorded in
+`docs/task-049-assignment-initialization-policy.md` and
+`spec/binding-policy.md`; the semantic checker now distinguishes a self-read
+before initialization with `ARC353`, while preserving Task 41's outer-binding
+shadowing and required-initializer rules. The focused Task 49 suite passed 4
+tests; the compiler/IR slice passed 26; and the next complete/audit cycle will
+record the final repository counts. This is not native compilation, permanent
+Python, evaluator/native equivalence, or self-hosting.
+
+- **Earliest incomplete globally:** Task **50**; Tasks **1–49** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **50** globally.
+
+Task 812 remains `completed_out_of_sequence`; Task 791 remains
+`implemented_not_verified`; and neither later Part XL work nor the Task 812
+CFG/MIR implementation justifies skipping Task 50. Task 50 is the next global
+task.

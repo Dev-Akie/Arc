@@ -171,6 +171,7 @@ class Checker:
         self.global_scope = Scope()
         self.current_function: FunctionSignature | None = None
         self.loop_depth = 0
+        self.initializing_bindings: list[tuple[Scope, str]] = []
 
     def check(self, program: Program) -> bool:
         for declaration in program.declarations:
@@ -329,7 +330,14 @@ class Checker:
 
     def check_variable(self, declaration: VarDecl, scope: Scope) -> None:
         declared = type_from_ref(declaration.type_ref, self.diagnostics) if declaration.type_ref else None
-        actual = self.check_expression(declaration.initializer, scope, declared)
+        tracks_self_read = declaration.name not in scope.values and scope.lookup(declaration.name) is None
+        if tracks_self_read:
+            self.initializing_bindings.append((scope, declaration.name))
+        try:
+            actual = self.check_expression(declaration.initializer, scope, declared)
+        finally:
+            if tracks_self_read:
+                self.initializing_bindings.pop()
         if declared is None:
             declared = actual
         if declaration.type_ref and not same_type(actual, declared):
@@ -359,7 +367,16 @@ class Checker:
         if isinstance(expression, Name):
             symbol = scope.lookup(expression.value)
             if symbol is None:
-                if expression.value in self.functions:
+                if any(
+                    initializing_scope is scope and initializing_name == expression.value
+                    for initializing_scope, initializing_name in self.initializing_bindings
+                ):
+                    self.diagnostics.add(
+                        "ARC353",
+                        f"binding `{expression.value}` is read before initialization",
+                        expression.span,
+                    )
+                elif expression.value in self.functions:
                     self.diagnostics.add("ARC323", f"function `{expression.value}` must be called", expression.span)
                 else:
                     self.diagnostics.add("ARC324", f"unknown name `{expression.value}`", expression.span)
@@ -493,7 +510,16 @@ class Checker:
                 self.diagnostics.add("ARC345", f"cannot assign to immutable binding `{expression.value}`", expression.span)
             return symbol.type
         if isinstance(expression, Index):
-            return self.check_expression(expression, scope)
+            collection_type = self.check_expression(expression.collection, scope)
+            index_type = self.check_expression(expression.index, scope)
+            self.require_int(index_type, expression.index.span, "array or string index")
+            if same_type(collection_type, STRING):
+                self.diagnostics.add("ARC346", "string elements are read-only assignment targets", expression.span)
+                return CHAR
+            if not collection_type.is_array:
+                self.diagnostics.add("ARC333", "indexing requires an array", expression.collection.span)
+                return UNKNOWN
+            return collection_type.element or UNKNOWN
         if isinstance(expression, Member):
             self.diagnostics.add("ARC346", "member assignment is not available in the Arc 0.1 subset", expression.span)
             return self.check_expression(expression, scope)

@@ -379,7 +379,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7988`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 49: `partially_implemented`
+### Task 49: `verified`
 
 - Definition: Freeze assignment rules, lvalue rules, mutability, definite initialization, and reading-before-initialization diagnostics.
 - Source: `Arc.md:7989`
