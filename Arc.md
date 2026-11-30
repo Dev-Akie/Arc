@@ -13881,6 +13881,8 @@ self-hosting remain later roadmap work.
 Task 58 verification measured: focused I/O suite 5/5; focused I/O/compiler/IR
 slice 27/27 in 0.314 seconds; roadmap-audit tests 4/4 in 72.738 seconds;
 complete suite 293 tests passed with 2 expected skips in 153.120 seconds;
+the final evidence-commit rerun on `38a4b5d` also passed 293 tests with 2
+expected skips and `OK` in 152.378 seconds;
 unmodified audit generation passed and emitted 770 records; independent local
 clean-clone gate from revision `b84a30e` passed 26/26 checks with a nested
 293-test suite `OK (skipped=2)` in 17.290 seconds; documentation links
