@@ -458,7 +458,7 @@
       "definition": "Freeze function overloading policy for 0.1; defer it if deterministic resolution is not yet fully specified.",
       "spec_source": "Arc.md:7999",
       "status": "deferred",
-      "evidence": "Overloading is outside the documented Stage 0 subset and is explicitly deferred.",
+      "evidence": "docs/task-056-overloading-policy.md and spec/function-policy.md record the exact Task 56 definition and the authorized deferral: Arc 0.1 uses unique function names, duplicate declarations report ARC302, and no deterministic overload-resolution policy is frozen. tests/test_task_56_overloading_policy.py verifies the record, status, duplicate-signature rejection, and the preserved Task 55 call boundary.",
       "limitation": ""
     },
     {
