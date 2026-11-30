@@ -1,6 +1,8 @@
 # Arc 0.1 lexical rules
 
-- Source is UTF-8 and `.Arc` is the canonical case-sensitive extension.
+- Source is strict UTF-8 and `.Arc` is the canonical case-sensitive extension;
+  the source boundary accepts LF/CRLF, normalizes CRLF to LF, and rejects bare
+  CR with `ARC005` (see `spec/source-policy.md`).
 - Whitespace and newlines separate tokens but do not define blocks.
 - `//` comments run to the end of the line. `/* ... */` comments may span lines and must terminate.
 - Identifiers begin with an ASCII letter or `_` and continue with letters, digits, or `_` in this first slice. Unicode identifiers remain a later decision.

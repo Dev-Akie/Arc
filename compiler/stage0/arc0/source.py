@@ -6,6 +6,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+SOURCE_ENCODING = "UTF-8"
+CANONICAL_NEWLINE = "\n"
+ALLOWED_NEWLINE_FORMS = ("LF", "CRLF")
+
+
 class SourceLoadError(Exception):
     """A stable, user-facing failure from the canonical source loader."""
 
@@ -60,12 +65,16 @@ def make_span(source: SourceFile, start: int, end: int, line: int, column: int) 
 
 
 def load_source_file(path_text: str | Path) -> SourceFile:
-    """Load one Arc source file using the canonical UTF-8 policy.
+    """Load one Arc source file using Arc's frozen source policy.
 
     The loader is deliberately independent from diagnostics and the compiler
     pipeline.  It returns a source identity plus decoded text on success and
     raises a stable ``SourceLoadError`` code on file or encoding failures so
-    every front-end entry point can render the same diagnostic.
+    every front-end entry point can render the same diagnostic.  Arc source is
+    strict UTF-8, permits LF and CRLF line endings, and stores only LF in the
+    canonical in-memory source buffer.  A leading UTF-8 BOM is an optional
+    encoding signature and is removed; a bare CR is rejected rather than
+    silently treated as whitespace.
     """
 
     requested_path = str(path_text)
@@ -80,10 +89,21 @@ def load_source_file(path_text: str | Path) -> SourceFile:
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError:
-        raise SourceLoadError("ARC003", f"source file is not valid UTF-8: {requested_path}") from None
+        raise SourceLoadError("ARC003", f"source file is not valid {SOURCE_ENCODING}: {requested_path}") from None
+
+    # A BOM is an optional UTF-8 encoding signature, not an Arc character.
+    if text.startswith("\ufeff"):
+        text = text[1:]
 
     # Arc permits LF and CRLF input.  Keep one canonical in-memory newline
     # form so spans, diagnostics, formatter checks, and every front-end entry
-    # point observe the same source buffer.
-    text = text.replace("\r\n", "\n")
+    # point observe the same source buffer.  A lone CR is deliberately not a
+    # third line-ending spelling: accepting it would make line accounting
+    # depend on the lexer instead of this canonical source boundary.
+    text = text.replace("\r\n", CANONICAL_NEWLINE)
+    if "\r" in text:
+        raise SourceLoadError(
+            "ARC005",
+            f"source file contains an unsupported bare CR newline; use LF or CRLF: {requested_path}",
+        )
     return SourceFile(requested_path, text)

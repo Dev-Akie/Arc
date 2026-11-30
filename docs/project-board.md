@@ -277,7 +277,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7968`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 32: `implemented_not_verified`
+### Task 32: `verified`
 
 - Definition: Freeze the source encoding and newline policy; recommended source encoding is UTF-8.
 - Source: `Arc.md:7969`

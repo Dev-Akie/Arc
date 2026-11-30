@@ -255,7 +255,7 @@
         {
           "id": 32,
           "definition": "Freeze the source encoding and newline policy; recommended source encoding is UTF-8.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7969
         },

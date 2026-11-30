@@ -95,12 +95,21 @@ covering all 64 phases and 860 task cards. Task 29 is verified by
 focused decision-log tests. Task 30 is now `verified` by
 `docs/task-030-contributor-reproduction-report.json`, its focused tests, and
 the 159-test public-clone run at revision `98b44f3`. Task 31 is already
-`verified` by the existing lexer/parser source and tests; Task 32 is the
-earliest incomplete and next global task. The clean-clone evidence verifies the
+`verified` by the existing lexer/parser source and tests; Task 32 is now `verified`
+by its source-policy record, canonical loader, and focused tests;
+Task 33 is the earliest incomplete and next global task. The clean-clone evidence verifies the
 current bootstrap/repository gates only and does not claim native Arc output or
 self-hosting.
 This sequence evidence
 does not claim that compiler implementation began from Task 1.
+
+- Task 32 verified — the exact `Arc.md:7969` requirement is frozen by
+  `docs/task-032-source-encoding-and-newline-policy.md` and
+  `spec/source-policy.md`. The canonical Stage 0 loader in
+  `compiler/stage0/arc0/source.py` strictly decodes UTF-8, accepts LF/CRLF
+  with canonical LF normalization, accepts an optional leading BOM, preserves
+  the absence of a final newline, and rejects bare CR with `ARC005`. The
+  focused source-policy/loader suite passes 9 tests. Task 33 is next.
 
 ## Official Part XL tasks 771–813
 
@@ -221,7 +230,7 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 32, because Tasks 1–31 are now
+1. **Earliest incomplete globally:** Task 33, because Tasks 1–32 are now
    `verified`. Task 25's exact hosted evidence is in
    `docs/task-025-governance-configuration.md` and
    `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -236,23 +245,25 @@ calculation is:
    controlled board with 64 phases and 860 task cards and its five focused tests.
    Task 29 is also verified by its canonical deviation log, task record, and
    five focused tests. Task 30 is verified by its persisted public-clone
-   report, focused tests, and 159-test remote run at revision `98b44f3`. Task
-   31 is already verified by the Arc-name/case-sensitivity/source-extension
-   lexer/parser evidence. Task 32 is therefore the next globally eligible
-   task.
+    report, focused tests, and 159-test remote run at revision `98b44f3`. Task
+    31 is already verified by the Arc-name/case-sensitivity/source-extension
+    lexer/parser evidence. Task 32 is verified by its source-policy record,
+    canonical loader, and focused tests. Task 33 is therefore the next
+    globally eligible task.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
-   status `implemented_not_verified`. This phase-local answer does not outrank
-   the global Task 32 answer.
+    status `implemented_not_verified`. This phase-local answer does not outrank
+    the global Task 33 answer.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 32 globally. Task 30 is verified by its public-clone report and
-   focused tests, Task 31 is already verified by existing source/tests, and
-   `Arc.md` defines Task 32 immediately after it. If
+   on:** Task 33 globally. Task 30 is verified by its public-clone report and
+   focused tests, Task 31 is already verified by existing source/tests, Task 32
+   is verified by its source-policy artifact and focused suite, and `Arc.md`
+   defines Task 33 immediately after it. If
    work is deliberately scoped to the active Part XL
    phase instead, Task 777 is the first workable Part XL task after the
    recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 32 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 33 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now

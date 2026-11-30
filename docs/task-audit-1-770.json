@@ -265,9 +265,9 @@
       "task": 32,
       "definition": "Freeze the source encoding and newline policy; recommended source encoding is UTF-8.",
       "spec_source": "Arc.md:7969",
-      "status": "implemented_not_verified",
-      "evidence": "CLI/source loading validates UTF-8; source.py and tests provide source text handling.",
-      "limitation": "The complete newline policy and conformance corpus are not frozen."
+      "status": "verified",
+      "evidence": "docs/task-032-source-encoding-and-newline-policy.md freezes strict UTF-8 input, optional leading UTF-8 BOM handling, accepted LF/CRLF forms, canonical LF normalization, bare-CR rejection with ARC005, and optional final newlines. compiler/stage0/arc0/source.py implements the boundary; tests/test_task_32_source_policy.py and tests/test_source_loader.py pass the focused coverage.",
+      "limitation": "This freezes the Stage 0 source boundary only. It does not complete later whitespace/comment, Unicode identifier, literal, byte-offset, native compilation, permanent-Python, evaluator/native-equivalence, or self-hosting requirements."
     },
     {
       "task": 33,

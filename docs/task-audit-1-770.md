@@ -216,7 +216,11 @@ tests prove only that subset.
 
 | Tasks | Status | Evidence and limitation |
 |---:|---|---|
-| 31–35 | `partially_implemented` | The lexer handles the implemented identifier, comment, UTF-8, semicolon, and source-name subset. The complete lexical authority and all edge cases are not covered by the small corpus. |
+| 31 | `verified` | The language name, case-sensitive identifiers/keywords, and `.Arc` extension are enforced by the existing lexer/parser source and tests. |
+| 32 | `verified` | `docs/task-032-source-encoding-and-newline-policy.md`, `spec/source-policy.md`, `compiler/stage0/arc0/source.py`, `tests/test_task_32_source_policy.py`, and `tests/test_source_loader.py` freeze strict UTF-8, optional leading BOM handling, LF/CRLF acceptance with canonical LF normalization, optional final newlines, and bare-CR rejection with `ARC005`. |
+| 33 | `partially_implemented` | The lexer handles the implemented whitespace/comment subset, but documentation comments, all block-comment edge cases, and the complete lexical freeze remain incomplete. |
+| 34 | `verified` | Parser, formatter, examples, and tests enforce semicolons for the supported declarations/statements/blocks. |
+| 35 | `partially_implemented` | The lexer recognizes the tested ASCII identifier/keyword subset; full Unicode identifier policy, reserved/contextual keyword inventory, and naming rules are incomplete. |
 | 36–37 | `partially_implemented` | Basic strings and numeric literals work; raw strings, full Unicode escape behavior, every numeric base, suffix, and malformed-literal corpus are not complete. |
 | 38 | `implemented` / `verified` for the supported declaration subset | Type-first declarations such as `public int main()` are parsed, checked, and exercised by tests. |
 | 39–40 | `partially_implemented` | `int`, `float`, `bool`, `string`, `char`, and `void` are represented in the bootstrap subset; the full fixed-width, byte, null, and edition type inventory is not complete. |
@@ -370,7 +374,7 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **32**, because Tasks **1–31**
+1. **Earliest incomplete task globally:** Task **33**, because Tasks **1–32**
    are now `verified`. Task 25 is supported by its individual hosted evidence
    records, the nine-test focused suite, synchronized `Dev-Akie/Arc` `main`,
    GitHub's protected branch rule, Code Owner review, issue-template
@@ -396,8 +400,11 @@ distinctions are:
    focused tests. Task 30 is verified by its clean remote clone report at
    `docs/task-030-contributor-reproduction-report.json`, its three-test
    focused suite, and the 159-test remote complete suite at revision
-   `98b44f3`. Task 31 is already verified by the existing lexer/parser source
-   and tests enforcing the Arc name, case sensitivity, and `.Arc` extension.
+    `98b44f3`. Task 31 is already verified by the existing lexer/parser source
+    and tests enforcing the Arc name, case sensitivity, and `.Arc` extension.
+    Task 32 is verified by its source-policy record, specification extract,
+    canonical loader implementation, and 9-test focused source-policy/loader
+    suite. Task 33 is therefore the next globally eligible task.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -405,9 +412,10 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **32** globally. Task 30 is verified by its canonical
+   worked on:** Task **33** globally. Task 30 is verified by its canonical
    remote-clone report and focused tests; Task 31 is already verified by
-   existing source/tests; and `Arc.md` defines Task 32 immediately after it.
+   existing source/tests; Task 32 is verified by its policy artifact and
+   focused suite; and `Arc.md` defines Task 33 immediately after it.
    If work is deliberately scoped to the active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
@@ -447,8 +455,9 @@ controlled board and tests. Task 29 is verified by its canonical deviation
  log and tests. Task 30 is verified by its clean-clone implementation, public
  report, focused tests, remote complete-suite evidence, and successful hosted
  run `46258963445` for evidence commit `ab79637`. Task 31 is already
-verified by existing lexer/parser source and tests. Task 32 is now the next
-global task.
+verified by existing lexer/parser source and tests. Task 32 is verified by its
+source-policy record, loader implementation, and focused suite. Task 33 is now
+the next global task.
 The active Part XL earliest incomplete remains Task 777,
 and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with
