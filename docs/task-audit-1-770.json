@@ -465,17 +465,17 @@
       "task": 57,
       "definition": "Freeze recursion behavior and define a predictable stack-exhaustion outcome.",
       "spec_source": "Arc.md:8000",
-      "status": "partially_implemented",
-      "evidence": "Evaluator has recursion/step limits and print/input behavior.",
-      "limitation": "No native stack-exhaustion contract or complete I/O/error surface exists."
+      "status": "verified",
+      "evidence": "docs/task-057-recursion-policy.md and spec/runtime-semantics.md freeze direct and mutual recursion, fresh call environments, depth restoration, the default Stage 0 recursion_limit=256, and ARC417 before callee entry at the bounded depth. compiler/stage0/arc0/evaluator.py and pipeline.py implement the documented temporary reference-evaluator boundary; tests/test_task_57_recursion_policy.py passes terminating, mutual, frame-restoration, and bounded-failure cases.",
+      "limitation": "This verifies the temporary Python Stage 0/reference-evaluator recursion guard, not a native machine-stack, ABI, operating-system, permanent-Python, evaluator/native-equivalence, or self-hosting contract."
     },
     {
       "task": 58,
       "definition": "Freeze output and the smallest supported input API, including their error behavior.",
       "spec_source": "Arc.md:8001",
       "status": "partially_implemented",
-      "evidence": "Evaluator has recursion/step limits and print/input behavior.",
-      "limitation": "No native stack-exhaustion contract or complete I/O/error surface exists."
+      "evidence": "Evaluator has print/input behavior.",
+      "limitation": "No complete I/O/error surface exists."
     },
     {
       "task": 59,
