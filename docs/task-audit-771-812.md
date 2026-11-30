@@ -742,3 +742,10 @@ audit generation emitted 770 records; documentation links
 `lock_valid=true` with native status `blocked`; project board 64 phases/860
 tasks; and `git diff --check` passed. This cross-range note does not assign a
 Part XL status to Task 60.
+
+The independent clean-clone gate against `bbf87bfb` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 303 tests with 2
+expected skips in 23.082 seconds and emitted 770 audit records. This is
+evidence for the global Task 60 record only and does not alter Task 812's
+`completed_out_of_sequence` classification.

@@ -13890,6 +13890,11 @@ clean-clone gate from revision `b84a30e` passed 26/26 checks with a nested
 `lock_valid=true` with native status `blocked`; project board 64 phases/860
 tasks; and `git diff --check` passed.
 
+The independent clean-clone gate against `bbf87bfb` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 303 tests with 2
+expected skips in 23.082 seconds and emitted 770 audit records.
+
 ## Current authoritative sequence after Global Task 59
 
 Task 59 is the next globally eligible task after verified Task 58. Its exact

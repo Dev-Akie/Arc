@@ -1117,6 +1117,11 @@ documentation links `checked=137 local_links=53 errors=0`; Stage 0
 the project board emitted 64 phases and 860 tasks; and `git diff --check`
 passed.
 
+The independent clean-clone gate against `bbf87bfb` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 303 tests with 2
+expected skips in 23.082 seconds and emitted 770 audit records.
+
 Task 59 verification measured: focused error-reporting suite 6/6; CLI,
 source-loader, and Task 38 integration slice 20/20 in 2.603 seconds;
 roadmap-audit tests 4/4 in 103.004 seconds; complete suite 299 tests passed

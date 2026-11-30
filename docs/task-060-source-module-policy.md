@@ -145,15 +145,21 @@ reproduction, synchronized project records, and Git commit pass:
 - `python -m unittest discover -s tests -q`: 303 tests passed with `OK` in 192.625 seconds.
 - `python scripts/generate_task_audit.py`: passed and emitted 770 individual records; Task 60 is `verified` in `docs/task-audit-1-770.json`.
 - `python -m unittest tests.test_roadmap_audit -q`: 4/4 passed in 90.644 seconds.
+- Independent `python scripts/check_contributor_reproduction.py --source .`:
+  revision `bbf87bfb798e034eb67690f7f8859e377f61fe80`, 26 checks,
+  `clean_git_clone=true`, `all_checks_passed=true`, and
+  `clean_tree_after_checks=true`; its nested suite passed 303 tests with 2
+  expected skips in 23.082 seconds and its audit generation emitted 770
+  records.
 - `python scripts/check_documentation_links.py`: `checked=137 local_links=53 errors=0`.
 - `python scripts/build_stage0.py --check`: passed with `native_output=false`.
 - `python scripts/validate_toolchain_lock.py`: `lock_valid=true`; native status remains `blocked` on this Windows host.
 - `python scripts/generate_project_board.py`: emitted 64 phases and 860 tasks.
 - `git diff --check`: passed.
 
-The final independent clean-clone result and commit hash are added after the
-implementation/evidence commit and before the authorized remote push. The
-verification remains bounded to the temporary Python Stage 0 one-source
-front end and separate reference evaluator; it is not native compilation,
+Implementation/evidence commit: `bbf87bfb798e034eb67690f7f8859e377f61fe80`
+(`feat: freeze task 60 source module boundary`). The verification remains
+bounded to the temporary Python Stage 0 one-source front end and separate
+reference evaluator; it is not native compilation,
 permanent Python, evaluator/native equivalence, or self-hosting.
 

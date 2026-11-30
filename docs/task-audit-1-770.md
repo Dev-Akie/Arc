@@ -1113,3 +1113,8 @@ audit generation emitted 770 records; documentation links
 `checked=137 local_links=53 errors=0`; Stage 0 `native_output=false`; toolchain
 `lock_valid=true` with native status `blocked`; project board 64 phases/860
 tasks; and `git diff --check` passed.
+
+The independent clean-clone gate against `bbf87bfb` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 303 tests with 2
+expected skips in 23.082 seconds and emitted 770 audit records.
