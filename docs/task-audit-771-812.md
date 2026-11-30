@@ -439,4 +439,7 @@ self-hosting.
 Task 791 remains `implemented_not_verified`, Task 812 remains
 `completed_out_of_sequence`, and Task 784 remains its own later partial
 toolchain gate. None of these Part XL classifications is used to skip the
-global sequence.
+global sequence. The focused Task 50 suite passed 5 tests; the compiler/IR
+slice passed 27; and the complete suite passed 248 tests with 2 expected
+skips. Implementation commit:
+`4e9fb59e93e83964866bbc132aa42722655d91e8`.

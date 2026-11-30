@@ -13850,4 +13850,12 @@ compiler, evaluator/native equivalence, or self-hosting.
 Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
 preserved and does not complete, supersede, or justify skipping Task 51 or any
 earlier task. Task 791 remains `implemented_not_verified`. Task 51 is the next
-global task after the final Task 50 verification commit.
+global task after the final Task 50 verification commit. The focused Task 50
+suite passed 5 tests; its compiler/IR slice passed 27; the complete suite
+passed 248 tests with 2 expected skips in 149.021 seconds; documentation links
+passed with `checked=123 local_links=53 errors=0`; the Stage 0 check reported
+`native_output=false`; toolchain validation reported `lock_valid=true` with
+native status `blocked`; the unmodified audit generator passed its clean-clone
+gate; the project-board generator emitted 64 phases and 860 tasks; and
+`git diff --check` passed. Implementation commit:
+`4e9fb59e93e83964866bbc132aa42722655d91e8`.

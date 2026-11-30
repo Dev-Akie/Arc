@@ -747,8 +747,12 @@ and `ARC323`/`ARC324`/`ARC340` name diagnostics.
 The reference evaluator remains separate from compiler/native compilation;
 Python remains only the temporary Stage 0 bootstrap. The focused Task 50 suite
 passes 5 tests and the Task 50/compiler/IR regression slice passes 27 tests;
-the complete-suite and generated-audit/project-board counts are recorded after
-the final Task 50 verification cycle.
+the complete suite passes 248 tests with 2 expected skips in 149.021 seconds;
+the unmodified audit generator passes its clean-clone gate and emits 770
+records; the project-board generator emits 64 phases and 860 tasks;
+documentation links pass with `checked=123 local_links=53 errors=0`; Stage 0
+reports `native_output=false`; toolchain validation reports `lock_valid=true`
+with native status `blocked`; and `git diff --check` passes.
 
 - **Earliest incomplete task globally:** Task **51**; Tasks **1–50** are
   verified in the individual generated records.
@@ -758,4 +762,5 @@ the final Task 50 verification cycle.
 
 Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation does
 not complete, supersede, or justify skipping Task 51 or any earlier task. Task
-791 remains `implemented_not_verified`.
+791 remains `implemented_not_verified`. Task 50 implementation commit is
+`4e9fb59e93e83964866bbc132aa42722655d91e8`.

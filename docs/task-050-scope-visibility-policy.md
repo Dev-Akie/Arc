@@ -103,9 +103,16 @@ Task 50 is marked `verified` only after all of these pass:
 - Task 50 plus compiler/IR regression slice: 27 tests, all passed.
 - Complete repository suite: 248 tests passed, 2 expected skips in 149.021
   seconds (`python -m unittest discover -s tests -q`).
-- Audit generation, project-board generation, documentation links, Stage 0,
-  toolchain validation, and `git diff --check` are recorded after the final
-  verification cycle.
+- The unmodified `python scripts/generate_task_audit.py` passes its clean-clone
+  gate and emits all 770 records; `python scripts/generate_project_board.py`
+  emits 64 phases and 860 tasks; documentation links pass with
+  `checked=123 local_links=53 errors=0`; `python scripts/build_stage0.py
+  --check` reports `native_output: false`; toolchain validation reports
+  `lock_valid: true` with native status `blocked`; and `git diff --check`
+  passes.
 - Task 777, Task 791, and Task 812 retain their independent Part XL statuses;
   Task 812 remains `completed_out_of_sequence` and does not advance the global
   sequence.
+
+Implementation commit: `4e9fb59e93e83964866bbc132aa42722655d91e8`
+(`feat: verify task 50 scope visibility policy`).
