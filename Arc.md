@@ -14328,3 +14328,15 @@ Task 791 remains `implemented_not_verified` and Task 812 remains
 evaluator remains separate from compiler/native compilation, and the selected
 bitwise/shift forms remain a policy boundary rather than a native/self-hosting
 claim.
+
+Task 62 final verification measured: focused lexical suite 4/4; Task
+62/33/35/37 integration slice 27/27 in 0.033 seconds; complete suite 311
+tests `OK` in 194.603 seconds; standalone roadmap audit 4/4 in 92.310
+seconds; audit generation emitted 770 records; documentation links
+`checked=139 local_links=53 errors=0`; Stage 0 `native_output=false`; toolchain
+`lock_valid=true` with native status `blocked`; project board 64 phases/860
+tasks; and `git diff --check` passed. The independent clean-clone gate against
+implementation revision `3e12a16` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 311 tests with 2
+expected skips in 23.446 seconds and emitted 770 audit records.

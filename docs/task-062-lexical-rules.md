@@ -46,7 +46,14 @@ refinement, and Arc compiler self-hosting remain later roadmap work.
 ## Verification record
 
 The focused Task 62 lexical suite passes 4/4; the Task 62 plus Task 33/35/37
-integration slice passes 27/27. Complete-suite, audit-generation,
-documentation, toolchain, clean-clone, commit, and remote-parity evidence is
-recorded in the synchronized tracker and project note when the task is
-committed.
+integration slice passes 27/27 in 0.033 seconds; the complete suite passes
+311 tests with `OK` in 194.603 seconds; and the standalone roadmap audit
+passes 4/4 in 92.310 seconds. Audit generation emits 770 records;
+documentation links report `checked=139 local_links=53 errors=0`; Stage 0
+reports `native_output=false`; toolchain validation reports `lock_valid=true`
+with native status `blocked`; the project board emits 64 phases and 860 tasks;
+and `git diff --check` passes. The independent clean-clone gate against
+implementation revision `3e12a16` passes all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passes 311 tests with 2
+expected skips in 23.446 seconds and audit generation emits 770 records.
