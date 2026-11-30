@@ -713,7 +713,8 @@ documentation links passed with `checked=121 local_links=53 errors=0`; Stage 0
 reported `native_output=false`; toolchain validation reported
 `lock_valid=true` with native status `blocked`; the unmodified audit generator
 passed its clean-clone gate; and `git diff --check` passed. Implementation
-commit: `0ba0e282a063023c32783134ab56b1e8bf2ed8fb`.
+commit: `0ba0e282a063023c32783134ab56b1e8bf2ed8fb`; synchronized evidence
+commit: `2045dfb46509d3c636acc096ba24053a53df798a`.
 
 - **Earliest incomplete globally:** Task **49**; Tasks **1–48** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still

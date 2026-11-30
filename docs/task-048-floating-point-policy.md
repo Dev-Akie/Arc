@@ -147,6 +147,7 @@ Task 48 is marked `verified` only after all of the following pass:
   unavailable.
 
 Implementation commit: `0ba0e282a063023c32783134ab56b1e8bf2ed8fb`
-(`feat: verify task 48 floating-point policy`). The synchronized evidence and
-final hash-recording commits are added after the project records are updated;
-the next global task is Task 49.
+(`feat: verify task 48 floating-point policy`). Synchronized evidence commit:
+`2045dfb46509d3c636acc096ba24053a53df798a`
+(`docs: record task 48 verification evidence`). The next global task is Task
+49.

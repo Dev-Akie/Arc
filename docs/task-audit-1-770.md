@@ -696,5 +696,5 @@ the Stage 0 check reports `native_output=false`; toolchain validation reports
 Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation does
 not complete, supersede, or justify skipping Task 49 or any earlier task. Task
 791 remains `implemented_not_verified`. Task 48 implementation commit is
-`0ba0e282a063023c32783134ab56b1e8bf2ed8fb`; synchronized evidence and final
-hash-recording commits are recorded in the project notes below.
+`0ba0e282a063023c32783134ab56b1e8bf2ed8fb`; synchronized evidence commit is
+`2045dfb46509d3c636acc096ba24053a53df798a`.
