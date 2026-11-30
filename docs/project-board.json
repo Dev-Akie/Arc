@@ -276,7 +276,7 @@
         {
           "id": 35,
           "definition": "Freeze identifier start/continuation rules, Unicode identifier policy, reserved words, contextual keywords, and naming conventions.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7972
         },

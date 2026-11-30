@@ -374,7 +374,7 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **35**, because Tasks **1–34**
+1. **Earliest incomplete task globally:** Task **36**, because Tasks **1–35**
    are now `verified`. Task 25 is supported by its individual hosted evidence
    records, the nine-test focused suite, synchronized `Dev-Akie/Arc` `main`,
    GitHub's protected branch rule, Code Owner review, issue-template
@@ -406,8 +406,11 @@ distinctions are:
     canonical loader implementation, and 9-test focused source-policy/loader
     suite. Task 33 is verified by its policy record, specification extract,
     source/AST implementation, and 16-test focused/compiler run. Task 34 is
-    also verified by the existing semicolon policy evidence, so Task 35 is
-    therefore the next globally eligible task.
+    also verified by the existing semicolon policy evidence. Task 35 is now
+    verified by `docs/task-035-identifier-policy.md`,
+    `spec/identifier-policy.md`, the centralized lexer inventories, the parser
+    reserved-type guard, and its 8-test focused suite, so Task 36 is therefore
+    the next globally eligible task.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -415,12 +418,12 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **35** globally. Task 30 is verified by its canonical
+   worked on:** Task **36** globally. Task 30 is verified by its canonical
    remote-clone report and focused tests; Task 31 is already verified by
    existing source/tests; Task 32 is verified by its policy artifact and
    focused suite; Task 33 is verified by its policy record and focused suite;
-   Task 34 is already verified; and `Arc.md` defines Task 35 immediately after
-   it.
+   Task 34 is already verified, Task 35 is verified by its identifier policy
+   record and focused suite, and `Arc.md` defines Task 36 immediately after it.
    If work is deliberately scoped to the active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
@@ -464,7 +467,9 @@ verified by existing lexer/parser source and tests. Task 32 is verified by its
 source-policy record, loader implementation, and focused suite. Task 33 is
 verified by its policy record, `spec/comment-policy.md`, source/AST
 implementation, and focused/compiler tests. Task 34 is also already verified;
-Task 35 is now the next global task.
+Task 35 is now verified by its exact identifier-policy record, specification
+extract, centralized lexer inventory, parser guard, and focused/compiler tests;
+Task 36 is now the next global task.
 The active Part XL earliest incomplete remains Task 777,
 and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with

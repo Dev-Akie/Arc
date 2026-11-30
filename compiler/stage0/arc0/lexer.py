@@ -9,13 +9,29 @@ from .source import SourceFile, make_span
 from .tokens import Token
 
 
-KEYWORDS = {
-    "var", "const", "public", "private", "protected", "internal", "static",
-    "int", "float", "bool", "string", "char", "void", "true", "false",
-    "if", "else", "switch", "option", "default", "repeat", "each", "from",
-    "to", "step", "while", "do", "break", "continue", "return", "and", "or",
-    "function", "class", "new", "in", "is", "as", "import", "export", "async",
-}
+# Arc 0.1 deliberately freezes the ASCII-only first stable identifier policy.
+# Keep this inventory centralized so the lexer, parser, tests, and policy record
+# cannot silently drift apart.  ``function`` is retained as an obsolete
+# reserved spelling so the parser can issue the stable ARC200/ARC219 guidance.
+RESERVED_WORDS = frozenset(
+    {
+        "var", "const", "type", "record", "struct", "class", "enum", "interface", "trait", "property",
+        "public", "private", "protected", "internal", "static", "virtual", "abstract", "final",
+        "extends", "implements", "new", "this", "super", "as", "is",
+        "if", "else", "switch", "repeat", "while", "do", "break", "continue", "return",
+        "throw", "try", "catch", "finally", "defer", "guard", "using", "assert",
+        "async", "await", "spawn", "yield", "move", "borrow", "mut", "unsafe", "throws", "extern",
+        "import", "export", "namespace", "package",
+        "true", "false", "null", "void", "and", "or", "not",
+        "function",
+    }
+)
+
+# These spellings have meaning only in repeat/switch grammar positions.  They
+# are still lexically reserved in Arc 0.1, so a declaration cannot quietly
+# repurpose a grammar word as a binding name.
+CONTEXTUAL_KEYWORDS = frozenset({"option", "default", "each", "from", "to", "step", "in"})
+KEYWORDS = RESERVED_WORDS | CONTEXTUAL_KEYWORDS
 
 TWO_CHAR_OPERATORS = {
     "==", "!=", "<=", ">=", "&&", "||", "+=", "-=", "*=", "/=", "%=", "->",

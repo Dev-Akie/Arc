@@ -289,9 +289,9 @@
       "task": 35,
       "definition": "Freeze identifier start/continuation rules, Unicode identifier policy, reserved words, contextual keywords, and naming conventions.",
       "spec_source": "Arc.md:7972",
-      "status": "partially_implemented",
-      "evidence": "Lexer recognizes the tested ASCII identifier/keyword subset.",
-      "limitation": "Full Unicode identifier policy, reserved/contextual keyword inventory, and naming rules are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-035-identifier-policy.md and spec/identifier-policy.md freeze the ASCII-only identifier start/continuation rules, case sensitivity, Unicode rejection policy, exact reserved and contextual keyword inventories, backtick boundary, and camelCase/PascalCase naming conventions. compiler/stage0/arc0/lexer.py centralizes RESERVED_WORDS, CONTEXTUAL_KEYWORDS, KEYWORDS, and ASCII identifier scanning; parser.py rejects reserved words in type/name positions. tests/test_task_35_identifier_policy.py and the existing compiler suite pass before this audit is emitted.",
+      "limitation": "This freezes the Arc 0.1 source/lexer/parser boundary. It does not claim Unicode normalization/spoofing support, web-domain parsing, native compilation, permanent Python, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 36,

@@ -102,7 +102,9 @@ focused public-artifact tests, the generator gate, and the corrected target
   `docs/task-033-whitespace-comments-and-documentation.md`,
   `spec/comment-policy.md`, its source/AST implementation, and its focused
   lexical/compiler tests. Task 34 is also already verified by the semicolon
-  policy evidence; Task 35 is the next global task. Task 18
+  policy evidence. Task 35 is now verified by its exact identifier-policy
+  record, specification extract, centralized lexer inventories, parser guard,
+  and focused/compiler tests; Task 36 is the next global task. Task 18
   implementation/audit commit:
   `9e9887e`.
 Task 777
@@ -189,7 +191,7 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 35, because Tasks 1–34 are now
+- **Global earliest incomplete:** Task 36, because Tasks 1–35 are now
   `verified`. Task 25's exact hosted evidence is in
   `docs/task-025-governance-configuration.md` and
   `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -212,16 +214,19 @@ Accordingly, the current calculation is:
   `spec/source-policy.md`, the canonical loader, and its focused tests. Task
   33 is verified by its policy record, specification extract, source/AST
   implementation, and focused/compiler tests. Task 34 is also already verified
-  by the semicolon-policy evidence. Task 35 is therefore the next global task.
+  by the semicolon-policy evidence. Task 35 is verified by its identifier-policy
+  record, specification extract, centralized lexer inventories, parser guard,
+  and focused/compiler tests. Task 36 is therefore the next global task.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
-- **Earliest prerequisite-satisfied task that can be worked on:** Task 35
+- **Earliest prerequisite-satisfied task that can be worked on:** Task 36
   globally. Task 30 is verified by its canonical public-clone report and
   focused tests; Task 31 is already verified by existing source/tests; Task
   32 is verified by its policy artifact and focused suite; Task 33 is verified
-  by its policy record and focused suite; Task 34 is already verified; and
-  `Arc.md` defines Task 35 immediately after it. If work is
+  by its policy record and focused suite; Task 34 is already verified; Task 35
+  is verified by its identifier-policy record and focused suite; and `Arc.md`
+  defines Task 36 immediately after it. If work is
   intentionally scoped to the already active Part XL
   phase, Task 777 is the first workable Part XL task; this is scope selection,
   not a roadmap exception.

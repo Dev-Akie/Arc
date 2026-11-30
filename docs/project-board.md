@@ -295,7 +295,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7971`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 35: `partially_implemented`
+### Task 35: `verified`
 
 - Definition: Freeze identifier start/continuation rules, Unicode identifier policy, reserved words, contextual keywords, and naming conventions.
 - Source: `Arc.md:7972`

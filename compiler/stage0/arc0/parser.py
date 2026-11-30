@@ -302,7 +302,7 @@ class Parser:
 
     def parse_type(self) -> TypeRef:
         token = self.peek()
-        if token.kind not in {"IDENT", "KEYWORD"}:
+        if token.kind not in {"IDENT", "KEYWORD"} or (token.kind == "KEYWORD" and token.lexeme not in TYPE_NAMES):
             self.fail(token, "ARC252", "expected a type name")
         self.advance()
         array = False

@@ -99,7 +99,9 @@ the 159-test public-clone run at revision `98b44f3`. Task 31 is already
 by its source-policy record, canonical loader, and focused tests;
 Task 33 is now verified by its policy record, specification extract, source/AST
 implementation, and focused/compiler tests; Task 34 is also already verified,
-so Task 35 is the earliest incomplete and next global task. The clean-clone evidence verifies the
+and Task 35 is now verified by its exact identifier-policy record, specification
+extract, centralized lexer inventories, parser guard, and focused/compiler
+tests. Task 36 is the earliest incomplete and next global task. The clean-clone evidence verifies the
 current bootstrap/repository gates only and does not claim native Arc output or
 self-hosting.
 This sequence evidence
@@ -112,8 +114,8 @@ does not claim that compiler implementation began from Task 1.
   with canonical LF normalization, accepts an optional leading BOM, preserves
   the absence of a final newline, and rejects bare CR with `ARC005`. The
   focused source-policy/loader suite passes 9 tests. Task 33's focused
-  lexical-policy/compiler run passes 16 tests. Task 34 remains verified and
-  Task 35 is next.
+  lexical-policy/compiler run passes 16 tests. Task 34 remains verified, Task
+  35's identifier-policy suite passes 8 tests, and Task 36 is next.
 
 ## Official Part XL tasks 771–813
 
@@ -234,7 +236,7 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 35, because Tasks 1–34 are now
+1. **Earliest incomplete globally:** Task 36, because Tasks 1–35 are now
    `verified`. Task 25's exact hosted evidence is in
    `docs/task-025-governance-configuration.md` and
    `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -255,22 +257,25 @@ calculation is:
    canonical loader, and focused tests. Task 33 is verified by its policy
    record, specification extract, source/AST implementation, and 16-test
    focused/compiler run. Task 34 is also already verified by its semicolon
-   policy evidence. Task 35 is therefore the next globally eligible task.
+   policy evidence. Task 35 is verified by its exact identifier-policy record,
+   specification extract, centralized lexer inventories, parser guard, and
+   focused/compiler tests. Task 36 is therefore the next globally eligible task.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
     status `implemented_not_verified`. This phase-local answer does not outrank
-    the global Task 33 answer.
+    the global Task 36 answer.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 35 globally. Task 30 is verified by its public-clone report and
+   on:** Task 36 globally. Task 30 is verified by its public-clone report and
    focused tests, Task 31 is already verified by existing source/tests, Task 32
    is verified by its source-policy artifact and focused suite, Task 33 is
    verified by its policy record and focused suite; Task 34 is already
-   verified; and `Arc.md` defines Task 35 immediately after it. If
+   verified, Task 35 is verified by its identifier-policy record and focused
+   suite; and `Arc.md` defines Task 36 immediately after it. If
    work is deliberately scoped to the active Part XL
    phase instead, Task 777 is the first workable Part XL task after the
    recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 35 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 36 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now

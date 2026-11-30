@@ -10,8 +10,14 @@
   and may attach to the next declaration. `/* ... */` comments may span lines,
   close at the first `*/`, do not nest, and must terminate; `/** ... */` is
   ordinary block-comment text in Arc 0.1.
-- Identifiers begin with an ASCII letter or `_` and continue with letters, digits, or `_` in this first slice. Unicode identifiers remain a later decision.
-- Keywords are case-sensitive. `if` is a keyword; `If` is an identifier.
+- Identifiers use the frozen ASCII-only Arc 0.1 policy in
+  `spec/identifier-policy.md`: they begin with `[A-Za-z_]`, continue with
+  `[A-Za-z0-9_]`, and are case-sensitive. Non-ASCII identifier characters and
+  backtick-quoted identifiers are rejected with `ARC100`; UTF-8 remains valid
+  for source and string/character values.
+- The exact reserved and contextual keyword inventories are frozen in
+  `spec/identifier-policy.md` and implemented by `RESERVED_WORDS`,
+  `CONTEXTUAL_KEYWORDS`, and `KEYWORDS` in the Stage 0 lexer.
 - Integer literals are decimal signed-64-bit values. Float literals contain a decimal point or exponent and use host IEEE-754 double behavior.
 - Strings use double quotes and support `\n`, `\r`, `\t`, `\\`, `\"`, and `\u{...}` escapes. `{expression}` interpolation is retained inside string tokens and evaluated by the reference runtime.
 - Character literals use single quotes and contain exactly one character after escape processing.
