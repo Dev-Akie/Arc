@@ -14160,6 +14160,10 @@ commit below.
 - **Earliest task whose prerequisites are satisfied and can be worked on:**
   Task **58**.
 
+- **Next global task after verified Task 58:** Task **59**, whose exact
+  definition is “Freeze compile-time errors versus runtime errors and their
+  exit/reporting conventions.”
+
 Task 791 remains `implemented_not_verified` and Task 812 remains
 `completed_out_of_sequence`; neither later implementation changes the global
 sequence. Python remains temporary Stage 0, the evaluator remains separate

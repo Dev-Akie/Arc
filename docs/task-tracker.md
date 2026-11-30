@@ -1005,6 +1005,10 @@ self-hosting claim is made.
 - **Earliest task whose prerequisites are satisfied and can be worked on:**
   Task **58**.
 
+- **Next global task after verified Task 58:** Task **59**, whose exact
+  definition is “Freeze compile-time errors versus runtime errors and their
+  exit/reporting conventions.”
+
 Task 791 remains `implemented_not_verified` and Task 812 remains
 `completed_out_of_sequence`. Task 56's exact definition authorizes deferral;
 Task 58's exact `Arc.md:8001` definition is “Freeze output and the smallest

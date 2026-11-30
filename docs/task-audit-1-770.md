@@ -1024,6 +1024,10 @@ and reproducibility results are recorded with the task's verification commit.
   `implemented_not_verified`.
 - **Earliest task whose prerequisites are satisfied:** Task **58**.
 
+- **Next global task after verified Task 58:** Task **59**, whose exact
+  definition is “Freeze compile-time errors versus runtime errors and their
+  exit/reporting conventions.”
+
 This current-sequence note does not alter the individual 1–770 records. Task
 791 remains `implemented_not_verified`, Task 812 remains
 `completed_out_of_sequence`, and the Task 812 implementation does not
