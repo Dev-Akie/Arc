@@ -13716,3 +13716,30 @@ suite passes 229 tests with 2 expected skips. Documentation links pass with
 `lock_valid=true` with native status `blocked`; and `git diff --check` passes.
 Implementation commit `e180be3499077b936f4563bc6da52432732454e6`; generated
 audit commit `79a4c4165bd3ef597fdd62a7bae75048c4bd3f71`.
+
+## Current authoritative sequence after Global Task 47
+
+Global Task 47 is now `verified` against the exact Task 47 definition at
+`Arc.md:7987`: “Freeze integer overflow behavior, division/remainder behavior,
+divide-by-zero behavior, and checked versus wrapping arithmetic policy.” The
+decision is recorded in `docs/task-047-numeric-semantics-policy.md` and
+`spec/numeric-semantics.md`; `tests/test_task_47_numeric_semantics.py` verifies
+the reference evaluator's checked signed-64-bit overflow, truncating division,
+remainder sign, `INT_MIN` cases, and distinct zero diagnostics. This is not
+native compilation, permanent Python, evaluator/native equivalence, or
+self-hosting.
+
+- **Earliest incomplete task globally:** Task **48**; Tasks **1–47** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied:** Task **48** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
+preserved and does not complete, supersede, or justify skipping Task 48 or any
+earlier task. Task 791 remains `implemented_not_verified`. Python remains the
+temporary Stage 0 bootstrap and the reference evaluator remains separate from
+compiler/native compilation.
+
+Task 47 implementation commit: `6c3949b`. The generated-audit and final
+evidence commits are recorded after all verification gates close.

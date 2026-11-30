@@ -650,3 +650,30 @@ or Task 9 failure.
   by GitHub Actions run `46258963445` in the `stage0` job with conclusion
   `success`. Task 31 is already verified by existing lexer/parser source and
   tests; Task 32 is now the next global task.
+
+## Current authoritative sequencing after Global Task 47
+
+Global Task 47 is now `verified` against its exact Arc.md definition:
+“Freeze integer overflow behavior, division/remainder behavior, divide-by-zero
+behavior, and checked versus wrapping arithmetic policy.” The policy is
+recorded in `docs/task-047-numeric-semantics-policy.md` and
+`spec/numeric-semantics.md`; the existing reference evaluator enforces checked
+signed-64-bit arithmetic and the focused tests exercise overflow, truncating
+division, remainder signs, `INT_MIN` edge cases, and distinct zero diagnostics.
+This is reference-evaluator evidence, not native compilation or a claim that
+Python is Arc's permanent compiler.
+
+- **Earliest incomplete task globally:** Task **48**; Tasks **1–47** are
+  verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **48** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
+preserved and does not complete, supersede, or justify skipping Task 48 or any
+earlier global task. Task 791 remains `implemented_not_verified` and is not
+used to advance the global sequence.
+
+Task 47 implementation commit: `6c3949b`
+(`feat: verify task 47 integer semantics`). The final generated-audit and
+evidence commits are recorded once the complete verification cycle is closed.

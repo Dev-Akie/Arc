@@ -385,9 +385,9 @@
       "task": 47,
       "definition": "Freeze integer overflow behavior, division/remainder behavior, divide-by-zero behavior, and checked versus wrapping arithmetic policy.",
       "spec_source": "Arc.md:7987",
-      "status": "partially_implemented",
-      "evidence": "Checked integer operations, basic floating operations, scopes, assignments, and type/name checks exist.",
-      "limitation": "Full overflow/NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-047-numeric-semantics-policy.md and spec/numeric-semantics.md freeze signed 64-bit checked integer overflow, truncation-toward-zero division, dividend-signed remainder, distinct ARC423/ARC424 zero diagnostics, the INT_MIN/-1 edge cases, and the absence of implicit wrapping. compiler/stage0/arc0/evaluator.py enforces the policy through checked_int and numeric; tests/test_task_47_numeric_semantics.py passes source-level boundary, division, remainder, and zero-diagnostic checks.",
+      "limitation": "This verifies the Arc 0.1 integer policy through the temporary Python Stage 0 reference evaluator. It does not claim native compilation, a permanent Python compiler, evaluator/native equivalence, or the complete Task 48 floating-point policy."
     },
     {
       "task": 48,

@@ -633,3 +633,27 @@ passes 229 tests with 2 expected skips; documentation links pass with
 `lock_valid=true` with native status `blocked`; and `git diff --check` passes.
 Implementation commit `e180be3499077b936f4563bc6da52432732454e6` and generated
 audit commit `79a4c4165bd3ef597fdd62a7bae75048c4bd3f71` are preserved.
+
+## Current authoritative sequencing after Global Task 47
+
+Individual audit record 47 is now `verified` against the exact Arc.md
+definition: “Freeze integer overflow behavior, division/remainder behavior,
+divide-by-zero behavior, and checked versus wrapping arithmetic policy.”
+`docs/task-047-numeric-semantics-policy.md` and `spec/numeric-semantics.md`
+freeze signed 64-bit checked overflow, truncation-toward-zero division,
+dividend-signed remainder, `ARC423`/`ARC424` zero diagnostics, the
+`INT_MIN` edge cases, and the absence of implicit wrapping. The actual
+reference-evaluator evidence is in `compiler/stage0/arc0/evaluator.py` and
+`tests/test_task_47_numeric_semantics.py`; no native-compilation claim follows.
+
+- **Earliest incomplete task globally:** Task **48**; Tasks **1–47** are
+  verified in the individual generated records.
+- **Earliest incomplete task in the currently active Part XL phase:** Task
+  **777**, still `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **48** globally.
+
+Task 812 remains `completed_out_of_sequence`; its working CFG/MIR implementation
+does not complete, supersede, or justify skipping Task 48 or any earlier task.
+Task 791 remains `implemented_not_verified`. Task 47 implementation commit is
+`6c3949b`; the generated-audit and final evidence commits are recorded after
+the remaining gates close.

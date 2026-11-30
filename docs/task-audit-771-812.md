@@ -348,3 +348,22 @@ passes 229 tests with 2 expected skips. Documentation links report
 with native status `blocked`. Implementation commit
 `e180be3499077b936f4563bc6da52432732454e6` and generated-audit commit
 `79a4c4165bd3ef597fdd62a7bae75048c4bd3f71` are recorded.
+
+## Global sequence after Task 47
+
+Task 47 is now individually `verified` in the global audit. Its exact
+definition, numeric policy, reference-evaluator evidence, and focused tests are
+recorded in `docs/task-047-numeric-semantics-policy.md`,
+`spec/numeric-semantics.md`, and `tests/test_task_47_numeric_semantics.py`.
+This does not alter the statuses of the Part XL tasks: Task 777 remains the
+active-phase earliest incomplete task with status `implemented_not_verified`,
+Task 791 remains `implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`.
+
+- **Earliest incomplete globally:** Task **48**.
+- **Earliest incomplete in active Part XL:** Task **777**.
+- **Earliest prerequisite-satisfied task:** Task **48** globally.
+
+The Part XL implementation is preserved and is not used to skip the global
+sequence. Task 47 implementation commit: `6c3949b`; final audit/evidence
+commit identifiers are added after the remaining verification gates complete.
