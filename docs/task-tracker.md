@@ -121,7 +121,7 @@ Task 1.
 
 ## Current authoritative sequence after Task 41
 
-The Task 40 milestone wording above is historical. Task 41 is now `verified`
+The Task 40 milestone wording above is historical. Task 41 is verified
 by `docs/task-041-binding-policy.md`, `spec/binding-policy.md`, the existing
 Stage 0 parser/AST/checker/evaluator binding behavior, and the four-test
 `tests/test_task_41_binding_policy.py` focused suite. The corrected current
