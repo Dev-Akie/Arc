@@ -441,9 +441,9 @@
       "task": 54,
       "definition": "Freeze `repeat` counting, `repeat each`, `while`, `do while`, `break`, and `continue` syntax and exact boundary behavior.",
       "spec_source": "Arc.md:7997",
-      "status": "implemented_not_verified",
-      "evidence": "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.",
-      "limitation": "The full Arc 0.1 conformance and semantics corpus is not present."
+      "status": "verified",
+      "evidence": "docs/task-054-loop-policy.md and spec/control-flow-policy.md freeze counting `repeat` ranges with inclusive endpoints, default/custom steps and ARC405/ARC406 boundary errors, `repeat each` snapshot/immutable bindings, pre-tested `while`, post-tested `do while`, nearest-loop `break`/`continue`, required loop semicolons, and ARC240/ARC244/ARC247/ARC251/ARC316/ARC348 diagnostics. spec/Arc.ebnf records the same loop grammar; compiler/stage0/arc0/parser.py, semantics.py, evaluator.py, formatter.py, and lowering.py agree on the loop paths. tests/test_task_54_loops.py plus compiler/IR regression tests pass, including the signed-boundary terminal guard.",
+      "limitation": "This verifies the frozen Arc 0.1 Stage 0 loop subset through the temporary Python front-end and separate reference evaluator. It does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting; the complete Arc 0.1 conformance corpus remains later work."
     },
     {
       "task": 55,

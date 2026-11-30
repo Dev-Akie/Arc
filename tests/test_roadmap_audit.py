@@ -336,7 +336,15 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-053-switch-policy.md", records[52]["evidence"])
         self.assertIn("spec/control-flow-policy.md", records[52]["evidence"])
         self.assertIn("tests/test_task_53_switch_policy.py", records[52]["evidence"])
-        self.assertEqual(records[53]["status"], "implemented_not_verified")
+        self.assertEqual(
+            records[53]["definition"],
+            "Freeze `repeat` counting, `repeat each`, `while`, `do while`, `break`, and `continue` syntax and exact boundary behavior.",
+        )
+        self.assertEqual(records[53]["status"], "verified")
+        self.assertIn("docs/task-054-loop-policy.md", records[53]["evidence"])
+        self.assertIn("spec/control-flow-policy.md", records[53]["evidence"])
+        self.assertIn("tests/test_task_54_loops.py", records[53]["evidence"])
+        self.assertEqual(records[54]["status"], "implemented_not_verified")
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -359,6 +367,7 @@ class RoadmapAuditTests(unittest.TestCase):
 
         self.assertIn("Earliest incomplete task globally:** Task **51", global_audit)
         self.assertIn("Earliest incomplete task globally:** Task **52", global_audit)
+        self.assertIn("Earliest incomplete task globally:** Task **54", global_audit)
         self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
         self.assertIn("Task **777**", global_audit)
         self.assertIn("Tasks **1–48**", global_audit)
@@ -368,6 +377,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
         self.assertIn("Earliest incomplete globally:** Task **49**", tracker)
         self.assertIn("Earliest incomplete globally:** Task **52**", tracker)
+        self.assertIn("Earliest incomplete globally:** Task **55**", tracker)
         self.assertIn("Task 16 is now `verified`", tracker)
         self.assertIn("Task 7 is now", tracker)
         self.assertIn("Task 8 is now", tracker)

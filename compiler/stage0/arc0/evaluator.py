@@ -189,7 +189,17 @@ class Evaluator:
                     pass
                 except BreakSignal:
                     break
-                current = self.checked_int(current + step, statement.span)
+                # The endpoint is inclusive, but advancing after the final
+                # value is not part of the loop.  Avoid both an unnecessary
+                # overflow at INT64_MAX/INT64_MIN and an overflow when the
+                # next mathematical value would already be outside the
+                # requested range (for example, max-1 to max step 2).
+                if (step > 0 and current >= end) or (step < 0 and current <= end):
+                    break
+                candidate = current + step
+                if (step > 0 and candidate > end) or (step < 0 and candidate < end):
+                    break
+                current = self.checked_int(candidate, statement.span)
                 self.tick(statement.span)
             return
         if isinstance(statement, RepeatEachStmt):

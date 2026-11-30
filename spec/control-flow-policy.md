@@ -90,3 +90,39 @@ requires its trailing semicolon (`ARC233`).
 This policy is temporary Python Stage 0 and separate reference-evaluator
 evidence, not native compilation, permanent Python, evaluator/native
 equivalence, or self-hosting.
+
+## Global Task 54
+
+Freeze `repeat` counting, `repeat each`, `while`, `do while`, `break`, and
+`continue` syntax and exact boundary behavior.
+
+Status: `verified`
+
+The counting form is `repeat name from start to end [step amount] { ... };`.
+Both endpoints are inclusive. The default step, when omitted, is `+1` for an ascending range
+and `-1` for a descending range; equal endpoints execute once. A zero step is
+invalid (`ARC405`), as is a step whose sign moves away from the endpoint
+(`ARC406`); a valid custom step moves toward the endpoint. No increment is
+performed after the inclusive terminal value or
+after the next mathematical value has already passed the endpoint.
+
+`repeat each item in collection { ... };` and
+`repeat each (index, item) in collection { ... };` have a collection that is
+evaluated once before iteration. The item and optional zero-based index are immutable
+loop-scoped bindings; the Stage 0 checker requires an array (`ARC315`).
+
+`while (condition) { ... };` tests before each iteration and may execute zero
+times. `do { ... } while (condition);` executes its body before testing and
+therefore executes at least once. Both conditions must be `bool` (`ARC348`).
+The complete loops require their trailing semicolons (`ARC240`, `ARC244`,
+`ARC247`, and `ARC251` for the applicable forms).
+
+`break;` exits the nearest loop. `continue;` transfers to the nearest loop's
+next-iteration boundary: range/collection increment, `while` condition, or
+`do while` condition as appropriate. Both are invalid outside a loop
+(`ARC316`), including inside a `switch` option; switch options do not use
+`break` for fall-through.
+
+The exact grammar is synchronized with `spec/Arc.ebnf`. This policy is
+temporary Python Stage 0 and separate reference-evaluator evidence, not native
+compilation, permanent Python, evaluator/native equivalence, or self-hosting.

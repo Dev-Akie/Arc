@@ -409,7 +409,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7996`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 54: `implemented_not_verified`
+### Task 54: `verified`
 
 - Definition: Freeze `repeat` counting, `repeat each`, `while`, `do while`, `break`, and `continue` syntax and exact boundary behavior.
 - Source: `Arc.md:7997`
