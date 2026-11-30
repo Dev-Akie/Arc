@@ -74,3 +74,6 @@ final focused run passes all 4 policy, source-alignment, public grouping, and
 excluded-power tests. The focused Task 44/compiler/IR slice passes 26 tests;
 the complete repository suite passes 225 tests with 2 expected skips.
 
+Implementation commit: `5d17630725e72310f30a980aa1266699870074fb`
+(`feat: verify task 44 precedence policy`).
+

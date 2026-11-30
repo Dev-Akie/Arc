@@ -177,6 +177,9 @@ with the final task evidence.
 
 Task 45 is the next global task.
 
+Task 44 implementation commit: `5d17630725e72310f30a980aa1266699870074fb`
+(`feat: verify task 44 precedence policy`).
+
 Task 812 remains `completed_out_of_sequence` and does not satisfy, supersede,
 or justify skipping Task 45 or Tasks 791–811. Task 784 remains a later partial
 native-toolchain gate, and Task 791 remains `implemented_not_verified`. The

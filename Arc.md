@@ -13669,6 +13669,9 @@ slice passes 26 tests. The table explicitly excludes `**`, and the milestone
 does not claim native compilation, permanent Python, evaluator/native
 equivalence, or self-hosting.
 
+Implementation commit: `5d17630725e72310f30a980aa1266699870074fb`
+(`feat: verify task 44 precedence policy`).
+
 - **Earliest incomplete task globally:** Task **45**; Tasks **1–44** are
   verified.
 - **Earliest incomplete task in active Part XL:** Task **777**, still

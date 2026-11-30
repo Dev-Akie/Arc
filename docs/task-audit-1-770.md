@@ -588,6 +588,9 @@ complete suite, audit generator, project-board generator, documentation-link
 check, Stage 0 check, toolchain validation, and `git diff --check` are recorded
 with the implementation/evidence commits below.
 
+Task 44 implementation commit: `5d17630725e72310f30a980aa1266699870074fb`
+(`feat: verify task 44 precedence policy`).
+
 - **Earliest incomplete task globally:** Task **45**; Tasks **1–44** are
   verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still
