@@ -1029,3 +1029,33 @@ board emitted 64 phases and 860 tasks; and `git diff --check` passed.
 Implementation commit `edd97de3480e7c63d54b333a13614c66eb48b7c6`; generated-audit
 commit `0830b8fc39a82715108663e4805880697e4c88ee`; synchronized evidence
 commit `0afd947264d9db3c4e538eef415eb3992cdfab6a`.
+
+## Current authoritative sequencing during Global Task 58
+
+Task 58 is the next globally eligible task after verified Task 57. Its exact
+definition at `Arc.md:8001` is “Freeze output and the smallest supported input
+API, including their error behavior.” The implementation record is
+`docs/task-058-io-policy.md`; the normative runtime extract is
+`spec/runtime-semantics.md`; and the focused tests are
+`tests/test_task_58_io_policy.py`.
+
+The focused Task 58 suite currently passes 5/5, including valid output and
+prompt behavior, `ARC337`/`ARC338`/`ARC339` compile-time diagnostics,
+`ARC441` input-provider failures, and `ARC442` output-sink failures. The
+Task 58 audit-generator gate also runs the compiler/IR regression slice. Full
+suite, clean-clone, documentation-link, toolchain, board, and final evidence
+checks remain in progress; Task 58 is therefore not yet marked `verified` in
+the project records.
+
+- **Earliest incomplete task globally:** Task **56**, still explicitly
+  `deferred` under its authorized definition; Tasks **1–55** and **57** are
+  verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied and can be worked on:**
+  Task **58**.
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`; neither later implementation changes the global
+sequence. Python remains temporary Stage 0, the evaluator remains separate
+from compiler/native compilation, and no self-hosting claim is made.

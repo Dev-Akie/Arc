@@ -638,6 +638,27 @@ commit: `edd97de3480e7c63d54b333a13614c66eb48b7c6`; generated-audit commit:
 `0830b8fc39a82715108663e4805880697e4c88ee`; synchronized evidence commit:
 `0afd947264d9db3c4e538eef415eb3992cdfab6a`.
 
+## Cross-range current sequence during Global Task 58
+
+The active global sequence is currently working on Task 58, whose exact
+definition is preserved in `Arc.md:8001`: “Freeze output and the smallest
+supported input API, including their error behavior.” This Part XL audit does
+not assign a Part XL status to Task 58; its individual record is
+`docs/task-058-io-policy.md` and its focused tests are
+`tests/test_task_58_io_policy.py`.
+
+The focused Task 58 suite passes 5/5. Full-suite and final audit evidence are
+still in progress, so no `verified` claim is made here. The global earliest
+incomplete task remains Task 56 (`deferred`), the active Part XL earliest
+incomplete task remains Task 777 (`implemented_not_verified`), and Task 58 is
+the earliest prerequisite-satisfied task in the active global sequence.
+
+Task 791 remains `implemented_not_verified`; Task 812 remains
+`completed_out_of_sequence`. The Task 812 implementation is preserved but
+does not satisfy, supersede, or justify skipping Task 58 or any other earlier
+global task. Python remains temporary Stage 0 and the reference evaluator
+remains separate from compiler/native compilation.
+
 The Task 56 focused deferral suite passed 3 tests; roadmap-audit tests passed
 4/4 in 69.641 seconds; the complete suite passed 284 tests with `OK` in
 147.518 seconds; documentation links passed with

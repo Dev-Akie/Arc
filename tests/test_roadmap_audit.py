@@ -366,6 +366,16 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(records[56]["status"], "verified")
         self.assertIn("docs/task-057-recursion-policy.md", records[56]["evidence"])
         self.assertIn("tests/test_task_57_recursion_policy.py", records[56]["evidence"])
+        self.assertEqual(
+            records[57]["definition"],
+            "Freeze output and the smallest supported input API, including their error behavior.",
+        )
+        self.assertEqual(records[57]["status"], "verified")
+        self.assertIn("docs/task-058-io-policy.md", records[57]["evidence"])
+        self.assertIn("spec/runtime-semantics.md", records[57]["evidence"])
+        self.assertIn("tests/test_task_58_io_policy.py", records[57]["evidence"])
+        self.assertIn("ARC441", records[57]["evidence"])
+        self.assertIn("ARC442", records[57]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -440,6 +450,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Earliest incomplete task globally:** Task **56", global_audit)
         self.assertIn("Task **58**", global_audit)
         self.assertIn("Task 57 is now `verified`", tracker)
+        self.assertIn("Task 58 is now `verified`", tracker)
+        self.assertIn("Task **59**", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 

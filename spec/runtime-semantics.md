@@ -51,3 +51,27 @@ stack guarantee. Native stack size, ABI frames, guard pages, operating-system
 signals, and a future native runtime error ABI remain later work. The
 reference evaluator is separate from compiler/native compilation, Python is
 only the temporary Stage 0 bootstrap, and no self-hosting claim follows.
+
+## Global Task 58 — output and smallest input API
+
+Freeze output and the smallest supported input API, including their error
+behavior.
+
+`print(value)` accepts exactly one supported value, formats it using the
+canonical display rules, emits the value followed by one newline, and returns
+`void`. `input()` accepts no arguments; `input(string prompt)` accepts one
+string prompt, passes that prompt to the host provider without an implicit
+newline, and returns the provider's string result. The Stage 0 evaluator
+captures print output and the CLI can additionally write it to an output sink.
+
+The checker reports `ARC337` for invalid `print` arity, `ARC338` for more than
+one `input` argument, and `ARC339` for a non-string prompt. The reference
+evaluator reports `ARC441` when the input provider raises or returns a
+non-string value, and `ARC442` when the configured output sink fails during
+write/flush. `ARC410` remains the defensive runtime print-arity guard. These
+are Stage 0/reference-evaluator errors; Task 59 separately freezes the full
+compile-time versus runtime reporting convention.
+
+Python remains only the temporary Stage 0 bootstrap, the evaluator remains
+separate from compiler/native compilation, and no native I/O or self-hosting
+claim follows.

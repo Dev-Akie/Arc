@@ -297,12 +297,21 @@ class Evaluator:
                 text = self.display(arguments[0]) + "\n"
                 self.output_buffer.append(text)
                 if self.output_stream is not None:
-                    self.output_stream.write(text)
-                    self.output_stream.flush()
+                    try:
+                        self.output_stream.write(text)
+                        self.output_stream.flush()
+                    except Exception as error:
+                        raise RuntimeFailure("ARC442", "output failed", expression.span) from error
                 return None
             if expression.callee.value == "input":
                 prompt = "" if not arguments else self.display(arguments[0])
-                return self.input_fn(prompt)
+                try:
+                    value = self.input_fn(prompt)
+                except Exception as error:
+                    raise RuntimeFailure("ARC441", "input failed", expression.span) from error
+                if not isinstance(value, str):
+                    raise RuntimeFailure("ARC441", "input provider returned a non-string value", expression.span)
+                return value
             return self.call_function(expression.callee.value, arguments, expression.span)
         if isinstance(expression, Index):
             collection = self.evaluate(expression.collection, env)
