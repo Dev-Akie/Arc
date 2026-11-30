@@ -118,4 +118,5 @@ claim native compilation, permanent Python, evaluator/native equivalence, or
 self-hosting. Function overloading is explicitly deferred by Task 56 until a
 deterministic 0.1 resolution policy is specified.
 
-Implementation commit: to be recorded in the synchronized project records.
+Implementation commit: `b464e0f985e74092594916a1cb0f95d7b94c5985`
+(`feat: verify task 55 function policy`).
