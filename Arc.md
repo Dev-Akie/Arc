@@ -13974,3 +13974,39 @@ phases and 860 tasks; and `git diff --check` passed. Implementation commit:
 (`feat: verify task 53 switch policy`); evidence commit:
 `f7673b048dde635a720962310d404a6bad41c6c4` (`docs: record task 53
 verification evidence`).
+
+## Current authoritative sequence after Global Task 54
+
+Global Task 54 is now `verified` against the exact definition at `Arc.md:7997`:
+“Freeze `repeat` counting, `repeat each`, `while`, `do while`, `break`, and
+`continue` syntax and exact boundary behavior.” The policy is recorded in
+`docs/task-054-loop-policy.md` and the Task 54 section of
+`spec/control-flow-policy.md`; `spec/Arc.ebnf` records the loop grammar. The
+parser, semantic checker, separate reference evaluator, formatter, and typed-IR
+lowering path are covered by the loop tests. The evaluator now avoids an
+unnecessary post-terminal increment, including at the signed 64-bit maximum.
+
+This is temporary Python Stage 0 and separate reference-evaluator evidence; it
+is not native compilation, a permanent Python compiler, evaluator/native
+equivalence, or self-hosting. Native code generation and eventual Arc
+self-hosting remain later roadmap work.
+
+- **Earliest incomplete task globally:** Task **55**; Tasks **1–54** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied:** Task **55** globally.
+
+Task 812 remains `completed_out_of_sequence`; Task 791 remains
+`implemented_not_verified`; and Task 55 is the next global task. Neither later
+Part XL work nor the Task 812 CFG/MIR implementation justifies skipping it.
+
+Task 54 verification evidence: focused suite 9/9; Task 54/compiler/IR slice
+31/31 in 1.152 seconds; complete suite 274 tests ran and returned `OK` in
+195.256 seconds; roadmap-audit tests 4/4 in 71.147 seconds; documentation
+links `checked=129 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed with 770 records; project board emitted 64
+phases and 860 tasks; and `git diff --check` passed. Implementation commit:
+`3d08ef4ee2181f58f91f981f5337d38ca35c74ae`
+(`feat: verify task 54 loop policy`).

@@ -529,3 +529,34 @@ commit: `db05120498b172e454e0f9655f54d8de817e12b7`
 (`feat: verify task 53 switch policy`); evidence commit:
 `f7673b048dde635a720962310d404a6bad41c6c4` (`docs: record task 53
 verification evidence`).
+
+## Current authoritative sequencing after Global Task 54
+
+Task 54 is now `verified` in the global sequence, even though this Part XL
+audit retains its independent later-phase classifications. Its exact
+definition is preserved from `Arc.md:7997`: “Freeze `repeat` counting,
+`repeat each`, `while`, `do while`, `break`, and `continue` syntax and exact
+boundary behavior.” Task 777 remains `implemented_not_verified`, Task 791
+remains `implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. None of those statuses is used to skip the
+global sequence.
+
+Task 54 evidence is local to the global audit:
+`docs/task-054-loop-policy.md`, the Task 54 section of
+`spec/control-flow-policy.md`, and `tests/test_task_54_loops.py`. This is not
+native compilation and does not change the Part XL out-of-sequence
+classifications.
+
+- **Earliest incomplete task globally:** Task **55**; Tasks **1–54** are
+  verified.
+- **Earliest prerequisite-satisfied task:** Task **55** globally.
+
+Task 54 verification measured: focused suite 9/9; compiler/IR slice 31/31 in
+1.152 seconds; complete suite 274 tests ran and returned `OK` in 195.256
+seconds; roadmap-audit tests 4/4 in 71.147 seconds; documentation links
+`checked=129 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed with 770 records; project board emitted 64
+phases and 860 tasks; and `git diff --check` passed. Implementation commit:
+`3d08ef4ee2181f58f91f981f5337d38ca35c74ae`
+(`feat: verify task 54 loop policy`).
