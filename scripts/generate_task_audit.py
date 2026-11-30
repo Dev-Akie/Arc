@@ -76,6 +76,7 @@ TASK_30_GATE = ROOT / "scripts" / "check_contributor_reproduction.py"
 TASK_30_RECORD = ROOT / "docs" / "task-030-contributor-reproduction.md"
 TASK_30_REPORT = ROOT / "docs" / "task-030-contributor-reproduction-report.json"
 TASK_32_RECORD = ROOT / "docs" / "task-032-source-encoding-and-newline-policy.md"
+TASK_33_RECORD = ROOT / "docs" / "task-033-whitespace-comments-and-documentation.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -468,6 +469,33 @@ def verify_task_32_focused_tests() -> None:
         )
 
 
+def verify_task_33_focused_tests() -> None:
+    """Require the frozen whitespace/comment policy and its public tests."""
+    if not TASK_33_RECORD.is_file():
+        raise RuntimeError(f"missing Task 33 lexical-policy record: {TASK_33_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_33_lexical_policy",
+            "tests.test_compiler",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 33 cannot be recorded until its lexical-policy tests pass\n"
+            + details
+        )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -556,6 +584,7 @@ def classify(
     task_29_verified: bool,
     task_30_verified: bool,
     task_32_verified: bool,
+    task_33_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -743,7 +772,17 @@ def classify(
         apply_range(records, 32, 32, "verified", "docs/task-032-source-encoding-and-newline-policy.md freezes strict UTF-8 input, optional leading UTF-8 BOM handling, accepted LF/CRLF forms, canonical LF normalization, bare-CR rejection with ARC005, and optional final newlines. compiler/stage0/arc0/source.py implements the boundary; tests/test_task_32_source_policy.py and tests/test_source_loader.py pass the focused coverage.", "This freezes the Stage 0 source boundary only. It does not complete later whitespace/comment, Unicode identifier, literal, byte-offset, native compilation, permanent-Python, evaluator/native-equivalence, or self-hosting requirements.")
     else:
         apply_range(records, 32, 32, "implemented_not_verified", "CLI/source loading validates UTF-8; source.py and tests provide source text handling.", "The complete newline policy and conformance corpus are not frozen.")
-    apply_range(records, 33, 33, "partially_implemented", "Lexer handles whitespace and comments for the subset.", "Documentation comments, all block-comment edge cases, and complete lexical freeze are incomplete.")
+    if task_33_verified:
+        apply_range(
+            records,
+            33,
+            33,
+            "verified",
+            "docs/task-033-whitespace-comments-and-documentation.md and spec/comment-policy.md freeze the exact Task 33 whitespace, non-significant indentation, ordinary line/block comment, documentation-comment, and non-nesting block-comment rules. compiler/stage0/arc0/lexer.py retains DOC_COMMENT tokens and reports ARC101 for unterminated blocks; ast.py/parser.py preserve and attach documentation values; tests/test_task_33_lexical_policy.py and the existing compiler suite pass before this audit is emitted.",
+            "This freezes the source/AST lexical boundary for the Stage 0 subset. It does not claim a complete Unicode lexical corpus, a documentation generator, native compilation, permanent Python, evaluator/native equivalence, or self-hosting.",
+        )
+    else:
+        apply_range(records, 33, 33, "implemented_not_verified", "The Task 33 lexer/parser slice and policy record exist.", "The focused lexical-policy verification has not passed, so the complete whitespace/comment freeze is not verified.")
     apply_range(records, 34, 34, "verified", "Parser, formatter, examples, and tests enforce semicolons for the supported declarations/statements/blocks.")
     apply_range(records, 35, 35, "partially_implemented", "Lexer recognizes the tested ASCII identifier/keyword subset.", "Full Unicode identifier policy, reserved/contextual keyword inventory, and naming rules are incomplete.")
     apply_range(records, 36, 37, "partially_implemented", "Basic strings, interpolation, decimal numeric values, and malformed-string diagnostics exist in lexer/evaluator/tests.", "Raw strings, full Unicode indexing/escapes, approved bases, separators, suffixes, and complete invalid-literal coverage are incomplete.")
@@ -865,11 +904,12 @@ def main() -> int:
     verify_task_28_focused_tests()
     verify_task_29_focused_tests()
     verify_task_32_focused_tests()
+    verify_task_33_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
-        "generated_on": "2026-11-29",
+        "generated_on": "2026-11-30",
         "source": "Arc.md Parts XXXI and XXXVI–XXXIX",
         "task_count": len(records),
         "status_vocabulary": [

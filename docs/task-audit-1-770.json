@@ -1,6 +1,6 @@
 {
   "schema": "arc-global-task-audit-v2",
-  "generated_on": "2026-11-29",
+  "generated_on": "2026-11-30",
   "source": "Arc.md Parts XXXI and XXXVI–XXXIX",
   "task_count": 770,
   "status_vocabulary": [
@@ -273,9 +273,9 @@
       "task": 33,
       "definition": "Freeze whitespace, indentation significance (not significant), comments, documentation comments, and block-comment behavior.",
       "spec_source": "Arc.md:7970",
-      "status": "partially_implemented",
-      "evidence": "Lexer handles whitespace and comments for the subset.",
-      "limitation": "Documentation comments, all block-comment edge cases, and complete lexical freeze are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-033-whitespace-comments-and-documentation.md and spec/comment-policy.md freeze the exact Task 33 whitespace, non-significant indentation, ordinary line/block comment, documentation-comment, and non-nesting block-comment rules. compiler/stage0/arc0/lexer.py retains DOC_COMMENT tokens and reports ARC101 for unterminated blocks; ast.py/parser.py preserve and attach documentation values; tests/test_task_33_lexical_policy.py and the existing compiler suite pass before this audit is emitted.",
+      "limitation": "This freezes the source/AST lexical boundary for the Stage 0 subset. It does not claim a complete Unicode lexical corpus, a documentation generator, native compilation, permanent Python, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 34,

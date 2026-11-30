@@ -1,6 +1,6 @@
 # Arc global roadmap audit: Tasks 1–770
 
-Date: 2026-11-29
+Date: 2026-11-30
 
 This audit is based on the latest supplied specification, now copied to
 [`Arc.md`](../Arc.md), the repository history, the source tree, the automated
@@ -210,7 +210,7 @@ tests prove only that subset.
 | 27 | `verified` | `docs/task-027-architecture-decisions.md` maps all six required scopes. `decisions/0001-bootstrap-strategy.md` and `0007-self-hosting-policy.md` cover the temporary bootstrap, `0002-first-target.md` covers the initial target, `0011-compiler-architecture.md` covers the compiler pipeline and ownership boundary, `0012-language-edition.md` records the Arc 1.6 authority and Arc 0.1 subset boundary, `0005-license-status.md` records the approved Apache-2.0 decision, and `0013-package-trust-model.md` records signed metadata, digests, lockfiles, trust tiers, and capability-gated builds. `tests/test_task_27_architecture_decisions.py` passes four focused checks; the complete suite passes 146 tests; the generator emits the verified 770-record audit; and native/self-hosting/package-registry implementation is not claimed. |
 | 28 | `verified` | `docs/task-028-project-board.md` preserves the exact requirement and boundary. `docs/project-board.json` and `docs/project-board.md` are generated from `Arc.md` and contain all 64 roadmap phases and all 860 global task IDs as separate task cards. `tests/test_task_28_project_board.py` passes five focused checks, the roadmap-audit suite passes four tests, the complete suite passes 151 tests, the documentation-link gate reports `checked=95 local_links=51 errors=0`, the Stage 0/toolchain gates pass with native status `blocked`, and `git diff --check` passes. The generator emits the verified record. This is a repository-controlled board; no external GitHub Projects board is claimed. |
 | 29 | `verified` | `docs/roadmap-deviation-log.md` is the canonical decision log and `docs/task-029-decision-log.md` preserves the exact requirement. It records nine deliberate deviations or interpretive choices with rationale, impact, evidence, and exit/correction rules, and separately distinguishes blockers and required architecture boundaries. `tests/test_task_29_decision_log.py` passes five focused checks; the roadmap-audit suite passes four tests; the complete suite passes 156 tests; documentation links report `checked=97 local_links=51 errors=0`; the Stage 0/toolchain/diff gates pass; and the generator emits the verified record. No native/self-hosting or permanent-Python claim is made. |
-| 30 | `implemented_not_verified` | `scripts/check_contributor_reproduction.py`, `docs/task-030-contributor-reproduction.md`, and `tests/test_task_30_contributor_reproduction.py` now define and exercise a clean Git-clone gate for the current checks; the actual public `Dev-Akie/Arc` clone report and final verification commit are still pending. |
+| 30 | `verified` | `scripts/check_contributor_reproduction.py`, `docs/task-030-contributor-reproduction.md`, and `docs/task-030-contributor-reproduction-report.json` define and exercise the clean remote Git-clone gate. The public `Dev-Akie/Arc` clone at revision `98b44f3` passed the complete current check set, and hosted run `46258963445` independently completed successfully. |
 
 ### Tasks 31–73 — Arc 0.1 syntax, semantics, and freeze
 
@@ -218,7 +218,7 @@ tests prove only that subset.
 |---:|---|---|
 | 31 | `verified` | The language name, case-sensitive identifiers/keywords, and `.Arc` extension are enforced by the existing lexer/parser source and tests. |
 | 32 | `verified` | `docs/task-032-source-encoding-and-newline-policy.md`, `spec/source-policy.md`, `compiler/stage0/arc0/source.py`, `tests/test_task_32_source_policy.py`, and `tests/test_source_loader.py` freeze strict UTF-8, optional leading BOM handling, LF/CRLF acceptance with canonical LF normalization, optional final newlines, and bare-CR rejection with `ARC005`. |
-| 33 | `partially_implemented` | The lexer handles the implemented whitespace/comment subset, but documentation comments, all block-comment edge cases, and the complete lexical freeze remain incomplete. |
+| 33 | `verified` | `docs/task-033-whitespace-comments-and-documentation.md` and `spec/comment-policy.md` freeze whitespace, non-significant indentation, ordinary line/block comments, retained `///` documentation comments, blank-line attachment, non-nesting block comments, and `ARC101` unterminated-block behavior. `compiler/stage0/arc0/lexer.py`, `ast.py`, and `parser.py` implement the source/AST boundary; `tests/test_task_33_lexical_policy.py` plus the existing compiler tests pass. |
 | 34 | `verified` | Parser, formatter, examples, and tests enforce semicolons for the supported declarations/statements/blocks. |
 | 35 | `partially_implemented` | The lexer recognizes the tested ASCII identifier/keyword subset; full Unicode identifier policy, reserved/contextual keyword inventory, and naming rules are incomplete. |
 | 36–37 | `partially_implemented` | Basic strings and numeric literals work; raw strings, full Unicode escape behavior, every numeric base, suffix, and malformed-literal corpus are not complete. |
@@ -374,7 +374,7 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **33**, because Tasks **1–32**
+1. **Earliest incomplete task globally:** Task **35**, because Tasks **1–34**
    are now `verified`. Task 25 is supported by its individual hosted evidence
    records, the nine-test focused suite, synchronized `Dev-Akie/Arc` `main`,
    GitHub's protected branch rule, Code Owner review, issue-template
@@ -404,7 +404,10 @@ distinctions are:
     and tests enforcing the Arc name, case sensitivity, and `.Arc` extension.
     Task 32 is verified by its source-policy record, specification extract,
     canonical loader implementation, and 9-test focused source-policy/loader
-    suite. Task 33 is therefore the next globally eligible task.
+    suite. Task 33 is verified by its policy record, specification extract,
+    source/AST implementation, and 16-test focused/compiler run. Task 34 is
+    also verified by the existing semicolon policy evidence, so Task 35 is
+    therefore the next globally eligible task.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -412,10 +415,12 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **33** globally. Task 30 is verified by its canonical
+   worked on:** Task **35** globally. Task 30 is verified by its canonical
    remote-clone report and focused tests; Task 31 is already verified by
    existing source/tests; Task 32 is verified by its policy artifact and
-   focused suite; and `Arc.md` defines Task 33 immediately after it.
+   focused suite; Task 33 is verified by its policy record and focused suite;
+   Task 34 is already verified; and `Arc.md` defines Task 35 immediately after
+   it.
    If work is deliberately scoped to the active
    Part XL phase, Task **777** is the first workable Part XL task because its
    preceding tasks 771–776 are recorded as verified. That project-scope choice
@@ -438,8 +443,8 @@ terminators`), with Task 813's verifier obligations implemented alongside its
 negative tests where necessary. The tracker must show both facts instead of
 renaming one task into the other.
 
-Tasks 1–29 records have now been completed to the narrowest honest status:
-Tasks 1–29 are `verified`; the Task 7 record explicitly preserves the
+Tasks 1–34 records have now been completed to the narrowest honest status:
+Tasks 1–34 are `verified`; the Task 7 record explicitly preserves the
 PE/ELF boundary and the Task 8 record explicitly preserves the Windows/POSIX
 boundary; neither record claims Arc native output. Tasks 9–16 are mathematics/
 foundations artifacts and do not change compiler code. Tasks 17 and 18 are
@@ -456,8 +461,10 @@ controlled board and tests. Task 29 is verified by its canonical deviation
  report, focused tests, remote complete-suite evidence, and successful hosted
  run `46258963445` for evidence commit `ab79637`. Task 31 is already
 verified by existing lexer/parser source and tests. Task 32 is verified by its
-source-policy record, loader implementation, and focused suite. Task 33 is now
-the next global task.
+source-policy record, loader implementation, and focused suite. Task 33 is
+verified by its policy record, `spec/comment-policy.md`, source/AST
+implementation, and focused/compiler tests. Task 34 is also already verified;
+Task 35 is now the next global task.
 The active Part XL earliest incomplete remains Task 777,
 and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with

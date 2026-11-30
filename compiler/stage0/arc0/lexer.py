@@ -22,6 +22,7 @@ TWO_CHAR_OPERATORS = {
 }
 ONE_CHAR_OPERATORS = set("+-*/%<>=!&|^~")
 PUNCTUATION = set("(){}[];,.:?")
+WHITESPACE_CHARS = " \t\n"
 INT_RE = re.compile(r"[0-9]+")
 FLOAT_RE = re.compile(r"(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+")
 IDENT_START_RE = re.compile(r"[A-Za-z_]")
@@ -41,8 +42,11 @@ class Lexer:
     def tokenize(self) -> list[Token]:
         while self.index < len(self.text):
             ch = self.text[self.index]
-            if ch in " \t\r\n":
+            if ch in WHITESPACE_CHARS:
                 self._advance_char()
+                continue
+            if self.text.startswith("///", self.index):
+                self._scan_documentation_comment()
                 continue
             if self.text.startswith("//", self.index):
                 self._skip_line_comment()
@@ -95,6 +99,18 @@ class Lexer:
     def _skip_line_comment(self) -> None:
         while self.index < len(self.text) and self.text[self.index] != "\n":
             self._advance_char()
+
+    def _scan_documentation_comment(self) -> None:
+        start, line, column = self.index, self.line, self.column
+        self._advance_char(3)
+        content_start = self.index
+        while self.index < len(self.text) and self.text[self.index] != "\n":
+            self._advance_char()
+        content = self.text[content_start:self.index]
+        if content.startswith(" "):
+            content = content[1:]
+        span = make_span(self.source, start, self.index, line, column)
+        self.tokens.append(Token("DOC_COMMENT", self.text[start:self.index], span, content))
 
     def _skip_block_comment(self) -> None:
         start, line, column = self.index, self.line, self.column

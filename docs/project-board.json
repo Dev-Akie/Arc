@@ -262,7 +262,7 @@
         {
           "id": 33,
           "definition": "Freeze whitespace, indentation significance (not significant), comments, documentation comments, and block-comment behavior.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7970
         },

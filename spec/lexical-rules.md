@@ -3,8 +3,13 @@
 - Source is strict UTF-8 and `.Arc` is the canonical case-sensitive extension;
   the source boundary accepts LF/CRLF, normalizes CRLF to LF, and rejects bare
   CR with `ARC005` (see `spec/source-policy.md`).
-- Whitespace and newlines separate tokens but do not define blocks.
-- `//` comments run to the end of the line. `/* ... */` comments may span lines and must terminate.
+- Whitespace and newlines separate tokens but do not define blocks. Spaces,
+  tabs, and canonical LF are ignored; indentation is not significant and
+  braces define blocks (see `spec/comment-policy.md`).
+- `//` comments run to LF or EOF. `///` documentation comments are retained
+  and may attach to the next declaration. `/* ... */` comments may span lines,
+  close at the first `*/`, do not nest, and must terminate; `/** ... */` is
+  ordinary block-comment text in Arc 0.1.
 - Identifiers begin with an ASCII letter or `_` and continue with letters, digits, or `_` in this first slice. Unicode identifiers remain a later decision.
 - Keywords are case-sensitive. `if` is a keyword; `If` is an identifier.
 - Integer literals are decimal signed-64-bit values. Float literals contain a decimal point or exponent and use host IEEE-754 double behavior.

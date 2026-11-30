@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+import re
 
 from .ast import (
     ArrayLiteral,
@@ -34,6 +35,7 @@ from .ast import (
     WhileStmt,
 )
 from .diagnostics import CompilerFailure, DiagnosticBag
+from .source import SourceSpan
 from .tokens import Token
 
 
@@ -63,8 +65,11 @@ class Parser:
     def parse(self) -> Program:
         declarations: list[object] = []
         while not self.at_end():
+            documentation = self.take_documentation_comments()
+            declaration_start = self.peek().span
             try:
-                declarations.append(self.parse_declaration())
+                declaration = self.parse_declaration()
+                declarations.append(self.attach_documentation(declaration, documentation, declaration_start))
             except ParseError:
                 before = self.index
                 self.synchronize({";", "}"})
@@ -171,12 +176,31 @@ class Parser:
         opening = self.expect("{", "ARC221", "expected `{` to start a block")
         statements: list[object] = []
         while not self.at_end() and not self.check("}"):
+            documentation = self.take_documentation_comments()
+            statement_start = self.peek().span
             try:
-                statements.append(self.parse_statement())
+                statement = self.parse_statement()
+                statements.append(self.attach_documentation(statement, documentation, statement_start))
             except ParseError:
                 self.synchronize({";", "}"})
         closing = self.expect("}", "ARC222", "expected `}` to close the block")
         return Block(statements, self.span_from(opening.span, closing.span))
+
+    def take_documentation_comments(self) -> list[Token]:
+        comments: list[Token] = []
+        while self.peek().kind == "DOC_COMMENT":
+            comments.append(self.advance())
+        return comments
+
+    def attach_documentation(self, declaration: object, comments: list[Token], target: SourceSpan) -> object:
+        if not comments or not isinstance(declaration, (FunctionDecl, VarDecl)):
+            return declaration
+        source = comments[-1].span.source
+        between = source.text[comments[-1].span.end:target.start]
+        if re.search(r"\n[ \t]*\n", between):
+            return declaration
+        values = tuple(str(comment.value or "") for comment in comments)
+        return replace(declaration, documentation=values)
 
     def parse_if(self) -> IfStmt:
         first = self.advance()

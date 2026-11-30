@@ -13493,9 +13493,14 @@ above.
   `ab79637`. Task 31 is already `verified` by the existing lexer/parser
   source and tests. Task 32 is now `verified` by
   `docs/task-032-source-encoding-and-newline-policy.md`,
-  `spec/source-policy.md`, the canonical source loader, and its focused tests;
-  Task 33 is the next global task. This status does not claim native compilation, permanent Python, evaluator/native
-  equivalence, or self-hosting.
+  `spec/source-policy.md`, the canonical source loader, and its focused tests.
+  Task 33 is now verified by
+  `docs/task-033-whitespace-comments-and-documentation.md`,
+  `spec/comment-policy.md`, the lexer/AST/parser source, and its
+  focused/compiler tests; Task 34 is also already verified by the semicolon
+  policy evidence, and Task 35 is the next global task. This status does not
+  claim native compilation, permanent Python, evaluator/native equivalence, or
+  self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
   relabelled as CFG lowering. Explicit CFG/MIR construction is official Task
   812; the repository's initial `if`/`else`, `switch`, `while`, `do while`,
@@ -13518,10 +13523,12 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The current corrected calculation is: global earliest
-  incomplete Task 33, because Tasks 1–32 are `verified`; active Part XL
-  earliest incomplete Task 777 (`implemented_not_verified`); and Task 33 is
+  incomplete Task 35, because Tasks 1–34 are `verified`; active Part XL
+  earliest incomplete Task 777 (`implemented_not_verified`); and Task 35 is
   the earliest task whose prerequisites are satisfied in the single global
   sequence. Task 32 is verified by its source-policy record and focused tests;
+  Task 33 is verified by its policy record, specification extract, source/AST
+  implementation, and focused/compiler tests;
   Task 777 is the first workable task only if work is deliberately
   scoped to Part XL. Task 784 remains a later `partially_implemented`
   build-foundation gate. Task 26's hosted verification is GitHub Actions run
@@ -13577,5 +13584,7 @@ above.
   complete-suite evidence, and successful hosted run `46258963445` for evidence
   commit `ab79637`. Task 31 is already verified by existing
   lexer/parser source and tests. Task 32 is verified by its source-policy
-  record, canonical loader, and focused tests. Task 33 is now the earliest
-  incomplete global task.
+  record, canonical loader, and focused tests. Task 33 is verified by its
+  policy record, `spec/comment-policy.md`, source/AST implementation, and
+  focused/compiler tests. Task 34 is also already verified; Task 35 is now the
+  earliest incomplete global task.

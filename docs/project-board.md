@@ -283,7 +283,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7969`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 33: `partially_implemented`
+### Task 33: `verified`
 
 - Definition: Freeze whitespace, indentation significance (not significant), comments, documentation comments, and block-comment behavior.
 - Source: `Arc.md:7970`

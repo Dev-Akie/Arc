@@ -39,6 +39,7 @@ class FunctionDecl:
     body: "Block"
     visibility: str = "internal"
     span: SourceSpan | None = None
+    documentation: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,7 @@ class VarDecl:
     initializer: Any
     is_const: bool = False
     span: SourceSpan | None = None
+    documentation: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
