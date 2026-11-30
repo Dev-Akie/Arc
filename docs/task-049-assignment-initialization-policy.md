@@ -132,4 +132,6 @@ Task 49 is marked `verified` only after all of these pass:
   `completed_out_of_sequence` and does not justify skipping Task 49.
 
 Implementation commit: `fc1ab63444ca768a3d545051b5299d39f209ca70`
-(`feat: verify task 49 assignment initialization policy`).
+(`feat: verify task 49 assignment initialization policy`). Synchronized
+evidence commit: `a0589b734e2694e454ab8e9d0ad3e95e88a348c3`
+(`docs: record task 49 verification evidence`).

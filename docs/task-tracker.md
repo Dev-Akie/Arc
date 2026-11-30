@@ -742,7 +742,8 @@ toolchain validation reported `lock_valid=true` with native status `blocked`;
 the unmodified audit generator passed its clean-clone gate; and
 `git diff --check` passed. This is not native compilation, permanent Python,
 evaluator/native equivalence, or self-hosting. Implementation commit:
-`fc1ab63444ca768a3d545051b5299d39f209ca70`.
+`fc1ab63444ca768a3d545051b5299d39f209ca70`; synchronized evidence commit:
+`a0589b734e2694e454ab8e9d0ad3e95e88a348c3`.
 
 - **Earliest incomplete globally:** Task **50**; Tasks **1–49** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still

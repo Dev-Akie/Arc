@@ -730,4 +730,5 @@ with native status `blocked`; and `git diff --check` passes.
 Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation does
 not complete, supersede, or justify skipping Task 50 or any earlier task. Task
 791 remains `implemented_not_verified`. Task 49 implementation commit is
-`fc1ab63444ca768a3d545051b5299d39f209ca70`.
+`fc1ab63444ca768a3d545051b5299d39f209ca70`; synchronized evidence commit is
+`a0589b734e2694e454ab8e9d0ad3e95e88a348c3`.
