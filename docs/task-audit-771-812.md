@@ -324,3 +324,20 @@ Task 812 remains `completed_out_of_sequence`. Its working CFG/MIR code and
 commit are preserved, but they do not complete, supersede, or justify skipping
 Task 45 or Tasks 791–811. Task 784 remains its own later partial native-toolchain
 gate, and Task 791 remains `implemented_not_verified`.
+
+## Current global-sequence correction after Task 45
+
+Task 45 is now `verified` by its exact `Arc.md:7985` definition,
+`docs/task-045-evaluation-order-policy.md`, the normative evaluation-order
+section, and the focused evaluator/IR order tests. The contract selects
+left-to-right order for operands, arguments, field-access objects, and named
+calls within the supported subset; the reference evaluator remains separate
+from compiler/native compilation.
+
+- **Earliest incomplete globally:** Task **47**; Tasks **1–46** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, status
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **47** globally.
+
+Task 812 remains `completed_out_of_sequence`, and Task 791 remains
+`implemented_not_verified`; neither is used to skip Task 47 or Tasks 791–811.

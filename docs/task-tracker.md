@@ -187,6 +187,25 @@ selected Task 44 bitwise/shift rows are a policy freeze only; their Stage 0
 implementation, native code generation, permanent non-Python compiler,
 evaluator/native equivalence, and self-hosting remain incomplete.
 
+## Current authoritative sequence after Task 45
+
+Task 45 is now `verified` by the exact `Arc.md:7985` definition,
+`docs/task-045-evaluation-order-policy.md`, `spec/evaluation-order.md`, the
+existing evaluator/lowering order, and `tests/test_task_45_evaluation_order.py`.
+The focused Task 45/compiler/IR slice passes 26 tests; the observable
+reference-evaluator and test-only IR machine agree on output order and exit
+value. Task 46 remains independently verified for short-circuit behavior.
+
+- **Earliest incomplete globally:** Task **47**; Tasks **1–46** are verified.
+- **Earliest incomplete in the currently active Part XL phase:** Task **777**,
+  still `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **47** globally.
+
+Task 45 is now verified and Task 47 is the next global task. Task 812 remains
+`completed_out_of_sequence`; Task 784 and Task 791 retain their independent
+statuses, and no out-of-sequence implementation is used to skip the global
+roadmap.
+
 - Task 32 verified — the exact `Arc.md:7969` requirement is frozen by
   `docs/task-032-source-encoding-and-newline-policy.md` and
   `spec/source-policy.md`. The canonical Stage 0 loader in

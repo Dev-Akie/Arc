@@ -65,3 +65,40 @@ alignment, public evaluator grouping, right-associative assignment, and the
 negative `**` boundary. This is a language-policy and parser-source freeze,
 not native compilation, evaluator/native equivalence, permanent Python, or
 self-hosting.
+
+## Task 45: exact expression evaluation order
+
+> **Authoritative definition:** “Freeze left-to-right or other exact
+> evaluation order for operands, arguments, field access, and calls.”
+> (`Arc.md:7985`, Global Task 45)
+
+Verbatim Task 45 sentence: **Freeze left-to-right or other exact evaluation order for operands, arguments, field access, and calls.**
+
+Arc 0.1 chooses left-to-right evaluation for the expression surfaces covered
+by this task:
+
+- For a non-short-circuit binary expression, evaluate the left operand fully,
+  then the right operand, then apply the operator.
+- For a unary expression, evaluate the operand before applying the unary
+  operator.
+- For an array literal, evaluate element expressions in source order.
+- For indexing, evaluate the collection expression first and the index
+  expression second.
+- For field access, evaluate the object expression first, then read the named
+  field. The Stage 0 subset has the side-effect-free `.length` field for
+  arrays and strings; it has no user-defined property getters.
+- For a call, resolve the statically named callee, evaluate argument
+  expressions from first to last, and invoke the callee only after all
+  arguments have completed. Nested calls complete according to the same rule.
+
+`&&` and `||` retain their left-first conditional behavior; whether their
+right operand is skipped, and the semantics of unary `!`, are the dedicated
+Global Task 46 contract. Assignment lvalue rules and definite initialization
+remain the Global Task 49 contract. These boundaries keep this sequencing rule
+precise without silently completing later semantic tasks.
+
+For example, `combine(mark(5), mark(6))` must produce the observable sequence
+`mark(5)`, `mark(6)`, then the body of `combine`. In `makeValues().length`,
+`makeValues()` completes before `.length` is read. The same order is preserved
+by the current reference evaluator and the typed Stage 0 IR lowering for the
+supported subset.

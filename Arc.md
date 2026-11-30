@@ -13684,3 +13684,27 @@ commit are preserved and do not complete, supersede, or justify skipping Task
 Task 791 remains `implemented_not_verified`, Python remains only the temporary
 Stage 0 bootstrap, and the reference evaluator remains separate from the
 compiler/native path.
+
+## Current authoritative sequence after Global Task 45
+
+Global Task 45 is now `verified` against the exact definition at `Arc.md:7985`:
+“Freeze left-to-right or other exact evaluation order for operands, arguments,
+field access, and calls.” The policy is recorded in
+`docs/task-045-evaluation-order-policy.md` and `spec/evaluation-order.md`.
+The existing reference evaluator and typed Stage 0 lowering are covered by
+`tests/test_task_45_evaluation_order.py`, which verifies the observable order
+for operands, arguments, member objects, and calls in both semantic paths. The
+focused Task 45/compiler/IR slice passes 26 tests; this does not claim native
+compilation, permanent Python, evaluator/native equivalence, or self-hosting.
+
+- **Earliest incomplete task globally:** Task **47**; Tasks **1–46** are
+  verified.
+- **Earliest incomplete task in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied:** Task **47** globally.
+
+Task 812 remains `completed_out_of_sequence`; its working CFG/MIR code and
+commit are preserved and do not complete, supersede, or justify skipping Task
+47 or Tasks 791–811. Task 46 remains independently verified for short-circuit
+semantics, while Task 49 retains the later assignment-lvalue and definite-
+initialization boundary.

@@ -230,6 +230,8 @@ tests prove only that subset.
 | 42 | `verified` | `docs/task-042-type-annotation-policy.md` and `spec/type-annotation-policy.md` freeze explicit function parameter/return and type-first annotations, optional `var`/`const` annotations, initializer-driven inference, exact alias/array compatibility, explicit empty-array context, and no numeric widening. `semantics.py` supplies annotated context for empty arrays; `tests/test_task_42_type_annotation_policy.py` covers positive/negative annotation, inference, empty-array, no-widening, and missing-function-annotation behavior. |
 | 43 | `verified` | `docs/task-043-operator-policy.md`, `spec/operator-policy.md`, and `compiler/stage0/arc0/operator_policy.py` freeze the Arc 0.1 arithmetic, comparison, equality, logical, bitwise, shift, assignment, and compound-assignment vocabulary. The policy distinguishes selected bitwise/shift forms from the current Stage 0 implementation boundary; `parser.py` imports the Stage 0 assignment/unary inventory and `tests/test_task_43_operator_policy.py` covers the exact definition, source inventory, public reference path, and negative non-silent bitwise/shift boundary. This is a policy freeze, not native compilation. |
 | 44 | `verified` | `docs/task-044-precedence-policy.md` and `spec/evaluation-order.md` publish the complete Arc 0.1 selected-operator precedence and associativity table, including postfix/prefix rows, arithmetic/comparison/equality/bitwise/shift/logical rows, right-associative assignment and compound assignment, and the explicit exclusion of `**`. `compiler/stage0/arc0/operator_policy.py` centralizes the source map; `parser.py` derives Stage 0 binary precedence from it; `tests/test_task_44_precedence_policy.py` verifies coverage, alignment, public grouping, chained assignment, and the negative `**` boundary. Bitwise/shift implementation and native/self-hosting remain later work. |
+| 45 | `verified` | `docs/task-045-evaluation-order-policy.md` and `spec/evaluation-order.md` freeze left-to-right evaluation for operands, array elements, arguments, index collection/index pairs, field-access objects, and statically named calls. `evaluator.py` and `lowering.py` preserve the order for the supported subset; `tests/test_task_45_evaluation_order.py` verifies the exact definition, observable reference-evaluator sequence, equivalent test-only IR execution, and call/member instruction order. Short-circuit and assignment-lvalue boundaries remain later task contracts; no native/self-hosting claim is made. |
+| 46 | `verified` | The existing evaluator/lowering short-circuit contract and tests cover the separate Task 46 logical behavior; this status is retained while Task 45 receives its dedicated evidence record. |
 | 47–50 | `partially_implemented` | Checked integer arithmetic, basic floating arithmetic, scopes, and return checking exist; the full initialization and semantic rule set is not. |
 | 51–55 | `partially_implemented` | Functions, calls, arrays, control-flow syntax, and core diagnostics exist for the subset; edition-complete behavior is absent. |
 | 56 | `deferred` | Overloading is outside the documented Arc 0.1 subset and is explicitly deferred. |
@@ -601,3 +603,25 @@ Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
 preserved and does not complete, supersede, or justify skipping Task 45 or any
 earlier global task. The selected bitwise/shift rows in the Task 44 table are
 policy evidence only; their Stage 0 implementation remains later work.
+
+## Current authoritative sequencing after Task 45
+
+Task 45 is now `verified` by the exact `Arc.md:7985` definition,
+`docs/task-045-evaluation-order-policy.md`, the Task 45 section of
+`spec/evaluation-order.md`, the existing evaluator/lowering order, and
+`tests/test_task_45_evaluation_order.py`. The focused Task 45/compiler/IR
+slice passes 26 tests. The observable reference-evaluator and test-only IR
+machine both produce `1`, `2`, `5`, `6`, `3`, `4` in order and exit with `16`;
+this is semantic/order evidence, not native compilation.
+
+- **Earliest incomplete task globally:** Task **47**; Tasks **1–46** are
+  verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **47** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
+preserved and does not complete, supersede, or justify skipping Task 47 or any
+earlier global task. Task 46 remains independently verified for short-circuit
+behavior; Task 45's assignment-lvalue and Task 49 initialization boundaries
+were not silently expanded.
