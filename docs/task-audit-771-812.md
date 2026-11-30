@@ -199,7 +199,8 @@ Accordingly, the current calculation is:
   `docs/project-board.md`, and its five focused tests covering all 64 phases
   and 860 task cards. Task 29 is also verified by its canonical deviation log,
   task record, and five focused tests. Task 30 is verified by its public-clone
-  report and 159-test remote run; Task 31 is already verified by existing
+  report, 159-test remote run, and successful hosted run `46258963445` for
+  evidence commit `ab79637`; Task 31 is already verified by existing
   lexer/parser source and tests. Task 32 is therefore the next global task.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture

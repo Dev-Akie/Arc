@@ -13488,8 +13488,9 @@ above.
   the repository-controlled board and focused tests covering all 64 phases and
   860 task cards. Task 29 is verified by its canonical deviation log and
   focused tests. Task 30 is now `verified` by its clean-clone implementation,
-  persisted public report, focused tests, and the 159-test remote run at
-  revision `98b44f3`. Task 31 is already `verified` by the existing lexer/parser
+  persisted public report, focused tests, the 159-test remote run at revision
+  `98b44f3`, and successful hosted run `46258963445` for evidence commit
+  `ab79637`. Task 31 is already `verified` by the existing lexer/parser
   source and tests; Task 32 is the next global task. This status does not claim native compilation, permanent Python, evaluator/native
   equivalence, or self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
@@ -13568,7 +13569,8 @@ above.
   verified by its architecture records and tests. Task 28 is verified by the
   repository-controlled board and tests. Task 29 is verified by its canonical
   deviation log and tests. Task 30 is verified by its clean-clone implementation,
-  `docs/task-030-contributor-reproduction-report.json`, focused tests, and
-  remote complete-suite evidence. Task 31 is already verified by existing
+  `docs/task-030-contributor-reproduction-report.json`, focused tests, remote
+  complete-suite evidence, and successful hosted run `46258963445` for evidence
+  commit `ab79637`. Task 31 is already verified by existing
   lexer/parser source and tests. Task 32 is now the earliest incomplete global
   task.

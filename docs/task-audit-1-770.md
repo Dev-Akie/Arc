@@ -444,8 +444,9 @@ rules. Task 25 is verified by its hosted governance evidence, and Task 26 is
 verified by its local and hosted CI evidence. Task 27 is verified by its
 architecture records and tests. Task 28 is verified by its repository-
 controlled board and tests. Task 29 is verified by its canonical deviation
-log and tests. Task 30 is verified by its clean-clone implementation, public
-report, focused tests, and remote complete-suite evidence. Task 31 is already
+ log and tests. Task 30 is verified by its clean-clone implementation, public
+ report, focused tests, remote complete-suite evidence, and successful hosted
+ run `46258963445` for evidence commit `ab79637`. Task 31 is already
 verified by existing lexer/parser source and tests. Task 32 is now the next
 global task.
 The active Part XL earliest incomplete remains Task 777,

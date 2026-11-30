@@ -500,5 +500,7 @@ or Task 9 failure.
   `https://github.com/Dev-Akie/Arc.git` clone at revision `98b44f3` passed all
   checks, the complete 159-test suite, documentation links (`checked=98
   local_links=51 errors=0`), audit generation, valid/invalid fixtures, and the
-  final clean-tree check. Task 31 is already verified by existing lexer/parser
-  source and tests; Task 32 is now the next global task.
+  final clean-tree check. Evidence commit `ab79637` was independently verified
+  by GitHub Actions run `46258963445` in the `stage0` job with conclusion
+  `success`. Task 31 is already verified by existing lexer/parser source and
+  tests; Task 32 is now the next global task.

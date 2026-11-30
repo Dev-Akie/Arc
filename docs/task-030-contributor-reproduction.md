@@ -94,4 +94,10 @@ Stage 0 check, toolchain-lock validation (`lock_valid=true`, native status
 `blocked`), clean-build reproducibility, audit generation with 770 records,
 all valid examples, all five invalid fixtures, and `git diff --check`.
 
+GitHub independently verified the final evidence commit `ab79637` with
+workflow run `46258963445` (`Arc bootstrap checks`, `stage0`, completed with
+success). The hosted result is CI evidence for the repository/bootstrap gate;
+it does not change the documented native-target, permanent-Python, evaluator,
+or self-hosting boundaries.
+
 Status: `verified`.

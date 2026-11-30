@@ -250,7 +250,7 @@
       "definition": "Verify that a new contributor can clone the repository and reproduce all currently available checks without hidden local files.",
       "spec_source": "Arc.md:7956",
       "status": "verified",
-      "evidence": "scripts/check_contributor_reproduction.py performs a clean remote git clone and runs the repository's current documentation, layout, Stage 0, toolchain, audit, reproducibility, complete-suite, valid-example, invalid-fixture, and diff checks; docs/task-030-contributor-reproduction.md and docs/task-030-contributor-reproduction-report.json record the exact requirement and actual public-clone evidence; tests/test_task_30_contributor_reproduction.py verifies the public contract and a local git-clone reproduction.",
+      "evidence": "scripts/check_contributor_reproduction.py performs a clean remote git clone and runs the repository's current documentation, layout, Stage 0, toolchain, audit, reproducibility, complete-suite, valid-example, invalid-fixture, and diff checks; docs/task-030-contributor-reproduction.md and docs/task-030-contributor-reproduction-report.json record the exact requirement and actual public-clone evidence; tests/test_task_30_contributor_reproduction.py verifies the public contract and a local git-clone reproduction. The final hosted GitHub Actions run 46258963445 for evidence commit ab79637 completed successfully in the stage0 job.",
       "limitation": "This verifies the currently available bootstrap/repository checks only. It does not claim native Arc output, a permanent Python compiler, evaluator/native equivalence, or Arc self-hosting; the selected Linux/ELF target remains unavailable."
     },
     {
