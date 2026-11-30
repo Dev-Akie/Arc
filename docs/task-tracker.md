@@ -194,7 +194,8 @@ Task 45 is now `verified` by the exact `Arc.md:7985` definition,
 existing evaluator/lowering order, and `tests/test_task_45_evaluation_order.py`.
 The focused Task 45/compiler/IR slice passes 26 tests; the observable
 reference-evaluator and test-only IR machine agree on output order and exit
-value. Task 46 remains independently verified for short-circuit behavior.
+value. Task 46 is verified for short-circuit behavior and remains a separate
+contract.
 
 - **Earliest incomplete globally:** Task **47**; Tasks **1–46** are verified.
 - **Earliest incomplete in the currently active Part XL phase:** Task **777**,
