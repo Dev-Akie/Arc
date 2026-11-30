@@ -473,9 +473,9 @@
       "task": 58,
       "definition": "Freeze output and the smallest supported input API, including their error behavior.",
       "spec_source": "Arc.md:8001",
-      "status": "partially_implemented",
-      "evidence": "Evaluator has print/input behavior.",
-      "limitation": "No complete I/O/error surface exists."
+      "status": "verified",
+      "evidence": "docs/task-058-io-policy.md and spec/runtime-semantics.md freeze the smallest Stage 0 `print(value)` and `input([string prompt])` APIs, newline/prompt behavior, ARC337/ARC338/ARC339 compile-time diagnostics, ARC441 input-provider failures, ARC442 output-sink failures, and the separate reference-evaluator boundary. compiler/stage0/arc0/evaluator.py implements the deterministic runtime errors; compiler/stage0/arc0/semantics.py preserves the checker diagnostics; tests/test_task_58_io_policy.py plus compiler/IR regression tests pass.",
+      "limitation": "This verifies the temporary Python Stage 0/reference-evaluator I/O boundary, not native compilation, permanent Python, evaluator/native equivalence, or Arc self-hosting. Task 59 separately freezes compile-time versus runtime reporting conventions."
     },
     {
       "task": 59,
