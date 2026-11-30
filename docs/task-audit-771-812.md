@@ -360,10 +360,18 @@ active-phase earliest incomplete task with status `implemented_not_verified`,
 Task 791 remains `implemented_not_verified`, and Task 812 remains
 `completed_out_of_sequence`.
 
+Task 47's focused suite passed 5 tests; its compiler/IR slice passed 27 tests;
+the complete suite passed 234 tests with 2 expected skips in 114.879 seconds;
+the unmodified audit generator emitted all 770 records, the board generator
+emitted 64 phases and 860 tasks, documentation links passed with
+`checked=120 local_links=53 errors=0`, and the Stage 0/toolchain/diff gates
+passed without a native-output claim.
+
 - **Earliest incomplete globally:** Task **48**.
 - **Earliest incomplete in active Part XL:** Task **777**.
 - **Earliest prerequisite-satisfied task:** Task **48** globally.
 
 The Part XL implementation is preserved and is not used to skip the global
-sequence. Task 47 implementation commit: `6c3949b`; final audit/evidence
-commit identifiers are added after the remaining verification gates complete.
+sequence. Task 47 implementation commit: `6c3949b`, generated-audit commit
+`f6a524e`, and project-board commit `d238907` are preserved; the final
+evidence commit identifier is added after the project-note update.

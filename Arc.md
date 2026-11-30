@@ -13728,6 +13728,13 @@ the reference evaluator's checked signed-64-bit overflow, truncating division,
 remainder sign, `INT_MIN` cases, and distinct zero diagnostics. This is not
 native compilation, permanent Python, evaluator/native equivalence, or
 self-hosting.
+The focused Task 47 suite passes 5 tests; its compiler/IR slice passes 27
+tests; the complete suite passes 234 tests with 2 expected skips in 114.879
+seconds; documentation links pass with `checked=120 local_links=53 errors=0`;
+the audit generator emits 770 records; the project-board generator emits 64
+phases and 860 tasks; the Stage 0 check remains
+`bootstrap_compiler`/`native_output=false`; toolchain validation remains
+`lock_valid=true` with native status `blocked`; and `git diff --check` passes.
 
 - **Earliest incomplete task globally:** Task **48**; Tasks **1–47** are
   verified.
@@ -13741,5 +13748,6 @@ earlier task. Task 791 remains `implemented_not_verified`. Python remains the
 temporary Stage 0 bootstrap and the reference evaluator remains separate from
 compiler/native compilation.
 
-Task 47 implementation commit: `6c3949b`. The generated-audit and final
-evidence commits are recorded after all verification gates close.
+Task 47 implementation commit: `6c3949b`; generated-audit commit `f6a524e`;
+project-board commit `d238907`; the final synchronized evidence commit is
+recorded after the project-note update.

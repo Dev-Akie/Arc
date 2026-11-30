@@ -645,6 +645,12 @@ dividend-signed remainder, `ARC423`/`ARC424` zero diagnostics, the
 `INT_MIN` edge cases, and the absence of implicit wrapping. The actual
 reference-evaluator evidence is in `compiler/stage0/arc0/evaluator.py` and
 `tests/test_task_47_numeric_semantics.py`; no native-compilation claim follows.
+The focused Task 47 suite passed 5 tests; the compiler/IR slice passed 27 tests;
+the complete suite passed 234 tests with 2 expected skips in 114.879 seconds;
+documentation links passed with `checked=120 local_links=53 errors=0`; the
+Stage 0/toolchain checks passed with `native_output=false` and native status
+`blocked`; the unmodified audit generator emitted 770 records; the project
+board generator emitted 64 phases and 860 tasks; and `git diff --check` passed.
 
 - **Earliest incomplete task globally:** Task **48**; Tasks **1–47** are
   verified in the individual generated records.
@@ -655,5 +661,6 @@ reference-evaluator evidence is in `compiler/stage0/arc0/evaluator.py` and
 Task 812 remains `completed_out_of_sequence`; its working CFG/MIR implementation
 does not complete, supersede, or justify skipping Task 48 or any earlier task.
 Task 791 remains `implemented_not_verified`. Task 47 implementation commit is
-`6c3949b`; the generated-audit and final evidence commits are recorded after
-the remaining gates close.
+`6c3949b`; generated-audit commit `f6a524e`; project-board commit `d238907`;
+and the final synchronized evidence commit is recorded after the project-note
+update.

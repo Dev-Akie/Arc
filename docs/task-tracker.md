@@ -663,6 +663,14 @@ division, remainder signs, `INT_MIN` edge cases, and distinct zero diagnostics.
 This is reference-evaluator evidence, not native compilation or a claim that
 Python is Arc's permanent compiler.
 Task 47 is verified.
+The focused Task 47 suite passed 5 tests; the focused Task 47/compiler/IR
+slice passed 27 tests; the complete suite passed 234 tests with 2 expected
+skips in 114.879 seconds; documentation links passed with
+`checked=120 local_links=53 errors=0`; the Stage 0 check reported
+`bootstrap_compiler`/`native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the audit generator emitted
+770 records; the project-board generator emitted 64 phases and 860 tasks; and
+`git diff --check` passed.
 
 - **Earliest incomplete globally:** Task **48**; Tasks **1–47** are
   verified.
@@ -678,5 +686,7 @@ earlier global task. Task 791 remains `implemented_not_verified` and is not
 used to advance the global sequence.
 
 Task 47 implementation commit: `6c3949b`
-(`feat: verify task 47 integer semantics`). The final generated-audit and
-evidence commits are recorded once the complete verification cycle is closed.
+(`feat: verify task 47 integer semantics`); generated-audit commit `f6a524e`
+(`docs: refresh task 47 generated audit`); and project-board commit `d238907`
+(`docs: update task 47 project board`). The final synchronized evidence commit
+is recorded after the remaining project-note synchronization.

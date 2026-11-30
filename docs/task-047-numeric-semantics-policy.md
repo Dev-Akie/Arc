@@ -1,7 +1,7 @@
 # Global Task 47 — integer numeric-semantics policy
 
-Status: `verified` after the focused and complete verification gates recorded
-below.
+Status: `verified` after the focused, complete-suite, audit, board, toolchain,
+and clean-tree verification gates recorded below.
 
 ## Exact authoritative definition
 
@@ -137,7 +137,8 @@ The task was marked `verified` only after the following passed:
 
 - Focused Task 47 tests: 5 tests, all passed.
 - Focused Task 47 plus compiler and IR regression tests: 27 tests, all passed.
-- Complete repository suite: 233 tests passed, 2 expected skips.
+- Complete repository suite: 234 tests passed, 2 expected skips, in 114.879
+  seconds.
 - `python scripts/generate_task_audit.py`: passed and regenerated all 770
   individual records.
 - `python scripts/generate_project_board.py`: passed and recorded Task 47 as
@@ -149,5 +150,8 @@ The task was marked `verified` only after the following passed:
   Linux/ELF path is claimed on this Windows host.
 - `git diff --check`: passed.
 
-The implementation/evidence commit and final record commit are recorded in the
-task tracker and Obsidian project note after the final checks.
+Implementation commit: `6c3949b` (`feat: verify task 47 integer semantics`).
+Generated audit commit: `f6a524e` (`docs: refresh task 47 generated audit`).
+Project-board commit: `d238907` (`docs: update task 47 project board`).
+The final synchronized evidence commit is recorded in the task tracker and
+Obsidian project note after this record is committed.
