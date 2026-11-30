@@ -306,8 +306,8 @@
       "definition": "Freeze numeric literal syntax, bases, separators, suffixes, exponents, and invalid literal diagnostics.",
       "spec_source": "Arc.md:7974",
       "status": "partially_implemented",
-      "evidence": "Basic strings, interpolation, decimal numeric values, and malformed-string diagnostics exist in lexer/evaluator/tests.",
-      "limitation": "Raw strings, full Unicode indexing/escapes, approved bases, separators, suffixes, and complete invalid-literal coverage are incomplete."
+      "evidence": "Basic decimal numeric values and malformed-number diagnostics exist in lexer/evaluator/tests.",
+      "limitation": "Approved bases, separators, suffixes, exponents, and complete invalid-literal coverage are incomplete."
     },
     {
       "task": 38,
