@@ -73,6 +73,6 @@ and native code generation and Arc self-hosting remain later roadmap work.
 - `git diff --check`: passed; the committed tree was clean after generation.
 
 Implementation commit: `e010a3c4f85eac22678088af73e56e806d24f2af`
-(`feat: verify task 52 conditional policy`). The synchronized evidence and
-final hash-recording commits are recorded in the project tracker after they
-are created.
+(`feat: verify task 52 conditional policy`). Synchronized evidence commit:
+`3cd15e5f2f0992b379142957888d5b4a5b36d170`
+(`docs: record task 52 verification evidence`).

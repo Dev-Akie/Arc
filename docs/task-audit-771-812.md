@@ -493,4 +493,6 @@ audit generator passed its clean-clone gate with 770 records; documentation
 links passed with `checked=127 local_links=53 errors=0`; Stage 0 reported
 `native_output=false`; toolchain validation reported `lock_valid=true` with
 native status `blocked`; and `git diff --check` passed. Implementation commit:
-`e010a3c4f85eac22678088af73e56e806d24f2af`.
+`e010a3c4f85eac22678088af73e56e806d24f2af`; synchronized evidence commit:
+`3cd15e5f2f0992b379142957888d5b4a5b36d170`
+(`docs: record task 52 verification evidence`).
