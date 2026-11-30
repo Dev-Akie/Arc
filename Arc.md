@@ -13513,8 +13513,10 @@ above.
   `spec/runtime-semantics.md`, the checker/evaluator/CLI source, and its
   focused contract suite. Task 39 is verified by
   `docs/task-039-primitive-type-policy.md`, `spec/type-system.md`, the
-  primitive registry/parser boundary, and its focused suite; Task 40 is the
-  next global task. This status does not
+  primitive registry/parser boundary, and its focused suite. Task 40 is now
+  verified by `docs/task-040-type-membership-decisions.md`,
+  `spec/type-system.md`, and `tests/test_task_40_type_membership.py`; Task 41
+  is the next global task. This status does not
   claim native compilation, permanent Python, evaluator/native equivalence, or
   self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
@@ -13539,8 +13541,8 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The current corrected calculation is: global earliest
-  incomplete Task 40, because Tasks 1–39 are `verified`; active Part XL
-  earliest incomplete Task 777 (`implemented_not_verified`); and Task 40 is
+  incomplete Task 41, because Tasks 1–40 are `verified`; active Part XL
+  earliest incomplete Task 777 (`implemented_not_verified`); and Task 41 is
   the earliest task whose prerequisites are satisfied in the single global
   sequence. Task 32 is verified by its source-policy record and focused tests;
   Task 33 is verified by its policy record, specification extract, source/AST
@@ -13620,5 +13622,6 @@ above.
   contract record, specification extract, checker/evaluator/CLI evidence, and
   focused suite; Task 39 is now verified by its exact primitive-type policy
   record, specification extract, registry/parser evidence, and focused suite;
-  Task 40 is now the earliest incomplete global
-  task.
+  Task 40 is now verified by its exact type-membership decision record,
+  normative type-system table, existing registry/parser/grammar boundary, and
+  focused suite; Task 41 is now the earliest incomplete global task.

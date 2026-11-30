@@ -311,7 +311,7 @@
         {
           "id": 40,
           "definition": "Decide whether `char`, byte, void/unit, and null are part of 0.1 or deferred; document each decision.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7980
         },

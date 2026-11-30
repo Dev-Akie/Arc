@@ -325,7 +325,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7979`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 40: `implemented_not_verified`
+### Task 40: `verified`
 
 - Definition: Decide whether `char`, byte, void/unit, and null are part of 0.1 or deferred; document each decision.
 - Source: `Arc.md:7980`

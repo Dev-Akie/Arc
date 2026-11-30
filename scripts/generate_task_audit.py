@@ -82,6 +82,7 @@ TASK_36_RECORD = ROOT / "docs" / "task-036-string-and-unicode-policy.md"
 TASK_37_RECORD = ROOT / "docs" / "task-037-numeric-literal-policy.md"
 TASK_38_RECORD = ROOT / "docs" / "task-038-main-entry-and-exit-contract.md"
 TASK_39_RECORD = ROOT / "docs" / "task-039-primitive-type-policy.md"
+TASK_40_RECORD = ROOT / "docs" / "task-040-type-membership-decisions.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -640,6 +641,34 @@ def verify_task_39_focused_tests() -> None:
         )
 
 
+def verify_task_40_focused_tests() -> None:
+    """Require the explicit type-membership decisions and boundary tests."""
+    if not TASK_40_RECORD.is_file():
+        raise RuntimeError(f"missing Task 40 type-membership record: {TASK_40_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_40_type_membership",
+            "tests.test_compiler",
+            "tests.test_ir",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 40 cannot be marked verified until its type-membership tests pass\n"
+            + details
+        )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -734,6 +763,7 @@ def classify(
     task_37_verified: bool,
     task_38_verified: bool,
     task_39_verified: bool,
+    task_40_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -988,7 +1018,17 @@ def classify(
         )
     else:
         apply_range(records, 39, 39, "partially_implemented", "The Stage 0 subset has int, float, bool, string, char, and void representations.", "Fixed-width signed/unsigned integers, f32/f64 distinctions, and the complete 0.1 type inventory are incomplete.")
-    apply_range(records, 40, 40, "implemented_not_verified", "The subset decision and semantics include char and void; byte/null are deferred.", "The complete type decision is not an edition-complete conformance result.")
+    if task_40_verified:
+        apply_range(
+            records,
+            40,
+            40,
+            "verified",
+            "docs/task-040-type-membership-decisions.md and spec/type-system.md decide each Task 40 subject: char is included as a Unicode scalar, void is included as the canonical no-value result, byte is deferred in favor of u8, unit is deferred as a separate spelling, and null is deferred. Existing semantics.py/parser.py/Arc.ebnf evidence the included/deferred boundary; tests/test_task_40_type_membership.py passes the record-coverage, positive char/void, negative byte/unit/null, and grammar-boundary checks.",
+            "This verifies the Arc 0.1 source/type decision and the temporary Python Stage 0 boundary. It does not claim native compilation, a permanent Python implementation, evaluator/native equivalence, or self-hosting.",
+        )
+    else:
+        apply_range(records, 40, 40, "implemented_not_verified", "The subset decision and semantics include char and void; byte/null are deferred.", "The complete type decision is not an edition-complete conformance result.")
     apply_range(records, 41, 42, "partially_implemented", "var/const, annotations, local inference, reassignment, and shadowing behavior exist in the bootstrap subset.", "The full frozen initialization/inference/shadowing rules are incomplete.")
     apply_range(records, 43, 44, "partially_implemented", "Core arithmetic, comparison, logical, assignment, compound-assignment, and precedence parsing exist.", "Bitwise/shift coverage and the complete authoritative operator table are incomplete.")
     apply_range(records, 45, 46, "verified", "Evaluator and tests enforce left-to-right arguments/evaluation and short-circuit logical conditions/value lowering.")
@@ -1110,8 +1150,9 @@ def main() -> int:
     verify_task_37_focused_tests()
     verify_task_38_focused_tests()
     verify_task_39_focused_tests()
+    verify_task_40_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

@@ -26,10 +26,24 @@ integer widths to the bootstrap `int` lane and floating widths to the bootstrap
 remain later numeric-semantics/backend work. This boundary is explicit and is
 not a claim that the temporary Python bootstrap is Arc's permanent compiler.
 
-`char`, `byte`, `void`/`unit`, and `null` are not part of the required Task 39
-inventory. Their Arc 0.1 edition membership or deferral is the separate Global
-Task 40 decision; the existing Stage 0 subset continues to recognize `char` and
-`void` where older verified contracts require them.
+## Global Task 40 membership decisions
+
+Task 40 closes the type-surface ambiguity left by the primitive inventory:
+
+| Subject | Arc 0.1 status | Normative rule |
+| --- | --- | --- |
+| `char` | Included | A Unicode scalar value; string indexing returns `char`. It is not a byte or UTF-16 code unit. |
+| `byte` | Deferred | There is no distinct `byte` type spelling in Arc 0.1. Numeric byte-sized values use `u8` until a later byte-oriented API and representation are specified. |
+| `void` | Included | The canonical no-value return type for action-only functions; `print` returns `void`. |
+| `unit` | Deferred as a separate spelling | Arc 0.1 does not add `unit` as an alias; `void` is the canonical action-only result type. |
+| `null` | Deferred | Arc 0.1 has no null literal, nullable type, or implicit null value. |
+
+The implementation and grammar intentionally recognize `char` and `void` while
+rejecting `byte`, `unit`, and `null` as type/value spellings. The complete
+rationale and evidence matrix are in
+`docs/task-040-type-membership-decisions.md`. These decisions define the Arc
+0.1 source boundary only; they do not claim native compilation, permanent
+Python implementation, evaluator/native equivalence, or self-hosting.
 
 One-dimensional arrays are written `T[]` for any non-`void` element type.
 
