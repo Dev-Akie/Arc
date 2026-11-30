@@ -301,7 +301,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7972`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 36: `partially_implemented`
+### Task 36: `verified`
 
 - Definition: Freeze string literal quoting, escape sequences, raw strings if supported, interpolation rules, and Unicode indexing semantics.
 - Source: `Arc.md:7973`

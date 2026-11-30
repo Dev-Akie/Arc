@@ -63,6 +63,9 @@ FloatLiteral         = digit { digit } "." { digit } [ Exponent ]
                      | "." digit { digit } [ Exponent ]
                      | digit { digit } Exponent ;
 Exponent              = ( "e" | "E" ) [ "+" | "-" ] digit { digit } ;
-StringLiteral        = '"' { StringCharacter | Escape } '"' ;
+StringLiteral        = '"' { StringCharacter | Escape } '"'
+                     | 'r"' { RawStringCharacter } '"' ;
 CharacterLiteral     = "'" Character "'" ;
-Escape               = "\\" ( "n" | "r" | "t" | "\\" | "\"" | "{" | "}" ) ;
+Escape               = "\\" ( "n" | "r" | "t" | "\\" | "\"" | "u{" HexDigit { HexDigit } "}" ) ;
+RawStringCharacter   = any character except '"' or LF ;
+HexDigit             = digit | "A".."F" | "a".."f" ;

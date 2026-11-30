@@ -19,8 +19,8 @@
   `spec/identifier-policy.md` and implemented by `RESERVED_WORDS`,
   `CONTEXTUAL_KEYWORDS`, and `KEYWORDS` in the Stage 0 lexer.
 - Integer literals are decimal signed-64-bit values. Float literals contain a decimal point or exponent and use host IEEE-754 double behavior.
-- Strings use double quotes and support `\n`, `\r`, `\t`, `\\`, `\"`, and `\u{...}` escapes. `{expression}` interpolation is retained inside string tokens and evaluated by the reference runtime.
-- Character literals use single quotes and contain exactly one character after escape processing.
+- Normal strings use double quotes and support exactly `\n`, `\r`, `\t`, `\\`, `\"`, and `\u{HEX}` escapes. A single `{expression}` is balanced and interpolated; `{{` and `}}` produce literal braces. `r"..."` raw strings preserve backslashes and braces, do not process escapes, and do not interpolate.
+- Character literals use single quotes and contain exactly one Unicode scalar after escape processing. A string index returns a Unicode scalar as `char`, never a partial UTF-8 byte; grapheme and byte operations remain explicit APIs.
 - Simple statements end with `;`. A complete block statement/declaration ends with `};`, except `do { ... } while (...);` where the semicolon follows the condition. Switch options do not have individual semicolons.
 
 The token stream retains file, byte offset, line, and column information for every token so diagnostics can point to source text.

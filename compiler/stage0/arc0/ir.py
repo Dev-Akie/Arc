@@ -280,6 +280,10 @@ class IRVerifier:
         if opcode == "index_load":
             if result is None or len(operands) != 2 or operands[1].type != IR_INT:
                 raise IRVerificationError("index load shape is invalid")
+            if operands[0].type == IR_STRING:
+                if result.type != IR_CHAR:
+                    raise IRVerificationError("string index load must produce char")
+                return
             if not operands[0].type.is_array or result.type != operands[0].type.element:
                 raise IRVerificationError("index load types are invalid")
             return

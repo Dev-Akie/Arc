@@ -297,9 +297,9 @@
       "task": 36,
       "definition": "Freeze string literal quoting, escape sequences, raw strings if supported, interpolation rules, and Unicode indexing semantics.",
       "spec_source": "Arc.md:7973",
-      "status": "partially_implemented",
-      "evidence": "Basic strings, interpolation, decimal numeric values, and malformed-string diagnostics exist in lexer/evaluator/tests.",
-      "limitation": "Raw strings, full Unicode indexing/escapes, approved bases, separators, suffixes, and complete invalid-literal coverage are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-036-string-and-unicode-policy.md and spec/string-policy.md freeze double-quoted strings, the closed escape set, single-scalar characters, r\"...\" raw strings, balanced interpolation with doubled literal braces, and Unicode-scalar string indexing. compiler/stage0/arc0/lexer.py carries raw/interpolated token state, validates Unicode scalar escapes and interpolation balance, evaluator.py preserves the reference-evaluator boundary, semantics.py types string indexing as char, lowering.py and ir.py verify string index loads as char, and formatter.py round-trips raw mode. tests/test_task_36_string_policy.py passes the focused lexer/evaluator/formatter/type/IR checks alongside the compiler and IR suites.",
+      "limitation": "This freezes the Arc 0.1 string boundary in the Stage 0 bootstrap. It does not claim byte/grapheme APIs, native compilation, permanent Python, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 37,

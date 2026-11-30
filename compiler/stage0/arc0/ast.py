@@ -141,6 +141,7 @@ class Literal:
     kind: str
     value: Any
     span: SourceSpan | None = None
+    interpolated: bool = True
 
 
 @dataclass(frozen=True)

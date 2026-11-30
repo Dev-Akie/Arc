@@ -362,7 +362,9 @@ class Checker:
         if isinstance(expression, Index):
             collection_type = self.check_expression(expression.collection, scope)
             index_type = self.check_expression(expression.index, scope)
-            self.require_int(index_type, expression.index.span, "array index")
+            self.require_int(index_type, expression.index.span, "array or string index")
+            if same_type(collection_type, STRING):
+                return CHAR
             if not collection_type.is_array:
                 self.diagnostics.add("ARC333", "indexing requires an array", expression.collection.span)
                 return UNKNOWN

@@ -163,6 +163,8 @@ def format_type(type_ref: TypeRef) -> str:
 def format_expression(expression) -> str:
     if isinstance(expression, Literal):
         if expression.kind == "string":
+            if not expression.interpolated:
+                return 'r"' + expression.value + '"'
             escaped = (expression.value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t"))
             return '"' + escaped + '"'
         if expression.kind == "char":

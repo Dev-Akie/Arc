@@ -573,6 +573,8 @@ class IRLowerer:
         if isinstance(expression, Index):
             collection = self.lower_expression(expression.collection, builder, function, names)
             index = self.lower_expression(expression.index, builder, function, names)
+            if collection.type == IR_STRING:
+                return builder.emit("index_load", IR_CHAR, (collection, index))
             if not collection.type.is_array:
                 raise LoweringError("ARC512", "IR index load requires an array", expression.span)
             return builder.emit("index_load", collection.type.element, (collection, index))

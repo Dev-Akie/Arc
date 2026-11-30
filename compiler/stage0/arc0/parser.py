@@ -379,7 +379,7 @@ class Parser:
             return Literal("float", token.value, token.span)
         if token.kind == "STRING":
             self.advance()
-            return Literal("string", token.value, token.span)
+            return Literal("string", token.value, token.span, token.interpolated)
         if token.kind == "CHAR":
             self.advance()
             return Literal("char", token.value, token.span)

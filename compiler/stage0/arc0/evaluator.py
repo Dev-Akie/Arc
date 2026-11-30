@@ -34,7 +34,7 @@ from .ast import (
 )
 from .diagnostics import RuntimeFailure
 from .parser import Parser
-from .lexer import Lexer
+from .lexer import Lexer, find_interpolation_end
 from .source import SourceFile
 
 
@@ -238,6 +238,8 @@ class Evaluator:
         self.tick(getattr(expression, "span", None))
         if isinstance(expression, Literal):
             if expression.kind == "string":
+                if not expression.interpolated:
+                    return expression.value
                 return self.interpolate(expression.value, env, expression.span)
             return expression.value
         if isinstance(expression, Name):
@@ -450,10 +452,12 @@ class Evaluator:
                 result.append(text[index])
                 index += 1
                 continue
-            close = text.find("}", index + 1)
-            if close < 0:
+            close = find_interpolation_end(text, index)
+            if close is None:
                 raise RuntimeFailure("ARC434", "unterminated string interpolation", span)
             snippet = text[index + 1:close]
+            if not snippet.strip():
+                raise RuntimeFailure("ARC435", "invalid string interpolation expression", span)
             source = SourceFile("<interpolation>", snippet)
             diagnostics = __import__("compiler.stage0.arc0.diagnostics", fromlist=["DiagnosticBag"]).DiagnosticBag()
             tokens = Lexer(source, diagnostics).tokenize()

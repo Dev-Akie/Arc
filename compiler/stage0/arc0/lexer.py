@@ -45,6 +45,47 @@ IDENT_START_RE = re.compile(r"[A-Za-z_]")
 IDENT_CONT_RE = re.compile(r"[A-Za-z0-9_]")
 
 
+def is_unicode_scalar(value: int) -> bool:
+    """Return whether *value* is a Unicode scalar value, not a surrogate."""
+
+    return 0 <= value <= 0x10FFFF and not 0xD800 <= value <= 0xDFFF
+
+
+def find_interpolation_end(text: str, opening: int) -> int | None:
+    """Find the matching brace for an interpolation opening brace.
+
+    Interpolation expressions may contain nested braces and quoted strings.
+    Quotes and escaped quote characters are skipped so braces in an embedded
+    string or character literal do not terminate the outer interpolation.
+    """
+
+    depth = 1
+    index = opening + 1
+    quote: str | None = None
+    escaped = False
+    while index < len(text):
+        ch = text[index]
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == quote:
+                quote = None
+            index += 1
+            continue
+        if ch in {"'", '"'}:
+            quote = ch
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return index
+        index += 1
+    return None
+
+
 class Lexer:
     def __init__(self, source: SourceFile, diagnostics: DiagnosticBag | None = None) -> None:
         self.source = source
@@ -71,7 +112,9 @@ class Lexer:
                 self._skip_block_comment()
                 continue
             start, line, column = self.index, self.line, self.column
-            if IDENT_START_RE.fullmatch(ch):
+            if ch == "r" and self.index + 1 < len(self.text) and self.text[self.index + 1] == '"':
+                self._scan_raw_string(start, line, column)
+            elif IDENT_START_RE.fullmatch(ch):
                 self._scan_identifier(start, line, column)
             elif ch.isdigit() or (ch == "." and self.index + 1 < len(self.text) and self.text[self.index + 1].isdigit()):
                 self._scan_number(start, line, column)
@@ -109,8 +152,25 @@ class Lexer:
             else:
                 self.column += 1
 
-    def _emit(self, kind: str, lexeme: str, start: int, line: int, column: int, value: object | None = None) -> None:
-        self.tokens.append(Token(kind, lexeme, make_span(self.source, start, self.index, line, column), value))
+    def _emit(
+        self,
+        kind: str,
+        lexeme: str,
+        start: int,
+        line: int,
+        column: int,
+        value: object | None = None,
+        interpolated: bool = True,
+    ) -> None:
+        self.tokens.append(
+            Token(
+                kind,
+                lexeme,
+                make_span(self.source, start, self.index, line, column),
+                value,
+                interpolated,
+            )
+        )
 
     def _skip_line_comment(self) -> None:
         while self.index < len(self.text) and self.text[self.index] != "\n":
@@ -167,6 +227,69 @@ class Lexer:
             value = None
         self._emit("INT", lexeme, start, line, column, value)
 
+    def _scan_raw_string(self, start: int, line: int, column: int) -> None:
+        # Arc's supported raw spelling is r"...".  The backslash, brace, and
+        # interpolation characters are all ordinary value characters here.
+        self._advance_char(2)
+        value_start = self.index
+        terminated = False
+        while self.index < len(self.text):
+            ch = self.text[self.index]
+            if ch == '"':
+                value = self.text[value_start:self.index]
+                self._advance_char()
+                terminated = True
+                break
+            if ch == "\n":
+                self.diagnostics.add(
+                    "ARC102",
+                    "newline is not allowed in a raw string literal",
+                    make_span(self.source, start, self.index, line, column),
+                )
+                break
+            self._advance_char()
+        if not terminated:
+            self.diagnostics.add(
+                "ARC105",
+                "unterminated raw string literal",
+                make_span(self.source, start, self.index, line, column),
+            )
+            value = self.text[value_start:self.index]
+        self._emit("STRING", self.text[start:self.index], start, line, column, value, False)
+
+    def _validate_interpolation(self, text: str, start: int, line: int, column: int) -> None:
+        index = 0
+        while index < len(text):
+            if text[index:index + 2] in {"{{", "}}"}:
+                index += 2
+                continue
+            if text[index] == "}":
+                self.diagnostics.add(
+                    "ARC108",
+                    "unbalanced closing brace in string interpolation",
+                    make_span(self.source, start, self.index, line, column),
+                )
+                index += 1
+                continue
+            if text[index] != "{":
+                index += 1
+                continue
+            close = find_interpolation_end(text, index)
+            if close is None:
+                self.diagnostics.add(
+                    "ARC108",
+                    "unbalanced opening brace in string interpolation",
+                    make_span(self.source, start, self.index, line, column),
+                )
+                return
+            if not text[index + 1:close].strip():
+                self.diagnostics.add(
+                    "ARC108",
+                    "string interpolation expression cannot be empty",
+                    make_span(self.source, start, self.index, line, column),
+                )
+            index = close + 1
+
     def _scan_string(self, start: int, line: int, column: int) -> None:
         self._advance_char()
         value_chars: list[str] = []
@@ -189,7 +312,7 @@ class Lexer:
             if self.index >= len(self.text):
                 break
             esc = self.text[self.index]
-            simple = {"n": "\n", "r": "\r", "t": "\t", "\\": "\\", '"': '"', "{": "{", "}": "}"}
+            simple = {"n": "\n", "r": "\r", "t": "\t", "\\": "\\", '"': '"'}
             if esc in simple:
                 value_chars.append(simple[esc])
                 self._advance_char()
@@ -203,7 +326,18 @@ class Lexer:
                     self.diagnostics.add("ARC103", "invalid Unicode escape; expected \\u{HEX}", make_span(self.source, escape_start, self.index, line, column))
                 else:
                     try:
-                        value_chars.append(chr(int(digits, 16)))
+                        scalar = int(digits, 16)
+                        if not is_unicode_scalar(scalar):
+                            raise ValueError
+                        # Preserve escaped braces as literal-brace pairs in
+                        # the interpolation stream.  This keeps \u{7B}/\u{7D}
+                        # literal rather than turning them into expressions.
+                        if scalar == ord("{"):
+                            value_chars.extend(("{", "{"))
+                        elif scalar == ord("}"):
+                            value_chars.extend(("}", "}"))
+                        else:
+                            value_chars.append(chr(scalar))
                     except (ValueError, OverflowError):
                         self.diagnostics.add("ARC103", "invalid Unicode scalar value", make_span(self.source, escape_start, self.index, line, column))
                 if self.index < len(self.text) and self.text[self.index] == "}":
@@ -213,27 +347,65 @@ class Lexer:
                 self._advance_char()
         if not terminated:
             self.diagnostics.add("ARC105", "unterminated string literal", make_span(self.source, start, self.index, line, column))
-        self._emit("STRING", self.text[start:self.index], start, line, column, "".join(value_chars))
+        value = "".join(value_chars)
+        if terminated:
+            self._validate_interpolation(value, start, line, column)
+        self._emit("STRING", self.text[start:self.index], start, line, column, value, True)
 
     def _scan_char(self, start: int, line: int, column: int) -> None:
         self._advance_char()
         value_chars: list[str] = []
+        terminated = False
         if self.index >= len(self.text):
             self.diagnostics.add("ARC106", "unterminated character literal", make_span(self.source, start, self.index, line, column))
         else:
             ch = self.text[self.index]
             if ch == "\\":
+                escape_start = self.index
                 self._advance_char()
-                if self.index < len(self.text):
+                if self.index >= len(self.text):
+                    self.diagnostics.add("ARC106", "unterminated character literal", make_span(self.source, start, self.index, line, column))
+                else:
                     esc = self.text[self.index]
-                    value_chars.append({"n": "\n", "r": "\r", "t": "\t", "\\": "\\", "'": "'"}.get(esc, esc))
-                    self._advance_char()
+                    simple = {"n": "\n", "r": "\r", "t": "\t", "\\": "\\", "'": "'"}
+                    if esc in simple:
+                        value_chars.append(simple[esc])
+                        self._advance_char()
+                    elif esc == "u" and self.index + 1 < len(self.text) and self.text[self.index + 1] == "{":
+                        self._advance_char(2)
+                        hex_start = self.index
+                        while self.index < len(self.text) and self.text[self.index] != "}":
+                            self._advance_char()
+                        digits = self.text[hex_start:self.index]
+                        if self.index >= len(self.text) or not digits or not re.fullmatch(r"[0-9A-Fa-f]+", digits):
+                            self.diagnostics.add("ARC103", "invalid Unicode escape; expected \\u{HEX}", make_span(self.source, escape_start, self.index, line, column))
+                        else:
+                            scalar = int(digits, 16)
+                            if is_unicode_scalar(scalar):
+                                value_chars.append(chr(scalar))
+                            else:
+                                self.diagnostics.add("ARC103", "invalid Unicode scalar value", make_span(self.source, escape_start, self.index, line, column))
+                        if self.index < len(self.text) and self.text[self.index] == "}":
+                            self._advance_char()
+                    else:
+                        self.diagnostics.add("ARC104", f"invalid escape sequence \\{esc}", make_span(self.source, escape_start, self.index + 1, line, column))
+                        self._advance_char()
+            elif ch == "\n":
+                self.diagnostics.add("ARC107", "character literal must contain exactly one Unicode scalar", make_span(self.source, start, self.index + 1, line, column))
             else:
                 value_chars.append(ch)
                 self._advance_char()
             if self.index < len(self.text) and self.text[self.index] == "'":
                 self._advance_char()
+                terminated = True
             else:
-                self.diagnostics.add("ARC107", "character literal must contain exactly one character", make_span(self.source, start, self.index, line, column))
+                while self.index < len(self.text) and self.text[self.index] not in {"'", "\n"}:
+                    self._advance_char()
+                if self.index < len(self.text) and self.text[self.index] == "'":
+                    self._advance_char()
+                    terminated = True
+                self.diagnostics.add("ARC107", "character literal must contain exactly one Unicode scalar", make_span(self.source, start, self.index, line, column))
+        if not terminated and self.index >= len(self.text):
+            self.diagnostics.add("ARC106", "unterminated character literal", make_span(self.source, start, self.index, line, column))
         value = value_chars[0] if len(value_chars) == 1 else None
         self._emit("CHAR", self.text[start:self.index], start, line, column, value)

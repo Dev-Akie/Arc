@@ -13,6 +13,9 @@ class Token:
     lexeme: str
     span: SourceSpan
     value: object | None = None
+    # Normal strings are evaluated for interpolation.  Raw strings retain
+    # their source text and explicitly disable interpolation.
+    interpolated: bool = True
 
     def is_word(self, word: str) -> bool:
         return self.lexeme == word

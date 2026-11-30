@@ -283,7 +283,7 @@
         {
           "id": 36,
           "definition": "Freeze string literal quoting, escape sequences, raw strings if supported, interpolation rules, and Unicode indexing semantics.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7973
         },
