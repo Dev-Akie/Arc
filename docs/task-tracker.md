@@ -151,6 +151,8 @@ comparison/equality, logical, bitwise, shift, assignment, and arithmetic
 compound-assignment forms for Arc 0.1 while recording that bitwise/shift
 implementation is not yet present in the temporary Stage 0. This is a policy
 freeze, not native compilation, evaluator/native equivalence, or self-hosting.
+Implementation commit `fe87e96` is pushed; GitHub Actions run `46389271812`
+independently completed with `success` for its exact SHA.
 
 - **Earliest incomplete globally:** Task **44**; Tasks **1–43** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still

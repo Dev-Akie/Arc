@@ -82,10 +82,11 @@ and negative-boundary tests:
   linker status remains `blocked` on the Windows host.
 - `git diff --check`: passed with no whitespace errors.
 
-The implementation/evidence history is preserved in commits `caa3cca` and
-`8c69317`; the final clean-tree commit is recorded by the project tracker and
-the Obsidian project note. The hosted workflow is checked against the exact
-final pushed SHA before the task is handed off.
+The implementation/evidence history is preserved in commits `caa3cca`,
+`8c69317`, and `fe87e96`. GitHub Actions run `46389271812` independently
+completed with `success` for the exact pushed implementation SHA
+`fe87e960903ceac3afee618fe25e4028fec87403`. A subsequent documentation-only
+evidence commit records this hosted result without changing compiler behavior.
 
 This record does not claim native compilation, evaluator/native equivalence,
 permanent Python, or self-hosting. Python remains the temporary Stage 0

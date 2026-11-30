@@ -564,6 +564,8 @@ passes 26 tests; and the complete suite passes 221 tests with 2 expected
 skips. The selected bitwise/shift vocabulary is recorded separately from the
 current Stage 0 implementation boundary, so this milestone does not claim
 native compilation or self-hosting.
+Implementation commit `fe87e96` is pushed, and GitHub Actions run
+`46389271812` independently completed with `success` for its exact SHA.
 
 - **Earliest incomplete task globally:** Task **44**; Tasks **1–43** are
   verified.

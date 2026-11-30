@@ -290,6 +290,8 @@ tests, and the complete suite passes 221 tests with 2 expected skips. The
 selected bitwise/shift vocabulary is preserved as a language freeze while
 their Stage 0 implementation remains later work; no native or self-hosting
 claim follows.
+Implementation commit `fe87e96` is pushed, and GitHub Actions run
+`46389271812` independently completed with `success` for its exact SHA.
 
 - **Earliest incomplete globally:** Task **44**; Tasks **1–43** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still

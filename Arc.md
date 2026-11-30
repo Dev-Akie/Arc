@@ -13640,6 +13640,11 @@ Its focused policy suite passes 4 tests, the compiler/IR slice passes 26
 tests, and the complete suite passes 221 tests with 2 expected skips. The
 current calculation is:
 
+Implementation commit `fe87e96` is pushed; GitHub Actions run `46389271812`
+independently completed with `success` for its exact SHA. The selected
+bitwise/shift forms remain a language freeze, not a claim that Stage 0 already
+implements them.
+
 - **Earliest incomplete globally:** Task **44**; Tasks **1–43** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**,
   `implemented_not_verified`.
