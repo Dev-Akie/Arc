@@ -100,9 +100,17 @@ Arc-written compiler and self-hosting.
 
 Task 61 verification evidence: the focused grammar suite passed 4/4 in
 0.003 seconds; the grammar/compiler/IR integration slice passed 26/26 in
-0.312 seconds; and the complete suite passed 307 tests with `OK` in 194.774
-seconds. The audit generator and clean-copy prerequisite are being recorded
-with the synchronized task records and final verification commit. This
-record still does not claim native compilation, permanent Python, evaluator /
-native equivalence, or Arc self-hosting.
+0.312 seconds; the complete suite passed 307 tests with `OK` in 194.774
+seconds; the standalone roadmap audit passed 4/4 in 91.447 seconds; and the
+audit generator emitted 770 records. Documentation links passed with
+`checked=138 local_links=53 errors=0`; the Stage 0 manifest reported
+`native_output=false`; toolchain validation reported `lock_valid=true` with
+native status `blocked`; the project board emitted 64 phases and 860 tasks;
+and `git diff --check` passed. The independent clean-clone gate against
+implementation revision `2a2591a` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 307 tests with 2
+expected skips in 23.185 seconds and audit generation emitted 770 records.
+This record still does not claim native compilation, permanent Python,
+evaluator/native equivalence, or Arc self-hosting.
 

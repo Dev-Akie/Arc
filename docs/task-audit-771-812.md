@@ -767,3 +767,15 @@ examples.” Task 791 remains `implemented_not_verified`, Task 812 remains
 `completed_out_of_sequence`, and the Part XL earliest incomplete task remains
 Task 777. Python remains temporary Stage 0 and the reference evaluator remains
 separate from compiler/native compilation.
+
+Task 61 global verification measured: focused grammar suite 4/4 in 0.003
+seconds; grammar/compiler/IR integration slice 26/26 in 0.312 seconds;
+complete suite 307 tests `OK` in 194.774 seconds; standalone roadmap audit
+4/4 in 91.447 seconds; audit generation emitted 770 records; documentation
+links `checked=138 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; project board 64
+phases/860 tasks; and `git diff --check` passed. The independent clean-clone
+gate against implementation revision `2a2591a` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 307 tests with 2
+expected skips in 23.185 seconds and emitted 770 audit records.

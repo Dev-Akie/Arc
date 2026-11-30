@@ -1147,6 +1147,18 @@ Task 791 remains `implemented_not_verified` and Task 812 remains
 evaluator remains separate from compiler/native compilation, and no
 self-hosting claim is made.
 
+Task 61 final verification measured: focused grammar suite 4/4 in 0.003
+seconds; grammar/compiler/IR integration slice 26/26 in 0.312 seconds;
+complete suite 307 tests `OK` in 194.774 seconds; standalone roadmap audit
+4/4 in 91.447 seconds; audit generation emitted 770 records; documentation
+links `checked=138 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; project board 64
+phases/860 tasks; and `git diff --check` passed. The independent clean-clone
+gate against implementation revision `2a2591a` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 307 tests with 2
+expected skips in 23.185 seconds and emitted 770 audit records.
+
 Task 59 verification measured: focused error-reporting suite 6/6; CLI,
 source-loader, and Task 38 integration slice 20/20 in 2.603 seconds;
 roadmap-audit tests 4/4 in 103.004 seconds; complete suite 299 tests passed
