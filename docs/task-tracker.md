@@ -959,3 +959,27 @@ Implementation commit: `b464e0f985e74092594916a1cb0f95d7b94c5985`
 (`feat: verify task 55 function policy`).
 Synchronized evidence commit: `e98425cecc1679ca65684d99782b7c1e1d7e74ca`
 (`docs: record task 55 verification evidence`).
+
+## Current authoritative sequencing after Global Task 56 deferral
+
+Task 56 remains `deferred`, not `verified`, under its exact `Arc.md:7999`
+definition: “Freeze function overloading policy for 0.1; defer it if
+deterministic resolution is not yet fully specified.” Its decision record is
+`docs/task-056-overloading-policy.md`; `spec/function-policy.md` preserves the
+unique-name/no-overload boundary; and
+`tests/test_task_56_overloading_policy.py` verifies the exact definition,
+explicit status, duplicate-signature rejection, and Task 55 call boundary.
+
+The explicit deferral clause is a documented prerequisite exception, not a
+silent skip. Therefore:
+
+- **Earliest incomplete globally:** Task **56**; Tasks **1–55** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied and can be worked on:**
+  Task **57**.
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`. Next, proceed to Task 57 from its exact
+`Arc.md:8000` definition: “Freeze recursion behavior and define a predictable
+stack-exhaustion outcome.”

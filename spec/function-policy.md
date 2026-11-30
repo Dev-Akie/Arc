@@ -39,3 +39,14 @@ The exact grammar remains synchronized with `spec/Arc.ebnf` and
 `spec/type-system.md`. This policy is temporary Python Stage 0 and separate
 reference-evaluator evidence, not native compilation, permanent Python,
 evaluator/native equivalence, or self-hosting.
+
+## Global Task 56 — overloading boundary
+
+Task 56 explicitly permits deferral when deterministic resolution is not fully
+specified. Arc 0.1 therefore has no function overloading in the Stage 0
+subset: function names are unique within the source unit and a duplicate name
+reports `ARC302`, even when parameter types differ. No candidate ranking,
+implicit-conversion selection, generic specialization, method dispatch,
+default-argument selection, or variadic overload rule is implied. The policy
+remains `deferred`, not `verified`, until a deterministic 0.1 resolution
+contract is authored and tested.

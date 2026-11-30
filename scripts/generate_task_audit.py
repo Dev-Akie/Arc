@@ -1608,7 +1608,7 @@ def classify(
         )
     else:
         apply_range(records, 55, 55, "implemented_not_verified", "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.", "The exact Task 55 function policy and focused verification are incomplete.")
-    apply_range(records, 56, 56, "deferred", "Overloading is outside the documented Stage 0 subset and is explicitly deferred.")
+    apply_range(records, 56, 56, "deferred", "docs/task-056-overloading-policy.md and spec/function-policy.md record the exact Task 56 definition and the authorized deferral: Arc 0.1 uses unique function names, duplicate declarations report ARC302, and no deterministic overload-resolution policy is frozen. tests/test_task_56_overloading_policy.py verifies the record, status, duplicate-signature rejection, and the preserved Task 55 call boundary.")
     apply_range(records, 57, 58, "partially_implemented", "Evaluator has recursion/step limits and print/input behavior.", "No native stack-exhaustion contract or complete I/O/error surface exists.")
     apply_range(records, 59, 59, "implemented_not_verified", "Stable diagnostics and runtime failures exist for the tested subset.", "The complete compile-time/runtime error catalogue is incomplete.")
     apply_range(records, 60, 60, "deferred", "Modules/multiple source files are outside the Stage 0 subset.")

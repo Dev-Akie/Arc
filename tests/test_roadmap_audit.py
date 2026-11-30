@@ -352,7 +352,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-055-function-policy.md", records[54]["evidence"])
         self.assertIn("spec/function-policy.md", records[54]["evidence"])
         self.assertIn("tests/test_task_55_functions.py", records[54]["evidence"])
+        self.assertEqual(
+            records[55]["definition"],
+            "Freeze function overloading policy for 0.1; defer it if deterministic resolution is not yet fully specified.",
+        )
         self.assertEqual(records[55]["status"], "deferred")
+        self.assertIn("docs/task-056-overloading-policy.md", records[55]["evidence"])
+        self.assertIn("tests/test_task_56_overloading_policy.py", records[55]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -419,6 +425,10 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task 51 is the next", tracker)
         self.assertIn("next global task.", tracker)
         self.assertIn("Task 55 is verified", tracker)
+        self.assertIn("Earliest incomplete task globally:** Task **56", global_audit)
+        self.assertIn("Task **57**, because Task 56", global_audit)
+        self.assertIn("Task 56 remains `deferred`", tracker)
+        self.assertIn("Task **57**", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 

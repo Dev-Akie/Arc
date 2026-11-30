@@ -14054,3 +14054,37 @@ phases and 860 tasks; and `git diff --check` passed. Implementation commit:
 (`feat: verify task 55 function policy`). Synchronized evidence commit:
 `e98425cecc1679ca65684d99782b7c1e1d7e74ca`
 (`docs: record task 55 verification evidence`).
+
+## Current authoritative sequence after Global Task 56 deferral
+
+Global Task 56 is intentionally `deferred` under the exact definition at
+`Arc.md:7999`: “Freeze function overloading policy for 0.1; defer it if
+deterministic resolution is not yet fully specified.” The decision record is
+`docs/task-056-overloading-policy.md`, and `spec/function-policy.md` records
+the same unique-name/no-overload boundary. Different-signature duplicate
+declarations remain `ARC302`; no overload resolution is silently accepted.
+
+The deferral is not `verified` and does not make the global sequence complete.
+It is the explicit prerequisite exception written into Task 56 itself, so the
+next active sequence task is Task 57 while the earliest incomplete task
+globally remains Task 56.
+
+- **Earliest incomplete task globally:** Task **56**; Tasks **1–55** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied and can be worked on:**
+  Task **57**, because Task 56 explicitly authorizes deferral when deterministic
+  resolution is not specified.
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`; neither later work supersedes Task 56 or permits
+any other skip. Python remains temporary Stage 0, the reference evaluator
+remains separate from compiler/native compilation, and native code generation
+and Arc self-hosting remain later work.
+
+Task 56 evidence: focused deferral suite 3/3; the duplicate-signature negative
+test, exact-definition record test, and Task 55 call-boundary test pass. Full
+suite and repository-gate results will be recorded with the synchronized task
+commit. Next, proceed to Task 57 from its exact definition at `Arc.md:8000`:
+“Freeze recursion behavior and define a predictable stack-exhaustion outcome.”
