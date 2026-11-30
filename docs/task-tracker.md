@@ -984,6 +984,32 @@ Task 791 remains `implemented_not_verified` and Task 812 remains
 `Arc.md:8000` definition: “Freeze recursion behavior and define a predictable
 stack-exhaustion outcome.”
 
+## Current authoritative sequencing after Global Task 57
+
+Task 57 is now `verified` against its exact `Arc.md:8000` definition:
+“Freeze recursion behavior and define a predictable stack-exhaustion outcome.”
+Its policy record is `docs/task-057-recursion-policy.md`; the normative
+runtime policy is in `spec/runtime-semantics.md`; and
+`tests/test_task_57_recursion_policy.py` covers terminating recursion, mutual
+recursion, frame restoration, and bounded `ARC417` failure.
+
+The focused Task 57 suite passed 4/4; the complete suite passed 288 tests with
+`OK` in 147.987 seconds. Python remains temporary Stage 0, the evaluator
+remains separate from compiler/native compilation, and no native or
+self-hosting claim is made.
+
+- **Earliest incomplete globally:** Task **56**, still `deferred`; Tasks
+  **1–55** and Task **57** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied and can be worked on:**
+  Task **58**.
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`. Task 56's exact definition authorizes deferral;
+Task 58's exact `Arc.md:8001` definition is “Freeze output and the smallest
+supported input API, including their error behavior.”
+
 Task 56 evidence: focused suite 3/3; roadmap-audit tests 4/4 in 69.641
 seconds; complete suite 284 tests passed with `OK` in 147.518 seconds;
 documentation links `checked=132 local_links=53 errors=0`; Stage 0

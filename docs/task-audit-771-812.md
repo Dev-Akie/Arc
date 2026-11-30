@@ -609,6 +609,28 @@ though Task 56 remains the earliest incomplete task globally. The next task's
 exact definition at `Arc.md:8000` is “Freeze recursion behavior and define a
 predictable stack-exhaustion outcome.”
 
+## Global sequence during Task 57 verification
+
+Task 57 is now `verified` in the global sequence, even though this Part XL
+audit retains its independent later-phase classifications. Its exact
+definition is preserved from `Arc.md:8000`: “Freeze recursion behavior and
+define a predictable stack-exhaustion outcome.” Task 56 remains explicitly
+`deferred`; Task 777 remains `implemented_not_verified`, Task 791 remains
+`implemented_not_verified`, and Task 812 remains `completed_out_of_sequence`.
+None of those statuses is used to silently skip or supersede Task 56.
+
+Task 57 evidence is local to the global audit:
+`docs/task-057-recursion-policy.md`, `spec/runtime-semantics.md`, and
+`tests/test_task_57_recursion_policy.py`. The explicit Task 56 deferral clause
+means Task 58 is the next active globally eligible task after Task 57, even
+though Task 56 remains the earliest incomplete task globally. Task 58's exact
+definition at `Arc.md:8001` is “Freeze output and the smallest supported input
+API, including their error behavior.”
+
+The Task 57 focused suite passed 4 tests; the complete suite passed 288 tests
+with `OK` in 147.987 seconds. Final repository-gate results will be recorded
+with the synchronized evidence commit.
+
 The Task 56 focused deferral suite passed 3 tests; roadmap-audit tests passed
 4/4 in 69.641 seconds; the complete suite passed 284 tests with `OK` in
 147.518 seconds; documentation links passed with

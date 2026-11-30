@@ -359,6 +359,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(records[55]["status"], "deferred")
         self.assertIn("docs/task-056-overloading-policy.md", records[55]["evidence"])
         self.assertIn("tests/test_task_56_overloading_policy.py", records[55]["evidence"])
+        self.assertEqual(
+            records[56]["definition"],
+            "Freeze recursion behavior and define a predictable stack-exhaustion outcome.",
+        )
+        self.assertEqual(records[56]["status"], "verified")
+        self.assertIn("docs/task-057-recursion-policy.md", records[56]["evidence"])
+        self.assertIn("tests/test_task_57_recursion_policy.py", records[56]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -430,6 +437,9 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task 56's exact definition authorizes deferral", global_audit)
         self.assertIn("Task 56 remains `deferred`", tracker)
         self.assertIn("Task **57**", tracker)
+        self.assertIn("Earliest incomplete task globally:** Task **56", global_audit)
+        self.assertIn("Task **58**", global_audit)
+        self.assertIn("Task 57 is now `verified`", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 

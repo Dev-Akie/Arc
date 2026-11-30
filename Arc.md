@@ -14096,3 +14096,37 @@ and Task 55 call-boundary test all pass. Decision/spec/test/tracker commit:
 `3aaeac0266c48e73efbc3881689a7d0fb61d66e2`. Next, proceed to Task 57 from
 its exact definition at `Arc.md:8000`:
 “Freeze recursion behavior and define a predictable stack-exhaustion outcome.”
+
+## Current authoritative sequence after Global Task 57
+
+Global Task 57 is now `verified` against the exact definition at `Arc.md:8000`:
+“Freeze recursion behavior and define a predictable stack-exhaustion outcome.”
+The policy is recorded in `docs/task-057-recursion-policy.md` and
+`spec/runtime-semantics.md`. The Stage 0 evaluator supports direct and mutual
+recursion, creates fresh call environments, restores depth after returns, and
+raises `ARC417` before callee entry when the deterministic default
+`recursion_limit=256` is reached.
+
+This is temporary Python Stage 0/reference-evaluator evidence, not a native
+machine-stack or ABI contract, permanent Python, evaluator/native equivalence,
+or self-hosting claim. Native code generation and eventual Arc self-hosting
+remain later roadmap work.
+
+- **Earliest incomplete task globally:** Task **56**, which remains explicitly
+  `deferred`; Tasks **1–55** and Task **57** are verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied and can be worked on:**
+  Task **58**, because Task 56's exact definition authorizes deferral when
+  deterministic overload resolution is not specified, and Task 57 is verified.
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`; neither later Part XL work supersedes Task 56 or
+permits any other skip. Task 58's exact definition is preserved at
+`Arc.md:8001`: “Freeze output and the smallest supported input API, including
+their error behavior.”
+
+Task 57 verification evidence: focused suite 4/4; complete suite 288 tests ran
+and returned `OK` in 147.987 seconds. Final roadmap-audit, documentation-link,
+Stage 0, toolchain, project-board, clean-clone, and `git diff --check` results
+will be recorded with the synchronized evidence commit.

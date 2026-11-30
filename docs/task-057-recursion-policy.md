@@ -1,6 +1,6 @@
 # Global Task 57 — recursion and stack-exhaustion policy
 
-Status: `verification_in_progress`
+Status: `verified`
 
 ## Exact authoritative definition
 
@@ -75,3 +75,16 @@ The verified implementation is the temporary Python Stage 0 front end and
 separate reference evaluator. It does not claim native compilation, a native
 machine-stack limit, permanent Python, evaluator/native equivalence, or Arc
 self-hosting.
+
+## Verification record
+
+The focused Task 57 suite passed 4/4 tests. The complete repository suite
+passed 288 tests with `OK` in 147.987 seconds. The roadmap-audit suite and
+unmodified audit-generator clean-clone gate are being rerun against this
+finalized record before the synchronized evidence commit.
+
+The implementation/policy/test commit is
+`edd97de3480e7c63d54b333a13614c66eb48b7c6`
+(`feat: add task 57 recursion policy tests`). The generated individual-audit
+commit is `0830b8fc39a82715108663e4805880697e4c88ee`
+(`docs: regenerate task 57 audit`).
