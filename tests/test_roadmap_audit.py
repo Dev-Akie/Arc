@@ -385,6 +385,15 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("tests/test_task_59_error_reporting.py", records[58]["evidence"])
         self.assertIn("stderr", records[58]["evidence"])
         self.assertIn("exit 1", records[58]["evidence"])
+        self.assertEqual(
+            records[59]["definition"],
+            "Freeze source module boundaries and whether multiple source files are accepted in 0.1.",
+        )
+        self.assertEqual(records[59]["status"], "verified")
+        self.assertIn("docs/task-060-source-module-policy.md", records[59]["evidence"])
+        self.assertIn("spec/source-module-policy.md", records[59]["evidence"])
+        self.assertIn("tests/test_task_60_source_module_policy.py", records[59]["evidence"])
+        self.assertIn("one source file", records[59]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -463,6 +472,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task **59**", tracker)
         self.assertIn("Task 59 is now `verified`", tracker)
         self.assertIn("Task **60**", tracker)
+        self.assertIn("Task 60 is now `verified`", tracker)
+        self.assertIn("Task **61**", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 

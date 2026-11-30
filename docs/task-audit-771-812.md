@@ -716,3 +716,29 @@ the project-board generator emitted 64 phases and 860 tasks; and
 `674f4cf11dd2fdca252f0f34c6dfdf8f64c8758a`; generated-audit commit is
 `7e394ac8d47e36df0115ad77b11d0aacb5588f09`; sequencing-assertion correction
 is `3aaeac0266c48e73efbc3881689a7d0fb61d66e2`.
+
+## Cross-range current sequence after Global Task 60
+
+The active global sequence has completed Task 60, whose exact definition is
+“Freeze source module boundaries and whether multiple source files are accepted
+in 0.1.” Its individual evidence is
+`docs/task-060-source-module-policy.md`, `spec/source-module-policy.md`, and
+`tests/test_task_60_source_module_policy.py`. Arc 0.1 is explicitly one source
+file and one compilation unit per invocation; the Stage 0 CLI rejects a second
+source path, and unsupported imports do not create a module graph.
+
+Task 60 is now `verified`; the next global task is Task 61. This Part XL audit
+does not assign a Part XL status to either task. Task 791 remains
+`implemented_not_verified`, Task 812 remains `completed_out_of_sequence`, and
+the Part XL earliest incomplete task remains Task 777. Python remains temporary
+Stage 0 and the reference evaluator remains separate from compiler/native
+compilation.
+
+Task 60 verification measured: focused suite 4/4; source-module/CLI/
+source-loader slice 14/14 in 1.551 seconds; complete suite 303 tests passed
+with `OK` in 192.625 seconds; roadmap-audit 4/4 in 90.644 seconds; unmodified
+audit generation emitted 770 records; documentation links
+`checked=137 local_links=53 errors=0`; Stage 0 `native_output=false`; toolchain
+`lock_valid=true` with native status `blocked`; project board 64 phases/860
+tasks; and `git diff --check` passed. This cross-range note does not assign a
+Part XL status to Task 60.

@@ -445,7 +445,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8002`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 60: `deferred`
+### Task 60: `verified`
 
 - Definition: Freeze source module boundaries and whether multiple source files are accepted in 0.1.
 - Source: `Arc.md:8003`

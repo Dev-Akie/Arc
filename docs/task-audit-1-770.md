@@ -1082,3 +1082,34 @@ expected skips in 20.918 seconds; documentation links `checked=135 local_links=5
 `native_output=false`; toolchain `lock_valid=true` with native status
 `blocked`; project board emitted 64 phases and 860 tasks; and `git diff --check`
 passed before the final evidence-record synchronization.
+
+## Current global sequence context after Global Task 60
+
+Task 60 is now `verified` against the exact definition at `Arc.md:8003`:
+“Freeze source module boundaries and whether multiple source files are accepted
+in 0.1.” Evidence is `docs/task-060-source-module-policy.md`,
+`spec/source-module-policy.md`, the one-source Stage 0 CLI/pipeline boundary,
+and `tests/test_task_60_source_module_policy.py`. Arc 0.1 accepts exactly one
+source file per invocation; a second path is an invocation error and imports do
+not create implicit cross-file semantics. Phase N Tasks 241–256 remain the
+later multi-file project work.
+
+- **Earliest incomplete task globally:** Task **56**, still `deferred`; Tasks
+  **1–55** and **57–60** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next global task after verified Task 60:** Task **61**, whose exact
+  definition is “Write `spec/Arc.ebnf` for the complete Arc 0.1 grammar.”
+
+Task 791 remains `implemented_not_verified`; Task 812 remains
+`completed_out_of_sequence`; neither later implementation changes the global
+sequence. Python remains temporary Stage 0 and the reference evaluator remains
+separate from compiler/native compilation.
+
+Task 60 verification measured: focused suite 4/4; source-module/CLI/
+source-loader slice 14/14 in 1.551 seconds; complete suite 303 tests passed
+with `OK` in 192.625 seconds; roadmap-audit 4/4 in 90.644 seconds; unmodified
+audit generation emitted 770 records; documentation links
+`checked=137 local_links=53 errors=0`; Stage 0 `native_output=false`; toolchain
+`lock_valid=true` with native status `blocked`; project board 64 phases/860
+tasks; and `git diff --check` passed.

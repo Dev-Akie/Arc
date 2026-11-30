@@ -14226,3 +14226,36 @@ Task 791 remains `implemented_not_verified` and Task 812 remains
 sequence. Python remains temporary Stage 0, the evaluator remains separate
 from compiler/native compilation, and native code generation and Arc
 self-hosting remain later roadmap work.
+
+## Current authoritative sequence after Global Task 60
+
+Task 60 is now `verified` against its exact definition at `Arc.md:8003`:
+“Freeze source module boundaries and whether multiple source files are accepted
+in 0.1.” The policy record is
+`docs/task-060-source-module-policy.md`, the normative specification is
+`spec/source-module-policy.md`, and focused verification is
+`tests/test_task_60_source_module_policy.py`. Arc 0.1 accepts exactly one
+source file and one compilation unit per invocation; a second CLI source path
+is rejected with invocation exit `2`; and unsupported imports do not trigger
+implicit module discovery. Phase N Tasks 241–256 own the future multi-file
+module/build system.
+
+- **Earliest incomplete task globally:** Task **56**, still explicitly
+  `deferred`; Tasks **1–55** and **57–60** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next global task after verified Task 60:** Task **61**, whose exact
+  definition is “Write `spec/Arc.ebnf` for the complete Arc 0.1 grammar.”
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the evaluator
+remains separate from compiler/native compilation, and no self-hosting claim is
+made.
+
+Task 60 verification measured: focused source-module suite 4/4; focused
+source-module/CLI/source-loader slice 14/14 in 1.551 seconds; complete suite
+303 tests passed with `OK` in 192.625 seconds; roadmap-audit 4/4 in 90.644
+seconds; unmodified audit generation emitted 770 records; documentation links
+`checked=137 local_links=53 errors=0`; Stage 0 `native_output=false`; toolchain
+`lock_valid=true` with native status `blocked`; project board 64 phases/860
+tasks; and `git diff --check` passed.

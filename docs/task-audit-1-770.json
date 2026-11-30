@@ -489,9 +489,9 @@
       "task": 60,
       "definition": "Freeze source module boundaries and whether multiple source files are accepted in 0.1.",
       "spec_source": "Arc.md:8003",
-      "status": "deferred",
-      "evidence": "Modules/multiple source files are outside the Stage 0 subset.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "docs/task-060-source-module-policy.md and spec/source-module-policy.md freeze Arc 0.1 as one source file and one compilation unit per invocation, reject a second CLI source path with invocation exit 2, and reject unsupported import syntax without implicit module discovery. compiler/stage0/arc0/cli.py, source.py, and pipeline.py provide the existing one-path/one-source boundary; tests/test_task_60_source_module_policy.py plus CLI/source-loader regressions pass.",
+      "limitation": "This verifies the temporary Python Stage 0 one-source boundary and separate reference evaluator only. Multi-file projects, imports, exports, module resolution, manifests, and cross-file linking remain later Phase N work; no native backend, permanent Python, evaluator/native equivalence, or self-hosting claim is made."
     },
     {
       "task": 61,

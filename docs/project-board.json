@@ -451,7 +451,7 @@
         {
           "id": 60,
           "definition": "Freeze source module boundaries and whether multiple source files are accepted in 0.1.",
-          "status": "deferred",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8003
         },
