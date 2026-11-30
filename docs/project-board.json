@@ -416,7 +416,7 @@
         {
           "id": 55,
           "definition": "Freeze function declaration syntax, parameter order, return types, calls, and `return` behavior.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7998
         },

@@ -14012,3 +14012,42 @@ phases and 860 tasks; and `git diff --check` passed. Implementation commit:
 (`feat: verify task 54 loop policy`); evidence commit:
 `339e074cffe95a47a1ebe5c8751177a8e15c9a7a` (`docs: record task 54
 verification evidence`).
+
+## Current authoritative sequence after Global Task 55
+
+Global Task 55 is now `verified` against the exact definition at `Arc.md:7998`:
+“Freeze function declaration syntax, parameter order, return types, calls, and
+`return` behavior.” The policy is recorded in
+`docs/task-055-function-policy.md` and `spec/function-policy.md`; the existing
+type-first grammar remains in `spec/Arc.ebnf`, and the type-system pointer is
+in `spec/type-system.md`. The parser, semantic checker, separate reference
+evaluator, formatter, and typed-IR lowering path are covered by the Task 55
+function tests.
+
+This is temporary Python Stage 0 and separate reference-evaluator evidence; it
+is not native compilation, a permanent Python compiler, evaluator/native
+equivalence, or self-hosting. Native code generation and eventual Arc
+self-hosting remain later roadmap work.
+
+- **Earliest incomplete task globally:** Task **56**; Tasks **1–55** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied:** Task **56** globally.
+
+Task 56's exact definition is preserved at `Arc.md:7999`: “Freeze function
+overloading policy for 0.1; defer it if deterministic resolution is not yet
+fully specified.” The current audit status is `deferred` because overloads are
+outside the documented Stage 0 subset and no deterministic 0.1 resolution
+policy is yet specified. Task 812 remains `completed_out_of_sequence`; Task
+791 remains `implemented_not_verified`; neither later Part XL work nor the
+Task 812 CFG/MIR implementation justifies skipping Task 56.
+
+Task 55 verification evidence: focused suite 7/7; compiler/IR slice 29/29 in
+0.412 seconds; complete suite 281 tests ran and returned `OK` in 158.218
+seconds; roadmap-audit tests 4/4 in 71.341 seconds; documentation links
+`checked=131 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed with 770 records; project board emitted 64
+phases and 860 tasks; and `git diff --check` passed. Implementation commit:
+to be recorded in the synchronized project records.

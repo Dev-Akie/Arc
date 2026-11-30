@@ -562,3 +562,28 @@ phases and 860 tasks; and `git diff --check` passed. Implementation commit:
 (`feat: verify task 54 loop policy`); evidence commit:
 `339e074cffe95a47a1ebe5c8751177a8e15c9a7a` (`docs: record task 54
 verification evidence`).
+
+## Global sequence during Task 55 verification
+
+Task 55 is now `verified` in the global sequence, even though this Part XL
+audit retains its independent later-phase classifications. Its exact
+definition is preserved from `Arc.md:7998`: “Freeze function declaration
+syntax, parameter order, return types, calls, and `return` behavior.” Task 777
+remains `implemented_not_verified`, Task 791 remains
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. None of those statuses is used to skip the
+global sequence.
+
+Task 55 evidence is local to the global audit:
+`docs/task-055-function-policy.md`, `spec/function-policy.md`, and
+`tests/test_task_55_functions.py`. This is not native compilation and does not
+change the Part XL out-of-sequence classifications. Task 56 is the next
+globally eligible task; no later Part XL task is used to skip it. The Task 55
+focused suite passed 7 tests, its compiler/IR slice passed 29 tests in 0.412
+seconds, and the complete suite passed 281 tests with `OK` in 158.218 seconds.
+The unmodified audit generator passed its clean-clone gate with 770 records;
+documentation links passed with `checked=131 local_links=53 errors=0`; Stage 0
+reported `native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the project-board generator
+emitted 64 phases and 860 tasks; and `git diff --check` passed. Implementation
+commit: to be recorded in the synchronized project records.

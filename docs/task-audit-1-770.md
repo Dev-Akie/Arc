@@ -899,3 +899,34 @@ commit: `3d08ef4ee2181f58f91f981f5337d38ca35c74ae`
 (`feat: verify task 54 loop policy`); evidence commit:
 `339e074cffe95a47a1ebe5c8751177a8e15c9a7a` (`docs: record task 54
 verification evidence`).
+
+## Current authoritative sequencing after Global Task 55
+
+Global Task 55 is now `verified` against its exact `Arc.md:7998` definition:
+“Freeze function declaration syntax, parameter order, return types, calls, and
+`return` behavior.” Evidence is `docs/task-055-function-policy.md`,
+`spec/function-policy.md`, `spec/Arc.ebnf`, `spec/type-system.md`, and
+`tests/test_task_55_functions.py`. The parser, semantic checker, separate
+reference evaluator, formatter, and typed-IR path are exercised without
+claiming native compilation.
+
+- **Earliest incomplete task globally:** Task **56**; Tasks **1–55** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **56** globally.
+
+Task 56 remains explicitly `deferred` under its exact `Arc.md:7999` definition
+because deterministic 0.1 overload resolution is not yet specified. Task 791
+remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`; neither later work supersedes or justifies
+skipping Task 56. This status is distinct from Task 55's verified status.
+
+Task 55 verification measured: focused suite 7/7; compiler/IR slice 29/29 in
+0.412 seconds; complete suite 281 tests ran and returned `OK` in 158.218
+seconds; roadmap-audit tests 4/4 in 71.341 seconds; documentation links
+`checked=131 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed and emitted 770 records; project board
+emitted 64 phases and 860 tasks; and `git diff --check` passed. Implementation
+commit: to be recorded in the synchronized project records.

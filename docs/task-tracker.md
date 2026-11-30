@@ -922,3 +922,37 @@ phases and 860 tasks; and `git diff --check` passed. Implementation commit:
 (`feat: verify task 54 loop policy`); evidence commit:
 `339e074cffe95a47a1ebe5c8751177a8e15c9a7a` (`docs: record task 54
 verification evidence`).
+
+## Current authoritative sequencing after Global Task 55
+
+Task 55 is verified against its exact `Arc.md:7998` definition:
+“Freeze function declaration syntax, parameter order, return types, calls, and
+`return` behavior.” Its policy record is
+`docs/task-055-function-policy.md`; the normative function policy is
+`spec/function-policy.md`; and the implementation is covered by
+`tests/test_task_55_functions.py` plus the compiler/IR regression slice.
+
+The focused Task 55 suite passed 7 tests; the compiler/IR slice passed 29
+tests in 0.412 seconds; the complete suite passed 281 tests with `OK` in
+158.218 seconds; roadmap-audit tests passed 4/4 in 71.341 seconds;
+documentation links passed with `checked=131 local_links=53 errors=0`; Stage 0
+reported `native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the unmodified audit generator
+passed its clean-clone gate and emitted 770 records; the project-board
+generator emitted 64 phases and 860 tasks; and `git diff --check` passed.
+Python remains temporary Stage 0, the evaluator remains separate from
+compiler/native compilation, and no self-hosting claim is made.
+
+- **Earliest incomplete globally:** Task **56**; Tasks **1–55** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **56** globally.
+
+Task 56 is explicitly `deferred` under its exact `Arc.md:7999` definition:
+“Freeze function overloading policy for 0.1; defer it if deterministic
+resolution is not yet fully specified.” The current Stage 0 subset has no
+overloading policy to verify. Task 791 remains `implemented_not_verified` and
+Task 812 remains `completed_out_of_sequence`; neither later implementation
+justifies skipping Task 56.
+
+Implementation commit: to be recorded in the synchronized project records.

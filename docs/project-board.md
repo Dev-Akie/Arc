@@ -415,7 +415,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7997`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 55: `implemented_not_verified`
+### Task 55: `verified`
 
 - Definition: Freeze function declaration syntax, parameter order, return types, calls, and `return` behavior.
 - Source: `Arc.md:7998`

@@ -78,6 +78,10 @@ widening or conversion.
 
 Function declarations use the latest normative type-first form:
 
+Global Task 55 freezes the complete Stage 0 function boundary in
+`spec/function-policy.md`, including parameter order, explicit return types,
+positional named calls, and `return` behavior.
+
 ```arc
 public int add(int left, int right) {
     return left + right;
