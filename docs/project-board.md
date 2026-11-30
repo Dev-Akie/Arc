@@ -457,7 +457,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8007`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 62: `implemented_not_verified`
+### Task 62: `verified`
 
 - Definition: Write `spec/lexical-rules.md` with token definitions and examples.
 - Source: `Arc.md:8008`

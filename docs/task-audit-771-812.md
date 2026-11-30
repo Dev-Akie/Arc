@@ -779,3 +779,21 @@ gate against implementation revision `2a2591a` passed all 26 checks with
 `clean_git_clone=true`, `all_checks_passed=true`, and
 `clean_tree_after_checks=true`; its nested suite passed 307 tests with 2
 expected skips in 23.185 seconds and emitted 770 audit records.
+
+## Cross-range current sequence after Global Task 62
+
+The active global sequence has completed Task 62, whose exact definition is
+“Write `spec/lexical-rules.md` with token definitions and examples.” This Part
+XL audit does not assign a Part XL status to Task 62; its global evidence is
+`spec/lexical-rules.md`, `docs/task-062-lexical-rules.md`, and
+`tests/test_task_62_lexical_rules.py`. The artifact freezes the complete
+single-source lexical token boundary while keeping selected-but-not-yet-
+executable bitwise/shift semantics, native compilation, permanent Python
+removal, and self-hosting honest as later work.
+
+Task 62 is now `verified`; the next global task is Task 63, whose exact
+definition is “Write `spec/type-system.md` with every 0.1 type and conversion
+rule.” Task 791 remains `implemented_not_verified`, Task 812 remains
+`completed_out_of_sequence`, and the Part XL earliest incomplete task remains
+Task 777. Python remains temporary Stage 0 and the reference evaluator remains
+separate from compiler/native compilation.

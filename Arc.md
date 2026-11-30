@@ -14302,3 +14302,29 @@ seconds; unmodified audit generation emitted 770 records; documentation links
 `checked=137 local_links=53 errors=0`; Stage 0 `native_output=false`; toolchain
 `lock_valid=true` with native status `blocked`; project board 64 phases/860
 tasks; and `git diff --check` passed.
+
+## Current authoritative sequence after Global Task 62
+
+Task 62 is now `verified` against its exact definition at `Arc.md:8008`:
+“Write `spec/lexical-rules.md` with token definitions and examples.” The
+normative artifact is `spec/lexical-rules.md`, the implementation-facing
+record is `docs/task-062-lexical-rules.md`, and focused verification is
+`tests/test_task_62_lexical_rules.py`. The artifact defines the source
+boundary and scanning order, token model and kinds, whitespace/comments,
+identifiers and keyword inventories, operators and punctuation, numeric and
+string/character metadata, source spans, valid token streams, and stable
+invalid lexical diagnostics.
+
+- **Earliest incomplete task globally:** Task **56**, still explicitly
+  `deferred`; Tasks **1–55** and **57–62** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next global task after verified Task 62:** Task **63**, whose exact
+  definition is “Write `spec/type-system.md` with every 0.1 type and
+  conversion rule.”
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate from compiler/native compilation, and the selected
+bitwise/shift forms remain a policy boundary rather than a native/self-hosting
+claim.

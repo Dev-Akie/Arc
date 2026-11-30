@@ -403,6 +403,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("spec/Arc.ebnf", records[60]["evidence"])
         self.assertIn("tests/test_task_61_grammar.py", records[60]["evidence"])
         self.assertIn("CompilationUnit", records[60]["evidence"])
+        self.assertEqual(
+            records[61]["definition"],
+            "Write `spec/lexical-rules.md` with token definitions and examples.",
+        )
+        self.assertEqual(records[61]["status"], "verified")
+        self.assertIn("spec/lexical-rules.md", records[61]["evidence"])
+        self.assertIn("tests/test_task_62_lexical_rules.py", records[61]["evidence"])
+        self.assertIn("token model", records[61]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -485,6 +493,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task **61**", tracker)
         self.assertIn("Task 61 is now `verified`", tracker)
         self.assertIn("Task **62**", tracker)
+        self.assertIn("Task 62 is now `verified`", tracker)
+        self.assertIn("Task **63**", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 

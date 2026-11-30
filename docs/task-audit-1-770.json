@@ -505,16 +505,16 @@
       "task": 62,
       "definition": "Write `spec/lexical-rules.md` with token definitions and examples.",
       "spec_source": "Arc.md:8008",
-      "status": "implemented_not_verified",
-      "evidence": "The lexical/type/evaluation/numeric/runtime extracts exist.",
-      "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
+      "status": "verified",
+      "evidence": "spec/lexical-rules.md defines the Arc 0.1 source boundary, scanning order, token model and kinds, whitespace/comments, identifiers and keyword inventories, operators and punctuation, numeric/string/character metadata, source spans, valid/invalid examples, and stable diagnostic categories. tests/test_task_62_lexical_rules.py plus Task 33, 35, and 37 lexer-policy regressions pass.",
+      "limitation": "This verifies the Arc-owned lexical specification and temporary Python Stage 0 lexer boundary only. Native compilation, permanent Python removal, evaluator/native equivalence, bitwise/shift execution, byte-perfect native spans, and self-hosting remain later work."
     },
     {
       "task": 63,
       "definition": "Write `spec/type-system.md` with every 0.1 type and conversion rule.",
       "spec_source": "Arc.md:8009",
       "status": "implemented_not_verified",
-      "evidence": "The lexical/type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The type/evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {
@@ -522,7 +522,7 @@
       "definition": "Write `spec/evaluation-order.md` with operator precedence and expression sequencing.",
       "spec_source": "Arc.md:8010",
       "status": "implemented_not_verified",
-      "evidence": "The lexical/type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The type/evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {
@@ -530,7 +530,7 @@
       "definition": "Write `spec/numeric-semantics.md` with fixed-width arithmetic and floating-point policy.",
       "spec_source": "Arc.md:8011",
       "status": "implemented_not_verified",
-      "evidence": "The lexical/type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The type/evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {
@@ -538,7 +538,7 @@
       "definition": "Write `spec/runtime-semantics.md` with startup, output, exit status, and runtime failure behavior.",
       "spec_source": "Arc.md:8012",
       "status": "implemented_not_verified",
-      "evidence": "The lexical/type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The type/evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {

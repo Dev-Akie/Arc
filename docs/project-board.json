@@ -465,7 +465,7 @@
         {
           "id": 62,
           "definition": "Write `spec/lexical-rules.md` with token definitions and examples.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8008
         },

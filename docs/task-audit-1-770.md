@@ -1153,3 +1153,26 @@ gate against implementation revision `2a2591a` passed all 26 checks with
 `clean_git_clone=true`, `all_checks_passed=true`, and
 `clean_tree_after_checks=true`; its nested suite passed 307 tests with 2
 expected skips in 23.185 seconds and emitted 770 audit records.
+
+## Current global sequence context after Global Task 62
+
+Task 62 is now `verified` against the exact definition at `Arc.md:8008`:
+“Write `spec/lexical-rules.md` with token definitions and examples.” Its
+evidence is `spec/lexical-rules.md`, `docs/task-062-lexical-rules.md`, and
+`tests/test_task_62_lexical_rules.py`. The lexical artifact defines the
+complete Arc 0.1 token model, scanning order, identifiers/keywords,
+operators/punctuation, numeric and string/character metadata, source spans,
+valid examples, and invalid diagnostic categories.
+
+- **Earliest incomplete task globally:** Task **56**, still explicitly
+  `deferred`; Tasks **1–55** and **57–62** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next global task after verified Task 62:** Task **63**, whose exact
+  definition is “Write `spec/type-system.md` with every 0.1 type and
+  conversion rule.”
+
+Task 791 remains `implemented_not_verified`; Task 812 remains
+`completed_out_of_sequence`; Python remains temporary Stage 0; the reference
+evaluator remains separate from compiler/native compilation; and native
+self-hosting remains later roadmap work.

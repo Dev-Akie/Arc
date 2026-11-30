@@ -1108,6 +1108,30 @@ Task 791 remains `implemented_not_verified` and Task 812 remains
 remains separate from compiler/native compilation, and no self-hosting claim is
 made.
 
+## Current authoritative sequence after Global Task 62
+
+Task 62 is now `verified` against its exact definition at `Arc.md:8008`:
+“Write `spec/lexical-rules.md` with token definitions and examples.” Evidence
+is `spec/lexical-rules.md`, `docs/task-062-lexical-rules.md`, and
+`tests/test_task_62_lexical_rules.py`. The artifact defines the source
+boundary and scanning order, complete token kinds and metadata, whitespace and
+comments, identifiers and keyword inventories, operators and punctuation,
+numeric/string/character forms, spans, valid examples, and invalid diagnostic
+categories.
+
+- **Earliest incomplete task globally:** Task **56**, still explicitly
+  `deferred`; Tasks **1–55** and **57–62** are verified.
+- **Earliest incomplete in the currently active Part XL phase:** Task **777**,
+  still `implemented_not_verified`.
+- **Next global task after verified Task 62:** Task **63**, whose exact
+  definition is “Write `spec/type-system.md` with every 0.1 type and
+  conversion rule.”
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate from compiler/native compilation, and no
+self-hosting claim is made.
+
 Task 60 verification measured: focused source-module suite 4/4; focused
 source-module/CLI/source-loader slice 14/14 in 1.551 seconds; complete suite
 303 tests passed with `OK` in 192.625 seconds; roadmap-audit tests 4/4 in
