@@ -707,7 +707,13 @@ Task 48 is verified only after the focused suite, compiler/IR slice, complete
 suite, audit generator, project-board generator, documentation links, Stage 0,
 toolchain, and `git diff --check` gates pass. The final measured results and
 commit hashes are recorded in the Task 48 evidence record and Obsidian project
-note.
+note. The focused suite passed 5 tests; the compiler/IR slice passed 27; the
+complete suite passed 239 tests with 2 expected skips in 129.174 seconds;
+documentation links passed with `checked=121 local_links=53 errors=0`; Stage 0
+reported `native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the unmodified audit generator
+passed its clean-clone gate; and `git diff --check` passed. Implementation
+commit: `0ba0e282a063023c32783134ab56b1e8bf2ed8fb`.
 
 - **Earliest incomplete globally:** Task **49**; Tasks **1–48** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still

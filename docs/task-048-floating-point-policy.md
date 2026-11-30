@@ -136,7 +136,8 @@ Task 48 is marked `verified` only after all of the following pass:
 
 - Focused Task 48 suite: 5 tests, all passed.
 - Task 48 plus compiler/IR regression slice: 27 tests, all passed.
-- Complete repository suite: 239 tests passed, 2 expected skips.
+- Complete repository suite: 239 tests passed, 2 expected skips in 129.174
+  seconds (`python -m unittest discover -s tests -q`).
 - `python scripts/generate_task_audit.py`: passed and emitted all 770 records.
 - `python scripts/generate_project_board.py`: passed with Task 49 next globally.
 - Documentation links passed with `checked=121 local_links=53 errors=0`;
@@ -145,5 +146,7 @@ Task 48 is marked `verified` only after all of the following pass:
   `blocked`; and `git diff --check` passed. Native x86-64 Linux/ELF remains
   unavailable.
 
-The exact implementation and evidence commit hashes are added after the final
-verification cycle, and the next global task is Task 49.
+Implementation commit: `0ba0e282a063023c32783134ab56b1e8bf2ed8fb`
+(`feat: verify task 48 floating-point policy`). The synchronized evidence and
+final hash-recording commits are added after the project records are updated;
+the next global task is Task 49.

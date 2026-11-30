@@ -393,4 +393,7 @@ equivalence or self-hosting.
 Task 791 remains `implemented_not_verified`, Task 812 remains
 `completed_out_of_sequence`, and Task 784 remains its own later partial
 toolchain gate. None of these Part XL classifications is used to skip the
-global sequence.
+global sequence. Task 48 implementation commit is
+`0ba0e282a063023c32783134ab56b1e8bf2ed8fb`; the focused suite passed 5 tests,
+the compiler/IR slice passed 27, and the complete suite passed 239 with 2
+expected skips.

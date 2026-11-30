@@ -680,8 +680,12 @@ compiler/native compilation; Python remains only the temporary Stage 0
 bootstrap, and the typed IR's current width erasure is not native f32 evidence.
 
 The focused Task 48 suite passes 5 tests; the Task 48/compiler/IR regression
-slice passes 27 tests. The complete-suite and generated-audit/project-board
-counts are recorded after the final verification cycle below.
+slice passes 27 tests; and the complete suite passes 239 tests with 2 expected
+skips in 129.174 seconds. The unmodified audit generator passes its clean-clone
+gate and emits 770 records; the project-board generator emits 64 phases and
+860 tasks; documentation links pass with `checked=121 local_links=53 errors=0`;
+the Stage 0 check reports `native_output=false`; toolchain validation reports
+`lock_valid=true` with native status `blocked`; and `git diff --check` passes.
 
 - **Earliest incomplete task globally:** Task **49**; Tasks **1–48** are
   verified in the individual generated records.
@@ -691,6 +695,6 @@ counts are recorded after the final verification cycle below.
 
 Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation does
 not complete, supersede, or justify skipping Task 49 or any earlier task. Task
-791 remains `implemented_not_verified`. Task 48 implementation, generated
-audit, project board, synchronized evidence, and final commit hashes are
-recorded after the complete verification cycle.
+791 remains `implemented_not_verified`. Task 48 implementation commit is
+`0ba0e282a063023c32783134ab56b1e8bf2ed8fb`; synchronized evidence and final
+hash-recording commits are recorded in the project notes below.
