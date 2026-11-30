@@ -353,17 +353,17 @@
       "task": 43,
       "definition": "Freeze arithmetic, comparison, equality, logical, bitwise, shift, assignment, and compound-assignment operators supported in 0.1.",
       "spec_source": "Arc.md:7983",
-      "status": "partially_implemented",
-      "evidence": "Core arithmetic, comparison, logical, assignment, compound-assignment, and precedence parsing exist.",
-      "limitation": "Bitwise/shift coverage and the complete authoritative operator table are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-043-operator-policy.md and spec/operator-policy.md freeze the Arc 0.1 arithmetic, comparison, equality, logical, bitwise, shift, assignment, and compound-assignment vocabulary. compiler/stage0/arc0/operator_policy.py centralizes the selected forms and the explicit Stage 0 implementation boundary; parser.py imports the Stage 0 assignment/unary inventory; the separate evaluator and existing checker/lowering cover the implemented subset; tests/test_task_43_operator_policy.py passes the exact-definition, inventory, public-reference-path, and negative bitwise/shift boundary checks.",
+      "limitation": "Bitwise and shift forms are selected for Arc 0.1 but are not yet implemented by the temporary Stage 0 parser/evaluator/lowering; later implementation tasks must add their typing, runtime, and native-lowering evidence. This policy freeze is not native compilation, permanent Python, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 44,
       "definition": "Publish a complete operator-precedence and associativity table. Include `**` only if its exact precedence and associativity are defined.",
       "spec_source": "Arc.md:7984",
       "status": "partially_implemented",
-      "evidence": "Core arithmetic, comparison, logical, assignment, compound-assignment, and precedence parsing exist.",
-      "limitation": "Bitwise/shift coverage and the complete authoritative operator table are incomplete."
+      "evidence": "Core expression precedence parsing and evaluation-order notes exist.",
+      "limitation": "The complete authoritative operator-precedence and associativity table is incomplete."
     },
     {
       "task": 45,
