@@ -85,3 +85,23 @@ self-hosting remain incomplete.
 | Field access | `makeValues().length` output and `member_length` after `makeValues`. |
 | Calls | Named callee resolution, nested call behavior, evaluator/IR execution comparison. |
 | Honest boundaries | Separate evaluator/IR test machine, temporary Python disclosure, and no native/self-hosting claim. |
+
+## Final verification record
+
+- Focused Task 45 test: 4 tests passed.
+- Focused Task 45/compiler/IR slice: 26 tests passed.
+- Complete repository suite: 229 tests passed with 2 expected skips.
+- Audit generation: 770 individual records; Task 45 is `verified` and Task 47
+  is the next incomplete global task.
+- Documentation links: `checked=119 local_links=53 errors=0`.
+- Stage 0 build check: `bootstrap_compiler`, `native_output=false`.
+- Toolchain validation: `lock_valid=true`, host tools pinned, native status
+  `blocked` because no verified x86-64 Linux/ELF assembler-linker path exists
+  on the current Windows host.
+- `git diff --check`: passed.
+
+Implementation commit: `e180be3499077b936f4563bc6da52432732454e6`
+(`feat: verify task 45 evaluation order`). Generated-audit commit:
+`79a4c4165bd3ef597fdd62a7bae75048c4bd3f71` (`docs: refresh task 45 audit`).
+The sequence-status clarification commit is
+`a1783cdc93d3fafa81c3466b118146e14d58ca75`.

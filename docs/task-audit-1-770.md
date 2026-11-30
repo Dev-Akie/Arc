@@ -625,3 +625,11 @@ preserved and does not complete, supersede, or justify skipping Task 47 or any
 earlier global task. Task 46 remains independently verified for short-circuit
 behavior; Task 45's assignment-lvalue and Task 49 initialization boundaries
 were not silently expanded.
+
+The focused Task 45/compiler/IR slice passes 26 tests; the complete suite
+passes 229 tests with 2 expected skips; documentation links pass with
+`checked=119 local_links=53 errors=0`; the Stage 0 check reports
+`bootstrap_compiler`/`native_output=false`; toolchain validation reports
+`lock_valid=true` with native status `blocked`; and `git diff --check` passes.
+Implementation commit `e180be3499077b936f4563bc6da52432732454e6` and generated
+audit commit `79a4c4165bd3ef597fdd62a7bae75048c4bd3f71` are preserved.

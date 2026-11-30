@@ -207,6 +207,14 @@ Task 45 is now verified and Task 47 is the next global task. Task 812 remains
 statuses, and no out-of-sequence implementation is used to skip the global
 roadmap.
 
+Task 45's focused policy/compiler/IR slice passes 26 tests and the complete
+suite passes 229 tests with 2 expected skips. Documentation links pass with
+`checked=119 local_links=53 errors=0`; Stage 0 reports
+`bootstrap_compiler`/`native_output=false`; toolchain validation is valid with
+native status `blocked`; and `git diff --check` passes. Implementation commit
+`e180be3499077b936f4563bc6da52432732454e6`; generated-audit commit
+`79a4c4165bd3ef597fdd62a7bae75048c4bd3f71`.
+
 - Task 32 verified — the exact `Arc.md:7969` requirement is frozen by
   `docs/task-032-source-encoding-and-newline-policy.md` and
   `spec/source-policy.md`. The canonical Stage 0 loader in

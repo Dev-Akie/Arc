@@ -341,3 +341,10 @@ from compiler/native compilation.
 
 Task 812 remains `completed_out_of_sequence`, and Task 791 remains
 `implemented_not_verified`; neither is used to skip Task 47 or Tasks 791–811.
+
+The focused Task 45/compiler/IR slice passes 26 tests and the complete suite
+passes 229 tests with 2 expected skips. Documentation links report
+`checked=119 local_links=53 errors=0`; the Stage 0/toolchain/diff gates pass
+with native status `blocked`. Implementation commit
+`e180be3499077b936f4563bc6da52432732454e6` and generated-audit commit
+`79a4c4165bd3ef597fdd62a7bae75048c4bd3f71` are recorded.

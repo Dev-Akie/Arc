@@ -13708,3 +13708,11 @@ commit are preserved and do not complete, supersede, or justify skipping Task
 47 or Tasks 791–811. Task 46 remains independently verified for short-circuit
 semantics, while Task 49 retains the later assignment-lvalue and definite-
 initialization boundary.
+
+Task 45's focused policy/compiler/IR slice passes 26 tests and the complete
+suite passes 229 tests with 2 expected skips. Documentation links pass with
+`checked=119 local_links=53 errors=0`; Stage 0 reports
+`bootstrap_compiler`/`native_output=false`; toolchain validation reports
+`lock_valid=true` with native status `blocked`; and `git diff --check` passes.
+Implementation commit `e180be3499077b936f4563bc6da52432732454e6`; generated
+audit commit `79a4c4165bd3ef597fdd62a7bae75048c4bd3f71`.
