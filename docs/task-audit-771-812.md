@@ -671,6 +671,25 @@ suite `OK (skipped=2)` in 17.290 seconds; documentation links
 toolchain `lock_valid=true` with native status `blocked`; project board 64
 phases/860 tasks; and `git diff --check` passed.
 
+## Cross-range current sequence during Global Task 59
+
+The active global sequence is now working on Task 59, whose exact definition
+is preserved in `Arc.md:8002`: “Freeze compile-time errors versus runtime
+errors and their exit/reporting conventions.” This Part XL audit does not
+assign a Part XL status to Task 59; its individual record is
+`docs/task-059-error-reporting-policy.md` and its focused tests are
+`tests/test_task_59_error_reporting.py`.
+
+The focused Task 59 suite passes 6/6, but complete-suite and final audit
+evidence are still in progress, so no `verified` claim is made here. The
+global earliest incomplete task remains Task 56 (`deferred`), the active Part
+XL earliest incomplete task remains Task 777 (`implemented_not_verified`), and
+Task 59 is the earliest prerequisite-satisfied task in the active sequence.
+
+Task 791 remains `implemented_not_verified`; Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0 and the
+reference evaluator remains separate from compiler/native compilation.
+
 The Task 56 focused deferral suite passed 3 tests; roadmap-audit tests passed
 4/4 in 69.641 seconds; the complete suite passed 284 tests with `OK` in
 147.518 seconds; documentation links passed with

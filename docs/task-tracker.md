@@ -1074,3 +1074,32 @@ clean-clone gate from revision `b84a30e` passed 26/26 checks with a nested
 `checked=134 local_links=53 errors=0`; Stage 0 `native_output=false`; toolchain
 `lock_valid=true` with native status `blocked`; project board 64 phases/860
 tasks; and `git diff --check` passed.
+
+## Current authoritative sequencing during Global Task 59
+
+Task 59 is the next globally eligible task after verified Task 58. Its exact
+definition at `Arc.md:8002` is “Freeze compile-time errors versus runtime
+errors and their exit/reporting conventions.” The implementation record is
+`docs/task-059-error-reporting-policy.md`; the normative runtime extract is
+`spec/runtime-semantics.md`; and the focused tests are
+`tests/test_task_59_error_reporting.py`.
+
+The focused Task 59 suite currently passes 6/6, including the structured
+compile/runtime distinction, text and JSON diagnostic channels, source-load
+exit `2`, compile/runtime exit `1`, successful `main` exit propagation, and
+stdout/stderr separation. The generator gate also runs the CLI, source-loader,
+and Task 38 main-contract regressions. The complete suite and final audit
+evidence remain in progress; Task 59 is not yet marked `verified` in the
+project records.
+
+- **Earliest incomplete task globally:** Task **56**, still explicitly
+  `deferred`; Tasks **1–55**, **57**, and **58** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied and can be worked on:**
+  Task **59**.
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the evaluator
+remains separate from compiler/native compilation, and no self-hosting claim is
+made.

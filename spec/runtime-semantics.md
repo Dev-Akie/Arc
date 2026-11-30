@@ -75,3 +75,34 @@ compile-time versus runtime reporting convention.
 Python remains only the temporary Stage 0 bootstrap, the evaluator remains
 separate from compiler/native compilation, and no native I/O or self-hosting
 claim follows.
+
+## Global Task 59 — compile-time and runtime error reporting
+
+Freeze compile-time errors versus runtime errors and their exit/reporting
+conventions.
+
+The Stage 0 boundary distinguishes source-loading/invocation failures,
+compile-time diagnostics, and runtime failures. A source-loading failure
+(`ARC001`–`ARC005`) returns CLI exit `2`; text is written to `stderr`, while
+`--json` writes the diagnostic array to `stdout`. A compile-time lexer,
+parser, semantic, or IR/lowering diagnostic returns exit `1`; text is written
+to `stderr`, while JSON compile diagnostics are written to `stdout`.
+
+When compilation succeeds but the separate reference evaluator encounters a
+`RuntimeFailure`, `run_source` returns a successful `CompileResult`, no
+`EvaluationResult`, and the structured runtime failure. The CLI maps it to
+exit `1`; text and JSON runtime diagnostics are written to `stderr`. Program
+output already emitted by `print` remains on `stdout` and is not mixed with
+the runtime diagnostic. A successful `check` returns `0`, and a successful
+`run` returns the integer from the exact `public int main()` contract.
+
+The structured API does not call `sys.exit`; only the CLI maps structured
+results to process status and channels. Stage 0 `build` remains an unavailable
+native-backend operation with exit `2`, not a compile-time or runtime Arc
+diagnostic. Argument-parser usage errors remain host-parser exit `2` behavior.
+
+The full policy, text/JSON examples, diagnostic fields, and evidence matrix
+are recorded in `docs/task-059-error-reporting-policy.md`. Python remains only
+the temporary Stage 0 bootstrap, the reference evaluator remains separate
+from compiler/native compilation, and no native compilation or self-hosting
+claim follows.

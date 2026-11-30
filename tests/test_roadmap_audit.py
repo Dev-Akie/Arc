@@ -376,6 +376,15 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("tests/test_task_58_io_policy.py", records[57]["evidence"])
         self.assertIn("ARC441", records[57]["evidence"])
         self.assertIn("ARC442", records[57]["evidence"])
+        self.assertEqual(
+            records[58]["definition"],
+            "Freeze compile-time errors versus runtime errors and their exit/reporting conventions.",
+        )
+        self.assertEqual(records[58]["status"], "verified")
+        self.assertIn("docs/task-059-error-reporting-policy.md", records[58]["evidence"])
+        self.assertIn("tests/test_task_59_error_reporting.py", records[58]["evidence"])
+        self.assertIn("stderr", records[58]["evidence"])
+        self.assertIn("exit 1", records[58]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -452,6 +461,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task 57 is now `verified`", tracker)
         self.assertIn("Task 58 is now `verified`", tracker)
         self.assertIn("Task **59**", tracker)
+        self.assertIn("Task 59 is now `verified`", tracker)
+        self.assertIn("Task **60**", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 

@@ -101,6 +101,7 @@ TASK_54_RECORD = ROOT / "docs" / "task-054-loop-policy.md"
 TASK_55_RECORD = ROOT / "docs" / "task-055-function-policy.md"
 TASK_57_RECORD = ROOT / "docs" / "task-057-recursion-policy.md"
 TASK_58_RECORD = ROOT / "docs" / "task-058-io-policy.md"
+TASK_59_RECORD = ROOT / "docs" / "task-059-error-reporting-policy.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -1129,6 +1130,35 @@ def verify_task_58_focused_tests() -> None:
         )
 
 
+def verify_task_59_focused_tests() -> None:
+    """Require the compile/runtime distinction and CLI reporting tests."""
+    if not TASK_59_RECORD.is_file():
+        raise RuntimeError(f"missing Task 59 error-reporting record: {TASK_59_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_59_error_reporting",
+            "tests.test_cli",
+            "tests.test_source_loader",
+            "tests.test_task_38_main_contract",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 59 cannot be marked verified until its error-reporting tests pass\n"
+            + details
+        )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -1240,6 +1270,7 @@ def classify(
     task_55_verified: bool,
     task_57_verified: bool,
     task_58_verified: bool,
+    task_59_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -1683,7 +1714,17 @@ def classify(
         )
     else:
         apply_range(records, 58, 58, "partially_implemented", "Evaluator has print/input behavior.", "The complete Task 58 I/O API and error surface is not yet verified.")
-    apply_range(records, 59, 59, "implemented_not_verified", "Stable diagnostics and runtime failures exist for the tested subset.", "The complete compile-time/runtime error catalogue is incomplete.")
+    if task_59_verified:
+        apply_range(
+            records,
+            59,
+            59,
+            "verified",
+            "docs/task-059-error-reporting-policy.md and spec/runtime-semantics.md freeze source-loading/invocation exit 2, compile-time diagnostic exit 1, runtime failure exit 1, successful `check` exit 0, successful `run` propagation of the `public int main()` result, text/JSON representations, stderr/stdout channels, source spans, and the separate `run_source` structured boundary. compiler/stage0/arc0/cli.py and pipeline.py implement the documented mapping; tests/test_task_59_error_reporting.py, test_cli.py, test_source_loader.py, and test_task_38_main_contract.py pass.",
+            "This verifies the temporary Python Stage 0/reference-evaluator reporting boundary, not native compilation, permanent Python, evaluator/native equivalence, or Arc self-hosting. The complete Arc 0.1 diagnostic catalogue and native ABI remain later work.",
+        )
+    else:
+        apply_range(records, 59, 59, "implemented_not_verified", "Stable diagnostics and runtime failures exist for the tested subset.", "The exact Task 59 compile-time/runtime error and exit/reporting policy is not yet verified.")
     apply_range(records, 60, 60, "deferred", "Modules/multiple source files are outside the Stage 0 subset.")
     apply_range(records, 61, 66, "implemented_not_verified", "spec/Arc.ebnf and the lexical/type/evaluation/numeric/runtime extracts exist.", "They cover the implemented subset, not the complete Arc 0.1 specification.")
     apply_range(records, 67, 68, "not_started", "Only three valid examples and five invalid fixtures exist; the required 100+ corpora do not.")
@@ -1814,8 +1855,9 @@ def main() -> int:
     verify_task_55_focused_tests()
     verify_task_57_focused_tests()
     verify_task_58_focused_tests()
+    verify_task_59_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",
