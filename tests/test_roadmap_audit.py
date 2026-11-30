@@ -342,6 +342,7 @@ class RoadmapAuditTests(unittest.TestCase):
         tracker = (ROOT / "docs" / "task-tracker.md").read_text(encoding="utf-8")
 
         self.assertIn("Earliest incomplete task globally:** Task **51", global_audit)
+        self.assertIn("Earliest incomplete task globally:** Task **52", global_audit)
         self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
         self.assertIn("Task **777**", global_audit)
         self.assertIn("Tasks **1–48**", global_audit)
@@ -350,6 +351,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("single global task sequence", global_audit)
         self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
         self.assertIn("Earliest incomplete globally:** Task **49**", tracker)
+        self.assertIn("Earliest incomplete globally:** Task **52**", tracker)
         self.assertIn("Task 16 is now `verified`", tracker)
         self.assertIn("Task 7 is now", tracker)
         self.assertIn("Task 8 is now", tracker)

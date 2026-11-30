@@ -768,7 +768,7 @@ not complete, supersede, or justify skipping Task 51 or any earlier task. Task
 
 ## Current authoritative sequencing after Global Task 51
 
-Global Task 51 is in implementation and verification against the exact
+Global Task 51 is now `verified` against the exact
 authoritative definition at `Arc.md:7994`:
 “Freeze block syntax using `{` and `}`, including nested blocks.” Evidence is
 `docs/task-051-block-syntax-policy.md`, `spec/block-policy.md`,
@@ -779,15 +779,24 @@ the same block boundary; and `ARC221`/`ARC222`/`ARC261` are tested.
 
 This is temporary Python Stage 0/reference-evaluator evidence, not native
 compilation, a permanent Python compiler, evaluator/native equivalence, or
-self-hosting. The generated 770-record audit will mark Task 51 `verified` only
-after all required verification gates pass.
+self-hosting. The complete Arc 0.1 conformance corpus, native code generation,
+and self-hosting remain later roadmap work.
 
-- **Earliest incomplete task globally:** Task **51**; Tasks **1–50** are
+- **Earliest incomplete task globally:** Task **52**; Tasks **1–51** are
   verified.
 - **Earliest incomplete task in the active Part XL phase:** Task **777**, still
   `implemented_not_verified`.
-- **Earliest prerequisite-satisfied task:** Task **51** globally.
+- **Earliest prerequisite-satisfied task:** Task **52** globally.
 
 Task 812 remains `completed_out_of_sequence`, and Task 791 remains
 `implemented_not_verified`; neither later Part XL work nor the CFG/MIR work
-supersedes or justifies skipping Task 51.
+supersedes or justifies skipping Task 52.
+
+Task 51 verification measured: focused suite 5/5; compiler/IR slice 27/27;
+complete suite 253 passed with 2 expected skips in 150.080 seconds;
+roadmap-audit tests 4/4 in 75.294 seconds; documentation links
+`checked=125 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed and emitted 770 records; project board
+emitted 64 phases and 860 tasks; and `git diff --check` passed. Implementation
+commit: `80cd2445156ca68cd60ad29072d70303931eeb80`.

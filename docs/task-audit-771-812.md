@@ -447,7 +447,7 @@ skips. Implementation commit:
 
 ## Global sequence after Task 51
 
-Task 51 is the current global implementation task, even though this Part XL
+Task 51 is now `verified` in the global sequence, even though this Part XL
 audit is retained for the independent later-phase classifications. Its exact
 definition is preserved from `Arc.md:7994`: “Freeze block syntax using `{` and
 `}`, including nested blocks.” Task 777 remains `implemented_not_verified`,
@@ -459,4 +459,12 @@ The Task 51 evidence is local to the global audit:
 `docs/task-051-block-syntax-policy.md`, `spec/block-policy.md`,
 `tests/test_task_51_block_syntax.py`, and the parser/checker/evaluator/formatter
 changes. This status is not native compilation and does not change the Part XL
-audit's out-of-sequence classifications.
+audit's out-of-sequence classifications. Task 52 is the next globally
+eligible task; no later Part XL task is used to skip it. Task 51's focused
+suite passed 5 tests, its compiler/IR slice passed 27, and the complete suite
+passed 253 tests with 2 expected skips in 150.080 seconds. The unmodified audit generator passed
+its clean-clone gate with 770 records; documentation links passed with
+`checked=125 local_links=53 errors=0`; Stage 0 reported `native_output=false`;
+toolchain validation reported `lock_valid=true` with native status `blocked`;
+and `git diff --check` passed. Implementation commit:
+`80cd2445156ca68cd60ad29072d70303931eeb80`.

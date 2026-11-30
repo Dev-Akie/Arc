@@ -13863,7 +13863,7 @@ gate; the project-board generator emitted 64 phases and 860 tasks; and
 
 ## Current authoritative sequence after Global Task 51
 
-Global Task 51 is being verified against the exact definition at `Arc.md:7994`:
+Global Task 51 is now `verified` against the exact definition at `Arc.md:7994`:
 “Freeze block syntax using `{` and `}`, including nested blocks.” The policy is
 recorded in `docs/task-051-block-syntax-policy.md` and `spec/block-policy.md`;
 `spec/Arc.ebnf` now includes standalone nested `Block ";"` statements. The
@@ -13875,17 +13875,25 @@ boundary.
 
 This is temporary Python Stage 0 and separate reference-evaluator evidence; it
 is not native compilation, a permanent Python compiler, evaluator/native
-equivalence, or self-hosting. Final verification remains gated on the complete
-test suite, generated audits, project board, documentation links, toolchain,
-and clean-tree checks.
+equivalence, or self-hosting. Native code generation and eventual Arc
+self-hosting remain later roadmap work.
 
-- **Earliest incomplete task globally:** Task **51**; Tasks **1–50** are
+- **Earliest incomplete task globally:** Task **52**; Tasks **1–51** are
   verified.
 - **Earliest incomplete task in the active Part XL phase:** Task **777**, still
   `implemented_not_verified`.
-- **Earliest task whose prerequisites are satisfied:** Task **51** globally.
+- **Earliest task whose prerequisites are satisfied:** Task **52** globally.
 
 Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
-preserved and does not complete, supersede, or justify skipping Task 51 or any
-earlier task. Task 791 remains `implemented_not_verified`. Task 51 is not
-marked verified until the recorded evidence gates pass.
+preserved and does not complete, supersede, or justify skipping Task 52 or any
+earlier task. Task 791 remains `implemented_not_verified`. Task 52 is the next
+global task.
+
+Task 51 verification evidence: focused suite 5/5; Task 51/compiler/IR slice
+27/27; complete suite 253 passed with 2 expected skips in 150.080 seconds;
+roadmap-audit tests 4/4 in 75.294 seconds; documentation links
+`checked=125 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed with 770 records; project board emitted 64
+phases and 860 tasks; and `git diff --check` passed. Implementation commit:
+`80cd2445156ca68cd60ad29072d70303931eeb80`.

@@ -786,7 +786,7 @@ task.
 
 ## Global sequence after Task 51
 
-Task 51 is being verified against its exact `Arc.md:7994` definition:
+Task 51 is now `verified` against its exact `Arc.md:7994` definition:
 “Freeze block syntax using `{` and `}`, including nested blocks.” The local
 policy record is `docs/task-051-block-syntax-policy.md`; the normative policy
 is `spec/block-policy.md`, and `spec/Arc.ebnf` records standalone nested
@@ -794,16 +794,24 @@ is `spec/block-policy.md`, and `spec/Arc.ebnf` records standalone nested
 formatter, and typed-IR evidence is covered by
 `tests/test_task_51_block_syntax.py` and the compiler/IR regression slice.
 
-Task 51 remains unverified until the full suite, generated audit, project
-board, documentation-link, Stage 0/toolchain, diff, and clean-tree gates are
-recorded. Python remains temporary Stage 0; the evaluator remains separate
-from compiler/native compilation; and no self-hosting claim is made.
+The focused Task 51 suite passed 5 tests; the compiler/IR slice passed 27;
+the complete suite passed 253 tests with 2 expected skips in 150.080 seconds;
+roadmap-audit tests passed 4/4 in 75.294 seconds; documentation links passed with
+`checked=125 local_links=53 errors=0`; the Stage 0 check reported
+`native_output=false`; toolchain validation reported `lock_valid=true` with
+native status `blocked`; the unmodified audit generator passed its clean-clone
+gate and emitted 770 records; the project-board generator emitted 64 phases
+and 860 tasks; and `git diff --check` passed. Python remains temporary Stage 0;
+the evaluator remains separate from compiler/native compilation; and no
+self-hosting claim is made.
 
-- **Earliest incomplete globally:** Task **51**; Tasks **1–50** are verified.
+- **Earliest incomplete globally:** Task **52**; Tasks **1–51** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**,
   `implemented_not_verified`.
-- **Earliest prerequisite-satisfied task:** Task **51** globally.
+- **Earliest prerequisite-satisfied task:** Task **52** globally.
 
 Task 812 remains `completed_out_of_sequence`, and Task 791 remains
-`implemented_not_verified`. No later task is being started during Task 51
-verification.
+`implemented_not_verified`. Task 52 is the next global task; no later task is
+being started before it.
+
+Implementation commit: `80cd2445156ca68cd60ad29072d70303931eeb80`.

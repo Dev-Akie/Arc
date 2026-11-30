@@ -1,8 +1,8 @@
 # Global Task 51 — block syntax
 
-Status: `verification_in_progress` until the focused, regression, complete
-suite, audit, project-board, toolchain, documentation-link, and clean-tree
-gates are recorded.
+Status: `verified` after the focused, regression, complete-suite, audit,
+project-board, toolchain, documentation-link, and clean-tree gates recorded
+below.
 
 ## Exact authoritative definition
 
@@ -53,6 +53,26 @@ implementation remains a temporary Stage 0 bootstrap. The evaluator is a
 reference evaluator and is not described as native compilation; native code
 generation and eventual Arc self-hosting remain later roadmap work.
 
-Verification is pending until the actual focused test output, complete suite,
-generated audits, toolchain checks, documentation-link check, `git diff
---check`, and recorded Git commit are complete.
+## Verification record
+
+- Focused Task 51 suite: 5 tests, all passed.
+- Task 51 plus compiler/IR regression slice: 27 tests, all passed.
+- Complete repository suite: 253 tests passed, 2 expected skips, in 150.080
+  seconds.
+- `tests.test_roadmap_audit`: 4 tests passed in 75.294 seconds.
+- Unmodified `python scripts/generate_task_audit.py`: passed its clean-clone
+  contributor gate and emitted all 770 individual records with Task 51
+  `verified` and Task 52 `implemented_not_verified`.
+- `python scripts/generate_project_board.py`: emitted 64 phases and 860 task
+  cards.
+- Documentation links: `checked=125 local_links=53 errors=0`.
+- `python scripts/build_stage0.py --check`: `native_output=false`.
+- `python scripts/validate_toolchain_lock.py`: `lock_valid=true`, native
+  status `blocked` because the verified x86-64 Linux/ELF assembler-linker path
+  is unavailable on this Windows host.
+- `git diff --check`: passed; the committed tree was clean after generation.
+
+Implementation commit: `80cd2445156ca68cd60ad29072d70303931eeb80`
+(`feat: verify task 51 block syntax`). The synchronized evidence and final
+hash-recording commits are recorded in the project tracker after they are
+created.

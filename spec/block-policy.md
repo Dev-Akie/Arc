@@ -4,7 +4,7 @@
 
 Freeze block syntax using `{` and `}`, including nested blocks.
 
-Status: `verification_in_progress`
+Status: `verified`
 
 Authoritative definition: `Arc.md:7994`
 
