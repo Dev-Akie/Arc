@@ -13626,22 +13626,27 @@ above.
   normative type-system table, existing registry/parser/grammar boundary, and
   focused suite; Task 41 is now the earliest incomplete global task.
 
-## Current authoritative sequence after Global Task 42
+## Current authoritative sequence after Global Task 43
 
 The Task 40/41 milestone statements above are historical. Global Tasks 41 and
 42 are now `verified` by their policy records, normative specifications, the
 existing Stage 0 parser/AST/checker/evaluator behavior, and their focused
 tests. Task 42's focused suite passes 4 tests, its compiler/IR slice passes 26
-tests, and the complete suite passes 213 tests with 2 expected skips. The
+tests, and the complete suite passes 217 tests with 2 expected skips. Global
+Task 43 is now `verified` by `docs/task-043-operator-policy.md`,
+`spec/operator-policy.md`, `compiler/stage0/arc0/operator_policy.py`, the
+parser source-policy import, and `tests/test_task_43_operator_policy.py`.
+Its focused policy suite passes 4 tests, the compiler/IR slice passes 26
+tests, and the complete suite passes 221 tests with 2 expected skips. The
 current calculation is:
 
-- **Earliest incomplete globally:** Task **43**; Tasks **1–42** are verified.
+- **Earliest incomplete globally:** Task **44**; Tasks **1–43** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**,
   `implemented_not_verified`.
-- **Earliest prerequisite-satisfied task:** Task **43** globally.
+- **Earliest prerequisite-satisfied task:** Task **44** globally.
 
 Task 812 remains `completed_out_of_sequence`. Its working CFG/MIR code and
 commit are preserved; they do not complete, supersede, or justify skipping
-Task 43 or Tasks 791–811. Python remains the temporary Stage 0 bootstrap, the
+Task 44 or Tasks 791–811. Python remains the temporary Stage 0 bootstrap, the
 reference evaluator remains separate from compiler/native compilation, and the
 long-term Arc self-hosting requirement remains active.

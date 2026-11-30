@@ -279,3 +279,23 @@ calculation is:
 Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
 preserved and does not complete, supersede, or justify skipping Task 43 or
 Tasks 791–811.
+
+## Current global-sequence correction after Task 43
+
+Task 43 is now `verified` by `docs/task-043-operator-policy.md`,
+`spec/operator-policy.md`, `compiler/stage0/arc0/operator_policy.py`, the
+parser source-policy import, and `tests/test_task_43_operator_policy.py`.
+The focused policy suite passes 4 tests, the compiler/IR slice passes 26
+tests, and the complete suite passes 221 tests with 2 expected skips. The
+selected bitwise/shift vocabulary is preserved as a language freeze while
+their Stage 0 implementation remains later work; no native or self-hosting
+claim follows.
+
+- **Earliest incomplete globally:** Task **44**; Tasks **1–43** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **44** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
+preserved and does not complete, supersede, or justify skipping Task 44 or
+Tasks 791–811.

@@ -228,7 +228,8 @@ tests prove only that subset.
 | 40 | `verified` | `docs/task-040-type-membership-decisions.md` and `spec/type-system.md` decide every required subject: `char` and `void` are included; a distinct `byte`, `unit` spelling, and `null` are deferred. Existing registry/parser/grammar behavior and `tests/test_task_40_type_membership.py` verify the positive and negative boundary. |
 | 41 | `verified` | `docs/task-041-binding-policy.md` and `spec/binding-policy.md` freeze initialized `var`/`const` declarations, explicit annotations, mutable versus immutable reassignment, initialization-before-declaration, same-scope duplicate rejection, and nested-scope shadowing. `compiler/stage0/arc0/parser.py`, `ast.py`, `semantics.py`, and `evaluator.py` provide the Stage 0/source and separate reference-evaluator evidence; `tests/test_task_41_binding_policy.py` passes the focused policy, negative-diagnostic, shadowing, and evaluator-result checks. This does not claim native compilation, permanent Python, or self-hosting. |
 | 42 | `verified` | `docs/task-042-type-annotation-policy.md` and `spec/type-annotation-policy.md` freeze explicit function parameter/return and type-first annotations, optional `var`/`const` annotations, initializer-driven inference, exact alias/array compatibility, explicit empty-array context, and no numeric widening. `semantics.py` supplies annotated context for empty arrays; `tests/test_task_42_type_annotation_policy.py` covers positive/negative annotation, inference, empty-array, no-widening, and missing-function-annotation behavior. |
-| 43–46 | `partially_implemented` | Core expressions, assignment, calls, comparisons, and logical operators exist. The complete operator freeze, bitwise/shift coverage, precedence corpus, and evaluation-order/short-circuit policy are not evidenced. |
+| 43 | `verified` | `docs/task-043-operator-policy.md`, `spec/operator-policy.md`, and `compiler/stage0/arc0/operator_policy.py` freeze the Arc 0.1 arithmetic, comparison, equality, logical, bitwise, shift, assignment, and compound-assignment vocabulary. The policy distinguishes selected bitwise/shift forms from the current Stage 0 implementation boundary; `parser.py` imports the Stage 0 assignment/unary inventory and `tests/test_task_43_operator_policy.py` covers the exact definition, source inventory, public reference path, and negative non-silent bitwise/shift boundary. This is a policy freeze, not native compilation. |
+| 44 | `partially_implemented` | Core expression precedence parsing and evaluation-order notes exist, but the complete authoritative precedence/associativity table remains incomplete. |
 | 47–50 | `partially_implemented` | Checked integer arithmetic, basic floating arithmetic, scopes, and return checking exist; the full initialization and semantic rule set is not. |
 | 51–55 | `partially_implemented` | Functions, calls, arrays, control-flow syntax, and core diagnostics exist for the subset; edition-complete behavior is absent. |
 | 56 | `deferred` | Overloading is outside the documented Arc 0.1 subset and is explicitly deferred. |
@@ -552,3 +553,24 @@ The current global earliest incomplete task is **43**. The active Part XL
 earliest incomplete remains Task **777** (`implemented_not_verified`), and
 Task 812 remains `completed_out_of_sequence` without advancing the global
 sequence.
+
+## Current authoritative sequencing after Task 43
+
+Task 43 is now `verified` by `docs/task-043-operator-policy.md`,
+`spec/operator-policy.md`, `compiler/stage0/arc0/operator_policy.py`, the
+parser source-policy import, and `tests/test_task_43_operator_policy.py`.
+The focused policy suite passes 4 tests; the compiler/IR regression slice
+passes 26 tests; and the complete suite passes 221 tests with 2 expected
+skips. The selected bitwise/shift vocabulary is recorded separately from the
+current Stage 0 implementation boundary, so this milestone does not claim
+native compilation or self-hosting.
+
+- **Earliest incomplete task globally:** Task **44**; Tasks **1–43** are
+  verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **44** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
+preserved and does not complete, supersede, or justify skipping Task 44 or any
+earlier global task.

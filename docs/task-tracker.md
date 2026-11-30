@@ -119,13 +119,13 @@ self-hosting.
 This sequence evidence does not claim that compiler implementation began from
 Task 1.
 
-## Current authoritative sequence after Task 42
+## Current authoritative sequence after Task 43
 
 The Task 40/41 milestone wording above is historical. Tasks 41 and 42 are
 verified by their policy records, normative specifications, existing Stage 0
 parser/AST/checker/evaluator behavior, and focused suites. Task 42's focused
 suite passes 4 tests, its compiler/IR slice passes 26 tests, and the complete
-suite passes 213 tests with 2 expected skips. The corrected current
+suite passes 221 tests with 2 expected skips. The corrected current
 selection is:
 
 Task 42 is verified by `docs/task-042-type-annotation-policy.md`,
@@ -133,14 +133,31 @@ Task 42 is verified by `docs/task-042-type-annotation-policy.md`,
 Task 41 is verified by `docs/task-041-binding-policy.md` and
 `tests/test_task_41_binding_policy.py`.
 
-- **Earliest incomplete globally:** Task 43; Tasks **1–42** are verified.
+- **Earliest incomplete globally:** Task 44; Tasks **1–43** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still
   `implemented_not_verified`.
-- **Earliest prerequisite-satisfied task:** Task **43** globally.
+- **Earliest prerequisite-satisfied task:** Task **44** globally.
 
 Task 812 remains `completed_out_of_sequence`; it is preserved and does not
-complete or supersede Task 43 or any earlier incomplete task.
-Task 43 is the next global task.
+complete or supersede Task 44 or any earlier incomplete task.
+Task 43 is now verified; Task 44 is the next global task.
+
+Global Task 43 is verified by `docs/task-043-operator-policy.md`,
+`spec/operator-policy.md`, `compiler/stage0/arc0/operator_policy.py`, and
+`tests/test_task_43_operator_policy.py`. The focused policy suite passes 4
+tests; the compiler/IR slice passes 26 tests; and the complete suite passes
+221 tests with 2 expected skips. The policy selects arithmetic,
+comparison/equality, logical, bitwise, shift, assignment, and arithmetic
+compound-assignment forms for Arc 0.1 while recording that bitwise/shift
+implementation is not yet present in the temporary Stage 0. This is a policy
+freeze, not native compilation, evaluator/native equivalence, or self-hosting.
+
+- **Earliest incomplete globally:** Task **44**; Tasks **1–43** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **44** globally.
+
+Task 812 remains `completed_out_of_sequence` and does not supersede Task 44.
 
 - Task 32 verified — the exact `Arc.md:7969` requirement is frozen by
   `docs/task-032-source-encoding-and-newline-policy.md` and

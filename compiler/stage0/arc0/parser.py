@@ -35,6 +35,7 @@ from .ast import (
     WhileStmt,
 )
 from .diagnostics import CompilerFailure, DiagnosticBag
+from .operator_policy import STAGE0_ASSIGNMENT_OPERATORS, STAGE0_UNARY_OPERATORS
 from .source import SourceSpan
 from .tokens import Token
 
@@ -46,7 +47,7 @@ TYPE_NAMES = {
     "f32", "f64",
 }
 VISIBILITIES = {"public", "private", "protected", "internal"}
-ASSIGNMENT_OPERATORS = {"=", "+=", "-=", "*=", "/=", "%="}
+ASSIGNMENT_OPERATORS = STAGE0_ASSIGNMENT_OPERATORS
 PRECEDENCE = {
     "or": 1, "||": 1,
     "and": 2, "&&": 2,
@@ -342,7 +343,7 @@ class Parser:
         return left
 
     def parse_unary(self) -> object:
-        if self.peek().lexeme in {"!", "+", "-"}:
+        if self.peek().lexeme in STAGE0_UNARY_OPERATORS:
             operator = self.advance()
             operand = self.parse_unary()
             return Unary(operator.lexeme, operand, self.span_from(operator.span, operand.span))

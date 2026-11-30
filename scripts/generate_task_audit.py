@@ -85,6 +85,7 @@ TASK_39_RECORD = ROOT / "docs" / "task-039-primitive-type-policy.md"
 TASK_40_RECORD = ROOT / "docs" / "task-040-type-membership-decisions.md"
 TASK_41_RECORD = ROOT / "docs" / "task-041-binding-policy.md"
 TASK_42_RECORD = ROOT / "docs" / "task-042-type-annotation-policy.md"
+TASK_43_RECORD = ROOT / "docs" / "task-043-operator-policy.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -727,6 +728,34 @@ def verify_task_42_focused_tests() -> None:
         )
 
 
+def verify_task_43_focused_tests() -> None:
+    """Require the frozen operator policy and executable operator tests."""
+    if not TASK_43_RECORD.is_file():
+        raise RuntimeError(f"missing Task 43 operator-policy record: {TASK_43_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_43_operator_policy",
+            "tests.test_compiler",
+            "tests.test_ir",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 43 cannot be marked verified until its operator-policy tests pass\n"
+            + details
+        )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -824,6 +853,7 @@ def classify(
     task_40_verified: bool,
     task_41_verified: bool,
     task_42_verified: bool,
+    task_43_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -1111,7 +1141,18 @@ def classify(
         )
     else:
         apply_range(records, 42, 42, "implemented_not_verified", "Explicit annotations and limited local inference exist in the bootstrap subset.", "The Task 42 annotation/inference record and focused verification are incomplete.")
-    apply_range(records, 43, 44, "partially_implemented", "Core arithmetic, comparison, logical, assignment, compound-assignment, and precedence parsing exist.", "Bitwise/shift coverage and the complete authoritative operator table are incomplete.")
+    if task_43_verified:
+        apply_range(
+            records,
+            43,
+            43,
+            "verified",
+            "docs/task-043-operator-policy.md and spec/operator-policy.md freeze the Arc 0.1 arithmetic, comparison, equality, logical, bitwise, shift, assignment, and compound-assignment vocabulary. compiler/stage0/arc0/operator_policy.py centralizes the selected forms and the explicit Stage 0 implementation boundary; parser.py imports the Stage 0 assignment/unary inventory; the separate evaluator and existing checker/lowering cover the implemented subset; tests/test_task_43_operator_policy.py passes the exact-definition, inventory, public-reference-path, and negative bitwise/shift boundary checks.",
+            "Bitwise and shift forms are selected for Arc 0.1 but are not yet implemented by the temporary Stage 0 parser/evaluator/lowering; later implementation tasks must add their typing, runtime, and native-lowering evidence. This policy freeze is not native compilation, permanent Python, evaluator/native equivalence, or self-hosting.",
+        )
+    else:
+        apply_range(records, 43, 43, "partially_implemented", "Core arithmetic, comparison, logical, assignment, compound-assignment, and policy-source scaffolding exist.", "The complete Task 43 operator freeze and focused verification are incomplete.")
+    apply_range(records, 44, 44, "partially_implemented", "Core expression precedence parsing and evaluation-order notes exist.", "The complete authoritative operator-precedence and associativity table is incomplete.")
     apply_range(records, 45, 46, "verified", "Evaluator and tests enforce left-to-right arguments/evaluation and short-circuit logical conditions/value lowering.")
     apply_range(records, 47, 50, "partially_implemented", "Checked integer operations, basic floating operations, scopes, assignments, and type/name checks exist.", "Full overflow/NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete.")
     apply_range(records, 51, 55, "implemented_not_verified", "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.", "The full Arc 0.1 conformance and semantics corpus is not present.")
@@ -1234,8 +1275,9 @@ def main() -> int:
     verify_task_40_focused_tests()
     verify_task_41_focused_tests()
     verify_task_42_focused_tests()
+    verify_task_43_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",
