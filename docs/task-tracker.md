@@ -670,6 +670,8 @@ Task 47 is verified.
   `implemented_not_verified`.
 - **Earliest prerequisite-satisfied task:** Task **48** globally.
 
+Task 48 is the next global task.
+
 Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
 preserved and does not complete, supersede, or justify skipping Task 48 or any
 earlier global task. Task 791 remains `implemented_not_verified` and is not
