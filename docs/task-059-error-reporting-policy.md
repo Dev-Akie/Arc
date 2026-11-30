@@ -134,6 +134,7 @@ regressions, complete suite, audit generation, and clean-clone checks passed:
 - `python -m unittest tests.test_roadmap_audit -q`: 4/4 passed in 103.004 seconds.
 - `python -m unittest discover -s tests -q`: 299 tests passed with `OK` in 189.311 seconds.
 - Unmodified `python scripts/generate_task_audit.py`: passed and emitted 770 individual records; Task 59 is `verified` in `docs/task-audit-1-770.json`.
+- Independent `python scripts/check_contributor_reproduction.py --source .`: revision `e70bde3f74369dea621f451740e1980c65f61d3c`, 26 checks, `clean_git_clone=true`, `all_checks_passed=true`, and `clean_tree_after_checks=true`; its nested suite passed 299 tests with 2 expected skips in 20.918 seconds, and its generated audit emitted 770 records.
 - `python scripts/check_documentation_links.py`: `checked=135 local_links=53 errors=0`.
 - `python scripts/build_stage0.py --check`: passed with `native_output=false`.
 - `python scripts/validate_toolchain_lock.py`: `lock_valid=true`; native status remains `blocked` on this Windows host.

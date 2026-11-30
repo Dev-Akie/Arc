@@ -1075,7 +1075,10 @@ Task 59 verification measured: focused error-reporting suite 6/6; CLI,
 source-loader, and Task 38 integration slice 20/20 in 2.603 seconds;
 roadmap-audit tests 4/4 in 103.004 seconds; complete suite 299 tests passed
 with `OK` in 189.311 seconds; unmodified audit generation passed with 770
-records; documentation links `checked=135 local_links=53 errors=0`; Stage 0
+records; independent final clean-clone revision `e70bde3f` passed 26/26 checks
+with `clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 299 tests with 2
+expected skips in 20.918 seconds; documentation links `checked=135 local_links=53 errors=0`; Stage 0
 `native_output=false`; toolchain `lock_valid=true` with native status
 `blocked`; project board emitted 64 phases and 860 tasks; and `git diff --check`
 passed before the final evidence-record synchronization.
