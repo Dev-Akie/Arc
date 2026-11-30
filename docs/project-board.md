@@ -385,7 +385,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7989`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 50: `partially_implemented`
+### Task 50: `verified`
 
 - Definition: Freeze scope nesting, visibility, declaration-before-use rules, and name-resolution precedence.
 - Source: `Arc.md:7990`

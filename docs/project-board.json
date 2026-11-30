@@ -381,7 +381,7 @@
         {
           "id": 50,
           "definition": "Freeze scope nesting, visibility, declaration-before-use rules, and name-resolution precedence.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7990
         },

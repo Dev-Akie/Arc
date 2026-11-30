@@ -409,9 +409,9 @@
       "task": 50,
       "definition": "Freeze scope nesting, visibility, declaration-before-use rules, and name-resolution precedence.",
       "spec_source": "Arc.md:7990",
-      "status": "partially_implemented",
-      "evidence": "Scopes and type/name checks exist.",
-      "limitation": "Visibility, declaration-before-use, and complete name-resolution precedence rules are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-050-scope-visibility-policy.md and spec/binding-policy.md freeze lexical scope nesting, module visibility markers, sequential value declaration-before-use, module-wide function forward calls/recursion, nearest-first value lookup, intrinsic call precedence, separate value/function namespaces, and ARC323/ARC324/ARC340 name diagnostics. compiler/stage0/arc0/semantics.py uses nested Scope lookup and a function-signature pre-pass; evaluator.py mirrors Environment/function lookup; tests/test_task_50_scope_visibility.py plus compiler/IR regression tests pass.",
+      "limitation": "This verifies the Arc 0.1 single-module scope and lookup policy through the temporary Python Stage 0 front-end/reference evaluator. Imports and cross-module visibility remain later work; no native backend, permanent Python compiler, evaluator/native equivalence, or self-hosting claim is made."
     },
     {
       "task": 51,

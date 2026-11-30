@@ -153,3 +153,67 @@ and `evaluator.py` executes the accepted named and array-index assignments.
 Python remains the temporary Stage 0 bootstrap; the reference evaluator remains
 separate from compiler/native compilation, and this policy does not claim
 native compilation, evaluator/native equivalence, or self-hosting.
+
+## Global Task 50 — scope, visibility, and name-resolution policy
+
+The authoritative Task 50 definition is:
+
+> Freeze scope nesting, visibility, declaration-before-use rules, and name-resolution precedence.
+
+### Scope nesting
+
+Arc 0.1 uses lexical scopes with this relationship:
+
+```text
+compilation unit
+├── module-level value scope (global variables)
+└── function scope
+    ├── parameter bindings
+    └── function-body/block scopes
+        └── nested if/switch/loop block scopes
+```
+
+Each block creates a child scope. The nearest binding with a matching name
+wins, and a child declaration may shadow an outer value until control leaves
+that block. The child does not leak after the block. Loop iteration names are
+created in the loop's child scope and remain immutable under Task 49.
+
+### Visibility
+
+Functions are top-level declarations in the single Stage 0 compilation unit.
+`public` marks an externally visible/exported function and is required for the
+`main` entry point. `private`, `protected`, and `internal` are non-exported
+module visibility markers; because imports, multiple modules, and inheritance
+are not in the Arc 0.1 Stage 0 subset, all four spellings are callable from
+within the same compilation unit. Cross-module visibility enforcement belongs
+to the later module/package work and is not silently claimed here.
+
+### Declaration-before-use
+
+Value declarations are sequential. A local or global variable is visible only
+after its declaration has been checked and installed; a later assignment does
+not create a name. Reading one before declaration produces `ARC324`, while a
+self-read during its own initializer is the Task 49 `ARC353` case.
+
+Function signatures are collected before function bodies are checked. A
+function may therefore be called before its textual declaration and may call
+itself recursively. Duplicate function names remain `ARC302`. This deliberate
+two-namespace distinction makes function forward references compatible with
+sequential value initialization.
+
+### Name-resolution precedence
+
+For value expressions, lexical bindings resolve nearest-first through the
+current block, function parameters, and module-level values. A bare function
+name is not a value and reports `ARC323`; it must be called. For calls, the
+built-in `print`/`input` names are recognized first, then the module function
+namespace is consulted. A value binding and a function may share a spelling:
+the value wins in a value expression, while the function namespace resolves a
+call. Unknown names/callees report the existing `ARC324`/`ARC340` diagnostics.
+
+The implementation evidence is `Scope.lookup` and the checker’s first pass
+over `FunctionDecl` signatures in `compiler/stage0/arc0/semantics.py`, with
+matching `Environment` and function-map lookup in `evaluator.py`. This is the
+temporary Python Stage 0 reference path; the reference evaluator remains
+separate from compiler/native compilation, and this policy is not native
+compilation, evaluator/native equivalence, or self-hosting.

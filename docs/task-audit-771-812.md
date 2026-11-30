@@ -421,3 +421,22 @@ slice passed 26; and the complete suite passed 243 tests with 2 expected
 skips. Implementation commit:
 `fc1ab63444ca768a3d545051b5299d39f209ca70`; synchronized evidence commit:
 `a0589b734e2694e454ab8e9d0ad3e95e88a348c3`.
+
+## Global sequence after Task 50
+
+Task 50 is now individually `verified` in the global audit. Its exact
+definition, scope/visibility policy, reference-evaluator evidence, and focused
+tests are recorded in `docs/task-050-scope-visibility-policy.md`,
+`spec/binding-policy.md`, and `tests/test_task_50_scope_visibility.py`. The
+policy evidence does not describe interpretation as native compilation, does
+not make Python permanent, and does not claim evaluator/native equivalence or
+self-hosting.
+
+- **Earliest incomplete globally:** Task **51**; Tasks **1–50** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**.
+- **Earliest prerequisite-satisfied task:** Task **51** globally.
+
+Task 791 remains `implemented_not_verified`, Task 812 remains
+`completed_out_of_sequence`, and Task 784 remains its own later partial
+toolchain gate. None of these Part XL classifications is used to skip the
+global sequence.

@@ -754,3 +754,26 @@ Task 812 remains `completed_out_of_sequence`; Task 791 remains
 `implemented_not_verified`; and neither later Part XL work nor the Task 812
 CFG/MIR implementation justifies skipping Task 50. Task 50 is the next global
 task.
+
+## Current authoritative sequencing after Global Task 50
+
+Task 50 is verified against its exact `Arc.md:7990` definition:
+“Freeze scope nesting, visibility, declaration-before-use rules, and
+name-resolution precedence.” The policy is recorded in
+`docs/task-050-scope-visibility-policy.md` and `spec/binding-policy.md`; the
+current Stage 0 checker and evaluator preserve nearest-first lexical values,
+sequential variable declarations, forward function calls, module visibility
+markers, intrinsic calls, and separate value/function namespaces. The focused
+Task 50 suite passed 5 tests; the compiler/IR slice passed 27; and the next
+complete/audit cycle will record final repository counts. This is not native
+compilation, permanent Python, evaluator/native equivalence, or self-hosting.
+
+- **Earliest incomplete globally:** Task **51**; Tasks **1–50** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **51** globally.
+
+Task 812 remains `completed_out_of_sequence`; Task 791 remains
+`implemented_not_verified`; and neither later Part XL work nor the Task 812
+CFG/MIR implementation justifies skipping Task 51. Task 51 is the next global
+task.

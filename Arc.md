@@ -13824,3 +13824,30 @@ gate; the project-board generator emitted 64 phases and 860 tasks; and
 `git diff --check` passed. Implementation commit:
 `fc1ab63444ca768a3d545051b5299d39f209ca70`; synchronized evidence commit:
 `a0589b734e2694e454ab8e9d0ad3e95e88a348c3`.
+
+## Current authoritative sequence after Global Task 50
+
+Global Task 50 is now `verified` against the exact definition at `Arc.md:7990`:
+“Freeze scope nesting, visibility, declaration-before-use rules, and
+name-resolution precedence.” The decision is recorded in
+`docs/task-050-scope-visibility-policy.md` and
+`spec/binding-policy.md`. It freezes lexical scope nesting, visibility markers,
+sequential value declaration-before-use, module-wide function forward calls
+and recursion, nearest-first value lookup, intrinsic calls, and separate
+value/function namespaces. `tests/test_task_50_scope_visibility.py` and the
+compiler/IR regression slice exercise the executable reference path.
+
+This is evidence for the separate reference evaluator and temporary Python
+Stage 0 bootstrap only; it is not native compilation, a permanent Python
+compiler, evaluator/native equivalence, or self-hosting.
+
+- **Earliest incomplete task globally:** Task **51**; Tasks **1–50** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied:** Task **51** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
+preserved and does not complete, supersede, or justify skipping Task 51 or any
+earlier task. Task 791 remains `implemented_not_verified`. Task 51 is the next
+global task after the final Task 50 verification commit.
