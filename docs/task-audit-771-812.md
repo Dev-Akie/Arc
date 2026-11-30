@@ -659,6 +659,16 @@ does not satisfy, supersede, or justify skipping Task 58 or any other earlier
 global task. Python remains temporary Stage 0 and the reference evaluator
 remains separate from compiler/native compilation.
 
+Task 58's cross-range verification measured: focused I/O suite 5/5; focused
+I/O/compiler/IR slice 27/27 in 0.314 seconds; roadmap-audit 4/4 in 72.738
+seconds; complete suite 293 tests passed with 2 expected skips in 153.120
+seconds; unmodified audit generation emitted 770 records; independent
+clean-clone revision `b84a30e` passed 26/26 checks with its nested 293-test
+suite `OK (skipped=2)` in 17.290 seconds; documentation links
+`checked=134 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; project board 64
+phases/860 tasks; and `git diff --check` passed.
+
 The Task 56 focused deferral suite passed 3 tests; roadmap-audit tests passed
 4/4 in 69.641 seconds; the complete suite passed 284 tests with `OK` in
 147.518 seconds; documentation links passed with

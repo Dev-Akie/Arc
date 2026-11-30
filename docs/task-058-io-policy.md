@@ -90,3 +90,24 @@ The verified implementation is the temporary Python Stage 0 front end and
 separate reference evaluator. This policy does not claim native I/O, permanent
 Python, evaluator/native equivalence, or Arc self-hosting; it is not native
 compilation.
+
+## Verification record
+
+Task 58 is `verified` only after the implementation, focused tests, complete
+suite, audit generation, and clean-clone checks passed:
+
+- `python -m unittest tests.test_task_58_io_policy -q`: 5/5 passed.
+- `python -m unittest tests.test_task_58_io_policy tests.test_compiler tests.test_ir -q`: 27/27 passed in 0.314 seconds.
+- `python -m unittest tests.test_roadmap_audit -q`: 4/4 passed in 72.738 seconds.
+- `python -m unittest discover -s tests -q`: 293 tests passed, 2 expected skips, `OK`, in 153.120 seconds.
+- Unmodified `python scripts/generate_task_audit.py`: passed and emitted 770 individual records; Task 58 is `verified` in `docs/task-audit-1-770.json`.
+- Independent `python scripts/check_contributor_reproduction.py --source .`: revision `b84a30ece1609d490f171a055fa6f5dd1418ff43`, 26 checks, `clean_git_clone=true`, `all_checks_passed=true`, and `clean_tree_after_checks=true`; its nested suite passed 293 tests with 2 expected skips in 17.290 seconds.
+- `python scripts/check_documentation_links.py`: `checked=134 local_links=53 errors=0`.
+- `python scripts/build_stage0.py --check`: passed with `native_output=false`.
+- `python scripts/validate_toolchain_lock.py`: `lock_valid=true`; native status remains `blocked` on this Windows host.
+- `python scripts/generate_project_board.py`: emitted 64 phases and 860 tasks.
+- `git diff --check`: passed.
+
+The evidence covers the temporary Python Stage 0/reference-evaluator boundary
+only. No native compilation, permanent Python, evaluator/native equivalence,
+or self-hosting claim is made.

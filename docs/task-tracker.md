@@ -1062,3 +1062,13 @@ Task 791 remains `implemented_not_verified` and Task 812 remains
 `completed_out_of_sequence`; neither later implementation changes the global
 sequence. Python remains temporary Stage 0, the evaluator remains separate
 from compiler/native compilation, and no self-hosting claim is made.
+
+Task 58 verification measured: focused I/O suite 5/5; focused I/O/compiler/IR
+slice 27/27 in 0.314 seconds; roadmap-audit tests 4/4 in 72.738 seconds;
+complete suite 293 tests passed with 2 expected skips in 153.120 seconds;
+unmodified audit generation passed and emitted 770 records; independent local
+clean-clone gate from revision `b84a30e` passed 26/26 checks with a nested
+293-test suite `OK (skipped=2)` in 17.290 seconds; documentation links
+`checked=134 local_links=53 errors=0`; Stage 0 `native_output=false`; toolchain
+`lock_valid=true` with native status `blocked`; project board 64 phases/860
+tasks; and `git diff --check` passed.
