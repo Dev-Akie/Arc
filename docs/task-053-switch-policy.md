@@ -76,7 +76,9 @@ code generation and Arc self-hosting remain later roadmap work.
 - `git diff --check`: passed; the committed tree was clean after generation.
 
 Implementation commit: `db05120498b172e454e0f9655f54d8de817e12b7`
-(`feat: verify task 53 switch policy`). This task is verified: every required
+(`feat: verify task 53 switch policy`). Evidence commit:
+`f7673b048dde635a720962310d404a6bad41c6c4` (`docs: record task 53
+verification evidence`). This task is verified: every required
 focused, regression, full-suite, audit-generation, documentation, Stage 0,
 toolchain, diff, and clean-tree gate passed. The synchronized evidence and
 final hash-recording commits are recorded in the project tracker after they
