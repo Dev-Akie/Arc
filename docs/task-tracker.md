@@ -691,3 +691,30 @@ Task 47 implementation commit: `6c3949b`
 (`docs: update task 47 project board`). The final synchronized evidence commit
 is `a3c9e28` (`docs: record task 47 verification evidence`); the Obsidian
 project note records the same commit and next-task calculation.
+
+## Current authoritative sequencing after Global Task 48
+
+Task 48 is verified against its exact `Arc.md:7988` definition:
+“Freeze floating-point behavior, conversions, comparisons, and the handling of
+NaN and infinities.” The policy is recorded in
+`docs/task-048-floating-point-policy.md` and
+`spec/numeric-semantics.md`; the reference evaluator and typed Stage 0 path
+are covered by `tests/test_task_48_floating_semantics.py` and the compiler/IR
+regression slice. This is not native compilation, permanent Python,
+evaluator/native equivalence, or self-hosting.
+
+Task 48 is verified only after the focused suite, compiler/IR slice, complete
+suite, audit generator, project-board generator, documentation links, Stage 0,
+toolchain, and `git diff --check` gates pass. The final measured results and
+commit hashes are recorded in the Task 48 evidence record and Obsidian project
+note.
+
+- **Earliest incomplete globally:** Task **49**; Tasks **1–48** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **49** globally.
+
+Task 812 remains `completed_out_of_sequence`; Task 791 remains
+`implemented_not_verified`; and neither later Part XL work nor the Task 812
+CFG/MIR implementation justifies skipping Task 49. Task 49 is the next global
+task.

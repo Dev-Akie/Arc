@@ -13751,3 +13751,31 @@ compiler/native compilation.
 Task 47 implementation commit: `6c3949b`; generated-audit commit `f6a524e`;
 project-board commit `d238907`; final synchronized evidence commit `a3c9e28`
 (`docs: record task 47 verification evidence`).
+
+## Current authoritative sequence after Global Task 48
+
+Global Task 48 is now `verified` against the exact definition at `Arc.md:7988`:
+“Freeze floating-point behavior, conversions, comparisons, and the handling of
+NaN and infinities.” The decision is recorded in
+`docs/task-048-floating-point-policy.md` and
+`spec/numeric-semantics.md`. The policy covers binary64/f32 boundaries,
+round-to-nearest ties-to-even, signed zero, NaN unordered behavior, infinity
+ordering, checked conversions, canonical formatting, and the explicit
+`ARC423`/`ARC424` zero-divisor rule. `tests/test_task_48_floating_semantics.py`
+and the compiler/IR regression slice exercise the executable reference path.
+
+This is evidence for the separate reference evaluator and temporary Python
+Stage 0 bootstrap only; it is not native compilation, a permanent Python
+compiler, evaluator/native equivalence, or self-hosting. The current typed IR
+erases f32 width and does not constitute native f32 execution evidence.
+
+- **Earliest incomplete task globally:** Task **49**; Tasks **1–48** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied:** Task **49** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
+preserved and does not complete, supersede, or justify skipping Task 49 or any
+earlier task. Task 791 remains `implemented_not_verified`. Task 49 is the next
+global task after the final Task 48 verification commit.

@@ -389,8 +389,17 @@ class Evaluator:
                 quotient = -quotient if (left < 0) != (right < 0) else quotient
                 return self.checked_int(left - quotient * right, span)
         try:
-            return {"+": left + right, "-": left - right, "*": left * right, "/": left / right, "%": left % right}[operator]
-        except (ZeroDivisionError, OverflowError) as error:
+            if operator == "%":
+                # Arc's floating remainder follows the dividend-sign rule of
+                # fmod, while zero divisors retain the checked ARC424 policy.
+                # Invalid non-finite fmod operands produce NaN, as do other
+                # IEEE-style invalid floating operations in this boundary.
+                try:
+                    return math.fmod(left, right)
+                except ValueError:
+                    return math.nan
+            return {"+": left + right, "-": left - right, "*": left * right, "/": left / right}[operator]
+        except (ZeroDivisionError, OverflowError, ValueError) as error:
             raise RuntimeFailure("ARC425", "invalid floating-point arithmetic", span) from error
 
     def convert(self, value, target: str, span=None):
@@ -410,16 +419,26 @@ class Evaluator:
                     return self.checked_int(int(value.strip(), 10), span)
                 except ValueError as error:
                     raise RuntimeFailure("ARC428", "text is not a valid int", span) from error
-        if target == "float":
+        if target in {"float", "f32", "f64"}:
             if isinstance(value, bool):
                 raise RuntimeFailure("ARC429", "cannot convert bool to float", span)
             if isinstance(value, (int, float)):
                 return float(value)
             if isinstance(value, str):
+                normalized = value.strip().lower()
+                if normalized in {"nan", "+nan", "-nan"}:
+                    return math.nan
+                if normalized in {"inf", "+inf", "infinity", "+infinity"}:
+                    return math.inf
+                if normalized in {"-inf", "-infinity"}:
+                    return -math.inf
                 try:
-                    return float(value.strip())
+                    parsed = float(value.strip())
                 except ValueError as error:
                     raise RuntimeFailure("ARC430", "text is not a valid float", span) from error
+                if not math.isfinite(parsed):
+                    raise RuntimeFailure("ARC430", "text is outside the finite f64 range", span)
+                return parsed
         if target == "bool" and isinstance(value, str):
             if value.strip() == "true":
                 return True
@@ -484,6 +503,12 @@ class Evaluator:
             return "void"
         if isinstance(value, bool):
             return "true" if value else "false"
+        if isinstance(value, float):
+            if math.isnan(value):
+                return "nan"
+            if math.isinf(value):
+                return "inf" if value > 0 else "-inf"
+            return str(value)
         if isinstance(value, list):
             return "[" + ", ".join(Evaluator.display(item) for item in value) + "]"
         return str(value)

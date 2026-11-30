@@ -664,3 +664,33 @@ Task 791 remains `implemented_not_verified`. Task 47 implementation commit is
 `6c3949b`; generated-audit commit `f6a524e`; project-board commit `d238907`;
 and final synchronized evidence commit `a3c9e28` (`docs: record task 47
 verification evidence`).
+
+## Current authoritative sequencing after Global Task 48
+
+Global Task 48 is now `verified` against the exact definition at `Arc.md:7988`:
+“Freeze floating-point behavior, conversions, comparisons, and the handling of
+NaN and infinities.” The policy is recorded in
+`docs/task-048-floating-point-policy.md` and
+`spec/numeric-semantics.md`. It freezes the binary64/f32 format boundary,
+round-to-nearest ties-to-even, signed zero, NaN unordered comparisons and
+propagation, infinity ordering, explicit checked conversions with `ARC427` and
+`ARC430`, canonical special-value formatting, and the checked `ARC423`/
+`ARC424` zero-divisor policy. The reference evaluator remains separate from
+compiler/native compilation; Python remains only the temporary Stage 0
+bootstrap, and the typed IR's current width erasure is not native f32 evidence.
+
+The focused Task 48 suite passes 5 tests; the Task 48/compiler/IR regression
+slice passes 27 tests. The complete-suite and generated-audit/project-board
+counts are recorded after the final verification cycle below.
+
+- **Earliest incomplete task globally:** Task **49**; Tasks **1–48** are
+  verified in the individual generated records.
+- **Earliest incomplete task in the currently active Part XL phase:** Task
+  **777**, still `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **49** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation does
+not complete, supersede, or justify skipping Task 49 or any earlier task. Task
+791 remains `implemented_not_verified`. Task 48 implementation, generated
+audit, project board, synchronized evidence, and final commit hashes are
+recorded after the complete verification cycle.

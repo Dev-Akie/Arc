@@ -375,3 +375,22 @@ The Part XL implementation is preserved and is not used to skip the global
 sequence. Task 47 implementation commit: `6c3949b`, generated-audit commit
 `f6a524e`, project-board commit `d238907`, and final evidence commit `a3c9e28`
 are preserved.
+
+## Global sequence after Task 48
+
+Task 48 is now individually `verified` in the global audit. Its exact
+definition, floating-point policy, reference-evaluator evidence, and focused
+tests are recorded in `docs/task-048-floating-point-policy.md`,
+`spec/numeric-semantics.md`, and `tests/test_task_48_floating_semantics.py`.
+This policy evidence does not describe interpretation as native compilation,
+does not make Python permanent, and does not claim evaluator/native
+equivalence or self-hosting.
+
+- **Earliest incomplete globally:** Task **49**; Tasks **1–48** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**.
+- **Earliest prerequisite-satisfied task:** Task **49** globally.
+
+Task 791 remains `implemented_not_verified`, Task 812 remains
+`completed_out_of_sequence`, and Task 784 remains its own later partial
+toolchain gate. None of these Part XL classifications is used to skip the
+global sequence.

@@ -373,7 +373,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7987`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 48: `partially_implemented`
+### Task 48: `verified`
 
 - Definition: Freeze floating-point behavior, conversions, comparisons, and the handling of NaN and infinities.
 - Source: `Arc.md:7988`

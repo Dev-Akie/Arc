@@ -89,6 +89,7 @@ TASK_43_RECORD = ROOT / "docs" / "task-043-operator-policy.md"
 TASK_44_RECORD = ROOT / "docs" / "task-044-precedence-policy.md"
 TASK_45_RECORD = ROOT / "docs" / "task-045-evaluation-order-policy.md"
 TASK_47_RECORD = ROOT / "docs" / "task-047-numeric-semantics-policy.md"
+TASK_48_RECORD = ROOT / "docs" / "task-048-floating-point-policy.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -843,6 +844,34 @@ def verify_task_47_focused_tests() -> None:
         )
 
 
+def verify_task_48_focused_tests() -> None:
+    """Require the frozen floating-point policy and executable edge tests."""
+    if not TASK_48_RECORD.is_file():
+        raise RuntimeError(f"missing Task 48 floating-point record: {TASK_48_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_48_floating_semantics",
+            "tests.test_compiler",
+            "tests.test_ir",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 48 cannot be marked verified until its floating-point tests pass\n"
+            + details
+        )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -944,6 +973,7 @@ def classify(
     task_44_verified: bool,
     task_45_verified: bool,
     task_47_verified: bool,
+    task_48_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -1272,11 +1302,22 @@ def classify(
             47,
             "verified",
             "docs/task-047-numeric-semantics-policy.md and spec/numeric-semantics.md freeze signed 64-bit checked integer overflow, truncation-toward-zero division, dividend-signed remainder, distinct ARC423/ARC424 zero diagnostics, the INT_MIN/-1 edge cases, and the absence of implicit wrapping. compiler/stage0/arc0/evaluator.py enforces the policy through checked_int and numeric; tests/test_task_47_numeric_semantics.py passes source-level boundary, division, remainder, and zero-diagnostic checks.",
-            "This verifies the Arc 0.1 integer policy through the temporary Python Stage 0 reference evaluator. It does not claim native compilation, a permanent Python compiler, evaluator/native equivalence, or the complete Task 48 floating-point policy.",
+            "This verifies the Arc 0.1 integer policy through the temporary Python Stage 0 reference evaluator. It does not claim native compilation, a permanent Python compiler, evaluator/native equivalence, or self-hosting. Task 48 is a separate floating-point milestone and is independently verified by its own record and focused tests.",
         )
     else:
         apply_range(records, 47, 47, "partially_implemented", "Checked integer operations and basic numeric runtime failures exist in the reference evaluator.", "The exact Task 47 policy record and focused overflow/division/remainder verification are incomplete.")
-    apply_range(records, 48, 50, "partially_implemented", "Basic floating operations, scopes, assignments, and type/name checks exist.", "Full NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete.")
+    if task_48_verified:
+        apply_range(
+            records,
+            48,
+            48,
+            "verified",
+            "docs/task-048-floating-point-policy.md and spec/numeric-semantics.md freeze binary64/f32 format boundaries, round-to-nearest ties-to-even, signed zero, NaN unordered comparisons and propagation, infinity ordering, checked float conversions with ARC427/ARC430, canonical special-value formatting, and the checked ARC423/ARC424 zero-divisor policy. compiler/stage0/arc0/evaluator.py implements the current reference-path subset; tests/test_task_48_floating_semantics.py plus compiler/IR regression tests pass.",
+            "This verifies the floating-point policy through the temporary Python Stage 0 reference evaluator. The typed IR still erases f32 width, no native backend is claimed, and the evaluator remains separate from compiler/native compilation and the future self-hosted Arc compiler.",
+        )
+    else:
+        apply_range(records, 48, 48, "partially_implemented", "Basic floating operations and conversions exist in the reference evaluator.", "The complete Task 48 format, NaN/infinity, conversion, comparison, and focused verification record is incomplete.")
+    apply_range(records, 49, 50, "partially_implemented", "Scopes, assignments, and type/name checks exist.", "Definite initialization, visibility, and complete name-resolution rules are incomplete.")
     apply_range(records, 51, 55, "implemented_not_verified", "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.", "The full Arc 0.1 conformance and semantics corpus is not present.")
     apply_range(records, 56, 56, "deferred", "Overloading is outside the documented Stage 0 subset and is explicitly deferred.")
     apply_range(records, 57, 58, "partially_implemented", "Evaluator has recursion/step limits and print/input behavior.", "No native stack-exhaustion contract or complete I/O/error surface exists.")
@@ -1401,8 +1442,9 @@ def main() -> int:
     verify_task_44_focused_tests()
     verify_task_45_focused_tests()
     verify_task_47_focused_tests()
+    verify_task_48_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

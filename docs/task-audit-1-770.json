@@ -387,31 +387,31 @@
       "spec_source": "Arc.md:7987",
       "status": "verified",
       "evidence": "docs/task-047-numeric-semantics-policy.md and spec/numeric-semantics.md freeze signed 64-bit checked integer overflow, truncation-toward-zero division, dividend-signed remainder, distinct ARC423/ARC424 zero diagnostics, the INT_MIN/-1 edge cases, and the absence of implicit wrapping. compiler/stage0/arc0/evaluator.py enforces the policy through checked_int and numeric; tests/test_task_47_numeric_semantics.py passes source-level boundary, division, remainder, and zero-diagnostic checks.",
-      "limitation": "This verifies the Arc 0.1 integer policy through the temporary Python Stage 0 reference evaluator. It does not claim native compilation, a permanent Python compiler, evaluator/native equivalence, or the complete Task 48 floating-point policy."
+      "limitation": "This verifies the Arc 0.1 integer policy through the temporary Python Stage 0 reference evaluator. It does not claim native compilation, a permanent Python compiler, evaluator/native equivalence, or self-hosting. Task 48 is a separate floating-point milestone and is independently verified by its own record and focused tests."
     },
     {
       "task": 48,
       "definition": "Freeze floating-point behavior, conversions, comparisons, and the handling of NaN and infinities.",
       "spec_source": "Arc.md:7988",
-      "status": "partially_implemented",
-      "evidence": "Basic floating operations, scopes, assignments, and type/name checks exist.",
-      "limitation": "Full NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-048-floating-point-policy.md and spec/numeric-semantics.md freeze binary64/f32 format boundaries, round-to-nearest ties-to-even, signed zero, NaN unordered comparisons and propagation, infinity ordering, checked float conversions with ARC427/ARC430, canonical special-value formatting, and the checked ARC423/ARC424 zero-divisor policy. compiler/stage0/arc0/evaluator.py implements the current reference-path subset; tests/test_task_48_floating_semantics.py plus compiler/IR regression tests pass.",
+      "limitation": "This verifies the floating-point policy through the temporary Python Stage 0 reference evaluator. The typed IR still erases f32 width, no native backend is claimed, and the evaluator remains separate from compiler/native compilation and the future self-hosted Arc compiler."
     },
     {
       "task": 49,
       "definition": "Freeze assignment rules, lvalue rules, mutability, definite initialization, and reading-before-initialization diagnostics.",
       "spec_source": "Arc.md:7989",
       "status": "partially_implemented",
-      "evidence": "Basic floating operations, scopes, assignments, and type/name checks exist.",
-      "limitation": "Full NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete."
+      "evidence": "Scopes, assignments, and type/name checks exist.",
+      "limitation": "Definite initialization, visibility, and complete name-resolution rules are incomplete."
     },
     {
       "task": 50,
       "definition": "Freeze scope nesting, visibility, declaration-before-use rules, and name-resolution precedence.",
       "spec_source": "Arc.md:7990",
       "status": "partially_implemented",
-      "evidence": "Basic floating operations, scopes, assignments, and type/name checks exist.",
-      "limitation": "Full NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete."
+      "evidence": "Scopes, assignments, and type/name checks exist.",
+      "limitation": "Definite initialization, visibility, and complete name-resolution rules are incomplete."
     },
     {
       "task": 51,
