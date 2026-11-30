@@ -817,3 +817,28 @@ being started before it.
 Implementation commit: `80cd2445156ca68cd60ad29072d70303931eeb80`.
 Synchronized evidence commit: `4ba4ffa8a37494389342af7ab85cd8539faafe9f`
 (`docs: record task 51 verification evidence`).
+
+## Global sequence during Task 52 verification
+
+Task 52 is being verified against its exact `Arc.md:7995` definition:
+“Freeze `if`, `else if`, `else`, nested conditionals, and the required
+semicolon after the complete conditional.” The policy record is
+`docs/task-052-conditional-policy.md`; the normative policy is
+`spec/control-flow-policy.md`, and `spec/Arc.ebnf` records the conditional
+production. The existing parser, semantic checker, reference evaluator,
+formatter, and typed-IR path are covered by
+`tests/test_task_52_conditionals.py` and the compiler/IR regression slice.
+
+Task 52 remains unverified until the full suite, generated audit, project
+board, documentation-link, Stage 0/toolchain, diff, and clean-tree gates are
+recorded. Python remains temporary Stage 0; the evaluator remains separate
+from compiler/native compilation; and no self-hosting claim is made.
+
+- **Earliest incomplete globally:** Task **52**; Tasks **1–51** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**,
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **52** globally.
+
+Task 812 remains `completed_out_of_sequence`, and Task 791 remains
+`implemented_not_verified`. No later task is being started during Task 52
+verification.

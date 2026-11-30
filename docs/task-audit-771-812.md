@@ -470,3 +470,19 @@ and `git diff --check` passed. Implementation commit:
 `80cd2445156ca68cd60ad29072d70303931eeb80`; synchronized evidence commit:
 `4ba4ffa8a37494389342af7ab85cd8539faafe9f`
 (`docs: record task 51 verification evidence`).
+
+## Global sequence during Task 52 verification
+
+Task 52 is the current global implementation task, even though this Part XL
+audit retains its independent later-phase classifications. Its exact
+definition is preserved from `Arc.md:7995`: “Freeze `if`, `else if`, `else`,
+nested conditionals, and the required semicolon after the complete
+conditional.” Task 777 remains `implemented_not_verified`, Task 791 remains
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. None of those statuses is used to skip the
+global sequence.
+
+Task 52 evidence is local to the global audit:
+`docs/task-052-conditional-policy.md`, `spec/control-flow-policy.md`, and
+`tests/test_task_52_conditionals.py`. This is not native compilation and does
+not change the Part XL out-of-sequence classifications.

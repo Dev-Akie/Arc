@@ -391,13 +391,13 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7990`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 51: `implemented_not_verified`
+### Task 51: `verified`
 
 - Definition: Freeze block syntax using `{` and `}`, including nested blocks.
 - Source: `Arc.md:7994`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 52: `implemented_not_verified`
+### Task 52: `verified`
 
 - Definition: Freeze `if`, `else if`, `else`, nested conditionals, and the required semicolon after the complete conditional.
 - Source: `Arc.md:7995`

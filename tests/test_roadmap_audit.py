@@ -320,7 +320,15 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-051-block-syntax-policy.md", records[50]["evidence"])
         self.assertIn("spec/block-policy.md", records[50]["evidence"])
         self.assertIn("tests/test_task_51_block_syntax.py", records[50]["evidence"])
-        self.assertEqual(records[51]["status"], "implemented_not_verified")
+        self.assertEqual(
+            records[51]["definition"],
+            "Freeze `if`, `else if`, `else`, nested conditionals, and the required semicolon after the complete conditional.",
+        )
+        self.assertEqual(records[51]["status"], "verified")
+        self.assertIn("docs/task-052-conditional-policy.md", records[51]["evidence"])
+        self.assertIn("spec/control-flow-policy.md", records[51]["evidence"])
+        self.assertIn("tests/test_task_52_conditionals.py", records[51]["evidence"])
+        self.assertEqual(records[52]["status"], "implemented_not_verified")
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

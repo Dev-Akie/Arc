@@ -425,9 +425,9 @@
       "task": 52,
       "definition": "Freeze `if`, `else if`, `else`, nested conditionals, and the required semicolon after the complete conditional.",
       "spec_source": "Arc.md:7995",
-      "status": "implemented_not_verified",
-      "evidence": "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.",
-      "limitation": "The full Arc 0.1 conformance and semantics corpus is not present."
+      "status": "verified",
+      "evidence": "docs/task-052-conditional-policy.md and spec/control-flow-policy.md freeze `if`, `else if`, `else`, left-to-right first-match behavior, nested conditionals, boolean condition typing, the complete-conditional semicolon, and ARC223/ARC348 branch diagnostics. spec/Arc.ebnf already records the same conditional production; compiler/stage0/arc0/parser.py, semantics.py, evaluator.py, formatter.py, and lowering.py agree on the IfStmt path. tests/test_task_52_conditionals.py plus compiler/IR regression tests pass.",
+      "limitation": "This verifies the frozen Arc 0.1 Stage 0 conditional subset through the temporary Python front-end and separate reference evaluator. It does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting; the complete Arc 0.1 conformance corpus remains later work."
     },
     {
       "task": 53,

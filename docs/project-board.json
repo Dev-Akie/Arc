@@ -388,14 +388,14 @@
         {
           "id": 51,
           "definition": "Freeze block syntax using `{` and `}`, including nested blocks.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7994
         },
         {
           "id": 52,
           "definition": "Freeze `if`, `else if`, `else`, nested conditionals, and the required semicolon after the complete conditional.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7995
         },
