@@ -314,8 +314,8 @@
       "definition": "Freeze the exact `main` entry-point signature and the process exit-code contract.",
       "spec_source": "Arc.md:7975",
       "status": "verified",
-      "evidence": "The checker enforces public int main() and the evaluator returns the process exit code; tests cover it.",
-      "limitation": ""
+      "evidence": "docs/task-038-main-entry-and-exit-contract.md and spec/runtime-semantics.md freeze the exact public int main() signature, zero-argument invocation, integer result, and process exit-code contract. compiler/stage0/arc0/semantics.py enforces ARC303–ARC306; evaluator.py returns EvaluationResult.exit_code; cli.py propagates the reference result for run; tests/test_task_38_main_contract.py passes positive/negative signature, evaluator, and CLI status checks alongside compiler and CLI tests.",
+      "limitation": "This verifies the contract against the temporary Python Stage 0 reference evaluator and CLI. It does not claim native compilation, a permanent Python implementation, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 39,

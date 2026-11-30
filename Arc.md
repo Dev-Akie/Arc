@@ -13508,7 +13508,10 @@ above.
   verified by `docs/task-037-numeric-literal-policy.md`,
   `spec/numeric-literal-policy.md`, the base/separator/suffix-aware numeric
   lexer and AST metadata, range diagnostics, formatter preservation, and its
-  focused/compiler/IR tests; Task 38 is the next global task. This status does not
+  focused/compiler/IR tests. Task 38 is verified by
+  `docs/task-038-main-entry-and-exit-contract.md`,
+  `spec/runtime-semantics.md`, the checker/evaluator/CLI source, and its
+  focused contract suite; Task 39 is the next global task. This status does not
   claim native compilation, permanent Python, evaluator/native equivalence, or
   self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
@@ -13533,8 +13536,8 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The current corrected calculation is: global earliest
-  incomplete Task 38, because Tasks 1–37 are `verified`; active Part XL
-  earliest incomplete Task 777 (`implemented_not_verified`); and Task 38 is
+  incomplete Task 39, because Tasks 1–38 are `verified`; active Part XL
+  earliest incomplete Task 777 (`implemented_not_verified`); and Task 39 is
   the earliest task whose prerequisites are satisfied in the single global
   sequence. Task 32 is verified by its source-policy record and focused tests;
   Task 33 is verified by its policy record, specification extract, source/AST
@@ -13610,5 +13613,7 @@ above.
   support, formatter preservation, and 11-test focused suite. Task 37 is now
   verified by its numeric-literal policy record, specification extract,
   base/separator/suffix-aware lexer, range diagnostics, formatter preservation,
-  and focused/compiler/IR tests; Task 38 is now the earliest incomplete global
+  and focused/compiler/IR tests; Task 38 is now verified by its exact entry/exit
+  contract record, specification extract, checker/evaluator/CLI evidence, and
+  focused suite; Task 39 is now the earliest incomplete global
   task.

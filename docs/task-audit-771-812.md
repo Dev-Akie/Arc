@@ -110,7 +110,9 @@ focused public-artifact tests, the generator gate, and the corrected target
   and 11-test focused suite. Task 37 is now verified by its exact
   numeric-literal policy record, specification extract, base/separator/
   suffix-aware lexer and AST metadata, range diagnostics, formatter
-  preservation, and focused/compiler/IR suite; Task 38 is the next global task.
+  preservation, and focused/compiler/IR suite; Task 38 is verified by its exact
+  entry/exit contract record and focused suite, and Task 39 is the next global
+  task.
   Task 18
   implementation/audit commit:
   `9e9887e`.
@@ -198,7 +200,7 @@ earlier global roadmap.
 
 Accordingly, the current calculation is:
 
-- **Global earliest incomplete:** Task 38, because Tasks 1–37 are now
+- **Global earliest incomplete:** Task 39, because Tasks 1–38 are now
   `verified`. Task 25's exact hosted evidence is in
   `docs/task-025-governance-configuration.md` and
   `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -225,7 +227,10 @@ Accordingly, the current calculation is:
   record, specification extract, centralized lexer inventories, parser guard,
   and focused/compiler tests. Task 36 is verified by its string/Unicode policy
   record and focused suite. Task 37 is verified by its numeric-literal policy
-  record and focused suite. Task 38 is therefore the next global task.
+  record and focused suite. Task 38 is verified by
+  `docs/task-038-main-entry-and-exit-contract.md`,
+  `spec/runtime-semantics.md`, the checker/evaluator/CLI source, and its
+  focused contract suite. Task 39 is therefore the next global task.
 - **Active Part XL earliest incomplete:** Task 777, status
   `implemented_not_verified`, after the recorded 771–776 architecture
   evidence.
@@ -237,7 +242,7 @@ Accordingly, the current calculation is:
   is verified by its identifier-policy record and focused suite; Task 36 is
   verified by its string/Unicode policy record and focused suite; Task 37 is
   verified by its numeric-literal policy record and focused suite; and `Arc.md`
-  defines Task 38 immediately after it. If work is
+  defines Task 39 immediately after the verified Task 38. If work is
   intentionally scoped to the already active Part XL
   phase, Task 777 is the first workable Part XL task; this is scope selection,
   not a roadmap exception.
