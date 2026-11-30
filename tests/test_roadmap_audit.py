@@ -264,6 +264,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-043-operator-policy.md", records[42]["evidence"])
         self.assertIn("spec/operator-policy.md", records[42]["evidence"])
         self.assertIn("tests/test_task_43_operator_policy.py", records[42]["evidence"])
+        self.assertEqual(
+            records[43]["definition"],
+            "Publish a complete operator-precedence and associativity table. Include `**` only if its exact precedence and associativity are defined.",
+        )
+        self.assertEqual(records[43]["status"], "verified")
+        self.assertIn("docs/task-044-precedence-policy.md", records[43]["evidence"])
+        self.assertIn("spec/evaluation-order.md", records[43]["evidence"])
+        self.assertIn("tests/test_task_44_precedence_policy.py", records[43]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -284,15 +292,15 @@ class RoadmapAuditTests(unittest.TestCase):
         part_xl_audit = (ROOT / "docs" / "task-audit-771-812.md").read_text(encoding="utf-8")
         tracker = (ROOT / "docs" / "task-tracker.md").read_text(encoding="utf-8")
 
-        self.assertIn("Earliest incomplete task globally:** Task **44", global_audit)
+        self.assertIn("Earliest incomplete task globally:** Task **45", global_audit)
         self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
         self.assertIn("Task **777**", global_audit)
-        self.assertIn("Tasks **1–42**", global_audit)
+        self.assertIn("Tasks **1–44**", global_audit)
         self.assertIn("Task 25 is supported", global_audit)
         self.assertIn("implemented_not_verified", global_audit)
         self.assertIn("single global task sequence", global_audit)
         self.assertIn("global or active-phase earliest incomplete task", part_xl_audit)
-        self.assertIn("Earliest incomplete globally:** Task 44", tracker)
+        self.assertIn("Earliest incomplete globally:** Task **45**", tracker)
         self.assertIn("Task 16 is now `verified`", tracker)
         self.assertIn("Task 7 is now", tracker)
         self.assertIn("Task 8 is now", tracker)
@@ -314,7 +322,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task 41 is verified", tracker)
         self.assertIn("Task 42 is verified", tracker)
         self.assertIn("Task 43 is now verified", tracker)
-        self.assertIn("Task 44 is the next", tracker)
+        self.assertIn("Task 44 is now `verified`", tracker)
+        self.assertIn("Task 45 is the next", tracker)
         self.assertIn("next global task.", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)

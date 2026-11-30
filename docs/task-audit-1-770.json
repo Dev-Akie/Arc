@@ -361,9 +361,9 @@
       "task": 44,
       "definition": "Publish a complete operator-precedence and associativity table. Include `**` only if its exact precedence and associativity are defined.",
       "spec_source": "Arc.md:7984",
-      "status": "partially_implemented",
-      "evidence": "Core expression precedence parsing and evaluation-order notes exist.",
-      "limitation": "The complete authoritative operator-precedence and associativity table is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-044-precedence-policy.md and spec/evaluation-order.md publish the complete Arc 0.1 selected-operator precedence and associativity table, including explicit postfix/prefix rows, arithmetic/comparison/equality/bitwise/shift/logical rows, right-associative assignment and compound assignment, the exact `**` exclusion decision, and the implementation boundary. compiler/stage0/arc0/operator_policy.py centralizes the source precedence/associativity map; parser.py derives its Stage 0 binary precedence from that map; tests/test_task_44_precedence_policy.py passes source/spec coverage, parser alignment, public reference-path grouping, right-associative assignment, and the negative `**` boundary checks.",
+      "limitation": "Bitwise and shift forms are selected in the Arc 0.1 table but remain later Stage 0 implementation work. This policy/parser freeze is not native compilation, permanent Python, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 45,

@@ -35,7 +35,11 @@ from .ast import (
     WhileStmt,
 )
 from .diagnostics import CompilerFailure, DiagnosticBag
-from .operator_policy import STAGE0_ASSIGNMENT_OPERATORS, STAGE0_UNARY_OPERATORS
+from .operator_policy import (
+    STAGE0_ASSIGNMENT_OPERATORS,
+    STAGE0_BINARY_PRECEDENCE,
+    STAGE0_UNARY_OPERATORS,
+)
 from .source import SourceSpan
 from .tokens import Token
 
@@ -48,14 +52,7 @@ TYPE_NAMES = {
 }
 VISIBILITIES = {"public", "private", "protected", "internal"}
 ASSIGNMENT_OPERATORS = STAGE0_ASSIGNMENT_OPERATORS
-PRECEDENCE = {
-    "or": 1, "||": 1,
-    "and": 2, "&&": 2,
-    "==": 3, "!=": 3,
-    "<": 4, "<=": 4, ">": 4, ">=": 4,
-    "+": 5, "-": 5,
-    "*": 6, "/": 6, "%": 6,
-}
+PRECEDENCE = STAGE0_BINARY_PRECEDENCE
 
 
 class ParseError(CompilerFailure):

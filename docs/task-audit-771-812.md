@@ -301,3 +301,23 @@ Implementation commit `fe87e96` is pushed, and GitHub Actions run
 Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
 preserved and does not complete, supersede, or justify skipping Task 44 or
 Tasks 791–811.
+
+## Current global-sequence correction after Task 44
+
+The global Task 44 precedence milestone is now verified by
+`docs/task-044-precedence-policy.md`, `spec/evaluation-order.md`, the
+centralized `operator_policy.py` source map, parser alignment, and
+`tests/test_task_44_precedence_policy.py`. The policy explicitly excludes
+`**` because its exact precedence and associativity were not defined, and it
+does not claim native compilation, permanent Python, evaluator/native
+equivalence, or self-hosting.
+
+- **Earliest incomplete globally:** Task **45**; Tasks **1–44** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, status
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **45** globally.
+
+Task 812 remains `completed_out_of_sequence`. Its working CFG/MIR code and
+commit are preserved, but they do not complete, supersede, or justify skipping
+Task 45 or Tasks 791–811. Task 784 remains its own later partial native-toolchain
+gate, and Task 791 remains `implemented_not_verified`.

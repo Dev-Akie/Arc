@@ -13655,3 +13655,29 @@ commit are preserved; they do not complete, supersede, or justify skipping
 Task 44 or Tasks 791–811. Python remains the temporary Stage 0 bootstrap, the
 reference evaluator remains separate from compiler/native compilation, and the
 long-term Arc self-hosting requirement remains active.
+
+## Current authoritative sequence after Global Task 44
+
+Global Task 44 is now `verified` against this exact definition at `Arc.md:7984`:
+“Publish a complete operator-precedence and associativity table. Include `**`
+only if its exact precedence and associativity are defined.” The complete
+Arc 0.1 table is published in `spec/evaluation-order.md` and recorded in
+`docs/task-044-precedence-policy.md`; `compiler/stage0/arc0/operator_policy.py`
+is the source-level precedence/associativity inventory and the Stage 0 parser
+derives its implemented binary levels from it. The focused Task 44/compiler/IR
+slice passes 26 tests. The table explicitly excludes `**`, and the milestone
+does not claim native compilation, permanent Python, evaluator/native
+equivalence, or self-hosting.
+
+- **Earliest incomplete task globally:** Task **45**; Tasks **1–44** are
+  verified.
+- **Earliest incomplete task in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied:** Task **45** globally.
+
+Task 812 remains `completed_out_of_sequence`; its working CFG/MIR code and
+commit are preserved and do not complete, supersede, or justify skipping Task
+45 or Tasks 791–811. Task 784 remains a later partial native-toolchain gate,
+Task 791 remains `implemented_not_verified`, Python remains only the temporary
+Stage 0 bootstrap, and the reference evaluator remains separate from the
+compiler/native path.

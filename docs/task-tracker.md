@@ -161,6 +161,29 @@ independently completed with `success` for its exact SHA.
 
 Task 812 remains `completed_out_of_sequence` and does not supersede Task 44.
 
+## Current authoritative sequence after Task 44
+
+Task 44 is now `verified` by the exact `Arc.md:7984` definition,
+`docs/task-044-precedence-policy.md`, `spec/evaluation-order.md`, the
+centralized source precedence/associativity map, parser alignment, and
+`tests/test_task_44_precedence_policy.py`. Its focused policy/compiler/IR
+slice passes 26 tests; the complete suite and all repository gates are recorded
+with the final task evidence.
+
+- **Earliest incomplete globally:** Task **45**; Tasks **1–44** are verified.
+- **Earliest incomplete in the currently active Part XL phase:** Task **777**,
+  still `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **45** globally.
+
+Task 45 is the next global task.
+
+Task 812 remains `completed_out_of_sequence` and does not satisfy, supersede,
+or justify skipping Task 45 or Tasks 791–811. Task 784 remains a later partial
+native-toolchain gate, and Task 791 remains `implemented_not_verified`. The
+selected Task 44 bitwise/shift rows are a policy freeze only; their Stage 0
+implementation, native code generation, permanent non-Python compiler,
+evaluator/native equivalence, and self-hosting remain incomplete.
+
 - Task 32 verified — the exact `Arc.md:7969` requirement is frozen by
   `docs/task-032-source-encoding-and-newline-policy.md` and
   `spec/source-policy.md`. The canonical Stage 0 loader in

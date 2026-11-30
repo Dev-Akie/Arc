@@ -349,7 +349,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7983`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 44: `partially_implemented`
+### Task 44: `verified`
 
 - Definition: Publish a complete operator-precedence and associativity table. Include `**` only if its exact precedence and associativity are defined.
 - Source: `Arc.md:7984`
