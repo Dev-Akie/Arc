@@ -115,4 +115,6 @@ Task 50 is marked `verified` only after all of these pass:
   sequence.
 
 Implementation commit: `4e9fb59e93e83964866bbc132aa42722655d91e8`
-(`feat: verify task 50 scope visibility policy`).
+(`feat: verify task 50 scope visibility policy`). Synchronized evidence
+commit: `f0985ad04ce2c32b017090e87c09cab36836aea9`
+(`docs: record task 50 verification evidence`).

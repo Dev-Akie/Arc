@@ -771,7 +771,8 @@ links passed with `checked=123 local_links=53 errors=0`; Stage 0 reported
 native status `blocked`; the unmodified audit generator passed its clean-clone
 gate; and `git diff --check` passed. This is not native compilation,
 permanent Python, evaluator/native equivalence, or self-hosting. Implementation
-commit: `4e9fb59e93e83964866bbc132aa42722655d91e8`.
+commit: `4e9fb59e93e83964866bbc132aa42722655d91e8`; synchronized evidence
+commit: `f0985ad04ce2c32b017090e87c09cab36836aea9`.
 
 - **Earliest incomplete globally:** Task **51**; Tasks **1–50** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still
