@@ -518,7 +518,7 @@ At the next milestone, status will be reported with:
 - explicit native/self-hosting limitations; and
 - the global, active-phase, and prerequisite-satisfied next-task calculation.
 
-## Current authoritative sequencing after Task 41
+## Historical Task 41 sequencing milestone
 
 The preceding Task 41 wording is a historical Task 40 milestone entry. It is
 superseded by the current verified evidence in `docs/task-041-binding-policy.md`,
@@ -538,3 +538,17 @@ skips.
    **43**, because Task 42's focused annotation suite and compiler/IR
    regression slice pass. Task 812 remains `completed_out_of_sequence` and
    does not justify skipping Task 43 or any earlier incomplete task.
+
+## Current authoritative sequencing after Task 42
+
+The Task 41 section above is retained as a historical milestone. Task 42 is
+now `verified` by `docs/task-042-type-annotation-policy.md`,
+`spec/type-annotation-policy.md`, the narrow semantic context fix, and
+`tests/test_task_42_type_annotation_policy.py`. Its focused suite passed 4
+tests, its compiler/IR slice passed 26 tests, and the complete suite passed
+217 tests with 2 expected skips. Tasks **1–42** are verified.
+
+The current global earliest incomplete task is **43**. The active Part XL
+earliest incomplete remains Task **777** (`implemented_not_verified`), and
+Task 812 remains `completed_out_of_sequence` without advancing the global
+sequence.

@@ -5,7 +5,7 @@
 Freeze explicit type annotations and the limited type-inference rules available
 in 0.1.
 
-Status: `implemented_not_verified` pending the final Task 42 verification run.
+Status: `verified`
 
 Authoritative definition: `Arc.md:7982`
 

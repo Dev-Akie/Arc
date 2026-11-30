@@ -268,7 +268,7 @@ The current authoritative state is that Tasks 41 and 42 are `verified` by
 their individual policy records, specifications, Stage 0 parser/checker/
 evaluator evidence, and focused suites. Task 42's focused suite passes 4
 tests, its compiler/IR slice passes 26 tests, and the Task 41/42-era complete
-suite passes 213 tests with 2 expected skips. Therefore the current global
+suite passes 217 tests with 2 expected skips. Therefore the current global
 calculation is:
 
 - **Earliest incomplete globally:** Task **43**; Tasks **1–42** are verified.

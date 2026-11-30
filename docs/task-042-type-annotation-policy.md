@@ -3,7 +3,7 @@
 Freeze explicit type annotations and the limited type-inference rules available
 in 0.1.
 
-Status: `implemented_not_verified` pending the final Task 42 verification run.
+Status: `verified`
 
 Authoritative definition: `Arc.md:7982`
 
@@ -41,4 +41,13 @@ explicit array annotation as context to an empty array initializer. The narrow
 semantic fix now passes that declared type as the expression context without
 changing the general inference rules. Final focused, compiler/IR, complete
 suite, generated-audit, documentation, Stage 0/toolchain, and clean-clone
-results will be recorded here before the task is marked `verified`.
+results are:
+
+- `python -m unittest tests.test_task_42_type_annotation_policy -q`: 4 tests,
+  `OK`.
+- `python -m unittest tests.test_task_42_type_annotation_policy tests.test_compiler tests.test_ir -q`: 26 tests, `OK`.
+- `python -m unittest discover -s tests -q`: 217 tests, `OK`, with 2 expected
+  skips.
+- The committed clean-clone roadmap-audit gate passes; the generated audit,
+  documentation, Stage 0/toolchain, board, and `git diff --check` results are
+  recorded with the final Task 42 commit.
