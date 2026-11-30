@@ -820,7 +820,7 @@ Synchronized evidence commit: `4ba4ffa8a37494389342af7ab85cd8539faafe9f`
 
 ## Global sequence during Task 52 verification
 
-Task 52 is being verified against its exact `Arc.md:7995` definition:
+Task 52 is now `verified` against its exact `Arc.md:7995` definition:
 “Freeze `if`, `else if`, `else`, nested conditionals, and the required
 semicolon after the complete conditional.” The policy record is
 `docs/task-052-conditional-policy.md`; the normative policy is
@@ -829,16 +829,24 @@ production. The existing parser, semantic checker, reference evaluator,
 formatter, and typed-IR path are covered by
 `tests/test_task_52_conditionals.py` and the compiler/IR regression slice.
 
-Task 52 remains unverified until the full suite, generated audit, project
-board, documentation-link, Stage 0/toolchain, diff, and clean-tree gates are
-recorded. Python remains temporary Stage 0; the evaluator remains separate
-from compiler/native compilation; and no self-hosting claim is made.
+The focused Task 52 suite passed 6 tests; the compiler/IR slice passed 28;
+the complete suite passed 259 tests with 2 expected skips in 156.544 seconds;
+roadmap-audit tests passed 4/4 in 70.215 seconds; documentation links passed
+with `checked=127 local_links=53 errors=0`; the Stage 0 check reported
+`native_output=false`; toolchain validation reported `lock_valid=true` with
+native status `blocked`; the unmodified audit generator passed its clean-clone
+gate and emitted 770 records; the project-board generator emitted 64 phases
+and 860 tasks; and `git diff --check` passed. Python remains temporary Stage 0;
+the evaluator remains separate from compiler/native compilation; and no
+self-hosting claim is made.
 
-- **Earliest incomplete globally:** Task **52**; Tasks **1–51** are verified.
+- **Earliest incomplete globally:** Task **53**; Tasks **1–52** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**,
   `implemented_not_verified`.
-- **Earliest prerequisite-satisfied task:** Task **52** globally.
+- **Earliest prerequisite-satisfied task:** Task **53** globally.
 
 Task 812 remains `completed_out_of_sequence`, and Task 791 remains
-`implemented_not_verified`. No later task is being started during Task 52
-verification.
+`implemented_not_verified`. Task 53 is the next global task; no later task is
+being started before it.
+
+Implementation commit: `e010a3c4f85eac22678088af73e56e806d24f2af`.

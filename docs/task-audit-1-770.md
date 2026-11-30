@@ -805,7 +805,7 @@ commit: `4ba4ffa8a37494389342af7ab85cd8539faafe9f`
 
 ## Current authoritative sequencing after Global Task 52
 
-Global Task 52 is in implementation and verification against the exact
+Global Task 52 is now `verified` against the exact
 authoritative definition at `Arc.md:7995`: “Freeze `if`, `else if`, `else`,
 nested conditionals, and the required semicolon after the complete
 conditional.” Evidence is `docs/task-052-conditional-policy.md`,
@@ -814,13 +814,21 @@ conditional.” Evidence is `docs/task-052-conditional-policy.md`,
 reference evaluator, formatter, and typed-IR path are exercised without
 claiming native compilation.
 
-- **Earliest incomplete task globally:** Task **52**; Tasks **1–51** are
+- **Earliest incomplete task globally:** Task **53**; Tasks **1–52** are
   verified.
 - **Earliest incomplete task in the active Part XL phase:** Task **777**, still
   `implemented_not_verified`.
-- **Earliest prerequisite-satisfied task:** Task **52** globally.
+- **Earliest prerequisite-satisfied task:** Task **53** globally.
 
 Task 812 remains `completed_out_of_sequence`, and Task 791 remains
 `implemented_not_verified`; neither later Part XL work nor the CFG/MIR work
-supersedes or justifies skipping Task 52. The generated audit will mark Task
-52 `verified` only after all required gates pass.
+supersedes or justifies skipping Task 53.
+
+Task 52 verification measured: focused suite 6/6; compiler/IR slice 28/28;
+complete suite 259 passed with 2 expected skips in 156.544 seconds;
+roadmap-audit tests 4/4 in 70.215 seconds; documentation links
+`checked=127 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed and emitted 770 records; project board
+emitted 64 phases and 860 tasks; and `git diff --check` passed. Implementation
+commit: `e010a3c4f85eac22678088af73e56e806d24f2af`.

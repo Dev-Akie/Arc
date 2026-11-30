@@ -1,6 +1,6 @@
 # Global Task 52 — conditional control flow
 
-Status: `verification_in_progress` until the focused, regression, complete-suite, audit,
+Status: `verified` after the focused, regression, complete-suite, audit,
 project-board, toolchain, documentation-link, and clean-tree gates recorded
 below.
 
@@ -53,6 +53,26 @@ than changing working conditional semantics. Python remains a temporary Stage
 0 bootstrap; the evaluator remains separate from compiler/native compilation;
 and native code generation and Arc self-hosting remain later roadmap work.
 
-Verification is pending until the actual focused test output, complete suite,
-generated audits, toolchain checks, documentation-link check, `git diff
---check`, and recorded Git commit are complete.
+## Verification record
+
+- Focused Task 52 suite: 6 tests, all passed.
+- Task 52 plus compiler/IR regression slice: 28 tests, all passed.
+- Complete repository suite: 259 tests passed, 2 expected skips, in 156.544
+  seconds.
+- `tests.test_roadmap_audit`: 4 tests passed in 70.215 seconds.
+- Unmodified `python scripts/generate_task_audit.py`: passed its clean-clone
+  contributor gate and emitted all 770 individual records with Task 52
+  `verified` and Task 53 `implemented_not_verified`.
+- `python scripts/generate_project_board.py`: emitted 64 phases and 860 task
+  cards.
+- Documentation links: `checked=127 local_links=53 errors=0`.
+- `python scripts/build_stage0.py --check`: `native_output=false`.
+- `python scripts/validate_toolchain_lock.py`: `lock_valid=true`, native
+  status `blocked` because the verified x86-64 Linux/ELF assembler-linker path
+  is unavailable on this Windows host.
+- `git diff --check`: passed; the committed tree was clean after generation.
+
+Implementation commit: `e010a3c4f85eac22678088af73e56e806d24f2af`
+(`feat: verify task 52 conditional policy`). The synchronized evidence and
+final hash-recording commits are recorded in the project tracker after they
+are created.

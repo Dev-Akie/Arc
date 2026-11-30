@@ -13902,7 +13902,7 @@ phases and 860 tasks; and `git diff --check` passed. Implementation commit:
 
 ## Current authoritative sequence after Global Task 52
 
-Global Task 52 is in implementation and verification against the exact
+Global Task 52 is now `verified` against the exact
 definition at `Arc.md:7995`: “Freeze `if`, `else if`, `else`, nested
 conditionals, and the required semicolon after the complete conditional.” The
 policy is recorded in `docs/task-052-conditional-policy.md` and
@@ -13913,16 +13913,24 @@ conditional tests.
 
 This is temporary Python Stage 0 and separate reference-evaluator evidence;
 it is not native compilation, a permanent Python compiler, evaluator/native
-equivalence, or self-hosting. Final Task 52 verification remains gated on the
-complete suite, generated audits, project board, documentation links,
-toolchain, and clean-tree checks.
+equivalence, or self-hosting. Native code generation and eventual Arc
+self-hosting remain later roadmap work.
 
-- **Earliest incomplete task globally:** Task **52**; Tasks **1–51** are
+- **Earliest incomplete task globally:** Task **53**; Tasks **1–52** are
   verified.
 - **Earliest incomplete task in the active Part XL phase:** Task **777**, still
   `implemented_not_verified`.
-- **Earliest task whose prerequisites are satisfied:** Task **52** globally.
+- **Earliest task whose prerequisites are satisfied:** Task **53** globally.
 
 Task 812 remains `completed_out_of_sequence`; Task 791 remains
-`implemented_not_verified`; and no later task is being started while Task 52
-verification is in progress.
+`implemented_not_verified`; and Task 53 is the next global task. Neither later
+Part XL work nor the Task 812 CFG/MIR implementation justifies skipping it.
+
+Task 52 verification evidence: focused suite 6/6; Task 52/compiler/IR slice
+28/28; complete suite 259 passed with 2 expected skips in 156.544 seconds;
+roadmap-audit tests 4/4 in 70.215 seconds; documentation links
+`checked=127 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed with 770 records; project board emitted 64
+phases and 860 tasks; and `git diff --check` passed. Implementation commit:
+`e010a3c4f85eac22678088af73e56e806d24f2af`.

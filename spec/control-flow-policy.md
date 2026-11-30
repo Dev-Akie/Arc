@@ -5,7 +5,7 @@
 Freeze `if`, `else if`, `else`, nested conditionals, and the required
 semicolon after the complete conditional.
 
-Status: `verification_in_progress`
+Status: `verified`
 
 Authoritative definition: `Arc.md:7995`
 

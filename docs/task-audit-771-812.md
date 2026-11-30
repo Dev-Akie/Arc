@@ -473,7 +473,7 @@ and `git diff --check` passed. Implementation commit:
 
 ## Global sequence during Task 52 verification
 
-Task 52 is the current global implementation task, even though this Part XL
+Task 52 is now `verified` in the global sequence, even though this Part XL
 audit retains its independent later-phase classifications. Its exact
 definition is preserved from `Arc.md:7995`: “Freeze `if`, `else if`, `else`,
 nested conditionals, and the required semicolon after the complete
@@ -485,4 +485,12 @@ global sequence.
 Task 52 evidence is local to the global audit:
 `docs/task-052-conditional-policy.md`, `spec/control-flow-policy.md`, and
 `tests/test_task_52_conditionals.py`. This is not native compilation and does
-not change the Part XL out-of-sequence classifications.
+not change the Part XL out-of-sequence classifications. Task 53 is the next
+globally eligible task; no later Part XL task is used to skip it. Task 52's
+focused suite passed 6 tests, its compiler/IR slice passed 28, and the complete
+suite passed 259 tests with 2 expected skips in 156.544 seconds. The unmodified
+audit generator passed its clean-clone gate with 770 records; documentation
+links passed with `checked=127 local_links=53 errors=0`; Stage 0 reported
+`native_output=false`; toolchain validation reported `lock_valid=true` with
+native status `blocked`; and `git diff --check` passed. Implementation commit:
+`e010a3c4f85eac22678088af73e56e806d24f2af`.
