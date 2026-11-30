@@ -121,8 +121,15 @@ Task 49 is marked `verified` only after all of these pass:
 - Task 49 plus compiler/IR regression slice: 26 tests, all passed.
 - Complete repository suite: 243 tests passed, 2 expected skips in 135.585
   seconds (`python -m unittest discover -s tests -q`).
-- Audit generation, project-board generation, documentation links, Stage 0,
-  toolchain validation, and `git diff --check` are recorded after the final
-  verification cycle.
+- The unmodified `python scripts/generate_task_audit.py` passes its clean-clone
+  gate and emits all 770 records; `python scripts/generate_project_board.py`
+  emits 64 phases and 860 tasks; documentation links pass with
+  `checked=122 local_links=53 errors=0`; `python scripts/build_stage0.py
+  --check` reports `native_output: false`; toolchain validation reports
+  `lock_valid: true` with native status `blocked`; and `git diff --check`
+  passes.
 - The active Part XL tasks remain independently classified; Task 812 is still
   `completed_out_of_sequence` and does not justify skipping Task 49.
+
+Implementation commit: `fc1ab63444ca768a3d545051b5299d39f209ca70`
+(`feat: verify task 49 assignment initialization policy`).
