@@ -224,7 +224,8 @@ tests prove only that subset.
 | 36 | `verified` | `docs/task-036-string-and-unicode-policy.md`, `spec/string-policy.md`, raw/interpolated lexer state, Unicode-scalar checker/lowering/IR support, formatter preservation, and its 11-test focused suite verify the string/Unicode boundary. |
 | 37 | `verified` | `docs/task-037-numeric-literal-policy.md`, `spec/numeric-literal-policy.md`, base/separator/suffix-aware lexer and AST metadata, range diagnostics, formatter preservation, and `tests/test_task_37_numeric_policy.py` plus compiler/IR tests verify the numeric boundary. Non-default fixed-width semantics remain a later type-system task. |
 | 38 | `verified` | `docs/task-038-main-entry-and-exit-contract.md` and `spec/runtime-semantics.md` freeze the exact `public int main()` signature, no-argument invocation, integer result, and process exit-code contract. `semantics.py` enforces `ARC303`–`ARC306`; `evaluator.py` exposes `EvaluationResult.exit_code`; `cli.py` propagates the reference result for `run`; and `tests/test_task_38_main_contract.py` covers positive/negative signatures, evaluator values, and CLI status propagation. This is reference-evaluator evidence, not native compilation. |
-| 39–40 | `partially_implemented` | `int`, `float`, `bool`, `string`, `char`, and `void` are represented in the bootstrap subset; the full fixed-width, byte, null, and edition type inventory is not complete. |
+| 39 | `verified` | `docs/task-039-primitive-type-policy.md` and `spec/type-system.md` freeze `bool`, all required fixed-width signed/unsigned integers, `f32`, `f64`, and `string`; `semantics.py`, `parser.py`, and `spec/Arc.ebnf` register the names and `tests/test_task_39_primitive_types.py` verifies the inventory, aliases, signatures, and exact `main` spelling. Width-specific arithmetic/range/native ABI semantics remain later tasks. |
+| 40 | `implemented_not_verified` | The existing subset recognizes `char` and `void`; the Task 40 decision for `char`, byte, void/unit, and null is not yet recorded and verified. |
 | 41–46 | `partially_implemented` | Core expressions, assignment, calls, comparisons, and logical operators exist. Full bitwise/shift coverage, precedence corpus, and the complete operator table are not evidenced. |
 | 47–50 | `partially_implemented` | Checked integer arithmetic, basic floating arithmetic, scopes, and return checking exist; the full initialization and semantic rule set is not. |
 | 51–55 | `partially_implemented` | Functions, calls, arrays, control-flow syntax, and core diagnostics exist for the subset; edition-complete behavior is absent. |
@@ -375,7 +376,7 @@ There is no rule in `Arc.md` that excludes learning tasks, audited tasks, or
 Tasks 1–770 from the active global sequence. Therefore the corrected
 distinctions are:
 
-1. **Earliest incomplete task globally:** Task **39**, because Tasks **1–38**
+1. **Earliest incomplete task globally:** Task **40**, because Tasks **1–39**
    are now `verified`. Task 25 is supported by its individual hosted evidence
    records, the nine-test focused suite, synchronized `Dev-Akie/Arc` `main`,
    GitHub's protected branch rule, Code Owner review, issue-template
@@ -419,8 +420,10 @@ distinctions are:
     formatter preservation, and its focused/compiler/IR suite. Task 38 is now
     verified by `docs/task-038-main-entry-and-exit-contract.md`,
     `spec/runtime-semantics.md`, the checker/evaluator/CLI source, and its
-    focused contract suite. Task 39 is therefore the next globally eligible
-    task.
+    focused contract suite. Task 39 is verified by
+    `docs/task-039-primitive-type-policy.md`, `spec/type-system.md`, the
+    primitive type registry, and its focused suite. Task 40 is therefore the
+    next globally eligible task.
 2. **Earliest incomplete task in the currently active Part XL phase:** Task
    **777**, “Define the first supported Arc language subset that is sufficient
    to build useful native programs.” Its status is
@@ -428,7 +431,7 @@ distinctions are:
    evidence, while Task 777 still lacks complete useful-native-program
    evidence.
 3. **Earliest task whose prerequisites are satisfied and that can actually be
-   worked on:** Task **39** globally. Task 30 is verified by its canonical
+   worked on:** Task **40** globally. Task 30 is verified by its canonical
    remote-clone report and focused tests; Task 31 is already verified by
    existing source/tests; Task 32 is verified by its policy artifact and
    focused suite; Task 33 is verified by its policy record and focused suite;
@@ -436,7 +439,8 @@ distinctions are:
    record and focused suite; Task 36 is verified by its string/Unicode policy
    record and focused suite; Task 37 is verified by its numeric-literal policy
    record and focused suite; Task 38 is verified by its exact entry/exit
-   contract record and focused suite; and `Arc.md` defines Task 39 immediately
+   contract record and focused suite; Task 39 is verified by its primitive-type
+   policy record and focused suite; and `Arc.md` defines Task 40 immediately
    after it.
    If work is deliberately scoped to the active
    Part XL phase, Task **777** is the first workable Part XL task because its
@@ -490,8 +494,10 @@ Task 37 is now verified by its exact numeric-literal policy record,
 specification extract, base/separator/suffix-aware lexer and AST metadata,
 range diagnostics, formatter preservation, and focused/compiler/IR suite;
 Task 38 is now verified by its exact entry/exit contract record,
-specification extract, checker/evaluator/CLI evidence, and focused suite;
-Task 39 is now the next global task.
+specification extract, checker/evaluator/CLI evidence, and focused suite.
+Task 39 is now verified by its primitive-type policy record, specification
+extract, registry/parser implementation, and focused suite. Task 40 is now the
+next global task.
 The active Part XL earliest incomplete remains Task 777,
 and Task 784 is a later
 unresolved build-foundation task. Task 791 and Task 812 remain preserved with

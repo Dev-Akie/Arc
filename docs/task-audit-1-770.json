@@ -321,9 +321,9 @@
       "task": 39,
       "definition": "Freeze primitive types for Arc 0.1: `bool`, fixed-width signed integers, fixed-width unsigned integers, `f32`, `f64`, and `string`.",
       "spec_source": "Arc.md:7979",
-      "status": "partially_implemented",
-      "evidence": "The Stage 0 subset has int, float, bool, string, char, and void representations.",
-      "limitation": "Fixed-width signed/unsigned integers, f32/f64 distinctions, and the complete 0.1 type inventory are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-039-primitive-type-policy.md and spec/type-system.md freeze bool, i8/i16/i32/i64/i128, u8/u16/u32/u64/u128, f32, f64, and string. semantics.py registers the exact primitive inventory, preserves int/float as i64/f64 aliases, classifies integer/floating families, parser.py and spec/Arc.ebnf accept the frozen names, and tests/test_task_39_primitive_types.py passes the inventory, signature, alias, and exact-main checks.",
+      "limitation": "This verifies the Arc 0.1 primitive type inventory and Stage 0 front-end identity boundary. Width-specific arithmetic/range/rounding/native ABI behavior remains later semantic/backend work; the reference evaluator is separate, Python remains temporary, and no native or self-hosting claim follows."
     },
     {
       "task": 40,

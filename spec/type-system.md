@@ -1,18 +1,52 @@
 # Arc 0.1 type system
 
-## Types
+## Arc 0.1 primitive inventory
 
-The first slice supports `int` (checked signed 64-bit), `float` (IEEE-754-like 64-bit), `bool`, `string`, `char`, `void`, and one-dimensional arrays written `T[]`.
+Global Task 39 freezes the following primitive types for Arc 0.1:
 
-`var` infers its type from its initializer. `const` creates a binding that cannot be reassigned. Explicit declarations must match their initializer type; there are no silent numeric widenings.
+| Family | Exact type names | Meaning |
+| --- | --- | --- |
+| Boolean | `bool` | `true` or `false` |
+| Signed integers | `i8`, `i16`, `i32`, `i64`, `i128` | Two's-complement signed integers with the named width |
+| Unsigned integers | `u8`, `u16`, `u32`, `u64`, `u128` | Non-negative integers with the named width |
+| Binary floating point | `f32`, `f64` | IEEE-754 binary floating-point values with the named precision |
+| Text | `string` | UTF-8 text with Arc-defined scalar/indexing semantics |
+
+The beginner-facing spellings `int` and `float` remain part of the existing
+Arc syntax. `int` is the stable spelling for the signed 64-bit alias `i64`,
+and `float` is the stable spelling for the `f64` alias. They are kept as
+distinct source spellings where a contract requires an exact spelling;
+in particular, Task 38 requires the entry point to be written exactly as
+`public int main()`, not `public i64 main()`.
+
+The Stage 0 front end registers every frozen name and checks fixed-width types
+in declarations and function signatures. Its current IR representation erases
+integer widths to the bootstrap `int` lane and floating widths to the bootstrap
+`float` lane; width-specific range, overflow, rounding, and native ABI behavior
+remain later numeric-semantics/backend work. This boundary is explicit and is
+not a claim that the temporary Python bootstrap is Arc's permanent compiler.
+
+`char`, `byte`, `void`/`unit`, and `null` are not part of the required Task 39
+inventory. Their Arc 0.1 edition membership or deferral is the separate Global
+Task 40 decision; the existing Stage 0 subset continues to recognize `char` and
+`void` where older verified contracts require them.
+
+One-dimensional arrays are written `T[]` for any non-`void` element type.
+
+`var` infers its type from its initializer. `const` creates a binding that
+cannot be reassigned. Explicit declarations must match their initializer type;
+there are no silent numeric widenings.
 
 ## Expressions
 
-- Arithmetic requires two `int` operands or two `float` operands. `string + string` concatenates.
+- Arithmetic requires two matching numeric operands from the frozen integer or
+  floating-point families. `string + string` concatenates. The exact overflow,
+  division, and floating-point behavior is frozen by later semantic tasks.
 - Equality requires matching types. Ordering requires matching numeric types or matching strings.
 - `&&`, `||`, and `!` require `bool` and use short-circuit evaluation.
 - Conditions in `if`, `while`, `do while`, and switch guards require `bool`.
-- Array indexes require `int`; indexing returns the element type. `.length` returns `int`.
+- Array indexes require an integer type; indexing returns the element type.
+  `.length` returns the stable `int` alias.
 - `print(value)` returns `void`; `input(prompt)` returns `string`.
 - `expression -> Type` is explicit conversion. The implemented safe forms are numeric-to-numeric, numeric-to-string, string-to-numeric, char-to-string, and string-to-char. Fallible text conversions report a runtime conversion error.
 

@@ -39,7 +39,12 @@ from .source import SourceSpan
 from .tokens import Token
 
 
-TYPE_NAMES = {"int", "float", "bool", "string", "char", "void"}
+TYPE_NAMES = {
+    "int", "float", "bool", "string", "char", "void",
+    "i8", "i16", "i32", "i64", "i128",
+    "u8", "u16", "u32", "u64", "u128",
+    "f32", "f64",
+}
 VISIBILITIES = {"public", "private", "protected", "internal"}
 ASSIGNMENT_OPERATORS = {"=", "+=", "-=", "*=", "/=", "%="}
 PRECEDENCE = {

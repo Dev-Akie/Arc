@@ -109,7 +109,9 @@ checker/lowering/IR support, and its 11-test focused suite. Task 37 is now
 metadata, range diagnostics, formatter preservation, and its focused/compiler/
 IR suite. Task 38 is verified by its exact entry/exit contract record,
 specification extract, checker/evaluator/CLI evidence, and focused contract
-suite. Task 39 is the earliest incomplete and next global task. The clean-clone evidence verifies the
+suite. Task 39 is verified by `docs/task-039-primitive-type-policy.md`,
+`spec/type-system.md`, the primitive registry/parser boundary, and its focused
+suite. Task 40 is the earliest incomplete and next global task. The clean-clone evidence verifies the
 current bootstrap/repository gates only and does not claim native Arc output or
 self-hosting.
 This sequence evidence
@@ -126,7 +128,7 @@ does not claim that compiler implementation began from Task 1.
   35's identifier-policy suite passes 8 tests, Task 36's focused suite passes
   11 tests, Task 37's focused suite passes 8 tests plus the compiler/IR
   regression slice; Task 38's focused main/exit-contract suite passes 4 tests;
-  and Task 39 is next.
+  Task 39's primitive-type suite passes 4 tests; and Task 40 is next.
 
 ## Official Part XL tasks 771–813
 
@@ -247,7 +249,7 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 39, because Tasks 1–38 are now
+1. **Earliest incomplete globally:** Task 40, because Tasks 1–39 are now
    `verified`. Task 25's exact hosted evidence is in
    `docs/task-025-governance-configuration.md` and
    `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -274,26 +276,27 @@ calculation is:
    record, specification extract, and 11-test focused suite. Task 37 is
    verified by its numeric-literal policy record, specification extract, and
    focused/compiler/IR suite. Task 38 is verified by its exact entry/exit
-   contract record and focused suite. Task 39 is therefore the next globally eligible
+   contract record and focused suite. Task 39 is verified by its primitive-type
+   policy record and focused suite. Task 40 is therefore the next globally eligible
    task.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
     status `implemented_not_verified`. This phase-local answer does not outrank
     the global Task 37 answer.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 39 globally. Task 30 is verified by its public-clone report and
+   on:** Task 40 globally. Task 30 is verified by its public-clone report and
    focused tests, Task 31 is already verified by existing source/tests, Task 32
    is verified by its source-policy artifact and focused suite, Task 33 is
    verified by its policy record and focused suite; Task 34 is already
    verified, Task 35 is verified by its identifier-policy record and focused
    suite; Task 36 is verified by its policy record and focused suite; Task 37
    is verified by its numeric-literal policy record and focused suite; and
-   `Arc.md` defines Task 39 immediately after the verified Task 38. If
+   `Arc.md` defines Task 40 immediately after the verified Task 39. If
    work is deliberately scoped to the active Part XL
    phase instead, Task 777 is the first workable Part XL task after the
    recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 39 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 40 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now

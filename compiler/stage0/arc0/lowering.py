@@ -48,7 +48,18 @@ from .ir import (
     IR_VOID,
     ir_array,
 )
-from .semantics import ArcType, BOOL, CHAR, FLOAT, INT, STRING, VOID, type_from_ref
+from .semantics import (
+    ArcType,
+    BOOL,
+    CHAR,
+    FLOAT,
+    INT,
+    STRING,
+    VOID,
+    is_float_type,
+    is_integer_type,
+    type_from_ref,
+)
 
 
 class LoweringError(Exception):
@@ -60,9 +71,9 @@ class LoweringError(Exception):
 
 
 def arc_to_ir(type_value: ArcType) -> IRType:
-    if type_value == INT:
+    if type_value == INT or is_integer_type(type_value):
         return IR_INT
-    if type_value == FLOAT:
+    if type_value == FLOAT or is_float_type(type_value):
         return IR_FLOAT
     if type_value == BOOL:
         return IR_BOOL

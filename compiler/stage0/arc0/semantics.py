@@ -56,6 +56,54 @@ CHAR = ArcType("char")
 VOID = ArcType("void")
 UNKNOWN = ArcType("unknown")
 
+SIGNED_INTEGER_NAMES = ("i8", "i16", "i32", "i64", "i128")
+UNSIGNED_INTEGER_NAMES = ("u8", "u16", "u32", "u64", "u128")
+FLOAT_NAMES = ("f32", "f64")
+PRIMITIVE_TYPE_NAMES = frozenset(
+    {"bool", *SIGNED_INTEGER_NAMES, *UNSIGNED_INTEGER_NAMES, *FLOAT_NAMES, "string"}
+)
+
+# ``int`` and ``float`` remain stable beginner-facing spellings.  They are
+# aliases for the frozen i64/f64 representations, but the exact Task 38
+# entry-point spelling is checked separately as ``int main()``.
+TYPE_REGISTRY = {
+    "bool": BOOL,
+    "string": STRING,
+    "char": CHAR,
+    "void": VOID,
+    "int": INT,
+    "float": FLOAT,
+}
+TYPE_REGISTRY.update({name: ArcType(name) for name in SIGNED_INTEGER_NAMES})
+TYPE_REGISTRY.update({name: ArcType(name) for name in UNSIGNED_INTEGER_NAMES})
+TYPE_REGISTRY.update({name: ArcType(name) for name in FLOAT_NAMES})
+
+
+def canonical_type_name(type_value: ArcType) -> str:
+    """Return the stable representation name used for type compatibility."""
+
+    return {"int": "i64", "float": "f64"}.get(type_value.name, type_value.name)
+
+
+def is_integer_type(type_value: ArcType) -> bool:
+    return canonical_type_name(type_value) in {*SIGNED_INTEGER_NAMES, *UNSIGNED_INTEGER_NAMES}
+
+
+def is_signed_integer_type(type_value: ArcType) -> bool:
+    return canonical_type_name(type_value) in set(SIGNED_INTEGER_NAMES)
+
+
+def is_unsigned_integer_type(type_value: ArcType) -> bool:
+    return canonical_type_name(type_value) in set(UNSIGNED_INTEGER_NAMES)
+
+
+def is_float_type(type_value: ArcType) -> bool:
+    return canonical_type_name(type_value) in set(FLOAT_NAMES)
+
+
+def is_numeric_type(type_value: ArcType) -> bool:
+    return is_integer_type(type_value) or is_float_type(type_value)
+
 
 def array_of(element: ArcType) -> ArcType:
     return ArcType("array", element)
@@ -64,12 +112,11 @@ def array_of(element: ArcType) -> ArcType:
 def same_type(left: ArcType, right: ArcType) -> bool:
     if left.element or right.element:
         return bool(left.element and right.element and same_type(left.element, right.element))
-    return left.name == right.name
+    return canonical_type_name(left) == canonical_type_name(right)
 
 
 def type_from_ref(ref: TypeRef, diagnostics: DiagnosticBag) -> ArcType:
-    primitive = {"int": INT, "float": FLOAT, "bool": BOOL, "string": STRING, "char": CHAR, "void": VOID}
-    base = primitive.get(ref.name)
+    base = TYPE_REGISTRY.get(ref.name)
     if base is None:
         diagnostics.add("ARC300", f"unknown type `{ref.name}`", ref.span)
         return UNKNOWN
@@ -142,7 +189,10 @@ class Checker:
                 self.diagnostics.add("ARC304", "the `main` function must be public", main.declaration.span)
             if main.parameters:
                 self.diagnostics.add("ARC305", "`main` must not declare parameters", main.declaration.span)
-            if not same_type(main.return_type, INT):
+            # Task 38 freezes the entry-point spelling, not merely its
+            # representation: ``public i64 main()`` is not the canonical
+            # public entry point even though ``int`` is the stable i64 alias.
+            if main.return_type.name != "int":
                 self.diagnostics.add("ARC306", "`main` must return `int`", main.declaration.span)
 
         for declaration in program.declarations:
@@ -331,7 +381,7 @@ class Checker:
                 self.require_bool(operand_type, expression.operand.span, "`!` operand")
                 return BOOL
             if expression.operator in {"+", "-"}:
-                if operand_type not in {INT, FLOAT}:
+                if not is_numeric_type(operand_type):
                     self.diagnostics.add("ARC327", f"unary `{expression.operator}` requires a numeric operand", expression.span)
                 return operand_type
         if isinstance(expression, Binary):
@@ -344,14 +394,14 @@ class Checker:
             if expression.operator in {"+", "-", "*", "/", "%"}:
                 if expression.operator == "+" and same_type(left, STRING) and same_type(right, STRING):
                     return STRING
-                if left not in {INT, FLOAT} or not same_type(left, right):
+                if not is_numeric_type(left) or not same_type(left, right):
                     self.diagnostics.add("ARC328", f"operator `{expression.operator}` requires matching numeric operands", expression.span)
                     return UNKNOWN
                 return left
             if expression.operator in {"==", "!=", "<", "<=", ">", ">="}:
                 if not same_type(left, right):
                     self.diagnostics.add("ARC329", "comparison operands must have matching types", expression.span)
-                if expression.operator not in {"==", "!="} and left not in {INT, FLOAT, STRING}:
+                if expression.operator not in {"==", "!="} and not (is_numeric_type(left) or same_type(left, STRING)):
                     self.diagnostics.add("ARC330", "ordering comparison requires numbers or strings", expression.span)
                 return BOOL
         if isinstance(expression, Assign):
@@ -360,7 +410,7 @@ class Checker:
             if expression.operator != "=" and expression.operator in {"+=", "-=", "*=", "/=", "%="}:
                 if expression.operator == "+=" and same_type(target_type, STRING) and same_type(value_type, STRING):
                     return target_type
-                if target_type not in {INT, FLOAT} or not same_type(target_type, value_type):
+                if not is_numeric_type(target_type) or not same_type(target_type, value_type):
                     self.diagnostics.add("ARC331", f"compound assignment `{expression.operator}` requires matching numeric types", expression.span)
             elif not same_type(target_type, value_type):
                 self.diagnostics.add("ARC332", f"assignment type mismatch: `{target_type.display()}` cannot receive `{value_type.display()}`", expression.span)
@@ -454,9 +504,9 @@ class Checker:
             return True
         if same_type(source, target):
             return True
-        if source in {INT, FLOAT} and target in {INT, FLOAT, STRING}:
+        if is_numeric_type(source) and (is_numeric_type(target) or same_type(target, STRING)):
             return True
-        if source == STRING and target in {INT, FLOAT, BOOL, CHAR}:
+        if same_type(source, STRING) and (is_numeric_type(target) or same_type(target, BOOL) or same_type(target, CHAR)):
             return True
         if source == CHAR and target == STRING:
             return True
@@ -467,7 +517,7 @@ class Checker:
             self.diagnostics.add("ARC348", f"{context} must have type `bool`, got `{actual.display()}`", span)
 
     def require_int(self, actual: ArcType, span, context: str) -> None:
-        if not same_type(actual, INT) and actual != UNKNOWN:
+        if not is_integer_type(actual) and actual != UNKNOWN:
             self.diagnostics.add("ARC349", f"{context} must have type `int`, got `{actual.display()}`", span)
 
     @staticmethod

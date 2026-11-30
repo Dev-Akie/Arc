@@ -304,7 +304,7 @@
         {
           "id": 39,
           "definition": "Freeze primitive types for Arc 0.1: `bool`, fixed-width signed integers, fixed-width unsigned integers, `f32`, `f64`, and `string`.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7979
         },
