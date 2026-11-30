@@ -343,7 +343,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7982`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 43: `partially_implemented`
+### Task 43: `verified`
 
 - Definition: Freeze arithmetic, comparison, equality, logical, bitwise, shift, assignment, and compound-assignment operators supported in 0.1.
 - Source: `Arc.md:7983`

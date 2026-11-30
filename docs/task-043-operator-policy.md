@@ -62,9 +62,30 @@ target-independent IR/lowering path remains compiler-owned and non-native.
 
 `tests/test_task_43_operator_policy.py` was added before this source policy
 module and these records. The initial red run failed during test import because
-`operator_policy.py` and the policy records were absent. The green run must
-demonstrate all four public-policy, source-inventory, evaluator, and negative
-boundary tests before Task 43 can be marked verified.
+`operator_policy.py` and the policy records were absent. The final green
+verification demonstrates all four public-policy, source-inventory, evaluator,
+and negative-boundary tests:
+
+- `python -m unittest tests.test_task_43_operator_policy -q`: 4 tests, `OK`.
+- `python -m unittest tests.test_task_43_operator_policy tests.test_compiler tests.test_ir -q`: 26 tests, `OK`.
+- `python -m unittest discover -s tests -q`: 221 tests, `OK`, with 2 expected skips.
+- `python scripts/generate_task_audit.py`: exit 0; 770 individual records
+  emitted, with Task 43 `verified` and Task 44 still `partially_implemented`.
+- `python -m unittest tests.test_roadmap_audit -q`: 4 tests, `OK`, including
+  the clean-clone contributor reproduction gate.
+- `python scripts/generate_project_board.py`: 64 phases and 860 task cards.
+- `python scripts/check_documentation_links.py`: `checked=117`
+  `local_links=53` `errors=0`.
+- `python scripts/build_stage0.py --check`: `bootstrap_compiler`,
+  `native_output=false`.
+- `python scripts/validate_toolchain_lock.py`: lock valid; native assembler /
+  linker status remains `blocked` on the Windows host.
+- `git diff --check`: passed with no whitespace errors.
+
+The implementation/evidence history is preserved in commits `caa3cca` and
+`8c69317`; the final clean-tree commit is recorded by the project tracker and
+the Obsidian project note. The hosted workflow is checked against the exact
+final pushed SHA before the task is handed off.
 
 This record does not claim native compilation, evaluator/native equivalence,
 permanent Python, or self-hosting. Python remains the temporary Stage 0
