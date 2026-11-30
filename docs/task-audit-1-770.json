@@ -481,9 +481,9 @@
       "task": 59,
       "definition": "Freeze compile-time errors versus runtime errors and their exit/reporting conventions.",
       "spec_source": "Arc.md:8002",
-      "status": "implemented_not_verified",
-      "evidence": "Stable diagnostics and runtime failures exist for the tested subset.",
-      "limitation": "The complete compile-time/runtime error catalogue is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-059-error-reporting-policy.md and spec/runtime-semantics.md freeze source-loading/invocation exit 2, compile-time diagnostic exit 1, runtime failure exit 1, successful `check` exit 0, successful `run` propagation of the `public int main()` result, text/JSON representations, stderr/stdout channels, source spans, and the separate `run_source` structured boundary. compiler/stage0/arc0/cli.py and pipeline.py implement the documented mapping; tests/test_task_59_error_reporting.py, test_cli.py, test_source_loader.py, and test_task_38_main_contract.py pass.",
+      "limitation": "This verifies the temporary Python Stage 0/reference-evaluator reporting boundary, not native compilation, permanent Python, evaluator/native equivalence, or Arc self-hosting. The complete Arc 0.1 diagnostic catalogue and native ABI remain later work."
     },
     {
       "task": 60,
