@@ -13504,8 +13504,11 @@ above.
   Task 36 is now verified by
   `docs/task-036-string-and-unicode-policy.md`, `spec/string-policy.md`, the
   raw/interpolated lexer state, Unicode-scalar checker/lowering/IR support,
-  formatter preservation, and its 11-test focused suite; Task 37 is the next
-  global task. This status does not
+  formatter preservation, and its 11-test focused suite. Task 37 is now
+  verified by `docs/task-037-numeric-literal-policy.md`,
+  `spec/numeric-literal-policy.md`, the base/separator/suffix-aware numeric
+  lexer and AST metadata, range diagnostics, formatter preservation, and its
+  focused/compiler/IR tests; Task 38 is the next global task. This status does not
   claim native compilation, permanent Python, evaluator/native equivalence, or
   self-hosting.
 - Official Task 773 is the host-language dependency register. It must not be
@@ -13530,15 +13533,18 @@ above.
   preserved. Part XL adds tasks 771–860.” No rule excludes the earlier
   learning/audit tasks. Task 1 is now verified by the learning record and
   calculation test. The current corrected calculation is: global earliest
-  incomplete Task 37, because Tasks 1–36 are `verified`; active Part XL
-  earliest incomplete Task 777 (`implemented_not_verified`); and Task 37 is
+  incomplete Task 38, because Tasks 1–37 are `verified`; active Part XL
+  earliest incomplete Task 777 (`implemented_not_verified`); and Task 38 is
   the earliest task whose prerequisites are satisfied in the single global
   sequence. Task 32 is verified by its source-policy record and focused tests;
   Task 33 is verified by its policy record, specification extract, source/AST
   implementation, and focused/compiler tests; Task 35 is verified by its
   identifier-policy record, specification extract, centralized lexer
   inventories, parser guard, and focused/compiler tests; Task 36 is verified
-  by its string/Unicode policy record and focused suite; Task 777 is the first
+  by its string/Unicode policy record and focused suite; Task 37 is verified
+  by its numeric-literal policy record, specification extract, base/suffix-
+  aware lexer, range diagnostics, formatter preservation, and focused suite;
+  Task 777 is the first
   workable task only if work is deliberately
   scoped to Part XL. Task 784 remains a later `partially_implemented`
   build-foundation gate. Task 26's hosted verification is GitHub Actions run
@@ -13601,5 +13607,8 @@ above.
   centralized lexer inventories, parser guard, and focused/compiler tests.
   Task 36 is now verified by its string/Unicode policy record, specification
   extract, raw/interpolated lexer state, Unicode-scalar checker/lowering/IR
-  support, formatter preservation, and 11-test focused suite; Task 37 is now
-  the earliest incomplete global task.
+  support, formatter preservation, and 11-test focused suite. Task 37 is now
+  verified by its numeric-literal policy record, specification extract,
+  base/separator/suffix-aware lexer, range diagnostics, formatter preservation,
+  and focused/compiler/IR tests; Task 38 is now the earliest incomplete global
+  task.

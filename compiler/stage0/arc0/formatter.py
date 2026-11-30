@@ -171,6 +171,8 @@ def format_expression(expression) -> str:
             return "'" + str(expression.value).replace("'", "\\'") + "'"
         if expression.kind == "bool":
             return "true" if expression.value else "false"
+        if expression.numeric_lexeme is not None:
+            return expression.numeric_lexeme
         return str(expression.value)
     if isinstance(expression, Name):
         return expression.value

@@ -142,6 +142,12 @@ class Literal:
     value: Any
     span: SourceSpan | None = None
     interpolated: bool = True
+    # Preserve numeric spelling and the frozen suffix/base decision through
+    # the AST.  Later fixed-width type checking can use these fields without
+    # changing the source-level token contract.
+    numeric_lexeme: str | None = None
+    numeric_base: int | None = None
+    numeric_suffix: str | None = None
 
 
 @dataclass(frozen=True)

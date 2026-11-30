@@ -373,10 +373,10 @@ class Parser:
         token = self.peek()
         if token.kind == "INT":
             self.advance()
-            return Literal("int", token.value, token.span)
+            return Literal("int", token.value, token.span, True, token.lexeme, token.numeric_base, token.numeric_suffix)
         if token.kind == "FLOAT":
             self.advance()
-            return Literal("float", token.value, token.span)
+            return Literal("float", token.value, token.span, True, token.lexeme, token.numeric_base, token.numeric_suffix)
         if token.kind == "STRING":
             self.advance()
             return Literal("string", token.value, token.span, token.interpolated)

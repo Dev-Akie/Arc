@@ -307,7 +307,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7973`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 37: `partially_implemented`
+### Task 37: `verified`
 
 - Definition: Freeze numeric literal syntax, bases, separators, suffixes, exponents, and invalid literal diagnostics.
 - Source: `Arc.md:7974`

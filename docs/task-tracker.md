@@ -103,8 +103,11 @@ and Task 35 is now verified by its exact identifier-policy record, specification
 extract, centralized lexer inventories, parser guard, and focused/compiler
 tests. Task 36 is now `verified` by `docs/task-036-string-and-unicode-policy.md`,
 `spec/string-policy.md`, the raw/interpolated lexer state, Unicode-scalar
-checker/lowering/IR support, and its 11-test focused suite. Task 37 is the
-earliest incomplete and next global task. The clean-clone evidence verifies the
+checker/lowering/IR support, and its 11-test focused suite. Task 37 is now
+`verified` by `docs/task-037-numeric-literal-policy.md`,
+`spec/numeric-literal-policy.md`, the base/separator/suffix-aware lexer and AST
+metadata, range diagnostics, formatter preservation, and its focused/compiler/
+IR suite. Task 38 is the earliest incomplete and next global task. The clean-clone evidence verifies the
 current bootstrap/repository gates only and does not claim native Arc output or
 self-hosting.
 This sequence evidence
@@ -119,7 +122,8 @@ does not claim that compiler implementation began from Task 1.
   focused source-policy/loader suite passes 9 tests. Task 33's focused
   lexical-policy/compiler run passes 16 tests. Task 34 remains verified, Task
   35's identifier-policy suite passes 8 tests, Task 36's focused suite passes
-  11 tests, and Task 37 is next.
+  11 tests, Task 37's focused suite passes 8 tests plus the compiler/IR
+  regression slice, and Task 38 is next.
 
 ## Official Part XL tasks 771–813
 
@@ -240,7 +244,7 @@ Section 417 further says:
 There is no explicit exception excluding Tasks 1–770. The corrected sequence
 calculation is:
 
-1. **Earliest incomplete globally:** Task 37, because Tasks 1–36 are now
+1. **Earliest incomplete globally:** Task 38, because Tasks 1–37 are now
    `verified`. Task 25's exact hosted evidence is in
    `docs/task-025-governance-configuration.md` and
    `docs/task-025-hosting-access-inspection.md`; the focused Task 25 suite
@@ -265,24 +269,27 @@ calculation is:
    specification extract, centralized lexer inventories, parser guard, and
    focused/compiler tests. Task 36 is verified by its string/Unicode policy
    record, specification extract, and 11-test focused suite. Task 37 is
-   therefore the next globally eligible task.
+   verified by its numeric-literal policy record, specification extract, and
+   focused/compiler/IR suite. Task 38 is therefore the next globally eligible
+   task.
 2. **Earliest incomplete in the currently active Part XL phase:** Task 777,
     status `implemented_not_verified`. This phase-local answer does not outrank
     the global Task 37 answer.
 3. **Earliest task whose prerequisites are satisfied and that can be worked
-   on:** Task 37 globally. Task 30 is verified by its public-clone report and
+   on:** Task 38 globally. Task 30 is verified by its public-clone report and
    focused tests, Task 31 is already verified by existing source/tests, Task 32
    is verified by its source-policy artifact and focused suite, Task 33 is
    verified by its policy record and focused suite; Task 34 is already
    verified, Task 35 is verified by its identifier-policy record and focused
-   suite; Task 36 is verified by its policy record and focused suite; and
-   `Arc.md` defines Task 37 immediately after it. If
+   suite; Task 36 is verified by its policy record and focused suite; Task 37
+   is verified by its numeric-literal policy record and focused suite; and
+   `Arc.md` defines Task 38 immediately after it. If
    work is deliberately scoped to the active Part XL
    phase instead, Task 777 is the first workable Part XL task after the
    recorded 771–776 evidence.
 
 Task 784 remains `partially_implemented` and Task 791 remains
-`implemented_not_verified`; neither can be used to skip Task 37 or Task 777.
+`implemented_not_verified`; neither can be used to skip Task 38 or Task 777.
 Task 812 is intentionally retained as `completed_out_of_sequence`; its
 working code and commit are not being rewritten or discarded, and it does not
 justify marking Tasks 791–811 complete. Tasks 1–6 learning records are now

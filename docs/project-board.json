@@ -290,7 +290,7 @@
         {
           "id": 37,
           "definition": "Freeze numeric literal syntax, bases, separators, suffixes, exponents, and invalid literal diagnostics.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7974
         },

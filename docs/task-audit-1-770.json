@@ -305,9 +305,9 @@
       "task": 37,
       "definition": "Freeze numeric literal syntax, bases, separators, suffixes, exponents, and invalid literal diagnostics.",
       "spec_source": "Arc.md:7974",
-      "status": "partially_implemented",
-      "evidence": "Basic decimal numeric values and malformed-number diagnostics exist in lexer/evaluator/tests.",
-      "limitation": "Approved bases, separators, suffixes, exponents, and complete invalid-literal coverage are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-037-numeric-literal-policy.md and spec/numeric-literal-policy.md freeze decimal, binary, octal, hexadecimal, separator, decimal floating/exponent, fixed-width suffix, unary-sign, contextual/default-type, range, and invalid-literal rules. compiler/stage0/arc0/lexer.py validates complete numeric candidates and records base/suffix metadata; tokens.py, ast.py, parser.py, and formatter.py preserve the spelling; semantics.py enforces the Stage 0 range and suffix boundaries. tests/test_task_37_numeric_policy.py passes the focused lexer/parser/checker/evaluator/formatter tests alongside the compiler and IR suites.",
+      "limitation": "This freezes and verifies the numeric source boundary in the temporary Python Stage 0 bootstrap. Non-default fixed-width suffix semantics remain an explicit later type-system task; the reference evaluator remains separate from native compilation, and no self-hosting claim follows."
     },
     {
       "task": 38,

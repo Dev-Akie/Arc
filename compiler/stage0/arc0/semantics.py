@@ -291,8 +291,16 @@ class Checker:
         if isinstance(expression, Literal):
             types = {"int": INT, "float": FLOAT, "bool": BOOL, "string": STRING, "char": CHAR}
             result = types.get(expression.kind, UNKNOWN)
-            if expression.kind == "int" and not -(2**63) <= expression.value <= 2**63 - 1:
+            if expression.numeric_suffix not in {None, "i64", "f64"}:
+                self.diagnostics.add(
+                    "ARC350",
+                    f"numeric suffix `{expression.numeric_suffix}` requires a fixed-width type not yet available in the Stage 0 subset",
+                    expression.span,
+                )
+            if expression.kind == "int" and isinstance(expression.value, int) and not -(2**63) <= expression.value <= 2**63 - 1:
                 self.diagnostics.add("ARC321", "integer literal is outside the signed 64-bit range", expression.span)
+            if expression.kind == "float" and isinstance(expression.value, float) and not math.isfinite(expression.value):
+                self.diagnostics.add("ARC352", "floating-point literal is outside the finite f64 range", expression.span)
             if expression.kind == "char" and not isinstance(expression.value, str):
                 self.diagnostics.add("ARC322", "invalid character literal", expression.span)
             return result

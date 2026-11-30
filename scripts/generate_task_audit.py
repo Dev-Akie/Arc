@@ -79,6 +79,7 @@ TASK_32_RECORD = ROOT / "docs" / "task-032-source-encoding-and-newline-policy.md
 TASK_33_RECORD = ROOT / "docs" / "task-033-whitespace-comments-and-documentation.md"
 TASK_35_RECORD = ROOT / "docs" / "task-035-identifier-policy.md"
 TASK_36_RECORD = ROOT / "docs" / "task-036-string-and-unicode-policy.md"
+TASK_37_RECORD = ROOT / "docs" / "task-037-numeric-literal-policy.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -553,6 +554,34 @@ def verify_task_36_focused_tests() -> None:
         )
 
 
+def verify_task_37_focused_tests() -> None:
+    """Require the frozen numeric-literal policy and implementation tests."""
+    if not TASK_37_RECORD.is_file():
+        raise RuntimeError(f"missing Task 37 numeric-policy record: {TASK_37_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_37_numeric_policy",
+            "tests.test_compiler",
+            "tests.test_ir",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 37 cannot be marked verified until its numeric-policy tests pass\n"
+            + details
+        )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -644,6 +673,7 @@ def classify(
     task_33_verified: bool,
     task_35_verified: bool,
     task_36_verified: bool,
+    task_37_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -865,7 +895,17 @@ def classify(
         )
     else:
         apply_range(records, 36, 36, "partially_implemented", "Basic strings, interpolation, and malformed-string diagnostics exist in lexer/evaluator/tests.", "The frozen raw-string, balanced-interpolation, Unicode-scalar escape/indexing policy and focused verification are incomplete.")
-    apply_range(records, 37, 37, "partially_implemented", "Basic decimal numeric values and malformed-number diagnostics exist in lexer/evaluator/tests.", "Approved bases, separators, suffixes, exponents, and complete invalid-literal coverage are incomplete.")
+    if task_37_verified:
+        apply_range(
+            records,
+            37,
+            37,
+            "verified",
+            "docs/task-037-numeric-literal-policy.md and spec/numeric-literal-policy.md freeze decimal, binary, octal, hexadecimal, separator, decimal floating/exponent, fixed-width suffix, unary-sign, contextual/default-type, range, and invalid-literal rules. compiler/stage0/arc0/lexer.py validates complete numeric candidates and records base/suffix metadata; tokens.py, ast.py, parser.py, and formatter.py preserve the spelling; semantics.py enforces the Stage 0 range and suffix boundaries. tests/test_task_37_numeric_policy.py passes the focused lexer/parser/checker/evaluator/formatter tests alongside the compiler and IR suites.",
+            "This freezes and verifies the numeric source boundary in the temporary Python Stage 0 bootstrap. Non-default fixed-width suffix semantics remain an explicit later type-system task; the reference evaluator remains separate from native compilation, and no self-hosting claim follows.",
+        )
+    else:
+        apply_range(records, 37, 37, "partially_implemented", "Basic decimal numeric values and malformed-number diagnostics exist in lexer/evaluator/tests.", "Approved bases, separators, suffixes, exponents, and complete invalid-literal coverage are incomplete.")
     apply_range(records, 38, 38, "verified", "The checker enforces public int main() and the evaluator returns the process exit code; tests cover it.")
     apply_range(records, 39, 39, "partially_implemented", "The Stage 0 subset has int, float, bool, string, char, and void representations.", "Fixed-width signed/unsigned integers, f32/f64 distinctions, and the complete 0.1 type inventory are incomplete.")
     apply_range(records, 40, 40, "implemented_not_verified", "The subset decision and semantics include char and void; byte/null are deferred.", "The complete type decision is not an edition-complete conformance result.")
@@ -987,8 +1027,9 @@ def main() -> int:
     verify_task_33_focused_tests()
     verify_task_35_focused_tests()
     verify_task_36_focused_tests()
+    verify_task_37_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

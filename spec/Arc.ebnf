@@ -58,11 +58,26 @@ ArrayLiteral         = "[" [ Expression { "," Expression } ] "]" ;
 Type                 = TypeName [ "[" "]" ] ;
 TypeName             = "int" | "float" | "bool" | "string" | "char" | "void" ;
 Identifier           = letter { letter | digit | "_" } ;
-IntegerLiteral       = digit { digit } ;
-FloatLiteral         = digit { digit } "." { digit } [ Exponent ]
-                     | "." digit { digit } [ Exponent ]
-                     | digit { digit } Exponent ;
-Exponent              = ( "e" | "E" ) [ "+" | "-" ] digit { digit } ;
+IntegerLiteral       = DecimalInteger | BinaryInteger | OctalInteger | HexInteger ;
+DecimalInteger       = DecimalDigits [ IntegerSuffix ] ;
+BinaryInteger        = ( "0b" | "0B" ) BinaryDigits [ IntegerSuffix ] ;
+OctalInteger         = ( "0o" | "0O" ) OctalDigits [ IntegerSuffix ] ;
+HexInteger           = ( "0x" | "0X" ) HexDigits [ IntegerSuffix ] ;
+FloatLiteral         = DecimalFloat [ FloatSuffix ]
+                     | DecimalDigits FloatSuffix ;
+DecimalFloat         = DecimalDigits "." [ DecimalDigits ] [ Exponent ]
+                     | "." DecimalDigits [ Exponent ]
+                     | DecimalDigits Exponent ;
+Exponent              = ( "e" | "E" ) [ "+" | "-" ] DecimalDigits ;
+IntegerSuffix         = "i8" | "i16" | "i32" | "i64" | "i128"
+                     | "u8" | "u16" | "u32" | "u64" | "u128" ;
+FloatSuffix           = "f32" | "f64" ;
+DecimalDigits         = digit { [ "_" ] digit } ;
+BinaryDigits          = binaryDigit { [ "_" ] binaryDigit } ;
+OctalDigits           = octalDigit { [ "_" ] octalDigit } ;
+HexDigits             = hexDigit { [ "_" ] hexDigit } ;
+binaryDigit           = "0" | "1" ;
+octalDigit            = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" ;
 StringLiteral        = '"' { StringCharacter | Escape } '"'
                      | 'r"' { RawStringCharacter } '"' ;
 CharacterLiteral     = "'" Character "'" ;
