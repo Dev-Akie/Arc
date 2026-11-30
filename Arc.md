@@ -13632,7 +13632,8 @@ The Task 40 milestone statement above is historical. Global Task 41 is now
 `verified` by `docs/task-041-binding-policy.md`,
 `spec/binding-policy.md`, the existing Stage 0 parser/AST/checker/evaluator
 binding behavior, and `tests/test_task_41_binding_policy.py` (four focused
-tests). The current calculation is:
+tests). The compiler/IR slice passed 26 tests and the complete suite passed 213
+tests with 2 expected skips. The current calculation is:
 
 - **Earliest incomplete globally:** Task **42**; Tasks **1–41** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**,

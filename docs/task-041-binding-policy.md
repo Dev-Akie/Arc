@@ -3,7 +3,7 @@
 Freeze variable declarations (`var`) and immutable bindings (`const`),
 initialization, reassignment, and shadowing.
 
-Status: `implemented_not_verified` pending the final Task 41 verification run.
+Status: `verified`
 
 Authoritative definition: `Arc.md:7981`
 
@@ -36,7 +36,12 @@ slot.
 
 `tests/test_task_41_binding_policy.py` was authored before the final audit gate
 and exercises the existing parser/checker/evaluator behavior alongside the
-public policy artifacts. The final task gate requires this focused suite, the
-compiler/IR regression slice, the complete suite, generated audits/board,
-documentation links, Stage 0/toolchain checks, and `git diff --check`. Actual
-results are recorded in the project tracker after the final run.
+public policy artifacts. Verification evidence is:
+
+- `python -m unittest tests.test_task_41_binding_policy -q`: 4 tests, `OK`.
+- `python -m unittest tests.test_task_41_binding_policy tests.test_compiler tests.test_ir -q`: 26 tests, `OK`.
+- `python -m unittest discover -s tests -q`: 213 tests, `OK`, with 2 expected skips.
+- `python scripts/generate_task_audit.py`: 770 individual records, including
+  Task 41 `verified`.
+- The repository-level documentation, Stage 0, toolchain, board, clean-clone,
+  and `git diff --check` gates are recorded with the final task commit.

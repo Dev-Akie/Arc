@@ -522,7 +522,9 @@ At the next milestone, status will be reported with:
 The preceding Task 41 wording is a historical Task 40 milestone entry. It is
 superseded by the current verified evidence in `docs/task-041-binding-policy.md`,
 `spec/binding-policy.md`, and `tests/test_task_41_binding_policy.py`. Task 41
-is now `verified`.
+is now `verified`: the focused policy suite passed 4 tests, the compiler/IR
+slice passed 26 tests, and the complete suite passed 213 tests with 2 expected
+skips.
 
 1. **Earliest incomplete task globally:** Task **42**. Tasks **1–41** are
    verified in the individual generated audit records; Task 42 is the next

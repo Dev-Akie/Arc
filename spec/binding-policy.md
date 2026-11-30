@@ -5,7 +5,7 @@
 Freeze variable declarations (`var`) and immutable bindings (`const`),
 initialization, reassignment, and shadowing.
 
-Status: `implemented_not_verified` pending the final Task 41 verification run.
+Status: `verified`
 
 Authoritative definition: `Arc.md:7981`
 
