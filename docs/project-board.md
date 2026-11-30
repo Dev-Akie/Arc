@@ -367,7 +367,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7986`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 47: `partially_implemented`
+### Task 47: `verified`
 
 - Definition: Freeze integer overflow behavior, division/remainder behavior, divide-by-zero behavior, and checked versus wrapping arithmetic policy.
 - Source: `Arc.md:7987`
