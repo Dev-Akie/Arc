@@ -497,19 +497,33 @@ native status `blocked`; and `git diff --check` passed. Implementation commit:
 `3cd15e5f2f0992b379142957888d5b4a5b36d170`
 (`docs: record task 52 verification evidence`).
 
-## Global sequence during Task 53 verification
+## Current authoritative sequencing after Global Task 53
 
-Task 53 is the current global implementation task, even though this Part XL
-audit retains its independent later-phase classifications. Its exact
-definition is preserved from `Arc.md:7996`: “Freeze `switch`, `option`,
-`default`, matching rules, duplicate-option errors, and no-implicit-fallthrough
-behavior.” Task 777 remains `implemented_not_verified`, Task 791 remains
-`implemented_not_verified`, and Task 812 remains
-`completed_out_of_sequence`. None of those statuses is used to skip the
-global sequence.
-
-Task 53 evidence is local to the global audit:
+Task 53 is now `verified` against its exact `Arc.md:7996` definition:
+“Freeze `switch`, `option`, `default`, matching rules, duplicate-option errors,
+and no-implicit-fallthrough behavior.” The evidence is
 `docs/task-053-switch-policy.md`, the Task 53 section of
-`spec/control-flow-policy.md`, and `tests/test_task_53_switch_policy.py`. This
-is not native compilation and does not change the Part XL out-of-sequence
-classifications.
+`spec/control-flow-policy.md`, `spec/Arc.ebnf`, and
+`tests/test_task_53_switch_policy.py`. The parser, semantic checker, separate
+reference evaluator, formatter, and typed-IR path are covered without making
+a native-compilation claim.
+
+- **Earliest incomplete task globally:** Task **54**; Tasks **1–53** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **54** globally.
+
+Task 812 remains `completed_out_of_sequence`, and Task 791 remains
+`implemented_not_verified`; neither later Part XL work nor the CFG/MIR work
+supersedes or justifies skipping Task 54.
+
+Task 53 verification measured: focused suite 6/6; compiler/IR slice 28/28;
+complete suite 265 passed with 2 expected skips in 161.081 seconds;
+roadmap-audit tests 4/4 in 76.167 seconds; documentation links
+`checked=128 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed and emitted 770 records; project board
+emitted 64 phases and 860 tasks; and `git diff --check` passed. Implementation
+commit: `db05120498b172e454e0f9655f54d8de817e12b7`
+(`feat: verify task 53 switch policy`).

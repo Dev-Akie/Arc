@@ -61,7 +61,7 @@ compilation, permanent Python, evaluator/native equivalence, or self-hosting.
 
 Freeze `switch`, `option`, `default`, matching rules, duplicate-option errors, and no-implicit-fallthrough behavior.
 
-Status: `verification_in_progress`
+Status: `verified`
 
 Authoritative definition: `Arc.md:7996`
 

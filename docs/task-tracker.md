@@ -853,27 +853,35 @@ Implementation commit: `e010a3c4f85eac22678088af73e56e806d24f2af`.
 Synchronized evidence commit: `3cd15e5f2f0992b379142957888d5b4a5b36d170`
 (`docs: record task 52 verification evidence`).
 
-## Global sequence during Task 53 verification
+## Current authoritative sequencing after Global Task 53
 
-Task 53 is being verified against its exact `Arc.md:7996` definition:
+Task 53 is now `verified` against its exact `Arc.md:7996` definition:
 “Freeze `switch`, `option`, `default`, matching rules, duplicate-option errors,
 and no-implicit-fallthrough behavior.” The policy record is
-`docs/task-053-switch-policy.md`; the normative Task 53 policy is in
+`docs/task-053-switch-policy.md`; the normative policy is in
 `spec/control-flow-policy.md`, and `spec/Arc.ebnf` records the switch
-production. Parser, semantic-checker, reference-evaluator, formatter, and
-typed-IR evidence is covered by `tests/test_task_53_switch_policy.py` and the
-compiler/IR regression slice.
+production. Parser, semantic-checker, separate reference-evaluator, formatter,
+and typed-IR evidence is covered by `tests/test_task_53_switch_policy.py` and
+the compiler/IR regression slice.
 
-Task 53 remains unverified until the full suite, generated audit, project
-board, documentation-link, Stage 0/toolchain, diff, and clean-tree gates are
-recorded. Python remains temporary Stage 0; the evaluator remains separate
-from compiler/native compilation; and no self-hosting claim is made.
+Python remains temporary Stage 0; the evaluator remains separate from
+compiler/native compilation; and no self-hosting claim is made.
 
-- **Earliest incomplete globally:** Task **53**; Tasks **1–52** are verified.
+- **Earliest incomplete globally:** Task **54**; Tasks **1–53** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**,
   `implemented_not_verified`.
-- **Earliest prerequisite-satisfied task:** Task **53** globally.
+- **Earliest prerequisite-satisfied task:** Task **54** globally.
 
 Task 812 remains `completed_out_of_sequence`, and Task 791 remains
-`implemented_not_verified`. No later task is being started during Task 53
-verification.
+`implemented_not_verified`. Neither later Part XL work nor the CFG/MIR work
+justifies skipping Task 54.
+
+Task 53 verification measured: focused suite 6/6; compiler/IR slice 28/28;
+complete suite 265 passed with 2 expected skips in 161.081 seconds;
+roadmap-audit tests 4/4 in 76.167 seconds; documentation links
+`checked=128 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed with 770 records; project board emitted 64
+phases and 860 tasks; and `git diff --check` passed. Implementation commit:
+`db05120498b172e454e0f9655f54d8de817e12b7`
+(`feat: verify task 53 switch policy`).

@@ -1,8 +1,8 @@
 # Global Task 53 — switch control flow
 
-Status: `verification_in_progress` until the focused, regression,
-complete-suite, audit, project-board, toolchain, documentation-link, and
-clean-tree gates are recorded below.
+Status: `verified` after the focused, regression, complete-suite, audit,
+project-board, toolchain, documentation-link, and clean-tree gates recorded
+below.
 
 ## Exact authoritative definition
 
@@ -56,6 +56,28 @@ the default clause (`ARC262`). Python remains a temporary Stage 0 bootstrap;
 the evaluator remains separate from compiler/native compilation; and native
 code generation and Arc self-hosting remain later roadmap work.
 
-Verification is pending until the actual focused test output, complete suite,
-generated audits, toolchain checks, documentation-link check, `git diff
---check`, and recorded Git commit are complete.
+## Verification record
+
+- Focused Task 53 suite: 6 tests, all passed.
+- Task 53 plus compiler/IR regression slice: 28 tests, all passed.
+- Complete repository suite: 265 tests passed, 2 expected skips, in 161.081
+  seconds.
+- `tests.test_roadmap_audit`: 4 tests passed in 76.167 seconds.
+- Unmodified `python scripts/generate_task_audit.py`: passed its clean-clone
+  contributor gate and emitted all 770 individual records with Task 53
+  `verified` and Task 54 `implemented_not_verified`.
+- `python scripts/generate_project_board.py`: emitted 64 phases and 860 task
+  cards.
+- Documentation links: `checked=128 local_links=53 errors=0`.
+- `python scripts/build_stage0.py --check`: `native_output=false`.
+- `python scripts/validate_toolchain_lock.py`: `lock_valid=true`, native
+  status `blocked` because the verified x86-64 Linux/ELF assembler-linker path
+  is unavailable on this Windows host.
+- `git diff --check`: passed; the committed tree was clean after generation.
+
+Implementation commit: `db05120498b172e454e0f9655f54d8de817e12b7`
+(`feat: verify task 53 switch policy`). This task is verified: every required
+focused, regression, full-suite, audit-generation, documentation, Stage 0,
+toolchain, diff, and clean-tree gate passed. The synchronized evidence and
+final hash-recording commits are recorded in the project tracker after they
+are created.

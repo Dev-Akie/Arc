@@ -13939,27 +13939,36 @@ phases and 860 tasks; and `git diff --check` passed. Implementation commit:
 
 ## Current authoritative sequence after Global Task 53
 
-Global Task 53 is in implementation and verification against the exact
-definition at `Arc.md:7996`: “Freeze `switch`, `option`, `default`, matching
-rules, duplicate-option errors, and no-implicit-fallthrough behavior.” The
-policy is recorded in `docs/task-053-switch-policy.md` and the Task 53 section
-of `spec/control-flow-policy.md`; `spec/Arc.ebnf` records the option/default
-grammar. The parser, semantic checker, reference evaluator, formatter, and
-typed-IR lowering path are covered by the new switch tests, including the
-option-after-default parser correction.
+Global Task 53 is now `verified` against the exact definition at `Arc.md:7996`:
+“Freeze `switch`, `option`, `default`, matching rules, duplicate-option errors,
+and no-implicit-fallthrough behavior.” The policy is recorded in
+`docs/task-053-switch-policy.md` and the Task 53 section of
+`spec/control-flow-policy.md`; `spec/Arc.ebnf` records the option/default
+grammar. The parser, semantic checker, separate reference evaluator,
+formatter, and typed-IR lowering path are covered by the switch tests,
+including the option-after-default parser correction.
 
-This is temporary Python Stage 0 and separate reference-evaluator evidence;
-it is not native compilation, a permanent Python compiler, evaluator/native
-equivalence, or self-hosting. Final Task 53 verification remains gated on the
-complete suite, generated audits, project board, documentation links,
-toolchain, and clean-tree checks.
+This is temporary Python Stage 0 and separate reference-evaluator evidence; it
+is not native compilation, a permanent Python compiler, evaluator/native
+equivalence, or self-hosting. Native code generation and eventual Arc
+self-hosting remain later roadmap work.
 
-- **Earliest incomplete task globally:** Task **53**; Tasks **1–52** are
+- **Earliest incomplete task globally:** Task **54**; Tasks **1–53** are
   verified.
 - **Earliest incomplete task in the active Part XL phase:** Task **777**, still
   `implemented_not_verified`.
-- **Earliest task whose prerequisites are satisfied:** Task **53** globally.
+- **Earliest task whose prerequisites are satisfied:** Task **54** globally.
 
 Task 812 remains `completed_out_of_sequence`; Task 791 remains
-`implemented_not_verified`; and no later task is being started while Task 53
-verification is in progress.
+`implemented_not_verified`; and Task 54 is the next global task. Neither later
+Part XL work nor the Task 812 CFG/MIR implementation justifies skipping it.
+
+Task 53 verification evidence: focused suite 6/6; Task 53/compiler/IR slice
+28/28; complete suite 265 passed with 2 expected skips in 161.081 seconds;
+roadmap-audit tests 4/4 in 76.167 seconds; documentation links
+`checked=128 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed with 770 records; project board emitted 64
+phases and 860 tasks; and `git diff --check` passed. Implementation commit:
+`db05120498b172e454e0f9655f54d8de817e12b7`
+(`feat: verify task 53 switch policy`).

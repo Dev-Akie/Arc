@@ -837,7 +837,7 @@ commit: `3cd15e5f2f0992b379142957888d5b4a5b36d170`
 
 ## Current authoritative sequencing after Global Task 53
 
-Global Task 53 is in implementation and verification against the exact
+Global Task 53 is now `verified` against the exact
 authoritative definition at `Arc.md:7996`: “Freeze `switch`, `option`,
 `default`, matching rules, duplicate-option errors, and no-implicit-fallthrough
 behavior.” Evidence is `docs/task-053-switch-policy.md`, the Task 53 section
@@ -846,13 +846,21 @@ of `spec/control-flow-policy.md`, `spec/Arc.ebnf`, and
 evaluator, formatter, and typed-IR path are exercised without claiming native
 compilation.
 
-- **Earliest incomplete task globally:** Task **53**; Tasks **1–52** are
+- **Earliest incomplete task globally:** Task **54**; Tasks **1–53** are
   verified.
 - **Earliest incomplete task in the active Part XL phase:** Task **777**, still
   `implemented_not_verified`.
-- **Earliest prerequisite-satisfied task:** Task **53** globally.
+- **Earliest prerequisite-satisfied task:** Task **54** globally.
 
 Task 812 remains `completed_out_of_sequence`, and Task 791 remains
 `implemented_not_verified`; neither later Part XL work nor the CFG/MIR work
-supersedes or justifies skipping Task 53. The generated audit will mark Task
-53 `verified` only after all required gates pass.
+supersedes or justifies skipping Task 54.
+
+Task 53 verification measured: focused suite 6/6; compiler/IR slice 28/28;
+complete suite 265 passed with 2 expected skips in 161.081 seconds;
+roadmap-audit tests 4/4 in 76.167 seconds; documentation links
+`checked=128 local_links=53 errors=0`; Stage 0 `native_output=false`;
+toolchain `lock_valid=true` with native status `blocked`; unmodified audit
+generator clean-clone gate passed and emitted 770 records; project board
+emitted 64 phases and 860 tasks; and `git diff --check` passed. Implementation
+commit: `db05120498b172e454e0f9655f54d8de817e12b7`.
