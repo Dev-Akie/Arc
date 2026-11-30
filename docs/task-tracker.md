@@ -1122,6 +1122,31 @@ The independent clean-clone gate against `bbf87bfb` passed all 26 checks with
 `clean_tree_after_checks=true`; its nested suite passed 303 tests with 2
 expected skips in 23.082 seconds and emitted 770 audit records.
 
+## Current authoritative sequence after Global Task 61
+
+Task 61 is now `verified` against the exact definition at `Arc.md:8007`:
+“Write `spec/Arc.ebnf` for the complete Arc 0.1 grammar.” Evidence is
+`docs/task-061-grammar.md`, `spec/Arc.ebnf`, and
+`tests/test_task_61_grammar.py`. The grammar covers the complete frozen
+single-source Arc 0.1 syntax contract from `CompilationUnit` through
+declarations, statements, control flow, all selected expression precedence
+levels and operators, types, arrays, literals, interpolation, identifiers,
+whitespace, and comments; it does not claim that policy-only bitwise/shift
+forms are already executable in the temporary Stage 0 parser.
+
+- **Earliest incomplete task globally:** Task **56**, still explicitly
+  `deferred`; Tasks **1–55** and **57–61** are verified.
+- **Earliest incomplete in the currently active Part XL phase:** Task **777**,
+  still `implemented_not_verified`.
+- **Next global task after verified Task 61:** Task **62**, whose exact
+  definition is “Write `spec/lexical-rules.md` with token definitions and
+  examples.”
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate from compiler/native compilation, and no
+self-hosting claim is made.
+
 Task 59 verification measured: focused error-reporting suite 6/6; CLI,
 source-loader, and Task 38 integration slice 20/20 in 2.603 seconds;
 roadmap-audit tests 4/4 in 103.004 seconds; complete suite 299 tests passed

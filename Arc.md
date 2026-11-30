@@ -13940,6 +13940,32 @@ expected skips in 20.918 seconds; documentation links `checked=135 local_links=5
 `blocked`; project board 64 phases/860 tasks; and `git diff --check` passed
 before the final evidence-record synchronization.
 
+## Current authoritative sequence after Global Task 61
+
+Task 61 is now `verified` against its exact definition at `Arc.md:8007`:
+“Write `spec/Arc.ebnf` for the complete Arc 0.1 grammar.” The implementation
+record is `docs/task-061-grammar.md`, the normative grammar is
+`spec/Arc.ebnf`, and focused verification is
+`tests/test_task_61_grammar.py`. The grammar starts at `CompilationUnit` and
+defines the frozen single-source Arc 0.1 declarations, statements,
+control-flow forms, selected expression precedence and operators, types,
+arrays, literals, interpolation, identifiers, whitespace, and comments. It
+also records the honest boundary that bitwise/shift syntax is selected by
+policy while its temporary Stage 0 execution remains later work.
+
+- **Earliest incomplete task globally:** Task **56**, still explicitly
+  `deferred`; Tasks **1–55** and **57–61** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next global task after verified Task 61:** Task **62**, whose exact
+  definition is “Write `spec/lexical-rules.md` with token definitions and
+  examples.”
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate from compiler/native compilation, and no native or
+self-hosting claim is made by this grammar artifact.
+
 - **Earliest incomplete task globally:** Task **52**; Tasks **1–51** are
   verified.
 - **Earliest incomplete task in the active Part XL phase:** Task **777**, still

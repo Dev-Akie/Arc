@@ -749,3 +749,21 @@ The independent clean-clone gate against `bbf87bfb` passed all 26 checks with
 expected skips in 23.082 seconds and emitted 770 audit records. This is
 evidence for the global Task 60 record only and does not alter Task 812's
 `completed_out_of_sequence` classification.
+
+## Cross-range current sequence after Global Task 61
+
+The active global sequence has completed Task 61, whose exact definition is
+“Write `spec/Arc.ebnf` for the complete Arc 0.1 grammar.” This Part XL audit
+does not assign a Part XL status to Task 61; its global evidence is
+`docs/task-061-grammar.md`, `spec/Arc.ebnf`, and
+`tests/test_task_61_grammar.py`. The grammar records the complete frozen
+single-source 0.1 syntax boundary while keeping policy-only bitwise/shift
+execution, native compilation, permanent Python removal, and self-hosting
+honest as later work.
+
+Task 61 is now `verified`; the next global task is Task 62, whose exact
+definition is “Write `spec/lexical-rules.md` with token definitions and
+examples.” Task 791 remains `implemented_not_verified`, Task 812 remains
+`completed_out_of_sequence`, and the Part XL earliest incomplete task remains
+Task 777. Python remains temporary Stage 0 and the reference evaluator remains
+separate from compiler/native compilation.

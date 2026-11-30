@@ -497,16 +497,16 @@
       "task": 61,
       "definition": "Write `spec/Arc.ebnf` for the complete Arc 0.1 grammar.",
       "spec_source": "Arc.md:8007",
-      "status": "implemented_not_verified",
-      "evidence": "spec/Arc.ebnf and the lexical/type/evaluation/numeric/runtime extracts exist.",
-      "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
+      "status": "verified",
+      "evidence": "docs/task-061-grammar.md and spec/Arc.ebnf define the complete frozen Arc 0.1 single-source grammar from CompilationUnit through declarations, statements, control flow, all selected expression precedence levels and operators, types, arrays, literals, interpolation, identifiers, whitespace, and comments. tests/test_task_61_grammar.py plus compiler and IR regressions pass.",
+      "limitation": "This verifies an Arc-owned grammar artifact and its temporary Python Stage 0/parser regression boundary; selected bitwise/shift forms remain policy syntax whose Stage 0 implementation is later work. Modules/imports/exports, advanced declarations, native compilation, permanent Python, evaluator/native equivalence, and self-hosting remain later scope."
     },
     {
       "task": 62,
       "definition": "Write `spec/lexical-rules.md` with token definitions and examples.",
       "spec_source": "Arc.md:8008",
       "status": "implemented_not_verified",
-      "evidence": "spec/Arc.ebnf and the lexical/type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The lexical/type/evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {
@@ -514,7 +514,7 @@
       "definition": "Write `spec/type-system.md` with every 0.1 type and conversion rule.",
       "spec_source": "Arc.md:8009",
       "status": "implemented_not_verified",
-      "evidence": "spec/Arc.ebnf and the lexical/type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The lexical/type/evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {
@@ -522,7 +522,7 @@
       "definition": "Write `spec/evaluation-order.md` with operator precedence and expression sequencing.",
       "spec_source": "Arc.md:8010",
       "status": "implemented_not_verified",
-      "evidence": "spec/Arc.ebnf and the lexical/type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The lexical/type/evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {
@@ -530,7 +530,7 @@
       "definition": "Write `spec/numeric-semantics.md` with fixed-width arithmetic and floating-point policy.",
       "spec_source": "Arc.md:8011",
       "status": "implemented_not_verified",
-      "evidence": "spec/Arc.ebnf and the lexical/type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The lexical/type/evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {
@@ -538,7 +538,7 @@
       "definition": "Write `spec/runtime-semantics.md` with startup, output, exit status, and runtime failure behavior.",
       "spec_source": "Arc.md:8012",
       "status": "implemented_not_verified",
-      "evidence": "spec/Arc.ebnf and the lexical/type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The lexical/type/evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {

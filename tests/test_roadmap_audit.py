@@ -394,6 +394,15 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("spec/source-module-policy.md", records[59]["evidence"])
         self.assertIn("tests/test_task_60_source_module_policy.py", records[59]["evidence"])
         self.assertIn("one source file", records[59]["evidence"])
+        self.assertEqual(
+            records[60]["definition"],
+            "Write `spec/Arc.ebnf` for the complete Arc 0.1 grammar.",
+        )
+        self.assertEqual(records[60]["status"], "verified")
+        self.assertIn("docs/task-061-grammar.md", records[60]["evidence"])
+        self.assertIn("spec/Arc.ebnf", records[60]["evidence"])
+        self.assertIn("tests/test_task_61_grammar.py", records[60]["evidence"])
+        self.assertIn("CompilationUnit", records[60]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -474,6 +483,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task **60**", tracker)
         self.assertIn("Task 60 is now `verified`", tracker)
         self.assertIn("Task **61**", tracker)
+        self.assertIn("Task 61 is now `verified`", tracker)
+        self.assertIn("Task **62**", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
 

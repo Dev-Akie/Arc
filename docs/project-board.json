@@ -458,7 +458,7 @@
         {
           "id": 61,
           "definition": "Write `spec/Arc.ebnf` for the complete Arc 0.1 grammar.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8007
         },

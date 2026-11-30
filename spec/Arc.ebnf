@@ -1,90 +1,186 @@
 (* SPDX-License-Identifier: Apache-2.0 *)
-(* Arc 0.1 Stage 0 grammar. This is the frozen implementable subset, not the complete Arc 2.0 grammar. *)
+(*
+   Arc 0.1 normative grammar.
 
-Program              = { Declaration } ;
-Declaration          = FunctionDeclaration | VariableDeclaration ;
-FunctionDeclaration  = [ Visibility ] Type Identifier "(" [ ParameterList ] ")" Block ";" ;
-ParameterList        = Parameter { "," Parameter } ;
-Parameter            = Type Identifier ;
+   This grammar describes the frozen single-source Arc 0.1 language edition.
+   Whitespace and comments are lexical trivia between tokens. The temporary
+   Python Stage 0 parser currently implements a strict subset of the selected
+   operator/type surface; that implementation boundary is recorded in the
+   task and policy documents and is not a claim of native compilation.
+
+   Modules, imports, exports, classes, records, traits, interfaces, generics,
+   attributes, references, lifetimes, and async syntax belong to later Arc
+   editions or later roadmap tasks. They are intentionally absent from this
+   Arc 0.1 compilation-unit grammar.
+*)
+
+(* ---------- compilation units and declarations ---------- *)
+
+CompilationUnit       = { Declaration } ;
+Declaration           = FunctionDeclaration | VariableDeclaration ;
+FunctionDeclaration   = [ Visibility ] Type Identifier "(" [ ParameterList ] ")" Block ";" ;
+ParameterList         = Parameter { "," Parameter } ;
+Parameter             = Type Identifier ;
 Visibility            = "public" | "private" | "protected" | "internal" ;
-VariableDeclaration  = ( "var" | "const" ) Identifier [ ":" Type ] "=" Expression ";"
-                     | Type Identifier "=" Expression ";" ;
 
-Statement            = VariableDeclaration
-                     | Expression ";"
-                     | "return" [ Expression ] ";"
-                     | Block ";"
-                     | IfStatement
-                     | SwitchStatement
-                     | RepeatStatement
-                     | WhileStatement
-                     | DoWhileStatement
-                     | "break" ";"
-                     | "continue" ";" ;
-Block                = "{" { Statement } "}" ;
-IfStatement          = "if" "(" Expression ")" Block
-                       { "else" "if" "(" Expression ")" Block }
-                       [ "else" Block ] ";" ;
-SwitchStatement      = "switch" "(" Expression ")" "{"
-                       { OptionClause } [ DefaultClause ] "}" ";" ;
-OptionClause         = "option" Expression { "," Expression } [ "if" Expression ] Block ;
-DefaultClause        = "default" Block ;
-RepeatStatement      = "repeat" Identifier "from" Expression "to" Expression
-                       [ "step" Expression ] Block ";"
-                       | "repeat" "each" [ "(" Identifier "," Identifier ")" ] Identifier
-                         "in" Expression Block ";" ;
-WhileStatement       = "while" "(" Expression ")" Block ";" ;
-DoWhileStatement     = "do" Block "while" "(" Expression ")" ";" ;
+VariableDeclaration   = InferredVariableDeclaration
+                      | TypeFirstVariableDeclaration ;
+InferredVariableDeclaration
+                      = ( "var" | "const" ) Identifier [ ":" Type ]
+                        "=" Expression ";" ;
+TypeFirstVariableDeclaration
+                      = Type Identifier "=" Expression ";" ;
 
-Expression           = AssignmentExpression ;
-AssignmentExpression = LogicalOrExpression [ AssignmentOperator AssignmentExpression ] ;
-AssignmentOperator   = "=" | "+=" | "-=" | "*=" | "/=" | "%=" ;
-LogicalOrExpression  = LogicalAndExpression { ( "||" | "or" ) LogicalAndExpression } ;
-LogicalAndExpression = EqualityExpression { ( "&&" | "and" ) EqualityExpression } ;
-EqualityExpression   = RelationalExpression { ( "==" | "!=" ) RelationalExpression } ;
-RelationalExpression = AdditiveExpression { ( "<" | "<=" | ">" | ">=" ) AdditiveExpression } ;
-AdditiveExpression   = MultiplicativeExpression { ( "+" | "-" ) MultiplicativeExpression } ;
-MultiplicativeExpression = UnaryExpression { ( "*" | "/" | "%" ) UnaryExpression } ;
-UnaryExpression      = ( "!" | "+" | "-" ) UnaryExpression | PostfixExpression ;
-PostfixExpression    = PrimaryExpression { Call | Index | Member | Conversion } ;
-Call                 = "(" [ ArgumentList ] ")" ;
-ArgumentList         = Expression { "," Expression } ;
-Index                = "[" Expression "]" ;
-Member               = "." Identifier ;
-Conversion           = "->" Type ;
-PrimaryExpression    = IntegerLiteral | FloatLiteral | StringLiteral | CharacterLiteral
-                     | "true" | "false" | Identifier | "(" Expression ")" | ArrayLiteral ;
-ArrayLiteral         = "[" [ Expression { "," Expression } ] "]" ;
+(* ---------- statements and blocks ---------- *)
 
-Type                 = TypeName [ "[" "]" ] ;
-TypeName             = "bool" | "i8" | "i16" | "i32" | "i64" | "i128"
-                     | "u8" | "u16" | "u32" | "u64" | "u128"
-                     | "f32" | "f64" | "string"
-                     | "int" | "float" | "char" | "void" ;
-Identifier           = letter { letter | digit | "_" } ;
-IntegerLiteral       = DecimalInteger | BinaryInteger | OctalInteger | HexInteger ;
-DecimalInteger       = DecimalDigits [ IntegerSuffix ] ;
-BinaryInteger        = ( "0b" | "0B" ) BinaryDigits [ IntegerSuffix ] ;
-OctalInteger         = ( "0o" | "0O" ) OctalDigits [ IntegerSuffix ] ;
-HexInteger           = ( "0x" | "0X" ) HexDigits [ IntegerSuffix ] ;
-FloatLiteral         = DecimalFloat [ FloatSuffix ]
-                     | DecimalDigits FloatSuffix ;
-DecimalFloat         = DecimalDigits "." [ DecimalDigits ] [ Exponent ]
-                     | "." DecimalDigits [ Exponent ]
-                     | DecimalDigits Exponent ;
+Statement             = VariableDeclaration
+                      | ExpressionStatement
+                      | ReturnStatement
+                      | NestedBlockStatement
+                      | IfStatement
+                      | SwitchStatement
+                      | RepeatStatement
+                      | WhileStatement
+                      | DoWhileStatement
+                      | BreakStatement
+                      | ContinueStatement ;
+ExpressionStatement   = Expression ";" ;
+ReturnStatement       = "return" [ Expression ] ";" ;
+NestedBlockStatement  = Block ";" ;
+BreakStatement        = "break" ";" ;
+ContinueStatement     = "continue" ";" ;
+Block                 = "{" { Statement } "}" ;
+
+IfStatement           = "if" "(" Expression ")" Block
+                        { "else" "if" "(" Expression ")" Block }
+                        [ "else" Block ] ";" ;
+
+SwitchStatement       = "switch" "(" Expression ")" "{"
+                        { OptionClause } [ DefaultClause ] "}" ";" ;
+OptionClause          = "option" Expression { "," Expression }
+                        [ "if" Expression ] Block ;
+DefaultClause         = "default" Block ;
+
+RepeatStatement       = RepeatRangeStatement | RepeatEachStatement ;
+RepeatRangeStatement  = "repeat" Identifier "from" Expression "to" Expression
+                        [ "step" Expression ] Block ";" ;
+RepeatEachStatement   = "repeat" "each"
+                        [ "(" Identifier "," Identifier ")" ]
+                        Identifier "in" Expression Block ";" ;
+WhileStatement        = "while" "(" Expression ")" Block ";" ;
+DoWhileStatement      = "do" Block "while" "(" Expression ")" ";" ;
+
+(* ---------- expressions and precedence ---------- *)
+
+Expression            = AssignmentExpression ;
+AssignmentExpression  = LogicalOrExpression
+                        [ AssignmentOperator AssignmentExpression ] ;
+AssignmentOperator    = "=" | "+=" | "-=" | "*=" | "/=" | "%=" ;
+
+LogicalOrExpression   = LogicalAndExpression
+                        { ( "||" | "or" ) LogicalAndExpression } ;
+LogicalAndExpression  = BitwiseOrExpression
+                        { ( "&&" | "and" ) BitwiseOrExpression } ;
+BitwiseOrExpression   = BitwiseXorExpression { "|" BitwiseXorExpression } ;
+BitwiseXorExpression  = BitwiseAndExpression { "^" BitwiseAndExpression } ;
+BitwiseAndExpression  = EqualityExpression { "&" EqualityExpression } ;
+EqualityExpression    = RelationalExpression
+                        { ( "==" | "!=" ) RelationalExpression } ;
+RelationalExpression  = ShiftExpression
+                        { ( "<" | "<=" | ">" | ">=" ) ShiftExpression } ;
+ShiftExpression       = AdditiveExpression
+                        { ( "<<" | ">>" ) AdditiveExpression } ;
+AdditiveExpression    = MultiplicativeExpression
+                        { ( "+" | "-" ) MultiplicativeExpression } ;
+MultiplicativeExpression
+                      = UnaryExpression { ( "*" | "/" | "%" ) UnaryExpression } ;
+UnaryExpression       = UnaryOperator UnaryExpression | PostfixExpression ;
+UnaryOperator         = "!" | "~" | "+" | "-" ;
+
+PostfixExpression     = PrimaryExpression { PostfixOperation } ;
+PostfixOperation      = Call | Index | Member | Conversion ;
+Call                  = "(" [ ArgumentList ] ")" ;
+ArgumentList          = Expression { "," Expression } ;
+Index                 = "[" Expression "]" ;
+Member                = "." Identifier ;
+Conversion            = "->" Type ;
+
+PrimaryExpression     = IntegerLiteral
+                      | FloatLiteral
+                      | StringLiteral
+                      | CharacterLiteral
+                      | BooleanLiteral
+                      | Identifier
+                      | "(" Expression ")"
+                      | ArrayLiteral ;
+BooleanLiteral        = "true" | "false" ;
+ArrayLiteral          = "[" [ Expression { "," Expression } ] "]" ;
+
+(* ---------- types ---------- *)
+
+Type                  = TypeName [ ArraySuffix ] ;
+ArraySuffix           = "[" "]" ;
+TypeName              = "bool"
+                      | "i8" | "i16" | "i32" | "i64" | "i128"
+                      | "u8" | "u16" | "u32" | "u64" | "u128"
+                      | "f32" | "f64"
+                      | "string" | "int" | "float" | "char" | "void" ;
+
+(* ---------- literals and lexical forms ---------- *)
+
+IntegerLiteral        = DecimalInteger | BinaryInteger | OctalInteger | HexInteger ;
+DecimalInteger        = DecimalDigits [ IntegerSuffix ] ;
+BinaryInteger         = ( "0b" | "0B" ) BinaryDigits [ IntegerSuffix ] ;
+OctalInteger          = ( "0o" | "0O" ) OctalDigits [ IntegerSuffix ] ;
+HexInteger            = ( "0x" | "0X" ) HexDigits [ IntegerSuffix ] ;
+
+FloatLiteral          = DecimalFloat [ FloatSuffix ]
+                      | DecimalDigits FloatSuffix ;
+DecimalFloat          = DecimalDigits "." [ DecimalDigits ] [ Exponent ]
+                      | "." DecimalDigits [ Exponent ]
+                      | DecimalDigits Exponent ;
 Exponent              = ( "e" | "E" ) [ "+" | "-" ] DecimalDigits ;
 IntegerSuffix         = "i8" | "i16" | "i32" | "i64" | "i128"
-                     | "u8" | "u16" | "u32" | "u64" | "u128" ;
+                      | "u8" | "u16" | "u32" | "u64" | "u128" ;
 FloatSuffix           = "f32" | "f64" ;
-DecimalDigits         = digit { [ "_" ] digit } ;
-BinaryDigits          = binaryDigit { [ "_" ] binaryDigit } ;
-OctalDigits           = octalDigit { [ "_" ] octalDigit } ;
-HexDigits             = hexDigit { [ "_" ] hexDigit } ;
-binaryDigit           = "0" | "1" ;
-octalDigit            = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" ;
-StringLiteral        = '"' { StringCharacter | Escape } '"'
-                     | 'r"' { RawStringCharacter } '"' ;
-CharacterLiteral     = "'" Character "'" ;
-Escape               = "\\" ( "n" | "r" | "t" | "\\" | "\"" | "u{" HexDigit { HexDigit } "}" ) ;
-RawStringCharacter   = any character except '"' or LF ;
-HexDigit             = digit | "A".."F" | "a".."f" ;
+
+StringLiteral         = NormalStringLiteral | RawStringLiteral ;
+NormalStringLiteral   = '"' { StringCharacter | Escape | Interpolation } '"' ;
+RawStringLiteral      = 'r"' { RawStringCharacter } '"' ;
+Interpolation         = "{" Expression "}" | "{{" | "}}" ;
+CharacterLiteral      = "'" CharacterContent "'" ;
+CharacterContent      = Character | CharacterEscape ;
+
+Escape                = "\\" ( "n" | "r" | "t" | "\\" | '"'
+                              | "u{" HexDigit { HexDigit } "}" ) ;
+CharacterEscape       = "\\" ( "n" | "r" | "t" | "\\" | "'"
+                              | "u{" HexDigit { HexDigit } "}" ) ;
+
+(* The exclusions below express the single-line and delimiter rules. The
+   lexer additionally validates Unicode scalar values and interpolation balance. *)
+StringCharacter       = any character except '"', "\\", "{", "}", LF ;
+RawStringCharacter    = any character except '"' or LF ;
+Character              = any Unicode scalar except "'", "\\", LF ;
+
+(* ---------- identifiers, digits, and trivia ---------- *)
+
+Identifier             = ( letter | "_" ) { letter | digit | "_" } ;
+DecimalDigits          = digit { [ "_" ] digit } ;
+BinaryDigits           = binaryDigit { [ "_" ] binaryDigit } ;
+OctalDigits            = octalDigit { [ "_" ] octalDigit } ;
+HexDigits              = hexDigit { [ "_" ] hexDigit } ;
+binaryDigit            = "0" | "1" ;
+octalDigit             = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" ;
+hexDigit               = digit | "A".."F" | "a".."f" ;
+digit                  = "0".."9" ;
+letter                 = "A".."Z" | "a".."z" ;
+
+Whitespace             = " " | TAB | LF ;
+LineComment            = "//" { any character except LF } [ LF ] ;
+DocumentationComment   = "///" { any character except LF } [ LF ] ;
+BlockComment           = "/*" { any character until "*/" } "*/" ;
+
+(* Whitespace and comments are skipped between tokens. DocumentationComment
+   is retained as metadata when it immediately precedes a declaration or
+   statement; it does not add a second declaration form. A bare CR is rejected
+   by the source loader before grammar parsing. *)
