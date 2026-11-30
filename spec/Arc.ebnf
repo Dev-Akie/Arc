@@ -13,6 +13,7 @@ VariableDeclaration  = ( "var" | "const" ) Identifier [ ":" Type ] "=" Expressio
 Statement            = VariableDeclaration
                      | Expression ";"
                      | "return" [ Expression ] ";"
+                     | Block ";"
                      | IfStatement
                      | SwitchStatement
                      | RepeatStatement

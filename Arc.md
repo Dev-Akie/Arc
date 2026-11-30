@@ -13860,3 +13860,32 @@ gate; the project-board generator emitted 64 phases and 860 tasks; and
 `git diff --check` passed. Implementation commit:
 `4e9fb59e93e83964866bbc132aa42722655d91e8`; synchronized evidence commit:
 `f0985ad04ce2c32b017090e87c09cab36836aea9`.
+
+## Current authoritative sequence after Global Task 51
+
+Global Task 51 is being verified against the exact definition at `Arc.md:7994`:
+“Freeze block syntax using `{` and `}`, including nested blocks.” The policy is
+recorded in `docs/task-051-block-syntax-policy.md` and `spec/block-policy.md`;
+`spec/Arc.ebnf` now includes standalone nested `Block ";"` statements. The
+Stage 0 parser accepts recursively nested braces and reports `ARC221` for a
+missing opening brace, `ARC222` for a missing closing brace, and `ARC261` for a
+missing completed-block semicolon. The semantic checker, reference evaluator,
+formatter, and existing typed-IR lowering path share the same `Block` AST
+boundary.
+
+This is temporary Python Stage 0 and separate reference-evaluator evidence; it
+is not native compilation, a permanent Python compiler, evaluator/native
+equivalence, or self-hosting. Final verification remains gated on the complete
+test suite, generated audits, project board, documentation links, toolchain,
+and clean-tree checks.
+
+- **Earliest incomplete task globally:** Task **51**; Tasks **1–50** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied:** Task **51** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
+preserved and does not complete, supersede, or justify skipping Task 51 or any
+earlier task. Task 791 remains `implemented_not_verified`. Task 51 is not
+marked verified until the recorded evidence gates pass.

@@ -444,3 +444,19 @@ slice passed 27; and the complete suite passed 248 tests with 2 expected
 skips. Implementation commit:
 `4e9fb59e93e83964866bbc132aa42722655d91e8`; synchronized evidence commit:
 `f0985ad04ce2c32b017090e87c09cab36836aea9`.
+
+## Global sequence after Task 51
+
+Task 51 is the current global implementation task, even though this Part XL
+audit is retained for the independent later-phase classifications. Its exact
+definition is preserved from `Arc.md:7994`: “Freeze block syntax using `{` and
+`}`, including nested blocks.” Task 777 remains `implemented_not_verified`,
+Task 791 remains `implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. None of those statuses is used to skip the
+global sequence.
+
+The Task 51 evidence is local to the global audit:
+`docs/task-051-block-syntax-policy.md`, `spec/block-policy.md`,
+`tests/test_task_51_block_syntax.py`, and the parser/checker/evaluator/formatter
+changes. This status is not native compilation and does not change the Part XL
+audit's out-of-sequence classifications.

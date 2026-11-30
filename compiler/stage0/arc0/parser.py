@@ -137,6 +137,10 @@ class Parser:
     def parse_statement(self) -> object:
         if self.check(";"):
             self.fail(self.peek(), "ARC212", "empty statements are not part of the Arc 0.1 subset")
+        if self.check("{"):
+            block = self.parse_block()
+            self.expect(";", "ARC261", "expected `;` after the complete nested block")
+            return block
         if self.check_word("var") or self.check_word("const"):
             return self.parse_variable_declaration()
         if self.looks_like_type_declaration():

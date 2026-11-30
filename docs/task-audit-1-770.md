@@ -765,3 +765,29 @@ not complete, supersede, or justify skipping Task 51 or any earlier task. Task
 791 remains `implemented_not_verified`. Task 50 implementation commit is
 `4e9fb59e93e83964866bbc132aa42722655d91e8`; synchronized evidence commit is
 `f0985ad04ce2c32b017090e87c09cab36836aea9`.
+
+## Current authoritative sequencing after Global Task 51
+
+Global Task 51 is in implementation and verification against the exact
+authoritative definition at `Arc.md:7994`:
+“Freeze block syntax using `{` and `}`, including nested blocks.” Evidence is
+`docs/task-051-block-syntax-policy.md`, `spec/block-policy.md`,
+`spec/Arc.ebnf`, and `tests/test_task_51_block_syntax.py`. The parser now
+accepts recursively nested standalone blocks with the completed-block `};`
+rule; the checker, reference evaluator, formatter, and typed-IR lowerer share
+the same block boundary; and `ARC221`/`ARC222`/`ARC261` are tested.
+
+This is temporary Python Stage 0/reference-evaluator evidence, not native
+compilation, a permanent Python compiler, evaluator/native equivalence, or
+self-hosting. The generated 770-record audit will mark Task 51 `verified` only
+after all required verification gates pass.
+
+- **Earliest incomplete task globally:** Task **51**; Tasks **1–50** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **51** globally.
+
+Task 812 remains `completed_out_of_sequence`, and Task 791 remains
+`implemented_not_verified`; neither later Part XL work nor the CFG/MIR work
+supersedes or justifies skipping Task 51.

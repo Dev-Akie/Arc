@@ -147,6 +147,9 @@ class Evaluator:
             return
         if isinstance(statement, ReturnStmt):
             raise ReturnSignal(None if statement.expression is None else self.evaluate(statement.expression, env))
+        if isinstance(statement, Block):
+            self.execute_block(statement, env)
+            return
         if isinstance(statement, IfStmt):
             for condition, body in statement.branches:
                 if self.truthy(self.evaluate(condition, env)):

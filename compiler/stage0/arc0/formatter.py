@@ -86,6 +86,11 @@ def format_block_contents(block: Block, level: int) -> list[str]:
 
 def format_statement(statement, level: int) -> list[str]:
     indent = "    " * level
+    if isinstance(statement, Block):
+        lines = [indent + "{"]
+        lines.extend(format_block_contents(statement, level + 1))
+        lines.append(indent + "};")
+        return lines
     if isinstance(statement, VarDecl):
         return [indent + format_var(statement) + ";"]
     if isinstance(statement, ExprStmt):

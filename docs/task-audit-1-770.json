@@ -417,9 +417,9 @@
       "task": 51,
       "definition": "Freeze block syntax using `{` and `}`, including nested blocks.",
       "spec_source": "Arc.md:7994",
-      "status": "implemented_not_verified",
-      "evidence": "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.",
-      "limitation": "The full Arc 0.1 conformance and semantics corpus is not present."
+      "status": "verified",
+      "evidence": "docs/task-051-block-syntax-policy.md and spec/block-policy.md freeze `{`/`}` block delimiters, recursive standalone nested blocks, the completed-block `};` rule, nested lexical scope boundaries, and ARC221/ARC222/ARC261 diagnostics. spec/Arc.ebnf includes `Block \";\"` as a statement; compiler/stage0/arc0/parser.py, semantics.py, evaluator.py, formatter.py, and the existing lowering.py agree on the Block AST path. tests/test_task_51_block_syntax.py plus compiler/IR regression tests pass.",
+      "limitation": "This verifies the frozen Arc 0.1 Stage 0 block subset through the temporary Python front-end and separate reference evaluator. It does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting; the complete Arc 0.1 conformance corpus remains later work."
     },
     {
       "task": 52,

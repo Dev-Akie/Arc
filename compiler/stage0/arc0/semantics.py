@@ -249,6 +249,8 @@ class Checker:
                 elif not same_type(actual, self.current_function.return_type):
                     self.diagnostics.add("ARC312", f"return type mismatch: expected `{self.current_function.return_type.display()}`, got `{actual.display()}`", statement.span)
             return True
+        if isinstance(statement, Block):
+            return self.check_block(statement, scope)
         if isinstance(statement, IfStmt):
             branch_returns = []
             for condition, body in statement.branches:

@@ -783,3 +783,27 @@ Task 812 remains `completed_out_of_sequence`; Task 791 remains
 `implemented_not_verified`; and neither later Part XL work nor the Task 812
 CFG/MIR implementation justifies skipping Task 51. Task 51 is the next global
 task.
+
+## Global sequence after Task 51
+
+Task 51 is being verified against its exact `Arc.md:7994` definition:
+“Freeze block syntax using `{` and `}`, including nested blocks.” The local
+policy record is `docs/task-051-block-syntax-policy.md`; the normative policy
+is `spec/block-policy.md`, and `spec/Arc.ebnf` records standalone nested
+`Block ";"` statements. Parser, semantic-checker, reference-evaluator,
+formatter, and typed-IR evidence is covered by
+`tests/test_task_51_block_syntax.py` and the compiler/IR regression slice.
+
+Task 51 remains unverified until the full suite, generated audit, project
+board, documentation-link, Stage 0/toolchain, diff, and clean-tree gates are
+recorded. Python remains temporary Stage 0; the evaluator remains separate
+from compiler/native compilation; and no self-hosting claim is made.
+
+- **Earliest incomplete globally:** Task **51**; Tasks **1–50** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**,
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **51** globally.
+
+Task 812 remains `completed_out_of_sequence`, and Task 791 remains
+`implemented_not_verified`. No later task is being started during Task 51
+verification.

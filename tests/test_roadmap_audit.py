@@ -312,7 +312,15 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-050-scope-visibility-policy.md", records[49]["evidence"])
         self.assertIn("spec/binding-policy.md", records[49]["evidence"])
         self.assertIn("tests/test_task_50_scope_visibility.py", records[49]["evidence"])
-        self.assertEqual(records[50]["status"], "implemented_not_verified")
+        self.assertEqual(
+            records[50]["definition"],
+            "Freeze block syntax using `{` and `}`, including nested blocks.",
+        )
+        self.assertEqual(records[50]["status"], "verified")
+        self.assertIn("docs/task-051-block-syntax-policy.md", records[50]["evidence"])
+        self.assertIn("spec/block-policy.md", records[50]["evidence"])
+        self.assertIn("tests/test_task_51_block_syntax.py", records[50]["evidence"])
+        self.assertEqual(records[51]["status"], "implemented_not_verified")
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
