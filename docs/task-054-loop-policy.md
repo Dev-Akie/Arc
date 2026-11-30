@@ -126,7 +126,9 @@ self-hosting remain later roadmap work.
   is unavailable on this Windows host.
 - `git diff --check`: passed before commit.
 
-The implementation commit and synchronized evidence/final record commits are
-listed in the project tracker after they are created. Task 54 is verified only
-for the frozen Arc 0.1 Stage 0 subset; this does not claim native compilation,
+Implementation commit: `3d08ef4ee2181f58f91f981f5337d38ca35c74ae`
+(`feat: verify task 54 loop policy`). Evidence commit:
+`339e074cffe95a47a1ebe5c8751177a8e15c9a7a`
+(`docs: record task 54 verification evidence`). Task 54 is verified only for
+the frozen Arc 0.1 Stage 0 subset; this does not claim native compilation,
 permanent Python, evaluator/native equivalence, or self-hosting.

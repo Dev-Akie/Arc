@@ -559,4 +559,6 @@ toolchain `lock_valid=true` with native status `blocked`; unmodified audit
 generator clean-clone gate passed with 770 records; project board emitted 64
 phases and 860 tasks; and `git diff --check` passed. Implementation commit:
 `3d08ef4ee2181f58f91f981f5337d38ca35c74ae`
-(`feat: verify task 54 loop policy`).
+(`feat: verify task 54 loop policy`); evidence commit:
+`339e074cffe95a47a1ebe5c8751177a8e15c9a7a` (`docs: record task 54
+verification evidence`).
