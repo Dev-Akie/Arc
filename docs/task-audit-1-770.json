@@ -394,24 +394,24 @@
       "definition": "Freeze floating-point behavior, conversions, comparisons, and the handling of NaN and infinities.",
       "spec_source": "Arc.md:7988",
       "status": "partially_implemented",
-      "evidence": "Checked integer operations, basic floating operations, scopes, assignments, and type/name checks exist.",
-      "limitation": "Full overflow/NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete."
+      "evidence": "Basic floating operations, scopes, assignments, and type/name checks exist.",
+      "limitation": "Full NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete."
     },
     {
       "task": 49,
       "definition": "Freeze assignment rules, lvalue rules, mutability, definite initialization, and reading-before-initialization diagnostics.",
       "spec_source": "Arc.md:7989",
       "status": "partially_implemented",
-      "evidence": "Checked integer operations, basic floating operations, scopes, assignments, and type/name checks exist.",
-      "limitation": "Full overflow/NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete."
+      "evidence": "Basic floating operations, scopes, assignments, and type/name checks exist.",
+      "limitation": "Full NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete."
     },
     {
       "task": 50,
       "definition": "Freeze scope nesting, visibility, declaration-before-use rules, and name-resolution precedence.",
       "spec_source": "Arc.md:7990",
       "status": "partially_implemented",
-      "evidence": "Checked integer operations, basic floating operations, scopes, assignments, and type/name checks exist.",
-      "limitation": "Full overflow/NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete."
+      "evidence": "Basic floating operations, scopes, assignments, and type/name checks exist.",
+      "limitation": "Full NaN policy, definite initialization, visibility, and complete name-resolution rules are incomplete."
     },
     {
       "task": 51,
