@@ -663,7 +663,7 @@ division, remainder signs, `INT_MIN` edge cases, and distinct zero diagnostics.
 This is reference-evaluator evidence, not native compilation or a claim that
 Python is Arc's permanent compiler.
 
-- **Earliest incomplete task globally:** Task **48**; Tasks **1–47** are
+- **Earliest incomplete globally:** Task **48**; Tasks **1–47** are
   verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still
   `implemented_not_verified`.
