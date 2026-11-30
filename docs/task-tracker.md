@@ -662,6 +662,7 @@ signed-64-bit arithmetic and the focused tests exercise overflow, truncating
 division, remainder signs, `INT_MIN` edge cases, and distinct zero diagnostics.
 This is reference-evaluator evidence, not native compilation or a claim that
 Python is Arc's permanent compiler.
+Task 47 is verified.
 
 - **Earliest incomplete globally:** Task **48**; Tasks **1–47** are
   verified.
