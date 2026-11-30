@@ -73,6 +73,6 @@ generation and eventual Arc self-hosting remain later roadmap work.
 - `git diff --check`: passed; the committed tree was clean after generation.
 
 Implementation commit: `80cd2445156ca68cd60ad29072d70303931eeb80`
-(`feat: verify task 51 block syntax`). The synchronized evidence and final
-hash-recording commits are recorded in the project tracker after they are
-created.
+(`feat: verify task 51 block syntax`). Synchronized evidence commit:
+`4ba4ffa8a37494389342af7ab85cd8539faafe9f`
+(`docs: record task 51 verification evidence`).

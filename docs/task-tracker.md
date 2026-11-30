@@ -815,3 +815,5 @@ Task 812 remains `completed_out_of_sequence`, and Task 791 remains
 being started before it.
 
 Implementation commit: `80cd2445156ca68cd60ad29072d70303931eeb80`.
+Synchronized evidence commit: `4ba4ffa8a37494389342af7ab85cd8539faafe9f`
+(`docs: record task 51 verification evidence`).
