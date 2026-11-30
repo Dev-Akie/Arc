@@ -50,3 +50,25 @@ silent skip or a reclassification as complete.
 Python remains a temporary Stage 0 bootstrap only. The reference evaluator is
 separate from compiler/native compilation. Native code generation and eventual
 Arc self-hosting remain later roadmap work.
+
+## Verification record
+
+The focused Task 56 suite passed 3/3 tests. The roadmap-audit suite passed
+4/4 tests in 69.641 seconds, and the complete repository suite passed 284
+tests with `OK` in 147.518 seconds. The unmodified audit generator passed its
+clean-clone contributor gate and emitted 770 individual records with Task 56
+`deferred`.
+
+Repository gates passed: documentation links reported
+`checked=132 local_links=53 errors=0`; the Stage 0 check reported
+`native_output=false`; toolchain validation reported `lock_valid=true` with
+native status `blocked`; the project-board generator emitted 64 phases and
+860 task cards; and `git diff --check` passed.
+
+The decision/spec/test/tracker commit is
+`674f4cf11dd2fdca252f0f34c6dfdf8f64c8758a`
+(`docs: record task 56 overload deferral`). The generated-audit commit is
+`7e394ac8d47e36df0115ad77b11d0aacb5588f09`
+(`docs: regenerate task 56 audit`). The sequencing-assertion correction is
+`3aaeac0266c48e73efbc3881689a7d0fb61d66e2`
+(`test: relax task 56 sequencing assertion`).

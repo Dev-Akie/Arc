@@ -14083,8 +14083,16 @@ any other skip. Python remains temporary Stage 0, the reference evaluator
 remains separate from compiler/native compilation, and native code generation
 and Arc self-hosting remain later work.
 
-Task 56 evidence: focused deferral suite 3/3; the duplicate-signature negative
-test, exact-definition record test, and Task 55 call-boundary test pass. Full
-suite and repository-gate results will be recorded with the synchronized task
-commit. Next, proceed to Task 57 from its exact definition at `Arc.md:8000`:
+Task 56 evidence: focused deferral suite 3/3; roadmap-audit tests 4/4 in
+69.641 seconds; complete suite 284 tests ran and returned `OK` in 147.518
+seconds; documentation links `checked=132 local_links=53 errors=0`; Stage 0
+`native_output=false`; toolchain `lock_valid=true` with native status
+`blocked`; unmodified audit generator clean-clone gate passed with 770
+records; project board emitted 64 phases and 860 tasks; and `git diff --check`
+passed. The duplicate-signature negative test, exact-definition record test,
+and Task 55 call-boundary test all pass. Decision/spec/test/tracker commit:
+`674f4cf11dd2fdca252f0f34c6dfdf8f64c8758a`; generated-audit commit:
+`7e394ac8d47e36df0115ad77b11d0aacb5588f09`; sequencing-assertion correction:
+`3aaeac0266c48e73efbc3881689a7d0fb61d66e2`. Next, proceed to Task 57 from
+its exact definition at `Arc.md:8000`:
 “Freeze recursion behavior and define a predictable stack-exhaustion outcome.”
