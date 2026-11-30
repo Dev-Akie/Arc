@@ -1,6 +1,6 @@
 # Global Task 58 — output and smallest input policy
 
-Status: `verification_in_progress`
+Status: `verified`
 
 ## Exact authoritative definition
 

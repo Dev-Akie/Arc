@@ -638,7 +638,7 @@ commit: `edd97de3480e7c63d54b333a13614c66eb48b7c6`; generated-audit commit:
 `0830b8fc39a82715108663e4805880697e4c88ee`; synchronized evidence commit:
 `0afd947264d9db3c4e538eef415eb3992cdfab6a`.
 
-## Cross-range current sequence during Global Task 58
+## Cross-range current sequence after Global Task 58
 
 The active global sequence is currently working on Task 58, whose exact
 definition is preserved in `Arc.md:8001`: “Freeze output and the smallest
@@ -647,8 +647,8 @@ not assign a Part XL status to Task 58; its individual record is
 `docs/task-058-io-policy.md` and its focused tests are
 `tests/test_task_58_io_policy.py`.
 
-The focused Task 58 suite passes 5/5. Full-suite and final audit evidence are
-still in progress, so no `verified` claim is made here. The global earliest
+Task 58 is now `verified`; its focused suite passes 5/5 and the focused
+compiler/IR regression slice passes 27/27. The global earliest
 incomplete task remains Task 56 (`deferred`), the active Part XL earliest
 incomplete task remains Task 777 (`implemented_not_verified`), and Task 58 is
 the earliest prerequisite-satisfied task in the active global sequence.

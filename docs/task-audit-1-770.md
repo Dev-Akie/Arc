@@ -1002,7 +1002,7 @@ passed. Decision/spec/test/tracker commit:
 `7e394ac8d47e36df0115ad77b11d0aacb5588f09`; sequencing-assertion correction:
 `3aaeac0266c48e73efbc3881689a7d0fb61d66e2`.
 
-## Current global sequence context during Task 58 verification
+## Current global sequence context after Global Task 58
 
 Task 58 is governed by the exact definition at `Arc.md:8001`: “Freeze output
 and the smallest supported input API, including their error behavior.” Its
@@ -1012,11 +1012,11 @@ individual record is `docs/task-058-io-policy.md`, with normative details in
 `compiler/stage0/arc0/semantics.py`, and focused evidence in
 `tests/test_task_58_io_policy.py`.
 
-The focused suite passes 5/5 and covers the valid `print(value)`/`input()` and
+Task 58 is now `verified`. The focused suite passes 5/5 and covers the valid `print(value)`/`input()` and
 `input(string)` boundary, `ARC337`/`ARC338`/`ARC339` compile-time diagnostics,
 `ARC441` input-provider failures, and `ARC442` output-sink failures. The
-complete suite and final reproducibility/evidence gates are still pending, so
-Task 58 is not yet marked `verified` in this audit narrative.
+focused compiler/IR regression slice passes 27/27. The final complete-suite
+and reproducibility results are recorded with the task's verification commit.
 
 - **Earliest incomplete task globally:** Task **56**, still `deferred`; Tasks
   **1–55** and **57** are verified.

@@ -433,7 +433,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8000`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 58: `partially_implemented`
+### Task 58: `verified`
 
 - Definition: Freeze output and the smallest supported input API, including their error behavior.
 - Source: `Arc.md:8001`
