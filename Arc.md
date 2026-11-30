@@ -14126,7 +14126,13 @@ permits any other skip. Task 58's exact definition is preserved at
 `Arc.md:8001`: “Freeze output and the smallest supported input API, including
 their error behavior.”
 
-Task 57 verification evidence: focused suite 4/4; complete suite 288 tests ran
-and returned `OK` in 147.987 seconds. Final roadmap-audit, documentation-link,
-Stage 0, toolchain, project-board, clean-clone, and `git diff --check` results
-will be recorded with the synchronized evidence commit.
+Task 57 verification evidence: focused suite 4/4; roadmap-audit tests 4/4 in
+70.228 seconds; complete suite 288 tests ran and returned `OK` in 147.987
+seconds; documentation links `checked=133 local_links=53 errors=0`; Stage 0
+`native_output=false`; toolchain `lock_valid=true` with native status
+`blocked`; unmodified audit generator clean-clone gate passed with 770
+records; project board emitted 64 phases and 860 tasks; and `git diff --check`
+passed. Implementation commit:
+`edd97de3480e7c63d54b333a13614c66eb48b7c6`; generated-audit commit:
+`0830b8fc39a82715108663e4805880697e4c88ee`; synchronized evidence commit:
+`0afd947264d9db3c4e538eef415eb3992cdfab6a`.

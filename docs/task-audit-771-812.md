@@ -627,9 +627,16 @@ though Task 56 remains the earliest incomplete task globally. Task 58's exact
 definition at `Arc.md:8001` is “Freeze output and the smallest supported input
 API, including their error behavior.”
 
-The Task 57 focused suite passed 4 tests; the complete suite passed 288 tests
-with `OK` in 147.987 seconds. Final repository-gate results will be recorded
-with the synchronized evidence commit.
+The Task 57 focused suite passed 4 tests; roadmap-audit tests passed 4/4 in
+70.228 seconds; the complete suite passed 288 tests with `OK` in 147.987
+seconds; documentation links passed with `checked=133 local_links=53 errors=0`;
+Stage 0 reported `native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the unmodified audit generator
+passed its clean-clone gate with 770 records; the project-board generator
+emitted 64 phases and 860 tasks; and `git diff --check` passed. Implementation
+commit: `edd97de3480e7c63d54b333a13614c66eb48b7c6`; generated-audit commit:
+`0830b8fc39a82715108663e4805880697e4c88ee`; synchronized evidence commit:
+`0afd947264d9db3c4e538eef415eb3992cdfab6a`.
 
 The Task 56 focused deferral suite passed 3 tests; roadmap-audit tests passed
 4/4 in 69.641 seconds; the complete suite passed 284 tests with `OK` in

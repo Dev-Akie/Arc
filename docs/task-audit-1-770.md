@@ -980,9 +980,16 @@ Task 791 remains `implemented_not_verified`; Task 812 remains
 “Freeze output and the smallest supported input API, including their error
 behavior.” Task 56 is not silently skipped or reclassified as verified.
 
-Task 57 verification measured: focused suite 4/4; complete suite 288 tests
-returned `OK` in 147.987 seconds. Final roadmap-audit and repository-gate
-results will be recorded with the synchronized evidence commit.
+Task 57 verification measured: focused suite 4/4; roadmap-audit tests 4/4 in
+70.228 seconds; complete suite 288 tests returned `OK` in 147.987 seconds;
+documentation links `checked=133 local_links=53 errors=0`; Stage 0
+`native_output=false`; toolchain `lock_valid=true` with native status `blocked`;
+the unmodified audit generator passed its clean-clone gate with 770 records;
+the project board emitted 64 phases and 860 tasks; and `git diff --check`
+passed. Implementation commit:
+`edd97de3480e7c63d54b333a13614c66eb48b7c6`; generated-audit commit:
+`0830b8fc39a82715108663e4805880697e4c88ee`; synchronized evidence commit:
+`0afd947264d9db3c4e538eef415eb3992cdfab6a`.
 
 Task 56 verification measured: focused suite 3/3; roadmap-audit tests 4/4 in
 69.641 seconds; complete suite 284 tests returned `OK` in 147.518 seconds;

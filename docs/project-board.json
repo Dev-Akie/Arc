@@ -430,7 +430,7 @@
         {
           "id": 57,
           "definition": "Freeze recursion behavior and define a predictable stack-exhaustion outcome.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8000
         },

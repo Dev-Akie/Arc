@@ -427,7 +427,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7999`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 57: `partially_implemented`
+### Task 57: `verified`
 
 - Definition: Freeze recursion behavior and define a predictable stack-exhaustion outcome.
 - Source: `Arc.md:8000`

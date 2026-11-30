@@ -78,13 +78,22 @@ self-hosting.
 
 ## Verification record
 
-The focused Task 57 suite passed 4/4 tests. The complete repository suite
-passed 288 tests with `OK` in 147.987 seconds. The roadmap-audit suite and
-unmodified audit-generator clean-clone gate are being rerun against this
-finalized record before the synchronized evidence commit.
+The focused Task 57 suite passed 4/4 tests. The roadmap-audit suite passed
+4/4 tests in 70.228 seconds, and the complete repository suite passed 288
+tests with `OK` in 147.987 seconds. The unmodified audit generator passed its
+clean-clone contributor gate and emitted 770 individual records with Task 57
+`verified` and Task 56 `deferred`.
+
+Repository gates passed: documentation links reported
+`checked=133 local_links=53 errors=0`; the Stage 0 check reported
+`native_output=false`; toolchain validation reported `lock_valid=true` with
+native status `blocked`; the project-board generator emitted 64 phases and
+860 task cards; and `git diff --check` passed.
 
 The implementation/policy/test commit is
 `edd97de3480e7c63d54b333a13614c66eb48b7c6`
 (`feat: add task 57 recursion policy tests`). The generated individual-audit
 commit is `0830b8fc39a82715108663e4805880697e4c88ee`
-(`docs: regenerate task 57 audit`).
+(`docs: regenerate task 57 audit`). The synchronized evidence commit is
+`0afd947264d9db3c4e538eef415eb3992cdfab6a`
+(`docs: record task 57 recursion verification`).
