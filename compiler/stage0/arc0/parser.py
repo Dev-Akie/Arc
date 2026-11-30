@@ -242,6 +242,8 @@ class Parser:
         default_block = None
         while not self.at_end() and not self.check("}"):
             if self.check_word("option"):
+                if default_block is not None:
+                    self.fail(self.peek(), "ARC262", "switch `option` clauses must precede `default`")
                 option_token = self.advance()
                 patterns = [self.parse_expression()]
                 while self.match(","):

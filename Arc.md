@@ -13936,3 +13936,30 @@ phases and 860 tasks; and `git diff --check` passed. Implementation commit:
 `e010a3c4f85eac22678088af73e56e806d24f2af`; synchronized evidence commit:
 `3cd15e5f2f0992b379142957888d5b4a5b36d170`
 (`docs: record task 52 verification evidence`).
+
+## Current authoritative sequence after Global Task 53
+
+Global Task 53 is in implementation and verification against the exact
+definition at `Arc.md:7996`: “Freeze `switch`, `option`, `default`, matching
+rules, duplicate-option errors, and no-implicit-fallthrough behavior.” The
+policy is recorded in `docs/task-053-switch-policy.md` and the Task 53 section
+of `spec/control-flow-policy.md`; `spec/Arc.ebnf` records the option/default
+grammar. The parser, semantic checker, reference evaluator, formatter, and
+typed-IR lowering path are covered by the new switch tests, including the
+option-after-default parser correction.
+
+This is temporary Python Stage 0 and separate reference-evaluator evidence;
+it is not native compilation, a permanent Python compiler, evaluator/native
+equivalence, or self-hosting. Final Task 53 verification remains gated on the
+complete suite, generated audits, project board, documentation links,
+toolchain, and clean-tree checks.
+
+- **Earliest incomplete task globally:** Task **53**; Tasks **1–52** are
+  verified.
+- **Earliest incomplete task in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest task whose prerequisites are satisfied:** Task **53** globally.
+
+Task 812 remains `completed_out_of_sequence`; Task 791 remains
+`implemented_not_verified`; and no later task is being started while Task 53
+verification is in progress.

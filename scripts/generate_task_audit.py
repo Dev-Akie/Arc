@@ -96,6 +96,7 @@ TASK_51_RECORD = ROOT / "docs" / "task-051-block-syntax-policy.md"
 TASK_51_SPEC = ROOT / "spec" / "block-policy.md"
 TASK_52_RECORD = ROOT / "docs" / "task-052-conditional-policy.md"
 TASK_52_SPEC = ROOT / "spec" / "control-flow-policy.md"
+TASK_53_RECORD = ROOT / "docs" / "task-053-switch-policy.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -992,6 +993,34 @@ def verify_task_52_focused_tests() -> None:
         )
 
 
+def verify_task_53_focused_tests() -> None:
+    """Require the switch policy and matching/fall-through edge tests."""
+    if not TASK_53_RECORD.is_file():
+        raise RuntimeError(f"missing Task 53 switch record: {TASK_53_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_53_switch_policy",
+            "tests.test_compiler",
+            "tests.test_ir",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 53 cannot be marked verified until its switch tests pass\n"
+            + details
+        )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -1098,6 +1127,7 @@ def classify(
     task_50_verified: bool,
     task_51_verified: bool,
     task_52_verified: bool,
+    task_53_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -1485,7 +1515,18 @@ def classify(
         )
     else:
         apply_range(records, 52, 52, "implemented_not_verified", "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.", "The exact Task 52 conditional policy and focused verification are incomplete.")
-    apply_range(records, 53, 55, "implemented_not_verified", "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.", "The full Arc 0.1 conformance and semantics corpus is not present.")
+    if task_53_verified:
+        apply_range(
+            records,
+            53,
+            53,
+            "verified",
+            "docs/task-053-switch-policy.md and spec/control-flow-policy.md freeze `switch`, ordered `option` clauses, a trailing single `default`, exact pattern matching, guards, duplicate-option/default errors, option-after-default ARC262, no implicit fall-through, and ARC230/ARC233/ARC313/ARC314/ARC348 diagnostics. spec/Arc.ebnf records the same production; compiler/stage0/arc0/parser.py, semantics.py, evaluator.py, formatter.py, and lowering.py agree on the SwitchStmt path. tests/test_task_53_switch_policy.py plus compiler/IR regression tests pass.",
+            "This verifies the frozen Arc 0.1 Stage 0 switch subset through the temporary Python front-end and separate reference evaluator. It does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting; the complete Arc 0.1 conformance corpus remains later work.",
+        )
+    else:
+        apply_range(records, 53, 53, "implemented_not_verified", "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.", "The exact Task 53 switch policy and focused verification are incomplete.")
+    apply_range(records, 54, 55, "implemented_not_verified", "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.", "The full Arc 0.1 conformance and semantics corpus is not present.")
     apply_range(records, 56, 56, "deferred", "Overloading is outside the documented Stage 0 subset and is explicitly deferred.")
     apply_range(records, 57, 58, "partially_implemented", "Evaluator has recursion/step limits and print/input behavior.", "No native stack-exhaustion contract or complete I/O/error surface exists.")
     apply_range(records, 59, 59, "implemented_not_verified", "Stable diagnostics and runtime failures exist for the tested subset.", "The complete compile-time/runtime error catalogue is incomplete.")
@@ -1614,8 +1655,9 @@ def main() -> int:
     verify_task_50_focused_tests()
     verify_task_51_focused_tests()
     verify_task_52_focused_tests()
+    verify_task_53_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

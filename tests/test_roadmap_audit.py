@@ -328,7 +328,15 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-052-conditional-policy.md", records[51]["evidence"])
         self.assertIn("spec/control-flow-policy.md", records[51]["evidence"])
         self.assertIn("tests/test_task_52_conditionals.py", records[51]["evidence"])
-        self.assertEqual(records[52]["status"], "implemented_not_verified")
+        self.assertEqual(
+            records[52]["definition"],
+            "Freeze `switch`, `option`, `default`, matching rules, duplicate-option errors, and no-implicit-fallthrough behavior.",
+        )
+        self.assertEqual(records[52]["status"], "verified")
+        self.assertIn("docs/task-053-switch-policy.md", records[52]["evidence"])
+        self.assertIn("spec/control-flow-policy.md", records[52]["evidence"])
+        self.assertIn("tests/test_task_53_switch_policy.py", records[52]["evidence"])
+        self.assertEqual(records[53]["status"], "implemented_not_verified")
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

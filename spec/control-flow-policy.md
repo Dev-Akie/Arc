@@ -56,3 +56,37 @@ shadows it.
 The exact grammar is synchronized with `spec/Arc.ebnf`. This policy is
 temporary Python Stage 0 and separate reference-evaluator evidence, not native
 compilation, permanent Python, evaluator/native equivalence, or self-hosting.
+
+## Global Task 53
+
+Freeze `switch`, `option`, `default`, matching rules, duplicate-option errors, and no-implicit-fallthrough behavior.
+
+Status: `verification_in_progress`
+
+Authoritative definition: `Arc.md:7996`
+
+The frozen switch grammar is:
+
+```ebnf
+SwitchStatement = "switch" "(" Expression ")" "{"
+                  { OptionClause } [ DefaultClause ] "}" ";" ;
+OptionClause = "option" Expression { "," Expression }
+               [ "if" Expression ] Block ;
+DefaultClause = "default" Block ;
+```
+
+Option clauses precede the optional single `default` clause. Patterns are
+checked in source order and must have the same type as the switch expression.
+The first option whose pattern matches and whose guard is absent or true
+executes; a false guard continues matching later options. If no option
+executes, the `default` block runs when present. A selected block returns to
+the statement after the switch: there is no implicit fall-through.
+
+Static duplicate pattern values report `ARC314`; duplicate defaults report
+`ARC230`; an option after default reports `ARC262`; incompatible pattern types
+report `ARC313`; and a non-boolean guard reports `ARC348`. The complete switch
+requires its trailing semicolon (`ARC233`).
+
+This policy is temporary Python Stage 0 and separate reference-evaluator
+evidence, not native compilation, permanent Python, evaluator/native
+equivalence, or self-hosting.

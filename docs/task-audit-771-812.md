@@ -496,3 +496,20 @@ native status `blocked`; and `git diff --check` passed. Implementation commit:
 `e010a3c4f85eac22678088af73e56e806d24f2af`; synchronized evidence commit:
 `3cd15e5f2f0992b379142957888d5b4a5b36d170`
 (`docs: record task 52 verification evidence`).
+
+## Global sequence during Task 53 verification
+
+Task 53 is the current global implementation task, even though this Part XL
+audit retains its independent later-phase classifications. Its exact
+definition is preserved from `Arc.md:7996`: “Freeze `switch`, `option`,
+`default`, matching rules, duplicate-option errors, and no-implicit-fallthrough
+behavior.” Task 777 remains `implemented_not_verified`, Task 791 remains
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. None of those statuses is used to skip the
+global sequence.
+
+Task 53 evidence is local to the global audit:
+`docs/task-053-switch-policy.md`, the Task 53 section of
+`spec/control-flow-policy.md`, and `tests/test_task_53_switch_policy.py`. This
+is not native compilation and does not change the Part XL out-of-sequence
+classifications.

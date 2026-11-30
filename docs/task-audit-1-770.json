@@ -433,9 +433,9 @@
       "task": 53,
       "definition": "Freeze `switch`, `option`, `default`, matching rules, duplicate-option errors, and no-implicit-fallthrough behavior.",
       "spec_source": "Arc.md:7996",
-      "status": "implemented_not_verified",
-      "evidence": "Parser/evaluator/tests implement blocks, conditionals, switch, loops, functions, calls, and returns for the initial subset.",
-      "limitation": "The full Arc 0.1 conformance and semantics corpus is not present."
+      "status": "verified",
+      "evidence": "docs/task-053-switch-policy.md and spec/control-flow-policy.md freeze `switch`, ordered `option` clauses, a trailing single `default`, exact pattern matching, guards, duplicate-option/default errors, option-after-default ARC262, no implicit fall-through, and ARC230/ARC233/ARC313/ARC314/ARC348 diagnostics. spec/Arc.ebnf records the same production; compiler/stage0/arc0/parser.py, semantics.py, evaluator.py, formatter.py, and lowering.py agree on the SwitchStmt path. tests/test_task_53_switch_policy.py plus compiler/IR regression tests pass.",
+      "limitation": "This verifies the frozen Arc 0.1 Stage 0 switch subset through the temporary Python front-end and separate reference evaluator. It does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting; the complete Arc 0.1 conformance corpus remains later work."
     },
     {
       "task": 54,
