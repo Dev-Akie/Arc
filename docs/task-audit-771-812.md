@@ -261,21 +261,21 @@ preserved as `implemented_not_verified` because earlier global and active-phase
 obligations remain incomplete, and Task 812 remains
 `completed_out_of_sequence`; neither is used to advance the global sequence.
 
-## Current global-sequence correction after Task 41
+## Current global-sequence correction after Task 42
 
-The earlier Task 40 milestone text in this reconciliation is historical. The
-current authoritative state is that Task 41 is `verified` by
-`docs/task-041-binding-policy.md`, `spec/binding-policy.md`, the Stage 0
-parser/checker/evaluator evidence, and the four-test
-`tests/test_task_41_binding_policy.py` suite. The compiler/IR slice passed 26
-tests and the complete suite passed 213 tests with 2 expected skips. Therefore the current global
+The earlier Task 40/41 milestone text in this reconciliation is historical.
+The current authoritative state is that Tasks 41 and 42 are `verified` by
+their individual policy records, specifications, Stage 0 parser/checker/
+evaluator evidence, and focused suites. Task 42's focused suite passes 4
+tests, its compiler/IR slice passes 26 tests, and the Task 41/42-era complete
+suite passes 213 tests with 2 expected skips. Therefore the current global
 calculation is:
 
-- **Earliest incomplete globally:** Task **42**; Tasks **1–41** are verified.
+- **Earliest incomplete globally:** Task **43**; Tasks **1–42** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**, status
   `implemented_not_verified`.
-- **Earliest prerequisite-satisfied task:** Task **42** globally.
+- **Earliest prerequisite-satisfied task:** Task **43** globally.
 
 Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
-preserved and does not complete, supersede, or justify skipping Task 42 or
+preserved and does not complete, supersede, or justify skipping Task 43 or
 Tasks 791–811.

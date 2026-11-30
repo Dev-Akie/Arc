@@ -345,9 +345,9 @@
       "task": 42,
       "definition": "Freeze explicit type annotations and the limited type-inference rules available in 0.1.",
       "spec_source": "Arc.md:7982",
-      "status": "partially_implemented",
-      "evidence": "Explicit annotations and limited local inference exist in the bootstrap subset.",
-      "limitation": "The complete Task 42 inference/annotation policy is not yet frozen and verified."
+      "status": "verified",
+      "evidence": "docs/task-042-type-annotation-policy.md and spec/type-annotation-policy.md freeze explicit function parameter/return and type-first annotations, optional var/const annotations, initializer-driven local inference, exact alias/array compatibility, explicit empty-array context, and the no-numeric-widening boundary. parser.py and spec/Arc.ebnf enforce declaration sites; semantics.py resolves annotated expected types before checking initializers, infers only unannotated var/const bindings, rejects ARC325 uncontextualized empty arrays and ARC318 mismatches, and tests/test_task_42_type_annotation_policy.py passes the record, positive annotation/inference, no-widening, empty-array, and missing-function-annotation checks.",
+      "limitation": "This verifies the Arc 0.1 annotation/source boundary in the temporary Python Stage 0 and separate reference evaluator. It does not claim native compilation, a permanent Python implementation, evaluator/native equivalence, self-hosting, or later generic/whole-program inference."
     },
     {
       "task": 43,

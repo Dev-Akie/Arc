@@ -328,8 +328,10 @@ class Checker:
         return
 
     def check_variable(self, declaration: VarDecl, scope: Scope) -> None:
-        actual = self.check_expression(declaration.initializer, scope)
-        declared = type_from_ref(declaration.type_ref, self.diagnostics) if declaration.type_ref else actual
+        declared = type_from_ref(declaration.type_ref, self.diagnostics) if declaration.type_ref else None
+        actual = self.check_expression(declaration.initializer, scope, declared)
+        if declared is None:
+            declared = actual
         if declaration.type_ref and not same_type(actual, declared):
             self.diagnostics.add("ARC318", f"initializer type `{actual.display()}` does not match declared type `{declared.display()}`", declaration.initializer.span)
         if same_type(declared, VOID):

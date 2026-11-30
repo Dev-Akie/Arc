@@ -337,7 +337,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7981`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 42: `partially_implemented`
+### Task 42: `verified`
 
 - Definition: Freeze explicit type annotations and the limited type-inference rules available in 0.1.
 - Source: `Arc.md:7982`

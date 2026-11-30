@@ -54,6 +54,13 @@ that cannot be reassigned; explicit declarations must match their initializer
 type; duplicate names in one scope are rejected; and nested scopes resolve the
 nearest binding first. There are no silent numeric widenings.
 
+Global Task 42 freezes the annotation and inference boundary in
+`spec/type-annotation-policy.md`: function parameters, function returns, and
+type-first declarations are explicit; only `var`/`const` initializers provide
+inference; non-empty arrays infer homogeneous element types; empty arrays need
+an explicit array annotation; and annotations never introduce implicit numeric
+widening or conversion.
+
 ## Expressions
 
 - Arithmetic requires two matching numeric operands from the frozen integer or

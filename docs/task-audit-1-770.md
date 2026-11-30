@@ -227,7 +227,8 @@ tests prove only that subset.
 | 39 | `verified` | `docs/task-039-primitive-type-policy.md` and `spec/type-system.md` freeze `bool`, all required fixed-width signed/unsigned integers, `f32`, `f64`, and `string`; `semantics.py`, `parser.py`, and `spec/Arc.ebnf` register the names and `tests/test_task_39_primitive_types.py` verifies the inventory, aliases, signatures, and exact `main` spelling. Width-specific arithmetic/range/native ABI semantics remain later tasks. |
 | 40 | `verified` | `docs/task-040-type-membership-decisions.md` and `spec/type-system.md` decide every required subject: `char` and `void` are included; a distinct `byte`, `unit` spelling, and `null` are deferred. Existing registry/parser/grammar behavior and `tests/test_task_40_type_membership.py` verify the positive and negative boundary. |
 | 41 | `verified` | `docs/task-041-binding-policy.md` and `spec/binding-policy.md` freeze initialized `var`/`const` declarations, explicit annotations, mutable versus immutable reassignment, initialization-before-declaration, same-scope duplicate rejection, and nested-scope shadowing. `compiler/stage0/arc0/parser.py`, `ast.py`, `semantics.py`, and `evaluator.py` provide the Stage 0/source and separate reference-evaluator evidence; `tests/test_task_41_binding_policy.py` passes the focused policy, negative-diagnostic, shadowing, and evaluator-result checks. This does not claim native compilation, permanent Python, or self-hosting. |
-| 42–46 | `partially_implemented` | Explicit annotations and limited inference, core expressions, assignment, calls, comparisons, and logical operators exist. The complete Task 42 policy, bitwise/shift coverage, precedence corpus, and complete operator table are not evidenced. |
+| 42 | `verified` | `docs/task-042-type-annotation-policy.md` and `spec/type-annotation-policy.md` freeze explicit function parameter/return and type-first annotations, optional `var`/`const` annotations, initializer-driven inference, exact alias/array compatibility, explicit empty-array context, and no numeric widening. `semantics.py` supplies annotated context for empty arrays; `tests/test_task_42_type_annotation_policy.py` covers positive/negative annotation, inference, empty-array, no-widening, and missing-function-annotation behavior. |
+| 43–46 | `partially_implemented` | Core expressions, assignment, calls, comparisons, and logical operators exist. The complete operator freeze, bitwise/shift coverage, precedence corpus, and evaluation-order/short-circuit policy are not evidenced. |
 | 47–50 | `partially_implemented` | Checked integer arithmetic, basic floating arithmetic, scopes, and return checking exist; the full initialization and semantic rule set is not. |
 | 51–55 | `partially_implemented` | Functions, calls, arrays, control-flow syntax, and core diagnostics exist for the subset; edition-complete behavior is absent. |
 | 56 | `deferred` | Overloading is outside the documented Arc 0.1 subset and is explicitly deferred. |
@@ -526,14 +527,14 @@ is now `verified`: the focused policy suite passed 4 tests, the compiler/IR
 slice passed 26 tests, and the complete suite passed 213 tests with 2 expected
 skips.
 
-1. **Earliest incomplete task globally:** Task **42**. Tasks **1–41** are
-   verified in the individual generated audit records; Task 42 is the next
+1. **Earliest incomplete task globally:** Task **43**. Tasks **1–42** are
+   verified in the individual generated audit records; Task 43 is the next
    official definition in `Arc.md` and remains `partially_implemented` until
-   its annotation/inference policy is frozen and tested.
+   its operator policy is frozen and tested.
 2. **Earliest incomplete task in the active Part XL phase:** Task **777**,
    still `implemented_not_verified`. This phase-local answer does not outrank
-   global Task 42 and does not authorize skipping Tasks 42–776.
+   global Task 43 and does not authorize skipping Tasks 43–776.
 3. **Earliest prerequisite-satisfied task that can be worked on:** Task
-   **42**, because Task 41's focused four-test suite and the compiler/IR
+   **43**, because Task 42's focused annotation suite and compiler/IR
    regression slice pass. Task 812 remains `completed_out_of_sequence` and
-   does not justify skipping Task 42 or any earlier incomplete task.
+   does not justify skipping Task 43 or any earlier incomplete task.

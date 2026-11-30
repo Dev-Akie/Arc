@@ -119,24 +119,26 @@ self-hosting.
 This sequence evidence does not claim that compiler implementation began from
 Task 1.
 
-## Current authoritative sequence after Task 41
+## Current authoritative sequence after Task 42
 
-The Task 40 milestone wording above is historical. Task 41 is verified
-by `docs/task-041-binding-policy.md`, `spec/binding-policy.md`, the existing
-Stage 0 parser/AST/checker/evaluator binding behavior, and the four-test
-`tests/test_task_41_binding_policy.py` focused suite. The compiler/IR slice
-passed 26 tests and the complete suite passed 213 tests with 2 expected skips.
-The corrected current
+The Task 40/41 milestone wording above is historical. Tasks 41 and 42 are
+verified by their policy records, normative specifications, existing Stage 0
+parser/AST/checker/evaluator behavior, and focused suites. Task 42's focused
+suite passes 4 tests, its compiler/IR slice passes 26 tests, and the complete
+suite passes 213 tests with 2 expected skips. The corrected current
 selection is:
 
-- **Earliest incomplete globally:** Task 42; Tasks **1–41** are verified.
+Task 42 is verified by `docs/task-042-type-annotation-policy.md`,
+`spec/type-annotation-policy.md`, and `tests/test_task_42_type_annotation_policy.py`.
+
+- **Earliest incomplete globally:** Task 43; Tasks **1–42** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still
   `implemented_not_verified`.
-- **Earliest prerequisite-satisfied task:** Task **42** globally.
+- **Earliest prerequisite-satisfied task:** Task **43** globally.
 
 Task 812 remains `completed_out_of_sequence`; it is preserved and does not
-complete or supersede Task 42 or any earlier incomplete task.
-Task 42 is the next global task.
+complete or supersede Task 43 or any earlier incomplete task.
+Task 43 is the next global task.
 
 - Task 32 verified — the exact `Arc.md:7969` requirement is frozen by
   `docs/task-032-source-encoding-and-newline-policy.md` and
