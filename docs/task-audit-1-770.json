@@ -370,15 +370,15 @@
       "definition": "Freeze left-to-right or other exact evaluation order for operands, arguments, field access, and calls.",
       "spec_source": "Arc.md:7985",
       "status": "verified",
-      "evidence": "Evaluator and tests enforce left-to-right arguments/evaluation and short-circuit logical conditions/value lowering.",
-      "limitation": ""
+      "evidence": "docs/task-045-evaluation-order-policy.md and spec/evaluation-order.md freeze left-to-right evaluation for operands, array elements, arguments, index collection/index pairs, field-access objects, and statically named calls. compiler/stage0/arc0/evaluator.py evaluates those surfaces in order; lowering.py emits the corresponding typed IR operands in order; tests/test_task_45_evaluation_order.py passes the exact-definition/coverage checks, reference-evaluator observable sequence, equivalent test-only IR execution, and call/member instruction-order assertions.",
+      "limitation": "The contract is verified for the named-call, `.length`, and supported expression subset. Short-circuit semantics remain Task 46; assignment lvalue/definite-initialization rules remain Task 49. This is not native compilation, permanent Python, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 46,
       "definition": "Freeze short-circuit semantics for `&&` and `||`, and semantics of unary `!`.",
       "spec_source": "Arc.md:7986",
       "status": "verified",
-      "evidence": "Evaluator and tests enforce left-to-right arguments/evaluation and short-circuit logical conditions/value lowering.",
+      "evidence": "Evaluator and tests enforce short-circuit logical conditions/value lowering.",
       "limitation": ""
     },
     {
