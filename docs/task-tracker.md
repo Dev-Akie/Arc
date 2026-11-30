@@ -130,6 +130,8 @@ selection is:
 
 Task 42 is verified by `docs/task-042-type-annotation-policy.md`,
 `spec/type-annotation-policy.md`, and `tests/test_task_42_type_annotation_policy.py`.
+Task 41 is verified by `docs/task-041-binding-policy.md` and
+`tests/test_task_41_binding_policy.py`.
 
 - **Earliest incomplete globally:** Task 43; Tasks **1–42** are verified.
 - **Earliest incomplete in active Part XL:** Task **777**, still
