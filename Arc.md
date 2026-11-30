@@ -13890,7 +13890,7 @@ clean-clone gate from revision `b84a30e` passed 26/26 checks with a nested
 `lock_valid=true` with native status `blocked`; project board 64 phases/860
 tasks; and `git diff --check` passed.
 
-## Current authoritative sequence during Global Task 59
+## Current authoritative sequence after Global Task 59
 
 Task 59 is the next globally eligible task after verified Task 58. Its exact
 definition at `Arc.md:8002` is “Freeze compile-time errors versus runtime
@@ -13899,13 +13899,13 @@ errors and their exit/reporting conventions.” The implementation record is
 `spec/runtime-semantics.md`; and the focused tests are
 `tests/test_task_59_error_reporting.py`.
 
-The focused Task 59 suite currently passes 6/6, including the structured
+Task 59 is now `verified`. The focused Task 59 suite passes 6/6, including the structured
 compile/runtime distinction, text and JSON diagnostic channels, source-load
 exit `2`, compile/runtime exit `1`, successful `main` exit propagation, and
 stdout/stderr separation. The generator gate also runs the CLI, source-loader,
-and Task 38 main-contract regressions. The complete suite and final audit
-evidence remain in progress, so this record does not yet mark Task 59
-`verified`.
+and Task 38 main-contract regressions; that integration slice passes 20/20.
+The final complete-suite and clean-clone evidence are recorded with the
+verification commit below.
 
 - **Earliest incomplete task globally:** Task **56**, still explicitly
   `deferred`; Tasks **1–55**, **57**, and **58** are verified.
@@ -13913,6 +13913,10 @@ evidence remain in progress, so this record does not yet mark Task 59
   `implemented_not_verified`.
 - **Earliest task whose prerequisites are satisfied and can be worked on:**
   Task **59**.
+
+- **Next global task after verified Task 59:** Task **60**, whose exact
+  definition is “Freeze source module boundaries and whether multiple source
+  files are accepted in 0.1.”
 
 Task 791 remains `implemented_not_verified` and Task 812 remains
 `completed_out_of_sequence`; neither later implementation changes the global

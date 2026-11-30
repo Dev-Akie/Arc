@@ -439,7 +439,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8001`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 59: `implemented_not_verified`
+### Task 59: `verified`
 
 - Definition: Freeze compile-time errors versus runtime errors and their exit/reporting conventions.
 - Source: `Arc.md:8002`

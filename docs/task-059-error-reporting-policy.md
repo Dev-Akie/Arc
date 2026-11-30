@@ -1,6 +1,6 @@
 # Global Task 59 — compile-time and runtime error reporting
 
-Status: `verification_in_progress`
+Status: `verified`
 
 ## Exact authoritative definition
 

@@ -1045,7 +1045,7 @@ with 2 expected skips in 17.290 seconds; documentation links
 toolchain `lock_valid=true` with native status `blocked`; project board emitted
 64 phases and 860 tasks; and `git diff --check` passed.
 
-## Current global sequence context during Task 59 verification
+## Current global sequence context after Global Task 59
 
 Task 59 is governed by the exact definition at `Arc.md:8002`: “Freeze
 compile-time errors versus runtime errors and their exit/reporting
@@ -1055,14 +1055,18 @@ conventions.” Its individual record is
 structured pipeline separation in `compiler/stage0/arc0/pipeline.py`, and
 focused evidence in `tests/test_task_59_error_reporting.py`.
 
-The focused suite passes 6/6 and covers compile-time versus runtime result
+Task 59 is now `verified`. The focused suite passes 6/6 and covers compile-time versus runtime result
 separation, exit codes `1` and `2`, text/JSON channels, source spans, program
-output isolation, and successful `main` status propagation. The complete suite
-and final reproducibility/evidence gates are pending, so Task 59 is not yet
-marked `verified` in this audit narrative.
+output isolation, and successful `main` status propagation. The CLI,
+source-loader, and Task 38 integration slice passes 20/20; final
+reproducibility/evidence results are recorded with the verification commit.
 
 - **Earliest incomplete task globally:** Task **56**, still `deferred`; Tasks
   **1–55**, **57**, and **58** are verified.
 - **Earliest incomplete task in the active Part XL phase:** Task **777**, still
   `implemented_not_verified`.
 - **Earliest task whose prerequisites are satisfied:** Task **59**.
+
+- **Next global task after verified Task 59:** Task **60**, whose exact
+  definition is “Freeze source module boundaries and whether multiple source
+  files are accepted in 0.1.”

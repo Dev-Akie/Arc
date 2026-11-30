@@ -671,7 +671,7 @@ suite `OK (skipped=2)` in 17.290 seconds; documentation links
 toolchain `lock_valid=true` with native status `blocked`; project board 64
 phases/860 tasks; and `git diff --check` passed.
 
-## Cross-range current sequence during Global Task 59
+## Cross-range current sequence after Global Task 59
 
 The active global sequence is now working on Task 59, whose exact definition
 is preserved in `Arc.md:8002`: “Freeze compile-time errors versus runtime
@@ -680,11 +680,14 @@ assign a Part XL status to Task 59; its individual record is
 `docs/task-059-error-reporting-policy.md` and its focused tests are
 `tests/test_task_59_error_reporting.py`.
 
-The focused Task 59 suite passes 6/6, but complete-suite and final audit
-evidence are still in progress, so no `verified` claim is made here. The
+Task 59 is now `verified`; its focused suite passes 6/6, and its CLI,
+source-loader, and Task 38 integration slice passes 20/20. The
 global earliest incomplete task remains Task 56 (`deferred`), the active Part
 XL earliest incomplete task remains Task 777 (`implemented_not_verified`), and
 Task 59 is the earliest prerequisite-satisfied task in the active sequence.
+
+The next global task is Task 60. Its exact definition is “Freeze source module
+boundaries and whether multiple source files are accepted in 0.1.”
 
 Task 791 remains `implemented_not_verified`; Task 812 remains
 `completed_out_of_sequence`. Python remains temporary Stage 0 and the
