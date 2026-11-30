@@ -331,7 +331,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:7980`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 41: `partially_implemented`
+### Task 41: `verified`
 
 - Definition: Freeze variable declarations (`var`) and immutable bindings (`const`), initialization, reassignment, and shadowing.
 - Source: `Arc.md:7981`

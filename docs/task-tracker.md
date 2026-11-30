@@ -116,8 +116,25 @@ suite. Task 40 is verified by `docs/task-040-type-membership-decisions.md`,
   global task and earliest incomplete. The clean-clone evidence verifies the
 current bootstrap/repository gates only and does not claim native Arc output or
 self-hosting.
-This sequence evidence
-does not claim that compiler implementation began from Task 1.
+This sequence evidence does not claim that compiler implementation began from
+Task 1.
+
+## Current authoritative sequence after Task 41
+
+The Task 40 milestone wording above is historical. Task 41 is now `verified`
+by `docs/task-041-binding-policy.md`, `spec/binding-policy.md`, the existing
+Stage 0 parser/AST/checker/evaluator binding behavior, and the four-test
+`tests/test_task_41_binding_policy.py` focused suite. The corrected current
+selection is:
+
+- **Earliest incomplete globally:** Task 42; Tasks **1–41** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, still
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **42** globally.
+
+Task 812 remains `completed_out_of_sequence`; it is preserved and does not
+complete or supersede Task 42 or any earlier incomplete task.
+Task 42 is the next global task.
 
 - Task 32 verified — the exact `Arc.md:7969` requirement is frozen by
   `docs/task-032-source-encoding-and-newline-policy.md` and

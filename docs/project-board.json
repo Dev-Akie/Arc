@@ -318,7 +318,7 @@
         {
           "id": 41,
           "definition": "Freeze variable declarations (`var`) and immutable bindings (`const`), initialization, reassignment, and shadowing.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 7981
         },

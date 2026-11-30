@@ -260,3 +260,21 @@ cannot be selected as the earliest incomplete task in Part XL. Task 791 remains
 preserved as `implemented_not_verified` because earlier global and active-phase
 obligations remain incomplete, and Task 812 remains
 `completed_out_of_sequence`; neither is used to advance the global sequence.
+
+## Current global-sequence correction after Task 41
+
+The earlier Task 40 milestone text in this reconciliation is historical. The
+current authoritative state is that Task 41 is `verified` by
+`docs/task-041-binding-policy.md`, `spec/binding-policy.md`, the Stage 0
+parser/checker/evaluator evidence, and the four-test
+`tests/test_task_41_binding_policy.py` suite. Therefore the current global
+calculation is:
+
+- **Earliest incomplete globally:** Task **42**; Tasks **1–41** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**, status
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **42** globally.
+
+Task 812 remains `completed_out_of_sequence`; its CFG/MIR implementation is
+preserved and does not complete, supersede, or justify skipping Task 42 or
+Tasks 791–811.

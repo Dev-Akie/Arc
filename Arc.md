@@ -13625,3 +13625,22 @@ above.
   Task 40 is now verified by its exact type-membership decision record,
   normative type-system table, existing registry/parser/grammar boundary, and
   focused suite; Task 41 is now the earliest incomplete global task.
+
+## Current authoritative sequence after Global Task 41
+
+The Task 40 milestone statement above is historical. Global Task 41 is now
+`verified` by `docs/task-041-binding-policy.md`,
+`spec/binding-policy.md`, the existing Stage 0 parser/AST/checker/evaluator
+binding behavior, and `tests/test_task_41_binding_policy.py` (four focused
+tests). The current calculation is:
+
+- **Earliest incomplete globally:** Task **42**; Tasks **1–41** are verified.
+- **Earliest incomplete in active Part XL:** Task **777**,
+  `implemented_not_verified`.
+- **Earliest prerequisite-satisfied task:** Task **42** globally.
+
+Task 812 remains `completed_out_of_sequence`. Its working CFG/MIR code and
+commit are preserved; they do not complete, supersede, or justify skipping
+Task 42 or Tasks 791–811. Python remains the temporary Stage 0 bootstrap, the
+reference evaluator remains separate from compiler/native compilation, and the
+long-term Arc self-hosting requirement remains active.

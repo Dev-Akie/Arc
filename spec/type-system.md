@@ -47,9 +47,12 @@ Python implementation, evaluator/native equivalence, or self-hosting.
 
 One-dimensional arrays are written `T[]` for any non-`void` element type.
 
-`var` infers its type from its initializer. `const` creates a binding that
-cannot be reassigned. Explicit declarations must match their initializer type;
-there are no silent numeric widenings.
+The complete Arc 0.1 binding contract is frozen in
+`spec/binding-policy.md` by Global Task 41. In summary, `var` infers its type
+from a required initializer and can be reassigned; `const` creates a binding
+that cannot be reassigned; explicit declarations must match their initializer
+type; duplicate names in one scope are rejected; and nested scopes resolve the
+nearest binding first. There are no silent numeric widenings.
 
 ## Expressions
 

@@ -337,17 +337,17 @@
       "task": 41,
       "definition": "Freeze variable declarations (`var`) and immutable bindings (`const`), initialization, reassignment, and shadowing.",
       "spec_source": "Arc.md:7981",
-      "status": "partially_implemented",
-      "evidence": "var/const, annotations, local inference, reassignment, and shadowing behavior exist in the bootstrap subset.",
-      "limitation": "The full frozen initialization/inference/shadowing rules are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-041-binding-policy.md and spec/binding-policy.md freeze initialized var/const declarations, explicit annotations, mutable versus immutable reassignment, initialization-before-declaration, same-scope duplicate rejection, and nested-scope shadowing. compiler/stage0/arc0/parser.py and ast.py preserve the declaration form; semantics.py enforces exact initializer compatibility, ARC320 duplicate rejection, and ARC345 immutable-assignment rejection; evaluator.py preserves lexical environments and mutability; tests/test_task_41_binding_policy.py passes the public-record, missing-initializer, reassignment, duplicate, shadowing, and evaluator-result checks.",
+      "limitation": "This verifies the Arc 0.1 binding/source boundary in the temporary Python Stage 0 and separate reference evaluator. It does not claim native compilation, a permanent Python implementation, evaluator/native equivalence, self-hosting, or the later Tasks 49–50 complete initialization/name-resolution corpus."
     },
     {
       "task": 42,
       "definition": "Freeze explicit type annotations and the limited type-inference rules available in 0.1.",
       "spec_source": "Arc.md:7982",
       "status": "partially_implemented",
-      "evidence": "var/const, annotations, local inference, reassignment, and shadowing behavior exist in the bootstrap subset.",
-      "limitation": "The full frozen initialization/inference/shadowing rules are incomplete."
+      "evidence": "Explicit annotations and limited local inference exist in the bootstrap subset.",
+      "limitation": "The complete Task 42 inference/annotation policy is not yet frozen and verified."
     },
     {
       "task": 43,
