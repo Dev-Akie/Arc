@@ -689,4 +689,5 @@ Task 47 implementation commit: `6c3949b`
 (`feat: verify task 47 integer semantics`); generated-audit commit `f6a524e`
 (`docs: refresh task 47 generated audit`); and project-board commit `d238907`
 (`docs: update task 47 project board`). The final synchronized evidence commit
-is recorded after the remaining project-note synchronization.
+is `a3c9e28` (`docs: record task 47 verification evidence`); the Obsidian
+project note records the same commit and next-task calculation.

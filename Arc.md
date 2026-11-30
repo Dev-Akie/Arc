@@ -13749,5 +13749,5 @@ temporary Stage 0 bootstrap and the reference evaluator remains separate from
 compiler/native compilation.
 
 Task 47 implementation commit: `6c3949b`; generated-audit commit `f6a524e`;
-project-board commit `d238907`; the final synchronized evidence commit is
-recorded after the project-note update.
+project-board commit `d238907`; final synchronized evidence commit `a3c9e28`
+(`docs: record task 47 verification evidence`).

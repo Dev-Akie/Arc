@@ -662,5 +662,5 @@ Task 812 remains `completed_out_of_sequence`; its working CFG/MIR implementation
 does not complete, supersede, or justify skipping Task 48 or any earlier task.
 Task 791 remains `implemented_not_verified`. Task 47 implementation commit is
 `6c3949b`; generated-audit commit `f6a524e`; project-board commit `d238907`;
-and the final synchronized evidence commit is recorded after the project-note
-update.
+and final synchronized evidence commit `a3c9e28` (`docs: record task 47
+verification evidence`).

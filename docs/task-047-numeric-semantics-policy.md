@@ -153,5 +153,5 @@ The task was marked `verified` only after the following passed:
 Implementation commit: `6c3949b` (`feat: verify task 47 integer semantics`).
 Generated audit commit: `f6a524e` (`docs: refresh task 47 generated audit`).
 Project-board commit: `d238907` (`docs: update task 47 project board`).
-The final synchronized evidence commit is recorded in the task tracker and
-Obsidian project note after this record is committed.
+Final synchronized evidence commit: `a3c9e28`
+(`docs: record task 47 verification evidence`).

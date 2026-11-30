@@ -373,5 +373,5 @@ passed without a native-output claim.
 
 The Part XL implementation is preserved and is not used to skip the global
 sequence. Task 47 implementation commit: `6c3949b`, generated-audit commit
-`f6a524e`, and project-board commit `d238907` are preserved; the final
-evidence commit identifier is added after the project-note update.
+`f6a524e`, project-board commit `d238907`, and final evidence commit `a3c9e28`
+are preserved.
