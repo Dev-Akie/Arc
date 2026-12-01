@@ -925,3 +925,21 @@ expected skips in 29.182 seconds. The synchronized evidence commit
 passed the same 26 checks; its nested suite passed 330 tests with 2 expected
 skips in 30.058 seconds. Final Git evidence and Obsidian synchronization are
 recorded before Task 68 begins.
+
+## Cross-range sequence context during Global Task 68
+
+Global Task 68 is implemented_not_verified in the Tasks 1–770 audit. The Part
+XL audit continues to preserve Task 777 as the active-phase earliest
+incomplete task, Task 791 as implemented_not_verified, and Task 812 as
+completed_out_of_sequence. The current global task remains Task 68; no later
+Part XL work is used to bypass it.
+
+The 100-fixture negative corpus and exact diagnostic/source-range manifest are
+present, but final verification, clean-clone evidence, Git parity, and
+Obsidian synchronization are still pending. The temporary Python
+Stage 0/reference-evaluator boundary remains unchanged.
+
+Current local verification measured focused Task 68/lexer/compiler tests 19/19
+in 0.049 seconds; the complete suite 333 tests OK with 2 expected skips in
+313.876 seconds; and the roadmap audit 4/4 in 147.798 seconds. Task 68 is not
+yet verified; the Part XL classifications remain unchanged.

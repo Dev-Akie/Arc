@@ -493,7 +493,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8013`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 68: `not_started`
+### Task 68: `implemented_not_verified`
 
 - Definition: Create at least 100 invalid fixtures with the exact expected diagnostic category and source span.
 - Source: `Arc.md:8014`

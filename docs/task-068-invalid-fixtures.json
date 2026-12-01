@@ -1,0 +1,1713 @@
+{
+  "schema": "arc-task-068-invalid-fixtures-v1",
+  "task": 68,
+  "definition": "Create at least 100 invalid fixtures with the exact expected diagnostic category and source span.",
+  "fixture_root": "fixtures/invalid",
+  "count": 100,
+  "validation": {
+    "diagnostic_count": "exactly_one",
+    "source": "compiler.stage0.arc0.pipeline.compile_source"
+  },
+  "fixtures": [
+    {
+      "path": "fixtures/invalid/001-unexpected-at.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/002-unexpected-hash.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/003-unexpected-dollar.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/004-unexpected-copyright.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/005-unexpected-backslash.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/006-unexpected-euro.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/007-unexpected-section.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/008-unexpected-cjk.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/009-unexpected-emoji.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/010-unexpected-inverted-question.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/011-unterminated-comment-alpha.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 4,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/012-unterminated-comment-beta.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 4,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/013-unterminated-comment-gamma.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 4,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/014-unterminated-comment-delta.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 4,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/015-unterminated-comment-epsilon.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 4,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/016-invalid-unicode-empty.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/017-invalid-unicode-hex.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/018-invalid-unicode-range.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 20
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/019-invalid-unicode-surrogate.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 18
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/020-invalid-unicode-missing-close.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 17
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/021-invalid-escape-q.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/022-invalid-escape-x.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/023-invalid-escape-v.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/024-invalid-escape-a.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/025-invalid-escape-zero.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/026-unbalanced-interpolation-open.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/027-unbalanced-interpolation-close.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/028-empty-interpolation.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/029-unbalanced-interpolation-prefix.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 24
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/030-unbalanced-interpolation-suffix.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 20
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/031-obsolete-function-old.Arc",
+      "diagnostic": {
+        "code": "ARC219",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/032-obsolete-function-legacy.Arc",
+      "diagnostic": {
+        "code": "ARC219",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/033-obsolete-function-helper.Arc",
+      "diagnostic": {
+        "code": "ARC219",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/034-obsolete-function-worker.Arc",
+      "diagnostic": {
+        "code": "ARC219",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/035-obsolete-function-temp.Arc",
+      "diagnostic": {
+        "code": "ARC219",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/036-import-network.Arc",
+      "diagnostic": {
+        "code": "ARC201",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "line": 2,
+            "column": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/037-import-io.Arc",
+      "diagnostic": {
+        "code": "ARC201",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "line": 2,
+            "column": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/038-import-math.Arc",
+      "diagnostic": {
+        "code": "ARC201",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "line": 2,
+            "column": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/039-import-user.Arc",
+      "diagnostic": {
+        "code": "ARC201",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "line": 2,
+            "column": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/040-import-runtime.Arc",
+      "diagnostic": {
+        "code": "ARC201",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "line": 2,
+            "column": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/041-public-variable-answer.Arc",
+      "diagnostic": {
+        "code": "ARC203",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 12
+          },
+          "end": {
+            "line": 2,
+            "column": 18
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/042-public-variable-count.Arc",
+      "diagnostic": {
+        "code": "ARC203",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 12
+          },
+          "end": {
+            "line": 2,
+            "column": 17
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/043-public-variable-ready.Arc",
+      "diagnostic": {
+        "code": "ARC203",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 13
+          },
+          "end": {
+            "line": 2,
+            "column": 18
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/044-public-variable-title.Arc",
+      "diagnostic": {
+        "code": "ARC203",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 15
+          },
+          "end": {
+            "line": 2,
+            "column": 20
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/045-public-variable-letter.Arc",
+      "diagnostic": {
+        "code": "ARC203",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 13
+          },
+          "end": {
+            "line": 2,
+            "column": 19
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/046-uninitialized-int.Arc",
+      "diagnostic": {
+        "code": "ARC204",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 12
+          },
+          "end": {
+            "line": 2,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/047-uninitialized-bool.Arc",
+      "diagnostic": {
+        "code": "ARC204",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 10
+          },
+          "end": {
+            "line": 2,
+            "column": 11
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/048-uninitialized-string.Arc",
+      "diagnostic": {
+        "code": "ARC204",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 12
+          },
+          "end": {
+            "line": 2,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/049-uninitialized-array.Arc",
+      "diagnostic": {
+        "code": "ARC204",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 13
+          },
+          "end": {
+            "line": 2,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/050-uninitialized-char.Arc",
+      "diagnostic": {
+        "code": "ARC204",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 12
+          },
+          "end": {
+            "line": 2,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/051-empty-statement-main.Arc",
+      "diagnostic": {
+        "code": "ARC212",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/052-empty-statement-leading.Arc",
+      "diagnostic": {
+        "code": "ARC212",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/053-empty-statement-spaced.Arc",
+      "diagnostic": {
+        "code": "ARC212",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/054-empty-statement-after-call.Arc",
+      "diagnostic": {
+        "code": "ARC212",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/055-empty-statement-before-close.Arc",
+      "diagnostic": {
+        "code": "ARC212",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/056-assignment-literal-sum.Arc",
+      "diagnostic": {
+        "code": "ARC254",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 13
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/057-assignment-literal-product.Arc",
+      "diagnostic": {
+        "code": "ARC254",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 13
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/058-assignment-boolean.Arc",
+      "diagnostic": {
+        "code": "ARC254",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 12
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/059-assignment-equality.Arc",
+      "diagnostic": {
+        "code": "ARC254",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 14
+          },
+          "end": {
+            "line": 3,
+            "column": 15
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/060-assignment-ordering.Arc",
+      "diagnostic": {
+        "code": "ARC254",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 13
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/061-break-outside-loop.Arc",
+      "diagnostic": {
+        "code": "ARC316",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 11
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/062-continue-outside-loop.Arc",
+      "diagnostic": {
+        "code": "ARC316",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/063-break-with-comment.Arc",
+      "diagnostic": {
+        "code": "ARC316",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 11
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/064-continue-with-comment.Arc",
+      "diagnostic": {
+        "code": "ARC316",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/065-break-after-print.Arc",
+      "diagnostic": {
+        "code": "ARC316",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 11
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/066-unknown-name-alpha.Arc",
+      "diagnostic": {
+        "code": "ARC324",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/067-unknown-name-beta.Arc",
+      "diagnostic": {
+        "code": "ARC324",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/068-unknown-name-gamma.Arc",
+      "diagnostic": {
+        "code": "ARC324",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/069-unknown-name-delta.Arc",
+      "diagnostic": {
+        "code": "ARC324",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/070-unknown-name-epsilon.Arc",
+      "diagnostic": {
+        "code": "ARC324",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/071-array-items-bool.Arc",
+      "diagnostic": {
+        "code": "ARC326",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 24
+          },
+          "end": {
+            "line": 3,
+            "column": 28
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/072-array-items-string.Arc",
+      "diagnostic": {
+        "code": "ARC326",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 24
+          },
+          "end": {
+            "line": 3,
+            "column": 29
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/073-array-items-reversed.Arc",
+      "diagnostic": {
+        "code": "ARC326",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 25
+          },
+          "end": {
+            "line": 3,
+            "column": 26
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/074-array-items-float.Arc",
+      "diagnostic": {
+        "code": "ARC326",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 24
+          },
+          "end": {
+            "line": 3,
+            "column": 27
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/075-array-items-char.Arc",
+      "diagnostic": {
+        "code": "ARC326",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 24
+          },
+          "end": {
+            "line": 3,
+            "column": 27
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/076-binary-plus-bool.Arc",
+      "diagnostic": {
+        "code": "ARC328",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/077-binary-minus-bool.Arc",
+      "diagnostic": {
+        "code": "ARC328",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/078-binary-string-multiply.Arc",
+      "diagnostic": {
+        "code": "ARC328",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/079-binary-bool-divide.Arc",
+      "diagnostic": {
+        "code": "ARC328",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/080-binary-int-string-remainder.Arc",
+      "diagnostic": {
+        "code": "ARC328",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/081-conversion-bool-int.Arc",
+      "diagnostic": {
+        "code": "ARC335",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/082-conversion-bool-float.Arc",
+      "diagnostic": {
+        "code": "ARC335",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 19
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/083-conversion-int-bool.Arc",
+      "diagnostic": {
+        "code": "ARC335",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/084-conversion-float-char.Arc",
+      "diagnostic": {
+        "code": "ARC335",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/085-conversion-bool-void.Arc",
+      "diagnostic": {
+        "code": "ARC335",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 17
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/086-print-no-arguments.Arc",
+      "diagnostic": {
+        "code": "ARC337",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/087-print-two-integers.Arc",
+      "diagnostic": {
+        "code": "ARC337",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/088-print-two-strings.Arc",
+      "diagnostic": {
+        "code": "ARC337",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 20
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/089-print-two-booleans.Arc",
+      "diagnostic": {
+        "code": "ARC337",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 23
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/090-print-three-values.Arc",
+      "diagnostic": {
+        "code": "ARC337",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 19
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/091-immutable-int.Arc",
+      "diagnostic": {
+        "code": "ARC345",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/092-immutable-string.Arc",
+      "diagnostic": {
+        "code": "ARC345",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 10
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/093-immutable-bool.Arc",
+      "diagnostic": {
+        "code": "ARC345",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 10
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/094-immutable-float.Arc",
+      "diagnostic": {
+        "code": "ARC345",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 10
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/095-immutable-char.Arc",
+      "diagnostic": {
+        "code": "ARC345",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 11
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/096-if-integer-condition.Arc",
+      "diagnostic": {
+        "code": "ARC348",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 9
+          },
+          "end": {
+            "line": 3,
+            "column": 10
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/097-if-string-condition.Arc",
+      "diagnostic": {
+        "code": "ARC348",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 9
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/098-if-float-condition.Arc",
+      "diagnostic": {
+        "code": "ARC348",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 9
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/099-if-char-condition.Arc",
+      "diagnostic": {
+        "code": "ARC348",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 9
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/100-if-arithmetic-condition.Arc",
+      "diagnostic": {
+        "code": "ARC348",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 9
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    }
+  ]
+}

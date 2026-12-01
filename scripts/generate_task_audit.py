@@ -110,6 +110,7 @@ TASK_64_RECORD = ROOT / "docs" / "task-064-evaluation-order.md"
 TASK_65_RECORD = ROOT / "docs" / "task-065-numeric-semantics.md"
 TASK_66_RECORD = ROOT / "docs" / "task-066-runtime-semantics.md"
 TASK_67_RECORD = ROOT / "docs" / "task-067-valid-fixtures.md"
+TASK_68_RECORD = ROOT / "docs" / "task-068-invalid-fixtures.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -1406,6 +1407,43 @@ def verify_task_67_focused_tests() -> None:
         )
 
 
+def verify_task_68_focused_tests() -> None:
+    """Require the exact negative-fixture diagnostic and span gate."""
+    if not TASK_68_RECORD.is_file():
+        raise RuntimeError(f"missing Task 68 invalid-fixtures record: {TASK_68_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_68_invalid_fixtures",
+            "tests.test_task_33_lexical_policy",
+            "tests.test_compiler",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 68 cannot be marked verified until its invalid-fixture tests pass\n"
+            + details
+        )
+
+
+def task_68_record_is_verified() -> bool:
+    """Require the evidence record to be promoted only after final gates."""
+    try:
+        text = TASK_68_RECORD.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return "Status: verified" in text
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -1526,6 +1564,7 @@ def classify(
     task_65_verified: bool,
     task_66_verified: bool,
     task_67_verified: bool,
+    task_68_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -2068,7 +2107,17 @@ def classify(
         )
     else:
         apply_range(records, 67, 67, "not_started", "Only three valid examples and five invalid fixtures exist; the required 100+ corpus is outstanding.", "The dedicated Task 67 fixture inventory, manifest, and complete verification are incomplete.")
-    apply_range(records, 68, 68, "not_started", "Only five invalid fixtures exist; the required 100+ invalid corpus is not part of Task 67.")
+    if task_68_verified:
+        apply_range(
+            records,
+            68,
+            68,
+            "verified",
+            "fixtures/invalid contains 100 numbered invalid Arc fixtures and docs/task-068-invalid-fixtures.json records exactly one expected diagnostic code, severity, and source range for each. docs/task-068-invalid-fixtures.md defines the negative-front-end boundary; tests/test_task_68_invalid_fixtures.py verifies the exact 100-file inventory and every compiler diagnostic/span, with lexer/parser/compiler regressions passing.",
+            "This verifies the required invalid fixture corpus against the current temporary Python Stage 0 diagnostic boundary. It does not claim native compilation, permanent Python removal, evaluator/native equivalence, or Arc self-hosting.",
+        )
+    else:
+        apply_range(records, 68, 68, "implemented_not_verified", "fixtures/invalid contains 100 numbered invalid fixtures; docs/task-068-invalid-fixtures.json records their expected diagnostics; docs/task-068-invalid-fixtures.md and tests/test_task_68_invalid_fixtures.py define and exercise the exact category/source-span gate.", "The complete suite, independent clean clone, Git parity, synchronized records, and final verification cycle are incomplete.")
     apply_range(records, 69, 70, "partially_implemented", "Focused precedence, nested control-flow, recursion, and scope tests exist.", "The complete pairwise/associativity and fixture corpus is absent.")
     apply_range(records, 71, 72, "partially_implemented", "ADRs, parser tests, recovery tests, and deterministic AST tests exist.", "The complete disputed-syntax decision set and ambiguity/fuzz review are absent.")
     apply_range(records, 73, 73, "deferred", "The project intentionally supports a documented Stage 0 subset while full Arc 0.1 conformance remains incomplete.")
@@ -2205,8 +2254,9 @@ def main() -> int:
     verify_task_65_focused_tests()
     verify_task_66_focused_tests()
     verify_task_67_focused_tests()
+    verify_task_68_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

@@ -553,9 +553,9 @@
       "task": 68,
       "definition": "Create at least 100 invalid fixtures with the exact expected diagnostic category and source span.",
       "spec_source": "Arc.md:8014",
-      "status": "not_started",
-      "evidence": "Only five invalid fixtures exist; the required 100+ invalid corpus is not part of Task 67.",
-      "limitation": ""
+      "status": "implemented_not_verified",
+      "evidence": "fixtures/invalid contains 100 numbered invalid fixtures; docs/task-068-invalid-fixtures.json records their expected diagnostics; docs/task-068-invalid-fixtures.md and tests/test_task_68_invalid_fixtures.py define and exercise the exact category/source-span gate.",
+      "limitation": "The complete suite, independent clean clone, Git parity, synchronized records, and final verification cycle are incomplete."
     },
     {
       "task": 69,
