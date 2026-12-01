@@ -1495,7 +1495,7 @@ point.” The manifest contains 36 individual LDR records, and the ledger, ADR,
 focused test, generated audit, and board are synchronized. The focused gate
 passed 4/4 in 0.016 seconds after the initial artifact-missing red run; the
 complete local suite passed 346 tests with `OK` and 2 expected skips; the
-public clean clone at `be9d9e3ea94de61c98fc88044aad05355d5d65ed` passed all
+public clean clone at `b1dc1336723fe5872c526cd76ddef8aba58e8074` passed all
 126 recorded checks with a clean tree; and the normal audit emitted 770
 records. Stage 0/reference-evaluator boundaries remain explicit.
 

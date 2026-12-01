@@ -882,19 +882,21 @@ This record verifies decision coverage through source/specification artifacts an
   `bootstrap_compiler` with `native_output=false`; toolchain validation
   reports `lock_valid=true` with native status `blocked`; and
   `git diff --check` passed.
-- The independent clean-clone reproduction of the pushed public
+- The independent final clean-clone reproduction of the pushed public
   `https://github.com/Dev-Akie/Arc.git` `main` revision
-  `be9d9e3ea94de61c98fc88044aad05355d5d65ed` passed all 126 recorded checks
+  `b1dc1336723fe5872c526cd76ddef8aba58e8074` passed all 126 recorded checks
   with `clean_git_clone=true`, `all_checks_passed=true`, and
   `clean_tree_after_checks=true`. Its nested complete suite passed 346 tests
-  with `OK` and 2 expected skips in 30.208 seconds; documentation links
+  with `OK` and 2 expected skips in 29.378 seconds; documentation links
   remained `149/53/0`; the generated audit contained 770 records; and the
   clone tree remained clean.
 - The implementation commit is
   `be9d9e3ea94de61c98fc88044aad05355d5d65ed` (`feat: add task 71 language
-  decision ledger`). The synchronized verification commit and final remote
-  parity commit are recorded in the follow-up project records. No existing
-  compiler source or Git history was rewritten.
+  decision ledger`). The synchronized verification commit is
+  `b1dc1336723fe5872c526cd76ddef8aba58e8074` (`docs: verify task 71 language
+  decisions`), and local `HEAD`/`origin/main` were identical at that
+  revision before the final public clone. No existing compiler source or Git
+  history was rewritten.
 - GitHub accepted the push while reporting the protected-main administrator
   bypass for the pull-request rule and the expected `stage0` required-check
   message. That is hosted push behavior, not evidence of a passing hosted

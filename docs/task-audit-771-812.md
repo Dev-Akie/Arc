@@ -961,7 +961,7 @@ Task 72 has not started.
 
 Global Task 71 is verified in the Tasks 1–770 audit. Its 36-record language
 decision ledger, ADR, focused test, generated audit, and board are complete;
-the public clean clone at `be9d9e3ea94de61c98fc88044aad05355d5d65ed` passed all
+the public clean clone at `b1dc1336723fe5872c526cd76ddef8aba58e8074` passed all
 126 recorded checks. This does not alter the Part XL statuses: Task 777 remains
 the active-phase earliest incomplete task and `implemented_not_verified`, Task
 791 remains `implemented_not_verified`, and Task 812 remains

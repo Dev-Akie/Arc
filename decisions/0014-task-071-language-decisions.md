@@ -68,9 +68,11 @@ No Task 72 work is included in this ADR.
 The test-first focused gate passed 4/4 in 0.016 seconds after the initial
 artifact-missing red run. The complete local repository suite passed 346 tests
 with 2 expected skips; the normal generated audit emitted 770 records; and an
-independent clean clone of public `Dev-Akie/Arc` at revision
-`be9d9e3ea94de61c98fc88044aad05355d5d65ed` passed all 126 recorded checks,
-including its 346-test suite, with a clean tree. These checks verify the
+independent final clean clone of public `Dev-Akie/Arc` at revision
+`b1dc1336723fe5872c526cd76ddef8aba58e8074` passed all 126 recorded checks,
+including its 346-test suite, with a clean tree. The synchronized verification
+commit is `b1dc1336723fe5872c526cd76ddef8aba58e8074` (`docs: verify task 71
+language decisions`). These checks verify the
 decision-record coverage only. They do not implement deferred features or
 claim native compilation, permanent Python, evaluator/native equivalence, or
 Arc self-hosting.

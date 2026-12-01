@@ -1420,7 +1420,7 @@ point.” The 36-record manifest, human-readable ledger, ADR, focused tests,
 generated audit, and board are synchronized. The focused gate passed 4/4 in
 0.016 seconds after its initial artifact-missing red run; the complete local
 suite passed 346 tests with `OK` and 2 expected skips; and the public clean
-clone at `be9d9e3ea94de61c98fc88044aad05355d5d65ed` passed all 126 recorded
+clone at `b1dc1336723fe5872c526cd76ddef8aba58e8074` passed all 126 recorded
 checks with a clean tree. Python remains only the temporary Stage 0 bootstrap,
 and the reference evaluator remains separate from compiler/native compilation.
 

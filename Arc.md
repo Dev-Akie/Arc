@@ -14664,9 +14664,10 @@ documentation links passed `149/53/0`; Stage 0 reported
 `bootstrap_compiler`/`native_output=false`; toolchain validation reported
 `lock_valid=true` with native status `blocked`; the board remained 64 phases
 and 860 tasks; and `git diff --check` passed. The independent clean clone of
-public `Dev-Akie/Arc` at `be9d9e3ea94de61c98fc88044aad05355d5d65ed` passed all
+public `Dev-Akie/Arc` at `b1dc1336723fe5872c526cd76ddef8aba58e8074` passed all
 126 recorded checks, including its 346-test suite with 2 expected skips, and
-left a clean tree.
+left a clean tree. This is the synchronized verification commit
+`docs: verify task 71 language decisions`.
 
 Python remains only the temporary Stage 0 bootstrap, the reference evaluator
 remains separate from compiler/native compilation, and no native-output,
