@@ -481,7 +481,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8011`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 66: `implemented_not_verified`
+### Task 66: `verified`
 
 - Definition: Write `spec/runtime-semantics.md` with startup, output, exit status, and runtime failure behavior.
 - Source: `Arc.md:8012`

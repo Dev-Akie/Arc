@@ -435,6 +435,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("spec/numeric-semantics.md", records[64]["evidence"])
         self.assertIn("docs/task-065-numeric-semantics.md", records[64]["evidence"])
         self.assertIn("tests/test_task_65_numeric_semantics.py", records[64]["evidence"])
+        self.assertEqual(
+            records[65]["definition"],
+            "Write `spec/runtime-semantics.md` with startup, output, exit status, and runtime failure behavior.",
+        )
+        self.assertEqual(records[65]["status"], "verified")
+        self.assertIn("spec/runtime-semantics.md", records[65]["evidence"])
+        self.assertIn("docs/task-066-runtime-semantics.md", records[65]["evidence"])
+        self.assertIn("tests/test_task_66_runtime_semantics.py", records[65]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

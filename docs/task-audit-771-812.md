@@ -886,3 +886,18 @@ reproduction for synchronized revision
 `7fbf751902a71d7339bb04d99570194622cd1776` passed all 26 checks with
 `clean_git_clone=true`, `all_checks_passed=true`, and
 `clean_tree_after_checks=true`; it is recorded before Task 66 begins.
+
+## Cross-range sequence update after Global Task 66
+
+Global Task 66 is now `verified` in the Tasks 1–770 audit. This Part XL audit
+continues to preserve its own classifications: Task 777 remains the earliest
+incomplete task in the active Part XL phase and is `implemented_not_verified`,
+Task 791 remains `implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. The next globally eligible task is Task 67 from
+the global roadmap, not Task 777 or a later Part XL task.
+
+The Task 66 runtime contract is documented in `spec/runtime-semantics.md` and
+`docs/task-066-runtime-semantics.md`; it preserves the temporary Python Stage
+0/reference-evaluator boundary and makes no native or self-hosting claim. Task
+56 remains explicitly `deferred`. The independent clean-clone result and final
+Git evidence are recorded before Task 67 begins.

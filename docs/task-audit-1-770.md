@@ -1299,3 +1299,31 @@ clean-clone reproduction against synchronized revision
 `clean_git_clone=true`, `all_checks_passed=true`, and
 `clean_tree_after_checks=true`; its nested suite passed 323 tests with 2
 expected skips in 24.714 seconds.
+
+## Current global sequence context after Global Task 66
+
+Task 66 is `verified` in the individual audit against its exact authoritative
+definition at `Arc.md:8012`: “Write `spec/runtime-semantics.md` with startup,
+output, exit status, and runtime failure behavior.” The machine-readable
+record is `verified`; its evidence names the consolidated runtime specification,
+Task 66 record, Stage 0 pipeline/evaluator/CLI boundary, and passing runtime,
+compiler, CLI, and IR tests. The limitation remains explicit: this is the
+observable temporary Stage 0/reference-evaluator contract, not a native runtime
+or self-hosting compiler.
+
+- **Earliest incomplete globally:** Task **56**, explicitly `deferred`.
+- **Earliest incomplete in the active Part XL phase:** Task **777**,
+  `implemented_not_verified`.
+- **Next globally eligible task after verified Task 66:** Task **67**, whose
+  exact definition is “Create at least 100 valid source fixtures that cover
+  every 0.1 grammar production.”
+
+Task 67 remains `not_started`; Task 791 remains
+`implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Task 56 remains explicitly deferred. Task 66's
+focused suite passed 4/4, the related slice passed 50/50, the complete suite
+passed 327 tests with 2 expected skips, and the roadmap audit passed 4/4.
+Audit generation emitted all 770 individual records; documentation, Stage 0,
+toolchain, board, and `git diff --check` results are in the Task 66 record.
+The independent clean-clone result and final Git evidence are recorded before
+Task 67 begins.

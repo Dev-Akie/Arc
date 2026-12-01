@@ -1,5 +1,121 @@
 # Arc 0.1 runtime semantics
 
+## Global Task 66 — startup, output, exit status, and runtime failure
+
+Arc.md defines Global Task 66 exactly as:
+
+> Write `spec/runtime-semantics.md` with startup, output, exit status, and runtime failure behavior.
+
+This section is the consolidated Arc 0.1 runtime contract for that task. The
+Task 38, 57, 58, and 59 sections below remain historical, more specialized
+records and are not replaced by this consolidation.
+
+### Startup sequence
+
+The Stage 0 invocation boundary has the following observable sequence:
+
+```text
+host command
+    -> load exactly one Arc source file
+    -> lex, parse, and type-check
+    -> initialize top-level declarations in source order
+    -> call public int main() with no arguments exactly once
+    -> capture output and return the main result as process status
+```
+
+The source-loading and compile-time stages must complete successfully before
+the reference evaluator starts. The exact Arc 0.1 entry point is
+`public int main()`, with no parameters and an `int` result. The temporary
+Stage 0 evaluator invokes it without arguments; it does not expose host
+`argc`/`argv` or silently synthesize an alternative entry point. Top-level
+initializers run before `main` in declaration order, and a runtime failure
+prevents any later statement or call from being treated as completed.
+
+This startup sequence describes the current supported semantic boundary. It is
+not a native executable startup ABI, operating-system loader contract, or
+claim that Python is Arc's permanent compiler implementation.
+
+### Output behavior
+
+`print(value)` formats one supported value using Arc's canonical display rules,
+writes that text followed by exactly one newline, and returns `void`. The
+reference evaluator always appends the emitted text to
+`EvaluationResult.output` on a successful run. When the caller provides an
+output stream, Stage 0 writes and flushes the same text there as well; the CLI
+uses this stream to expose program output on standard output. A configured
+output sink failure is the stable runtime failure `ARC442`.
+
+Output is separate from diagnostics. Text printed before a later runtime
+failure remains on standard output or the configured output stream; it is not
+rewritten as a successful `EvaluationResult`, and the runtime diagnostic is
+reported separately on standard error by the CLI. The smallest input API and
+prompt behavior are frozen by the Task 58 section below.
+
+### Exit-status behavior
+
+The structured reference boundary and the CLI map outcomes as follows:
+
+| Outcome | Structured Stage 0 result | CLI status/channel |
+| --- | --- | --- |
+| Successful `check` | compilation succeeds | exit `0` |
+| Successful `run` | `EvaluationResult.exit_code` is the integer returned by `main` | that integer; program output is stdout |
+| Source loading/invocation failure | loader diagnostic; evaluation does not start | exit `2`; text stderr or JSON stdout |
+| Compile-time diagnostic | `CompileResult.ok == False`; no evaluation | exit `1`; text stderr or JSON stdout |
+| Runtime failure | `CompileResult.ok == True`, no `EvaluationResult`, and a `RuntimeFailure` | exit `1`; runtime text/JSON stderr |
+| Stage 0 `build` | native backend unavailable | exit `2`; host capability message |
+
+Returning `0` conventionally communicates success, but nonzero values returned
+by a valid `main` are program-defined status values, not compiler or runtime
+diagnostic codes. The CLI is the only layer that maps structured results to a
+host process status; `run_source` never calls `sys.exit`.
+
+### Runtime-failure behavior
+
+Defined runtime failures are represented by `RuntimeFailure` with a stable
+Arc code, message, and source span when one is available. `run_source` keeps
+the compiler and evaluator outcomes separate:
+
+```text
+compile failure -> (CompileResult, None, None)
+runtime failure -> (CompileResult(ok=True), None, RuntimeFailure)
+success         -> (CompileResult(ok=True), EvaluationResult, None)
+```
+
+Representative Stage 0 failures include `ARC403` for a missing runtime entry,
+`ARC417` for the bounded recursion limit, `ARC423` for division by zero,
+`ARC440` for the evaluator step limit, `ARC441` for an input-provider failure,
+and `ARC442` for an output-sink failure. The exact specialized rules and
+diagnostic text remain in the Task 57–59 sections below. The CLI renders a
+runtime failure with its source location where available, returns exit `1`,
+and keeps prior program output on stdout. With `--json`, runtime diagnostics
+are JSON on stderr; the representation changes, but the stable code and exit
+category do not.
+
+Worked example:
+
+```arc
+public int main() {
+    print("before");
+    return 1 / 0;
+};
+```
+
+Compilation succeeds. The separate reference evaluator writes `before\n`,
+returns a structured `ARC423` failure at the division expression, and does
+not produce an `EvaluationResult`. The CLI exits `1`, leaves `before\n` on
+stdout, and writes the runtime diagnostic to stderr. This is reference-
+evaluator evidence, not native compilation or evaluator/native equivalence.
+
+### Implementation boundary and evidence obligations
+
+The contract is authoritative for Arc 0.1, while the current implementation
+is deliberately bounded: Python is only the temporary Stage 0 bootstrap, the
+reference evaluator is separate from the compiler and native code generation,
+and native startup, runtime ABI, permanent Python removal, Arc compiler
+implementation, and self-hosting remain later roadmap work. Future native
+backends must preserve the observable contract without retroactively changing
+the syntax or type-system specifications.
+
 ## Program entry and process status
 
 The exact Arc 0.1 entry point is:

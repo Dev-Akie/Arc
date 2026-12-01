@@ -14485,3 +14485,50 @@ audit`); synchronized aggregate records are in `7fbf751`. The final
 evidence-record commit follows the independent reproduction and contains only
 the synchronized Task 65 records. All changes preserve prior history and do not
 alter compiler architecture unrelated to this specification task.
+
+## Current authoritative sequence after Global Task 66
+
+Task 66 is now `verified` against its exact definition at `Arc.md:8012`:
+“Write `spec/runtime-semantics.md` with startup, output, exit status, and
+runtime failure behavior.” The normative artifact is the dedicated Task 66
+section in `spec/runtime-semantics.md`, the implementation-facing record is
+`docs/task-066-runtime-semantics.md`, and the focused test is
+`tests/test_task_66_runtime_semantics.py`.
+
+The contract freezes the Stage 0 observable sequence: source loading and
+lex/parse/type-check precede top-level initialization and one no-argument
+`public int main()` call; `print` captures and emits output with one newline;
+successful `run` propagates `EvaluationResult.exit_code`; source-loading,
+compile-time, runtime, and unavailable-build statuses map to their documented
+host exit categories; and `RuntimeFailure` remains separate from successful
+evaluation with stable codes, spans, and output/error channels. The existing
+Task 38, 57, 58, and 59 runtime sections remain preserved below the Task 66
+consolidation. This is not native compilation: Python remains only the
+temporary Stage 0 bootstrap, the reference evaluator remains separate from
+the actual compiler/native compilation, and native startup/runtime plus Arc
+self-hosting remain incomplete.
+
+- **Earliest incomplete task globally:** Task **56**, explicitly `deferred`;
+  Tasks **1–55** and **57–66** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next globally eligible task:** Task **67**, whose exact definition is
+  “Create at least 100 valid source fixtures that cover every 0.1 grammar
+  production.”
+
+Task 67 remains `not_started`; Task 791 remains
+`implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Task 56 remains an explicit roadmap deferral;
+no later implementation is used to skip it or Task 67.
+
+Task 66 verification measured: focused suite 4/4 in 0.163 seconds; Task 66
+plus Task 38/57/58/59, CLI, compiler, and IR regression slice 50/50 in 2.817
+seconds; complete suite 327 tests `OK` with 2 expected skips in 231.865
+seconds; standalone roadmap audit 4/4 in 114.121 seconds; staged audit
+generation emitted 770 individual records; documentation links
+`checked=143 local_links=53 errors=0`; Stage 0 reported
+`bootstrap_compiler` and `native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the project board emitted 64
+phases and 860 tasks; and `git diff --check` passed. The independent
+clean-clone reproduction and final commit/remote evidence are recorded before
+Task 67 begins.

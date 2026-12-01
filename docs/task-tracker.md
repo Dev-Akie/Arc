@@ -1356,3 +1356,36 @@ synchronized aggregate-record commit: `7fbf751`. The final evidence-record
 commit hash is recorded in the Obsidian project memory after it is created.
 The working tree must remain clean and remote parity must be checked before
 Task 66 is eligible.
+
+## Current authoritative sequence after Global Task 66
+
+Task 66 is `verified` against the exact definition at `Arc.md:8012`:
+“Write `spec/runtime-semantics.md` with startup, output, exit status, and
+runtime failure behavior.” Its evidence is the Task 66 section of
+`spec/runtime-semantics.md`, `docs/task-066-runtime-semantics.md`,
+`tests/test_task_66_runtime_semantics.py`, the Stage 0 pipeline/evaluator/CLI,
+and passing runtime/compiler/CLI/IR regressions. The record explicitly keeps
+Python temporary, the reference evaluator separate from native compilation,
+and native startup/runtime and self-hosting incomplete.
+
+- **Earliest incomplete globally:** Task **56**, explicitly `deferred`.
+- **Earliest incomplete in the active Part XL phase:** Task **777**,
+  `implemented_not_verified`.
+- **Next global task after verified Task 66:** Task **67**, whose exact
+  definition is “Create at least 100 valid source fixtures that cover every
+  0.1 grammar production.”
+
+Task 67 remains `not_started`; Task 791 remains
+`implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. No later implementation changes the global
+sequence or supersedes Task 56's explicit deferral.
+
+Task 66 verification measured focused 4/4 in 0.163 seconds; the related
+runtime/compiler/CLI/IR slice 50/50 in 2.817 seconds; complete suite 327 tests
+`OK` with 2 expected skips in 231.865 seconds; roadmap audit 4/4 in 114.121
+seconds; 770 generated audit records; documentation links
+`checked=143 local_links=53 errors=0`; Stage 0 `bootstrap_compiler` with
+`native_output=false`; toolchain `lock_valid=true` with native status
+`blocked`; project board 64 phases/860 tasks; and `git diff --check` passed.
+The independent clean-clone result and final commit/remote parity are the
+remaining synchronization evidence before Task 67 begins.
