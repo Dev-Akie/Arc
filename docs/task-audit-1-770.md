@@ -238,7 +238,11 @@ tests prove only that subset.
 | 57–58 | `partially_implemented` | The evaluator has recursion/step limits and `print`/`input`; no native stack/runtime contract or full I/O surface exists. |
 | 59 | `implemented` / `verified` for the tested diagnostics | Stable diagnostics and invalid fixtures exist; the complete diagnostic catalogue is not complete. |
 | 60 | `deferred` | Modules are outside the Stage 0 subset and have no implementation. |
-| 61–66 | `implemented` / `verified` as specification extracts | The repository contains `spec/Arc.ebnf` and lexical/type/evaluation/numeric/runtime extracts. These documents are not a complete compiler implementation. |
+| 61 | `verified` | `spec/Arc.ebnf`, `docs/task-061-grammar.md`, and `tests/test_task_61_grammar.py` establish the complete Arc 0.1 grammar boundary for the frozen single-source edition. |
+| 62 | `verified` | `spec/lexical-rules.md`, `docs/task-062-lexical-rules.md`, and `tests/test_task_62_lexical_rules.py` establish the token definitions, scanning rules, examples, and diagnostic boundary. |
+| 63 | `verified` | `spec/type-system.md`, `docs/task-063-type-system.md`, and `tests/test_task_63_type_system.py` establish the Arc 0.1 type inventory, aliases, expression typing, and conversion rules. |
+| 64 | `verified` | `spec/evaluation-order.md`, `docs/task-064-evaluation-order.md`, `compiler/stage0/arc0/operator_policy.py`, `parser.py`, and `tests/test_task_64_evaluation_order.py` establish the complete precedence/associativity and expression-sequencing contract. The focused evaluator/typed-IR comparison passes; this is not native compilation. |
+| 65–66 | `implemented_not_verified` | `spec/numeric-semantics.md` and `spec/runtime-semantics.md` extracts exist, but their dedicated complete evidence and verification gates remain outstanding. |
 | 67–68 | `partially_implemented` | Three valid examples and five invalid fixtures exist; the roadmap's larger conformance corpus is not present. |
 | 69–70 | `partially_implemented` | The CLI and formatter have focused coverage, but no complete edition freeze and compatibility corpus is evidenced. |
 | 71 | `partially_implemented` | ADRs document selected decisions, not every required freeze/deviation decision. |
@@ -1141,6 +1145,41 @@ Task 791 remains `implemented_not_verified`; Task 812 remains
 `completed_out_of_sequence`; Python remains temporary Stage 0; the reference
 evaluator remains separate from compiler/native compilation; and native
 self-hosting remains later roadmap work.
+
+## Current global sequence context after Global Task 64
+
+Task 64 is now `verified` against its exact authoritative definition at
+`Arc.md:8010`: “Write `spec/evaluation-order.md` with operator precedence and
+expression sequencing.” Its individual status is also present in
+`docs/task-audit-1-770.json`; this section records the current sequencing
+calculation without replacing the individual 1–770 records.
+
+- **Earliest incomplete task globally:** Task **56**, explicitly `deferred`;
+  Tasks **1–55** and **57–64** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next globally eligible task:** Task **65**, whose exact definition is
+  “Write `spec/numeric-semantics.md` with fixed-width arithmetic and
+  floating-point policy.”
+
+Task 65 has not been started. Tasks 65–66 remain
+`implemented_not_verified`; Task 791 remains `implemented_not_verified`; and
+Task 812 remains `completed_out_of_sequence`. Python remains temporary Stage
+0, the reference evaluator remains separate from compiler/native compilation,
+and native code generation and Arc self-hosting remain later work.
+
+Task 64 evidence is `spec/evaluation-order.md`,
+`docs/task-064-evaluation-order.md`, the centralized operator policy/parser
+alignment, and `tests/test_task_64_evaluation_order.py`. Focused tests pass
+4/4; the Task 64 plus Task 44/45/compiler/IR integration slice passes 34/34
+in 1.180 seconds; the complete suite passes 319 tests with `OK` and 2
+expected skips in 215.996 seconds; the standalone roadmap audit passes 4/4 in
+99.408 seconds; and the generated audit emits 770 records. Documentation
+links report `checked=141 local_links=53 errors=0`; Stage 0 reports
+`native_output=false`; toolchain validation reports `lock_valid=true` with
+native status `blocked`; the board emits 64 phases/860 tasks; and
+`git diff --check` passes. Final clean-clone evidence is recorded in the
+synchronized handoff section after it runs.
 
 Task 62 final verification measured: focused lexical suite 4/4; Task
 62/33/35/37 integration slice 27/27 in 0.033 seconds; complete suite 311

@@ -469,7 +469,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8009`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 64: `implemented_not_verified`
+### Task 64: `verified`
 
 - Definition: Write `spec/evaluation-order.md` with operator precedence and expression sequencing.
 - Source: `Arc.md:8010`

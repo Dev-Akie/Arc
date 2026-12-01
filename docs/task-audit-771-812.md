@@ -842,3 +842,25 @@ implementation revision `3e12a16` passed all 26 checks with
 `clean_git_clone=true`, `all_checks_passed=true`, and
 `clean_tree_after_checks=true`; its nested suite passed 311 tests with 2
 expected skips in 23.446 seconds and emitted 770 audit records.
+
+## Current global sequence after Global Task 64
+
+Task 64 is verified in the Tasks 1–770 audit against its exact definition:
+“Write `spec/evaluation-order.md` with operator precedence and expression
+sequencing.” This Part XL audit does not assign Part XL status to Task 64;
+it records the cross-range status and preserves the Part XL classifications.
+
+- **Earliest incomplete globally:** Task **56**, explicitly `deferred`.
+- **Earliest incomplete in the active Part XL phase:** Task **777**,
+  `implemented_not_verified`.
+- **Next globally eligible task after verified Task 64:** Task **65**.
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`; neither later implementation is used to skip
+Task 65 or any earlier global task. The Task 64 evidence is
+`spec/evaluation-order.md`, `docs/task-064-evaluation-order.md`,
+`compiler/stage0/arc0/operator_policy.py`, `parser.py`, and
+`tests/test_task_64_evaluation_order.py`. Python remains temporary Stage 0,
+the reference evaluator remains separate from compiler/native compilation,
+and no native/self-hosting claim is made. The next Part XL task remains Task
+777 independently of this global sequence.

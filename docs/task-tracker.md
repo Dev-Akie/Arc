@@ -1184,6 +1184,39 @@ implementation revision `3e12a16` passed all 26 checks with
 `clean_tree_after_checks=true`; its nested suite passed 311 tests with 2
 expected skips in 23.446 seconds and emitted 770 audit records.
 
+## Current authoritative sequence after Global Task 64
+
+Task 64 is now `verified` against its exact definition at `Arc.md:8010`:
+“Write `spec/evaluation-order.md` with operator precedence and expression
+sequencing.” Its normative artifact is `spec/evaluation-order.md`; its
+implementation-facing record is `docs/task-064-evaluation-order.md`; and its
+focused test is `tests/test_task_64_evaluation_order.py`.
+
+- **Earliest incomplete globally:** Task **56**, explicitly `deferred`;
+  Tasks **1–55** and **57–64** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next globally eligible task:** Task **65**, exactly “Write
+  `spec/numeric-semantics.md` with fixed-width arithmetic and floating-point
+  policy.”
+
+Task 65 has not been started. Tasks 65–66 remain
+`implemented_not_verified`; Task 791 remains `implemented_not_verified`; and
+Task 812 remains `completed_out_of_sequence`. Python is still only the
+temporary Stage 0 bootstrap, the reference evaluator remains separate from
+compiler/native compilation, and native code generation followed by an
+Arc-written self-hosting compiler remains incomplete.
+
+Task 64 evidence: focused tests 4/4; Task 64 plus Task 44/45/compiler/IR
+integration 34/34 in 1.180 seconds; complete suite 319 tests `OK` with 2
+expected skips in 215.996 seconds; roadmap audit 4/4 in 99.408 seconds;
+generated audit 770 records; documentation links `checked=141 local_links=53
+errors=0`; Stage 0 `native_output=false`; toolchain `lock_valid=true` with
+native status `blocked`; board 64 phases/860 tasks; and `git diff --check`
+passed. The implementation commit is `c7dd0d9`; generated-audit commits are
+`a1a1bd6` and `49a6e33`. Final clean-clone evidence is the remaining recorded
+handoff item before Task 65 begins.
+
 Task 60 verification measured: focused source-module suite 4/4; focused
 source-module/CLI/source-loader slice 14/14 in 1.551 seconds; complete suite
 303 tests passed with `OK` in 192.625 seconds; roadmap-audit tests 4/4 in

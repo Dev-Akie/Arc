@@ -14380,3 +14380,45 @@ implementation revision `3e12a16` passed all 26 checks with
 `clean_git_clone=true`, `all_checks_passed=true`, and
 `clean_tree_after_checks=true`; its nested suite passed 311 tests with 2
 expected skips in 23.446 seconds and emitted 770 audit records.
+
+## Current authoritative sequence after Global Task 64
+
+Task 64 is now `verified` against its exact definition at `Arc.md:8010`:
+“Write `spec/evaluation-order.md` with operator precedence and expression
+sequencing.” The normative artifact is `spec/evaluation-order.md`, the
+implementation-facing record is `docs/task-064-evaluation-order.md`, and the
+focused test is `tests/test_task_64_evaluation_order.py`. The specification
+freezes the complete Arc 0.1 precedence/associativity table, excludes `**`
+without an exact contract, and defines left-to-right expression sequencing for
+operands, arrays, calls/arguments, indexing, members, conversions, declaration
+initializers, and short-circuit control.
+
+- **Earliest incomplete task globally:** Task **56**, explicitly `deferred`;
+  Tasks **1–55** and **57–64** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next globally eligible task:** Task **65**, whose exact definition is
+  “Write `spec/numeric-semantics.md` with fixed-width arithmetic and
+  floating-point policy.”
+
+Task 65 is not started by this update. Tasks 65–66 remain
+`implemented_not_verified` in the individual audit; Task 791 remains
+`implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. None of those later statuses changes the global
+sequence. Python remains only the temporary Stage 0 bootstrap, the reference
+evaluator remains separate from compiler/native compilation, and native
+generation followed by an Arc-written self-hosting compiler remains incomplete.
+
+Task 64 verification measured: focused suite 4/4; Task 64 plus Task 44/45,
+compiler, and IR integration slice 34/34 in 1.180 seconds; complete suite
+319 tests `OK` with 2 expected skips in 215.996 seconds; standalone roadmap
+audit 4/4 in 99.408 seconds; audit generation emitted 770 records;
+documentation links `checked=141 local_links=53 errors=0`; Stage 0 reported
+`bootstrap_compiler` and `native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the project board emitted 64
+phases and 860 tasks; and `git diff --check` passed.
+
+The implementation commit is `c7dd0d9` (`feat: define task 64 evaluation
+order`); generated-audit synchronization is `a1a1bd6` and `49a6e33`. A final
+clean-clone reproduction against the synchronized evidence commit remains the
+last evidence item to record before Task 65 begins.

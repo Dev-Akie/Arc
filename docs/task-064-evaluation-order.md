@@ -72,12 +72,24 @@ reference-evaluator sequencing, and equivalent typed IR output/order.
 ## Verification record
 
 - Focused Task 64 suite: 4 tests passed.
-- Task 64 plus precedence/evaluation-order/compiler/IR regression slice:
-  recorded by the final audit run after the complete repository suite passes.
-- Complete repository suite, standalone roadmap audit, generated 770-record
-  audit, documentation links, toolchain/Stage 0 checks, clean-clone
-  reproduction, and `git diff --check`: required before the status is emitted
-  as `verified` in the generated audit.
+- Task 64 plus Task 44/45 precedence/evaluation-order/compiler/IR regression
+  slice: 34 tests passed in 1.180 seconds.
+- Complete repository suite: 319 tests passed with `OK` and 2 expected skips
+  in 215.996 seconds.
+- Standalone roadmap audit: 4 tests passed with `OK` in 99.408 seconds.
+- Audit generation: 770 individual task records emitted; Task 64 is
+  `verified` and Tasks 65–66 remain `implemented_not_verified`.
+- Documentation links: `checked=141 local_links=53 errors=0`.
+- Stage 0 check: `bootstrap_compiler`, `native_output=false`.
+- Toolchain validation: `lock_valid=true`; native status `blocked` because the
+  current Windows host has no verified x86-64 Linux/ELF assembler-linker path.
+- Project board generation: 64 phases and 860 task cards.
+- `git diff --check`: passed.
+
+The implementation, generated-audit, and synchronized-record commits are
+recorded in the project tracker and Obsidian project note. A final clean-clone
+reproduction against the synchronized evidence commit is required before the
+handoff is complete and is recorded below.
 
 ## Honest limits
 
