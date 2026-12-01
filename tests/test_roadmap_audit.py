@@ -541,6 +541,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-078-cli-arguments.md", records[77]["evidence"])
         self.assertIn("tests/test_task_78_cli_arguments.py", records[77]["evidence"])
         self.assertIn("native-unavailable", records[77]["limitation"])
+        self.assertEqual(
+            records[78]["definition"],
+            "Implement source-file loading with UTF-8 validation and clear file-read errors.",
+        )
+        self.assertEqual(records[78]["status"], "implemented_not_verified")
+        self.assertIn("docs/task-079-source-file-loading.md", records[78]["evidence"])
+        self.assertIn("tests/test_task_79_source_file_loading.py", records[78]["evidence"])
+        self.assertIn("dedicated record", records[78]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

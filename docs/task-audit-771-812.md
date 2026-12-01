@@ -1089,3 +1089,14 @@ tree. This Part XL audit records the progress without changing its own
 statuses: Task 777 remains `implemented_not_verified`, Task 791 remains
 `implemented_not_verified`, and Task 812 remains `completed_out_of_sequence`.
 Task 79 is the next global task and has not started.
+
+## Cross-range context during Global Task 79 implementation
+
+Global Task 79 is a Tasks 1–770 task and is currently
+`implemented_not_verified`. Its dedicated record, ADR, focused 5/5 gate, and
+canonical loader evidence are in `docs/task-079-source-file-loading.md`,
+`decisions/0022-task-079-source-file-loading.md`,
+`tests/test_task_79_source_file_loading.py`, and
+`compiler/stage0/arc0/source.py`. This does not alter Task 791's
+`implemented_not_verified` status or Task 812's `completed_out_of_sequence`
+status; Task 80 must not start before Task 79 is verified.

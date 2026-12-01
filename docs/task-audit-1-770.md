@@ -1640,3 +1640,22 @@ Task 777 and Task 791 remain `implemented_not_verified`; and Task 812 remains
 `completed_out_of_sequence`. Python remains temporary Stage 0, the reference
 evaluator remains separate, native output remains unavailable, and Arc
 self-hosting remains a future requirement.
+
+## Current authoritative sequence during Global Task 79 implementation
+
+Global Task 79 is `implemented_not_verified` against the exact `Arc.md:8034`
+definition: “Implement source-file loading with UTF-8 validation and clear
+file-read errors.” The preserved canonical loader in
+`compiler/stage0/arc0/source.py` reads bytes, validates strict UTF-8, retains
+source identity, and reports stable ARC002/ARC003/ARC004 errors; its ARC004
+message now includes the requested path without platform escaping. The new
+`tests/test_task_79_source_file_loading.py` gate passes 5/5, and the task
+record plus ADR are present. Complete repository, clean-clone,
+synchronized-record, and remote-parity verification remain pending, so Task
+80 has not started.
+
+This task-specific record verifies Task 79 at its proper global position
+without reclassifying the preserved Task 791 out-of-sequence loader slice or
+the Task 32 source-policy work. Python remains temporary Stage 0, the
+reference evaluator remains separate, native output is not claimed, and Arc
+self-hosting remains a future requirement.

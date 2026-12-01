@@ -121,6 +121,7 @@ TASK_75_RECORD = ROOT / "docs" / "task-075-stage0-toolchain.md"
 TASK_76_RECORD = ROOT / "docs" / "task-076-stage0-arc-boundary.md"
 TASK_77_RECORD = ROOT / "docs" / "task-077-stage0-project.md"
 TASK_78_RECORD = ROOT / "docs" / "task-078-cli-arguments.md"
+TASK_79_RECORD = ROOT / "docs" / "task-079-source-file-loading.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -1752,6 +1753,35 @@ def task_78_record_is_verified() -> bool:
     return any(line.strip() == "Status: verified" for line in text.splitlines())
 
 
+def verify_task_79_focused_tests() -> None:
+    """Require the public source-file-loading acceptance tests."""
+    if not TASK_79_RECORD.is_file():
+        raise RuntimeError(f"missing Task 79 source-file-loading record: {TASK_79_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_79_source_file_loading", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 79 cannot be promoted until its source-file-loading tests pass\n"
+            + details
+        )
+
+
+def task_79_record_is_verified() -> bool:
+    """Require the Task 79 source-file-loading record to be promoted explicitly."""
+    try:
+        text = TASK_79_RECORD.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return any(line.strip() == "Status: verified" for line in text.splitlines())
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -1883,6 +1913,7 @@ def classify(
     task_76_verified: bool,
     task_77_verified: bool,
     task_78_verified: bool,
+    task_79_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -2617,7 +2648,25 @@ def classify(
             "docs/task-078-cli-arguments.md and decisions/0021-task-078-cli-arguments.md define the public Stage 0 command-line contract. compiler/stage0/arc0/cli.py explicitly parses check, tokens, ast, build, run, and version, requires source paths for source commands, supports --json before or after the command, preserves ir/fmt, and tests/test_task_78_cli_arguments.py provides the focused gate.",
             "The focused Task 78 gate may pass, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete. build remains native-unavailable; run remains the separate reference evaluator; and no permanent-Python, native, evaluator/native-equivalence, or Arc self-hosting claim is made.",
         )
-    apply_range(records, 79, 82, "verified", "source.py, CLI diagnostics, pipeline result types, and the 36-test suite cover the implemented Stage 0 source/diagnostic seams.")
+    if task_79_verified:
+        apply_range(
+            records,
+            79,
+            79,
+            "verified",
+            "docs/task-079-source-file-loading.md and decisions/0022-task-079-source-file-loading.md define the exact source-loading contract. compiler/stage0/arc0/source.py reads bytes, validates strict UTF-8, preserves source identity, and reports clear ARC002/ARC003/ARC004 errors; compiler/stage0/arc0/cli.py surfaces those errors without tracebacks; tests/test_task_79_source_file_loading.py provides the dedicated acceptance gate.",
+            "This verifies the source-file-loading boundary only. Task 32 newline policy and the historical Task 791 loader slice remain separately recorded; Python remains temporary, native output is not claimed, the reference evaluator remains separate, and Arc self-hosting remains incomplete.",
+        )
+    else:
+        apply_range(
+            records,
+            79,
+            79,
+            "implemented_not_verified",
+            "compiler/stage0/arc0/source.py and the existing source-loader tests implement strict UTF-8 loading and stable file-read errors; docs/task-079-source-file-loading.md, decisions/0022-task-079-source-file-loading.md, and tests/test_task_79_source_file_loading.py provide the dedicated Task 79 record, ADR, and acceptance gate.",
+            "Task 79's dedicated record and focused acceptance verification are incomplete; the earlier Task 791 slice must not be treated as sequential proof.",
+        )
+    apply_range(records, 80, 82, "verified", "source.py, CLI diagnostics, pipeline result types, and the 36-test suite cover the implemented Stage 0 source/diagnostic seams.")
     apply_range(records, 83, 84, "partially_implemented", "config.py/version JSON reporting and machine-readable diagnostics exist.", "There is no complete compiler configuration object or deterministic build-log contract.")
     apply_range(records, 85, 85, "verified", "The final unittest suite includes CLI, source, diagnostics, and formatter coverage.")
     apply_range(records, 86, 86, "implemented_not_verified", "scripts/check_reproducible_stage0.py verifies a clean-copy bootstrap test run.", "It does not build a native Stage 0 executable from a clean external clone.")
@@ -2758,8 +2807,9 @@ def main() -> int:
     verify_task_76_focused_tests()
     verify_task_77_focused_tests()
     verify_task_78_focused_tests()
+    verify_task_79_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified())
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

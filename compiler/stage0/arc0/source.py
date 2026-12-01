@@ -84,7 +84,11 @@ def load_source_file(path_text: str | Path) -> SourceFile:
     except FileNotFoundError:
         raise SourceLoadError("ARC002", f"source file not found: {requested_path}") from None
     except OSError as error:
-        raise SourceLoadError("ARC004", f"cannot read source file: {error}") from None
+        detail = error.strerror or error.__class__.__name__
+        raise SourceLoadError(
+            "ARC004",
+            f"cannot read source file: {requested_path}: {detail}",
+        ) from None
 
     try:
         text = raw.decode("utf-8")
