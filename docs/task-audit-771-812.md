@@ -1137,3 +1137,15 @@ clean clone/tree and 390 tests. This Part XL audit does not change its own
 statuses: Task 791 remains `implemented_not_verified`, Task 812 remains
 `completed_out_of_sequence`, and Task 792 remains `partially_implemented`.
 Task 81 is the next global task and has not started.
+
+## Cross-range context during Global Task 81 implementation
+
+Global Task 81 is a Tasks 1–770 task and is currently
+`implemented_not_verified`. Its exact definition is preserved at
+`Arc.md:8036`; the implementation, record, ADR, and focused gate are in
+`compiler/stage0/arc0/diagnostics.py`, `docs/task-081-diagnostics.md`,
+`decisions/0024-task-081-diagnostics.md`, and
+`tests/test_task_81_diagnostics.py`. This Part XL audit does not change its
+own statuses: Task 791 remains `implemented_not_verified`, Task 812 remains
+`completed_out_of_sequence`, and Task 792 remains `partially_implemented`.
+Task 82 must not start before Task 81 is verified.

@@ -15058,3 +15058,23 @@ remains `partially_implemented`; and Task 812 remains
 `completed_out_of_sequence`. Python remains temporary Stage 0, the reference
 evaluator remains separate, native output is not claimed, and Arc self-hosting
 remains incomplete.
+
+## Current authoritative sequence during Global Task 81 implementation
+
+Global Task 81 is `implemented_not_verified` against the exact authoritative
+definition at `Arc.md:8036`: “Implement diagnostic categories, severity
+levels, error codes, and stable error-message formatting.”
+`compiler/stage0/arc0/diagnostics.py` now provides string-backed diagnostic
+categories and severity levels, centralized `ARCnnn` validation/range
+classification, and deterministic human/JSON formatting while preserving all
+existing error identifiers and CLI channels. The dedicated Task 81 gate
+passes 4/4; the record and ADR are present; and the complete verification
+cycle remains pending. Task 82 must not start.
+
+Task 82 is `implemented_not_verified` only from preliminary compiler-result
+and controlled-error seams; it is not being used to skip Task 81. Task 56
+remains `deferred`; Task 777 and Task 791 remain `implemented_not_verified`;
+Task 792 remains `partially_implemented`; and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate, native output is not claimed, and Arc self-hosting
+remains incomplete.

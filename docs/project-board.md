@@ -575,13 +575,13 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8035`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 81: `verified`
+### Task 81: `implemented_not_verified`
 
 - Definition: Implement diagnostic categories, severity levels, error codes, and stable error-message formatting.
 - Source: `Arc.md:8036`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 82: `verified`
+### Task 82: `implemented_not_verified`
 
 - Definition: Implement internal compiler result/error types; avoid uncontrolled process termination for ordinary source errors.
 - Source: `Arc.md:8037`

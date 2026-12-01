@@ -261,7 +261,8 @@ tests prove only that subset.
 | 78 | `verified` | `compiler/stage0/arc0/cli.py` declares the required `check`, `tokens`, `ast`, `build`, `run`, and `version` commands, requires source paths for source commands, and accepts `--json` before or after the command. `docs/task-078-cli-arguments.md`, ADR 0021, and `tests/test_task_78_cli_arguments.py` record and exercise the public contract. The focused gate passes 5/5, the final complete suite passes 380 tests, the public clone at `48a5ae5` passes all checks, and documentation links pass 163/53/0. Native output is not claimed. |
 | 79 | `verified` | `compiler/stage0/arc0/source.py` reads bytes, validates strict UTF-8, preserves source identity, and reports clear ARC002/ARC003/ARC004 errors; the dedicated record, ADR, and `tests/test_task_79_source_file_loading.py` cover the requirement. The focused gate passes 5/5 and the complete suite passes 385 tests. |
 | 80 | `verified` | `docs/task-080-source-mapping.md` and ADR 0023 define source identity and mapping. `compiler/stage0/arc0/source.py` provides character/byte line maps, exact UTF-8 boundary conversion, line/column lookup, and `SourceSpan` byte endpoints while retaining character-index slicing; `tests/test_task_80_source_mapping.py` passes 5/5. The complete suite passes 390 tests and the public clean clone passes all recorded checks. |
-| 81–82 | `implemented` / `verified` for the Stage 0 subset | Diagnostic categories, severity/error seams, and compiler result/error seams are exercised by the baseline tests; their official global statuses remain independently recorded and Task 81 has not started. |
+| 81 | `implemented_not_verified` | `compiler/stage0/arc0/diagnostics.py` now provides explicit categories, severities, ARCnnn code-range metadata, and stable text/JSON formatting; `docs/task-081-diagnostics.md`, ADR 0024, and `tests/test_task_81_diagnostics.py` provide the dedicated Task 81 record and gate. The complete Task 81 verification cycle is pending. |
+| 82 | `implemented_not_verified` | `compiler/stage0/arc0/pipeline.py`, `diagnostics.py`, and the CLI provide preliminary compiler-result/error handling, but the dedicated Task 82 record and verification gate are not complete. |
 | 83 | `not_started` | No complete configuration/target object is implemented. |
 | 84 | `partially_implemented` | JSON diagnostics are available, but structured build logging and full configuration reporting are absent. |
 | 85 | `implemented` / `verified` | The baseline test suite passed for the implemented subset. |
@@ -1721,3 +1722,23 @@ Task 777 and Task 791 remain `implemented_not_verified`; and Task 812 remains
 `partially_implemented` independently. Python remains temporary Stage 0, the
 reference evaluator remains separate, native output is not claimed, and Arc
 self-hosting remains incomplete.
+
+## Current authoritative sequence during Global Task 81 implementation
+
+Global Task 81 is `implemented_not_verified` against the exact `Arc.md:8036`
+definition: “Implement diagnostic categories, severity levels, error codes,
+and stable error-message formatting.” The implementation in
+`compiler/stage0/arc0/diagnostics.py` adds string-backed category and severity
+enums, centralized `ARCnnn` validation/range classification, and deterministic
+text/JSON serialization. The dedicated test-first gate passes 4/4, and the
+task record plus ADR are present. The complete repository, clean-clone,
+synchronized-record, and remote-parity verification cycle is still pending,
+so Task 82 has not started.
+
+Task 82 remains `implemented_not_verified` based only on its preliminary
+pipeline/diagnostics seams and is not being used to skip Task 81. Task 56
+remains `deferred`; Task 777 and Task 791 remain `implemented_not_verified`;
+Task 792 remains `partially_implemented`; and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate, native output is not claimed, and Arc self-hosting
+remains incomplete.

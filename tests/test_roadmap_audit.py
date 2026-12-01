@@ -557,6 +557,16 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-080-source-mapping.md", records[79]["evidence"])
         self.assertIn("tests/test_task_80_source_mapping.py", records[79]["evidence"])
         self.assertIn("Task 792", records[79]["limitation"])
+        self.assertEqual(
+            records[80]["definition"],
+            "Implement diagnostic categories, severity levels, error codes, and stable error-message formatting.",
+        )
+        self.assertEqual(records[80]["status"], "implemented_not_verified")
+        self.assertIn("docs/task-081-diagnostics.md", records[80]["evidence"])
+        self.assertIn("tests/test_task_81_diagnostics.py", records[80]["evidence"])
+        self.assertIn("Task 82", records[80]["limitation"])
+        self.assertEqual(records[81]["status"], "implemented_not_verified")
+        self.assertIn("compiler/stage0/arc0/pipeline.py", records[81]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

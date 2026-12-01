@@ -1854,3 +1854,22 @@ remain `implemented_not_verified`; Task 792 remains `partially_implemented`;
 and Task 812 remains `completed_out_of_sequence`. Python remains temporary
 Stage 0, the reference evaluator remains separate, native output is not
 claimed, and Arc self-hosting remains incomplete.
+
+## Current authoritative sequence during Global Task 81 implementation
+
+Global Task 81 is `implemented_not_verified` against its exact `Arc.md:8036`
+definition: “Implement diagnostic categories, severity levels, error codes,
+and stable error-message formatting.” `compiler/stage0/arc0/diagnostics.py`
+now supplies explicit category/severity enums, centralized ARCnnn validation
+and range classification, and deterministic text/JSON output. The dedicated
+Task 81 gate passes 4/4; its task record and ADR are present, but the complete
+suite, clean-clone, synchronized-record, and remote-parity gates remain
+pending. Task 82 must not start.
+
+Task 82 is explicitly `implemented_not_verified` from preliminary
+`pipeline.py`/`diagnostics.py` result/error seams; it has no authority to
+justify skipping Task 81. Task 56 remains `deferred`; Task 777 and Task 791
+remain `implemented_not_verified`; Task 792 remains `partially_implemented`;
+and Task 812 remains `completed_out_of_sequence`. Python remains temporary
+Stage 0, the reference evaluator remains separate, native output is not
+claimed, and Arc self-hosting remains incomplete.

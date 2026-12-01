@@ -609,14 +609,14 @@
         {
           "id": 81,
           "definition": "Implement diagnostic categories, severity levels, error codes, and stable error-message formatting.",
-          "status": "verified",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8036
         },
         {
           "id": 82,
           "definition": "Implement internal compiler result/error types; avoid uncontrolled process termination for ordinary source errors.",
-          "status": "verified",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8037
         },
