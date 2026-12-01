@@ -14767,3 +14767,35 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, and Task 74 has not started. Task 73 remains the current global
 task until its final verification gates pass; Task 74 is the next global task
 after that promotion.
+
+## Current authoritative sequence after Global Task 73
+
+Global Task 73 is now `verified` against its exact authoritative definition at
+`Arc.md:8019`: “Freeze the Arc 0.1 language edition and reject unreviewed
+syntax additions until the first conformance suite passes.” The freeze
+manifest covers 16 canonical grammar/policy sources, records the deferred
+syntax inventory and reviewed change process, and keeps the first complete
+Arc 0.1 conformance suite explicitly `not_yet_passed`. The checker accepts
+the reviewed scope and rejects a mutated grammar with
+`ARC_EDITION_UNREVIEWED`; the CI workflow invokes the same checker.
+
+The focused Task 73 suite passed 5/5; the roadmap audit passed 4/4; the
+complete local suite passed 355 tests with one expected skip; audit generation
+emitted 770 records; documentation links passed `153/53/0`; Stage 0 reported
+`bootstrap_compiler`/`native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the board contains 64 phases
+and 860 tasks; and `git diff --check` passed. Commit
+`4135e8d6db98ae01742272867a5a1e6e63f0e1fa` is pushed to `origin/main`. An
+independent public clone of that exact revision passed all 126 recorded
+checks with `clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its suite passed 355 tests with two expected
+skips and its generated audit emitted 770 records.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 remain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Python remains only the temporary Stage 0
+bootstrap, the reference evaluator remains separate from compiler/native
+compilation, and no native, permanent-Python, evaluator/native-equivalence,
+or self-hosting claim is made. The next global task is Task 74:
+“Finalize the documented bootstrap choice: temporary implementation-language
+seed compiler, or a deliberately larger assembly seed compiler.”

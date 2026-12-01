@@ -1487,3 +1487,16 @@ grammar with `ARC_EDITION_UNREVIEWED`; the focused gate passes 5/5. The first
 complete Arc 0.1 conformance suite remains explicitly `not_yet_passed`, and
 the complete repository, clean-clone, synchronized-record, and remote-parity
 gates are pending. Task 74 has not started.
+
+## Current authoritative sequence after Global Task 73
+
+The generated individual audit now records Task 73 as `verified` against its
+exact definition at `Arc.md:8019`. Evidence is the 16-file Arc 0.1 freeze
+manifest, the detailed task record, ADR 0016, the rejection checker and CI
+gate, and the focused test suite. The focused gate passed 5/5; the roadmap
+audit passed 4/4; the complete local suite passed 355 tests with one expected
+skip; the independent public clone of
+`4135e8d6db98ae01742272867a5a1e6e63f0e1fa` passed all 126 recorded checks with
+a clean tree and 355 tests with two expected skips; and the generated audit
+contains 770 records. The first complete conformance suite remains
+`not_yet_passed` by design. Task 74 is the next global task.

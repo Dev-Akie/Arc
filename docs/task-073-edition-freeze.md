@@ -2,7 +2,7 @@
 
 # Global Task 73 — Arc 0.1 edition freeze
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -71,9 +71,32 @@ native compilation, or self-hosting.
 
 - Test-first evidence: the initial Task 73 focused run failed because the
   manifest, record, ADR, and checker were absent; the CI gate was also absent.
-- The final focused test suite, complete repository suite, audit generation,
-  clean-clone reproduction, and final project-record synchronization are
-  recorded after promotion of this record to `Status: verified`.
+- The focused Task 73 suite passed 5/5 in 0.213 seconds. It verifies the exact
+  definition and artifacts, the 16-file manifest and deferred-syntax scope,
+  acceptance of the reviewed freeze, rejection of a mutated grammar with
+  `ARC_EDITION_UNREVIEWED`, and CI integration.
+- `python -m unittest tests.test_roadmap_audit -q` passed 4/4 in 136.337
+  seconds. Normal audit generation emitted 770 individual records and the
+  Task 73 record is `verified` only after this record was promoted.
+- The complete local suite passed 355 tests with `OK` and one expected skip in
+  61.452 seconds. Documentation links passed `checked=153 local_links=53
+  errors=0`; the project board contains 64 phases and 860 tasks; Stage 0
+  reports `bootstrap_compiler` with `native_output=false`; toolchain
+  validation reports `lock_valid=true` with native status `blocked`; and
+  `git diff --check` passed.
+- Implementation commit
+  `4135e8d6db98ae01742272867a5a1e6e63f0e1fa` (`feat: add task 73 Arc 0.1
+  edition freeze`) is pushed to `https://github.com/Dev-Akie/Arc.git`. An
+  independent public clone of that exact revision passed all 126 recorded
+  checks with `all_checks_passed=true`, `clean_git_clone=true`, and
+  `clean_tree_after_checks=true`; its complete suite passed 355 tests with
+  `OK` and two expected skips, and its generated audit emitted 770 records.
+- The local `main` tip, `origin/main`, and the public-clone revision are all
+  `4135e8d6db98ae01742272867a5a1e6e63f0e1fa`. No compiler source changed for
+  this task. The first complete Arc 0.1 conformance suite remains explicitly
+  `not_yet_passed`, so this task does not claim full conformance, native
+  compilation, permanent Python, evaluator/native equivalence, or
+  self-hosting.
 
 ## Boundaries
 

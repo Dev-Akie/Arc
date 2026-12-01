@@ -497,7 +497,7 @@ class RoadmapAuditTests(unittest.TestCase):
             records[72]["definition"],
             "Freeze the Arc 0.1 language edition and reject unreviewed syntax additions until the first conformance suite passes.",
         )
-        self.assertEqual(records[72]["status"], "partially_implemented")
+        self.assertEqual(records[72]["status"], "verified")
         self.assertIn("scripts/check_edition_freeze.py", records[72]["evidence"])
         self.assertIn("tests/test_task_73_edition_freeze.py", records[72]["evidence"])
         self.assertIn("not_yet_passed", records[72]["limitation"])

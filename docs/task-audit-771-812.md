@@ -1002,3 +1002,12 @@ active-phase earliest incomplete task and `implemented_not_verified`, Task 791
 remains `implemented_not_verified`, and Task 812 remains
 `completed_out_of_sequence`. No Part XL task is being used to bypass Task 73,
 and Task 74 has not started.
+
+## Cross-range context after Global Task 73
+
+Global Task 73 is now `verified` in the Tasks 1–770 audit. This does not alter
+the Part XL classifications: Task 777 remains the active-phase earliest
+incomplete task and `implemented_not_verified`, Task 791 remains
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. The next global task is Task 74; no Part XL task
+is being used to bypass the global sequence.

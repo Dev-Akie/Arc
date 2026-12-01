@@ -2,7 +2,7 @@
 
 # ADR 0016: Global Task 73 Arc 0.1 edition freeze
 
-Status: Accepted; implementation complete, verification pending for Global Task 73
+Status: Accepted; Global Task 73 verified
 
 Authority: Global Task 73 at `Arc.md:8019`:
 
@@ -46,6 +46,13 @@ No unreviewed syntax additions are present in the current frozen manifest.
 - `docs/task-073-edition-freeze.md` records the scope and boundary.
 - `tests/test_task_73_edition_freeze.py` verifies the public checker seam,
   manifest coverage, CI integration, and mutation rejection.
+- The focused suite passed 5/5; the complete local suite passed 355 tests with
+  one expected skip; the roadmap audit passed 4/4; documentation links,
+  Stage 0, toolchain, board, and `git diff --check` passed; and an independent
+  public clone of commit `4135e8d6db98ae01742272867a5a1e6e63f0e1fa` passed all
+  126 recorded checks with a clean tree and a 355-test suite with two expected
+  skips. The first complete Arc 0.1 conformance suite remains
+  `not_yet_passed` by design.
 
 ## Boundaries
 

@@ -1562,3 +1562,29 @@ Final synchronized evidence commit `d6edf5f3b1b8a636307265cc9c09dd3055833bb1`
 (`docs: verify task 72 grammar determinism`) is pushed to `origin/main` and
 passes the independent public clone gate 126/126. Local and remote revisions
 are equal, the working tree is clean, and no compiler source changed.
+
+## Current authoritative sequence after Global Task 73
+
+Task 73 is `verified` against `Arc.md:8019`: “Freeze the Arc 0.1 language
+edition and reject unreviewed syntax additions until the first conformance
+suite passes.” The manifest freezes 16 canonical grammar/policy hashes,
+records deferred syntax and the reviewed change process, and keeps the first
+complete conformance suite `not_yet_passed`. The focused suite passed 5/5;
+the roadmap audit passed 4/4; the complete local suite passed 355 tests with
+one expected skip; the generated audit contains 770 records; documentation
+links passed `153/53/0`; Stage 0 remains `bootstrap_compiler` with
+`native_output=false`; toolchain status is `lock_valid=true`/native
+`blocked`; the board contains 64 phases and 860 tasks; and `git diff --check`
+passed.
+
+Commit `4135e8d6db98ae01742272867a5a1e6e63f0e1fa` is pushed to
+`origin/main`. Its independent public clone passed all 126 recorded checks,
+including 355 tests with two expected skips, generated 770 audit records, and
+left a clean tree. Task 56 remains explicitly deferred; Task 777 and Task 791
+remain `implemented_not_verified`; Task 812 remains
+`completed_out_of_sequence`; and Python/reference-evaluator/native/self-hosting
+boundaries remain unchanged.
+
+The next global task is Task 74: “Finalize the documented bootstrap choice:
+temporary implementation-language seed compiler, or a deliberately larger
+assembly seed compiler.”
