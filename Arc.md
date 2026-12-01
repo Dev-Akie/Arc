@@ -14928,3 +14928,24 @@ evaluator remains a separate semantic oracle, the build script does not emit
 native output, and the long-term Arc-written self-hosted compiler remains the
 required destination. Task 56 remains deferred, Task 777 and Task 791 remain
 `implemented_not_verified`, and Task 812 remains `completed_out_of_sequence`.
+
+## Current authoritative sequence during Global Task 78 implementation
+
+Global Task 78 is `implemented_not_verified` against the exact roadmap
+definition above at `Arc.md:8033`: “Implement command-line argument parsing
+for `check`, `tokens`, `ast`, `build`, `run` (only when safe/available), and
+`version` commands.” The implementation is in
+`compiler/stage0/arc0/cli.py`; its task record, ADR, and focused tests are
+`docs/task-078-cli-arguments.md`,
+`decisions/0021-task-078-cli-arguments.md`, and
+`tests/test_task_78_cli_arguments.py`. The focused gate passes 5/5 and the
+combined CLI regression gate passes 10/10. Full repository, clean-clone,
+synchronized-record, and remote-parity verification remain pending, so Task
+78 is not yet verified and Task 79 has not started.
+
+The update preserves the authoritative syntax and type-system specifications,
+the temporary Python Stage 0 boundary, the separate reference evaluator, the
+native-output limitation on this host, and the long-term Arc-written
+self-hosting requirement. Task 56 remains `deferred`; Task 777 and Task 791
+remain `implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`.

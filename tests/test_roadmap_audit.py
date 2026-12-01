@@ -533,6 +533,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-077-stage0-project.md", records[76]["evidence"])
         self.assertIn("tests/test_task_77_stage0_project.py", records[76]["evidence"])
         self.assertIn("does not claim native output", records[76]["limitation"])
+        self.assertEqual(
+            records[77]["definition"],
+            "Implement command-line argument parsing for `check`, `tokens`, `ast`, `build`, `run` (only when safe/available), and `version` commands.",
+        )
+        self.assertEqual(records[77]["status"], "implemented_not_verified")
+        self.assertIn("docs/task-078-cli-arguments.md", records[77]["evidence"])
+        self.assertIn("tests/test_task_78_cli_arguments.py", records[77]["evidence"])
+        self.assertIn("complete repository", records[77]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

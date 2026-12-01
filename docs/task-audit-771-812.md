@@ -1067,3 +1067,15 @@ suite passes 375 tests; and the independent public clone of `04f8d0f` passes
 all recorded checks with a clean tree. No Part XL implementation is being
 used to bypass Task 77, and Task 78 is the next global task but has not
 started.
+
+## Cross-range context during Global Task 78 implementation
+
+Global Task 78 is a Tasks 1–770 task and is currently
+`implemented_not_verified` against `Arc.md:8033`. Its Stage 0 CLI parser
+implementation and focused 5/5 gate are recorded in
+`docs/task-078-cli-arguments.md`, `decisions/0021-task-078-cli-arguments.md`,
+`compiler/stage0/arc0/cli.py`, and `tests/test_task_78_cli_arguments.py`.
+The complete repository and clean-public-clone gates remain pending; Task 79
+must not start. This cross-range note does not alter Task 777's
+`implemented_not_verified` status, Task 791's `implemented_not_verified`
+status, or Task 812's `completed_out_of_sequence` status.

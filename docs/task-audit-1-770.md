@@ -258,7 +258,7 @@ tests prove only that subset.
 | 75 | `verified` | `docs/task-075-stage0-toolchain.md` and ADR 0018 pin Python 3.13.17, the official winget package/version and installer digest, the exact installation/build procedure, and the temporary/native-unavailable boundary. `tests/test_task_75_toolchain_pin.py` passes 5/5; the complete suite passes 365 tests; normal audit generation emits 770 records; the public clone at `9acc746` passes all recorded checks. |
 | 76 | `verified` | `docs/task-076-stage0-arc-boundary.md` and ADR 0019 define the allowed temporary Stage 0 compiler-hosting role and prohibit transpiling Arc source into another high-level language. `tests/test_task_76_stage0_arc_boundary.py` passes 5/5; the complete suite passes 370 tests; normal audit generation emits 770 records; and the public clone at `1abd2e7` passes all recorded checks. |
 | 77 | `verified` | `compiler/stage0/arc0`, `compiler/stage0/README.md`, `scripts/build_stage0.py`, `docs/task-077-stage0-project.md`, and `tests/test_task_77_stage0_project.py` establish and verify the temporary Stage 0 project and deterministic bootstrap manifest entry point. The focused gate passes 5/5; the complete suite passes 375 tests; the independent public clone of `04f8d0f` passes all checks; and documentation links pass 161/53/0. Native output, permanent Python, evaluator/native equivalence, and Arc self-hosting are not claimed. |
-| 78 | `partially_implemented` | CLI commands exist for inspection/checking/evaluation/formatting/IR; `build` intentionally reports that native backend is not implemented. |
+| 78 | `implemented_not_verified` | `compiler/stage0/arc0/cli.py` now declares the required `check`, `tokens`, `ast`, `build`, `run`, and `version` commands, requires source paths for source commands, and accepts `--json` before or after the command. `docs/task-078-cli-arguments.md`, ADR 0021, and `tests/test_task_78_cli_arguments.py` record and exercise the public contract. The complete repository, clean-clone, synchronized-record, and remote-parity gates remain pending. |
 | 79–82 | `implemented` / `verified` for the Stage 0 subset | Source loading, diagnostics, lexing, parsing, AST, and semantic pipeline are exercised by the baseline tests. |
 | 83 | `not_started` | No complete configuration/target object is implemented. |
 | 84 | `partially_implemented` | JSON diagnostics are available, but structured build logging and full configuration reporting are absent. |
@@ -1599,3 +1599,23 @@ global task and has not started. Task 56 remains `deferred`; Task 777 and Task
 the reference evaluator remains separate from compiler/native compilation,
 and no native, permanent-Python, evaluator/native-equivalence, or Arc
 self-hosting claim is made.
+
+## Current authoritative sequence during Global Task 78 implementation
+
+Global Task 78 is `implemented_not_verified` against the exact authoritative
+definition at `Arc.md:8033`: “Implement command-line argument parsing for
+`check`, `tokens`, `ast`, `build`, `run` (only when safe/available), and
+`version` commands.” `compiler/stage0/arc0/cli.py` now declares every
+required command, requires source paths for source-oriented commands, accepts
+`--json` before or after a command, refuses unavailable native `build` safely,
+and keeps `run` on the separate reference evaluator. The focused
+`tests/test_task_78_cli_arguments.py` gate passes 5/5 and the combined CLI
+regression gate passes 10/10. The complete repository, clean-clone,
+synchronized-record, and remote-parity gates remain pending, so the task is
+not yet verified and Task 79 has not started.
+
+This interim record preserves the temporary Python Stage 0 boundary, the
+separate reference evaluator, the authoritative syntax/type specifications,
+and the long-term Arc-written self-hosting requirement. Task 56 remains
+`deferred`; Task 777 and Task 791 remain `implemented_not_verified`; and Task
+812 remains `completed_out_of_sequence`.

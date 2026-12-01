@@ -18,19 +18,35 @@ from .source import SourceLoadError, load_source_file
 
 
 VERSION = "arc-seed 0.1.0-stage0"
+SOURCE_COMMANDS = ("tokens", "ast", "check", "run", "build", "ir", "fmt")
+REQUIRED_TASK_78_COMMANDS = ("check", "tokens", "ast", "build", "run", "version")
+
+
+def add_json_option(command: argparse.ArgumentParser) -> None:
+    """Allow the diagnostic/report format flag before or after a command."""
+    command.add_argument(
+        "--json",
+        action="store_true",
+        dest="json_output",
+        default=argparse.SUPPRESS,
+        help="render diagnostics or reports as JSON",
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="arc-seed", description="Arc 0.1 Stage 0 compiler and reference evaluator")
-    parser.add_argument("--json", action="store_true", dest="json_output", help="render diagnostics as JSON")
+    parser.add_argument("--json", action="store_true", dest="json_output", help="render diagnostics or reports as JSON")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("version")
-    for name in ("tokens", "ast", "check", "run", "build", "ir"):
+    version = sub.add_parser("version", help="show the Stage 0 version and capability report")
+    add_json_option(version)
+    for name in SOURCE_COMMANDS[:-1]:
         command = sub.add_parser(name)
-        command.add_argument("source", nargs="?", help="path to a .Arc source file")
+        command.add_argument("source", help="path to a .Arc source file")
+        add_json_option(command)
     fmt = sub.add_parser("fmt")
     fmt.add_argument("source", help="path to a .Arc source file")
     fmt.add_argument("--check", action="store_true", help="fail if the file is not formatted")
+    add_json_option(fmt)
     return parser
 
 

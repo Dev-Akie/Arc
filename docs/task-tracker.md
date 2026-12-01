@@ -1732,3 +1732,23 @@ made.
 
 The final verification commit is recorded in the project-memory note after
 the synchronized records are committed.
+
+## Current authoritative sequence during Global Task 78 implementation
+
+Global Task 78 is `implemented_not_verified` against its exact `Arc.md:8033`
+definition: “Implement command-line argument parsing for `check`, `tokens`,
+`ast`, `build`, `run` (only when safe/available), and `version` commands.”
+The Stage 0 CLI parser now exposes all required commands, requires source
+paths where applicable, accepts `--json` before or after the command, safely
+refuses unavailable native `build`, and keeps `run` on the separate reference
+evaluator. The focused Task 78 suite passes 5/5 and the combined CLI suite
+passes 10/10. The full repository, clean-clone, synchronized-record, and
+remote-parity gates remain pending; therefore Task 78 is not verified and
+Task 79 must not start.
+
+Task 56 remains explicitly `deferred`; Task 777 and Task 791 remain
+`implemented_not_verified`; and Task 812 remains `completed_out_of_sequence`.
+Python remains only the temporary Stage 0 bootstrap, native output remains
+unavailable on the current host, the reference evaluator remains separate
+from compiler/native compilation, and the Arc self-hosting objective remains
+unchanged.
