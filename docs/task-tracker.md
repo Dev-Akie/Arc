@@ -1752,3 +1752,24 @@ Python remains only the temporary Stage 0 bootstrap, native output remains
 unavailable on the current host, the reference evaluator remains separate
 from compiler/native compilation, and the Arc self-hosting objective remains
 unchanged.
+
+## Current authoritative sequence after Global Task 78
+
+Global Task 78 is `verified` against its exact `Arc.md:8033` definition:
+“Implement command-line argument parsing for `check`, `tokens`, `ast`,
+`build`, `run` (only when safe/available), and `version` commands.” The
+focused suite passed 5/5, the combined CLI suite passed 10/10, the complete
+local suite passed 380 tests in 324.527 seconds, the roadmap-audit suite
+passed 4/4, normal audit generation emitted 770 records, documentation links
+passed `163/53/0`, the board suite passed 5/5, toolchain validation passed
+with native status `blocked`, and `git diff --check` passed. The public clone
+at `a2756ce` reported `all_checks_passed=true`, a clean clone/tree, and 380
+tests with two expected skips.
+
+Task 79 is the next global task and has not started. Its exact definition at
+`Arc.md:8034` is: “Implement source-file loading with UTF-8 validation and
+clear file-read errors.” Task 56 remains `deferred`; Task 777 and Task 791
+remain `implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Python remains only temporary Stage 0, the
+reference evaluator remains separate from compiler/native compilation, and no
+native-output or Arc self-hosting claim is made.

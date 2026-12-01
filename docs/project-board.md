@@ -557,7 +557,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8032`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 78: `implemented_not_verified`
+### Task 78: `verified`
 
 - Definition: Implement command-line argument parsing for `check`, `tokens`, `ast`, `build`, `run` (only when safe/available), and `version` commands.
 - Source: `Arc.md:8033`

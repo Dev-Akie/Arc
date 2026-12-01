@@ -258,7 +258,7 @@ tests prove only that subset.
 | 75 | `verified` | `docs/task-075-stage0-toolchain.md` and ADR 0018 pin Python 3.13.17, the official winget package/version and installer digest, the exact installation/build procedure, and the temporary/native-unavailable boundary. `tests/test_task_75_toolchain_pin.py` passes 5/5; the complete suite passes 365 tests; normal audit generation emits 770 records; the public clone at `9acc746` passes all recorded checks. |
 | 76 | `verified` | `docs/task-076-stage0-arc-boundary.md` and ADR 0019 define the allowed temporary Stage 0 compiler-hosting role and prohibit transpiling Arc source into another high-level language. `tests/test_task_76_stage0_arc_boundary.py` passes 5/5; the complete suite passes 370 tests; normal audit generation emits 770 records; and the public clone at `1abd2e7` passes all recorded checks. |
 | 77 | `verified` | `compiler/stage0/arc0`, `compiler/stage0/README.md`, `scripts/build_stage0.py`, `docs/task-077-stage0-project.md`, and `tests/test_task_77_stage0_project.py` establish and verify the temporary Stage 0 project and deterministic bootstrap manifest entry point. The focused gate passes 5/5; the complete suite passes 375 tests; the independent public clone of `04f8d0f` passes all checks; and documentation links pass 161/53/0. Native output, permanent Python, evaluator/native equivalence, and Arc self-hosting are not claimed. |
-| 78 | `implemented_not_verified` | `compiler/stage0/arc0/cli.py` now declares the required `check`, `tokens`, `ast`, `build`, `run`, and `version` commands, requires source paths for source commands, and accepts `--json` before or after the command. `docs/task-078-cli-arguments.md`, ADR 0021, and `tests/test_task_78_cli_arguments.py` record and exercise the public contract. The complete repository, clean-clone, synchronized-record, and remote-parity gates remain pending. |
+| 78 | `verified` | `compiler/stage0/arc0/cli.py` declares the required `check`, `tokens`, `ast`, `build`, `run`, and `version` commands, requires source paths for source commands, and accepts `--json` before or after the command. `docs/task-078-cli-arguments.md`, ADR 0021, and `tests/test_task_78_cli_arguments.py` record and exercise the public contract. The focused gate passes 5/5, the complete suite passes 380 tests, the public clone at `a2756ce` passes all checks, and documentation links pass 163/53/0. Native output is not claimed. |
 | 79–82 | `implemented` / `verified` for the Stage 0 subset | Source loading, diagnostics, lexing, parsing, AST, and semantic pipeline are exercised by the baseline tests. |
 | 83 | `not_started` | No complete configuration/target object is implemented. |
 | 84 | `partially_implemented` | JSON diagnostics are available, but structured build logging and full configuration reporting are absent. |
@@ -1619,3 +1619,24 @@ separate reference evaluator, the authoritative syntax/type specifications,
 and the long-term Arc-written self-hosting requirement. Task 56 remains
 `deferred`; Task 777 and Task 791 remain `implemented_not_verified`; and Task
 812 remains `completed_out_of_sequence`.
+
+## Current authoritative sequence after Global Task 78
+
+Global Task 78 is now `verified` against the exact `Arc.md:8033` definition:
+“Implement command-line argument parsing for `check`, `tokens`, `ast`,
+`build`, `run` (only when safe/available), and `version` commands.” The
+focused gate passed 5/5, the combined CLI regression gate passed 10/10, the
+complete suite passed 380 tests in 324.527 seconds, and the independent public
+clone at `a2756ce` reported `all_checks_passed=true` with 380 tests and two
+expected skips. Normal audit generation emitted 770 records, roadmap audit
+passed 4/4, documentation links passed `163/53/0`, the board suite passed
+5/5, toolchain validation passed with native status `blocked`, and
+`git diff --check` passed.
+
+Task 79 is now the next globally eligible task, but it has not started. Its
+exact definition at `Arc.md:8034` is: “Implement source-file loading with
+UTF-8 validation and clear file-read errors.” Task 56 remains `deferred`;
+Task 777 and Task 791 remain `implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate, native output remains unavailable, and Arc
+self-hosting remains a future requirement.

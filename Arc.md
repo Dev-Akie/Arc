@@ -14949,3 +14949,24 @@ native-output limitation on this host, and the long-term Arc-written
 self-hosting requirement. Task 56 remains `deferred`; Task 777 and Task 791
 remain `implemented_not_verified`; and Task 812 remains
 `completed_out_of_sequence`.
+
+## Current authoritative sequence after Global Task 78
+
+Global Task 78 is `verified` against the exact roadmap definition at
+`Arc.md:8033`: “Implement command-line argument parsing for `check`,
+`tokens`, `ast`, `build`, `run` (only when safe/available), and `version`
+commands.” The implementation and verification records are
+`compiler/stage0/arc0/cli.py`, `docs/task-078-cli-arguments.md`,
+`decisions/0021-task-078-cli-arguments.md`, and
+`tests/test_task_78_cli_arguments.py`. The focused gate passed 5/5, the
+complete suite passed 380 tests, the generated audit emitted 770 records, the
+public clone at `a2756ce` passed all checks, and the synchronized documentation
+and board gates passed.
+
+Task 79 is the next global task and has not started. Its exact definition at
+`Arc.md:8034` is: “Implement source-file loading with UTF-8 validation and
+clear file-read errors.” Task 56 remains `deferred`; Task 777 and Task 791
+remain `implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate from compiler/native compilation, native output is
+not claimed, and the Arc-written self-hosting objective remains unchanged.

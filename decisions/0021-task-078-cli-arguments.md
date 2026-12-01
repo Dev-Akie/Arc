@@ -2,7 +2,7 @@
 
 # ADR 0021: Global Task 78 CLI argument contract
 
-Status: Accepted; implementation complete, verification pending for Global Task 78
+Status: Accepted; Global Task 78 verified
 
 Authority: Global Task 78 at `Arc.md:8033`:
 
@@ -28,3 +28,16 @@ The parser implementation is in `compiler/stage0/arc0/cli.py`. Public CLI
 behavior is tested by `tests/test_task_78_cli_arguments.py` and the existing
 `tests/test_cli.py` suite. The task record defines the command-by-command
 behavior and the evidence required for final promotion.
+
+## Verification
+
+The implementation commit is
+`a2756cebd880c480dedda1257bfb563c492ccd1c`. The focused Task 78 suite passed
+5/5, the combined CLI suite passed 10/10, and the complete local suite passed
+380 tests in 324.527 seconds. The normal generated audit, roadmap-audit
+suite (4/4), documentation links (`163/53/0`), project-board tests (5/5),
+toolchain validation, public-clone reproduction, and `git diff --check` all
+passed. The public clone reported `all_checks_passed=true` at this commit.
+The native backend remains unavailable, `run` is still the separate reference
+evaluator, and no permanent-Python, native-output, or self-hosting claim is
+made.

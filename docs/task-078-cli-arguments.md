@@ -2,7 +2,7 @@
 
 # Global Task 78 — CLI argument parsing
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -52,3 +52,30 @@ and the long-term requirement remains an Arc-written self-hosted compiler.
 The focused Task 78 suite, complete test suite, normal generated audit,
 documentation-link gate, project-board generation, clean public clone, and
 `git diff --check` must pass before this record is promoted to `verified`.
+
+## Verification evidence
+
+Task 78 is verified by implementation commit
+`a2756cebd880c480dedda1257bfb563c492ccd1c` and the synchronized verification
+records. The focused suite passed 5/5, the existing CLI regression suite plus
+the focused suite passed 10/10, and the complete local suite passed 380 tests
+in 324.527 seconds with `OK`. Normal audit generation passed and emitted 770
+records; the roadmap-audit suite passed 4/4 in 153.170 seconds; documentation
+links passed `checked=163 local_links=53 errors=0`; the project-board suite
+passed 5/5; toolchain validation reported `lock_valid=true` with native
+status `blocked`; Python byte compilation passed; and `git diff --check`
+passed.
+
+The independent public clone at
+`a2756cebd880c480dedda1257bfb563c492ccd1c` reported
+`all_checks_passed=true`, `clean_git_clone=true`,
+`clean_tree_after_checks=true`, 380 tests with two expected skips, a passing
+770-record audit, passing valid/invalid fixture checks, passing Stage 0
+reproducibility, and documentation links `163/53/0`. GitHub's direct push
+reported its existing protected-main bypass notices for the pull-request and
+expected `stage0` check; no hosted CI pass is claimed.
+
+This verification covers the CLI argument contract only. `build` remains a
+safe native-backend-unavailable result, `run` remains the separate reference
+evaluator, Python remains temporary Stage 0, and the Arc-written self-hosting
+objective remains incomplete.

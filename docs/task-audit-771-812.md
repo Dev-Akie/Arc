@@ -1079,3 +1079,13 @@ The complete repository and clean-public-clone gates remain pending; Task 79
 must not start. This cross-range note does not alter Task 777's
 `implemented_not_verified` status, Task 791's `implemented_not_verified`
 status, or Task 812's `completed_out_of_sequence` status.
+
+## Cross-range context after Global Task 78
+
+Global Task 78 is verified in the Tasks 1–770 audit against `Arc.md:8033`.
+Its focused CLI gate passed 5/5, the complete suite passed 380 tests, and the
+independent public clone at `a2756ce` passed all recorded checks with a clean
+tree. This Part XL audit records the progress without changing its own
+statuses: Task 777 remains `implemented_not_verified`, Task 791 remains
+`implemented_not_verified`, and Task 812 remains `completed_out_of_sequence`.
+Task 79 is the next global task and has not started.

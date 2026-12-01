@@ -39,7 +39,7 @@ class Task78CliArgumentTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         self.assertTrue(ADR.is_file())
         record = RECORD.read_text(encoding="utf-8")
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn(self.exact_definition, record)
 
     def test_required_commands_have_explicit_argument_contracts(self):

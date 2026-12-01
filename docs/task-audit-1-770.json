@@ -633,9 +633,9 @@
       "task": 78,
       "definition": "Implement command-line argument parsing for `check`, `tokens`, `ast`, `build`, `run` (only when safe/available), and `version` commands.",
       "spec_source": "Arc.md:8033",
-      "status": "implemented_not_verified",
-      "evidence": "docs/task-078-cli-arguments.md and decisions/0021-task-078-cli-arguments.md define the public Stage 0 command-line contract. compiler/stage0/arc0/cli.py explicitly parses check, tokens, ast, build, run, and version, requires source paths for source commands, supports --json before or after the command, preserves ir/fmt, and tests/test_task_78_cli_arguments.py provides the focused gate.",
-      "limitation": "The focused Task 78 gate may pass, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete. build remains native-unavailable; run remains the separate reference evaluator; and no permanent-Python, native, evaluator/native-equivalence, or Arc self-hosting claim is made."
+      "status": "verified",
+      "evidence": "docs/task-078-cli-arguments.md and decisions/0021-task-078-cli-arguments.md define the public Stage 0 command-line contract. compiler/stage0/arc0/cli.py explicitly parses check, tokens, ast, build, run, and version, requires source paths for source commands, supports --json before or after the command, preserves ir/fmt, and is covered by tests/test_task_78_cli_arguments.py plus tests/test_cli.py.",
+      "limitation": "This verifies argument parsing and safe Stage 0 command behavior only. build remains native-unavailable, run remains the separate reference evaluator, Python remains temporary, and Arc self-hosting is not claimed."
     },
     {
       "task": 79,

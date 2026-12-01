@@ -537,10 +537,10 @@ class RoadmapAuditTests(unittest.TestCase):
             records[77]["definition"],
             "Implement command-line argument parsing for `check`, `tokens`, `ast`, `build`, `run` (only when safe/available), and `version` commands.",
         )
-        self.assertEqual(records[77]["status"], "implemented_not_verified")
+        self.assertEqual(records[77]["status"], "verified")
         self.assertIn("docs/task-078-cli-arguments.md", records[77]["evidence"])
         self.assertIn("tests/test_task_78_cli_arguments.py", records[77]["evidence"])
-        self.assertIn("complete repository", records[77]["limitation"])
+        self.assertIn("native-unavailable", records[77]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
