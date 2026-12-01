@@ -14608,9 +14608,9 @@ diagnostic contract.
   fixtures.” Its manifest contains 25 fixtures, five each for nested
   conditionals, loops, switch, recursion, and scope; the focused, complete,
   audit, clean-clone, Git-parity, and project-record gates all pass.
-- Next global task: Task 71. Its exact definition is “Create parser tests for
-  every ambiguous construct and disputed syntax decision.” No Task 71 work is
-  included in the Task 70 milestone.
+- Next global task: Task 71. Its exact definition is “Create a language
+  decision record for every disputed or deferred syntax/semantics point.” No
+  Task 71 work is included in the Task 70 milestone.
 
 The focused Task 70 fixture gate passes 3/3; the generated audit emits 770
 records and classifies Task 70 as `verified`. The fixture corpus remains

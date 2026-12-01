@@ -1454,9 +1454,9 @@ diagnostic code, severity, and source range for every fixture.
   “Create nested conditional, nested loop, switch, recursion, and scope
   fixtures.” Its manifest contains 25 fixtures, five for each required
   category, and all verification gates pass.
-- Next global task: Task 71, whose exact definition is “Create parser tests
-  for every ambiguous construct and disputed syntax decision.” No Task 71
-  work is included in the Task 70 milestone.
+- Next global task: Task 71, whose exact definition is “Create a language
+  decision record for every disputed or deferred syntax/semantics point.” No
+  Task 71 work is included in the Task 70 milestone.
 
 The focused Task 70 fixture gate passes 3/3, and the generated audit contains
 770 records and classifies Task 70 as `verified`. Python remains only the
