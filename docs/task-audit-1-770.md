@@ -1378,20 +1378,22 @@ each fixture; the 100 new Arc-owned sources carry the Apache-2.0 SPDX header.
 - Earliest incomplete globally: Task 56, explicitly deferred.
 - Earliest incomplete in the active Part XL phase: Task 777,
   implemented_not_verified.
-- Next global task: Task 69 is now eligible because Task 68 has passed the
-  complete verification cycle. Task 69 is `implemented_not_verified`: its
-  manifest covers 34 forms, 561 precedence pairs, and 34 associativity rules;
-  the complete verification cycle is still pending.
+- Next global task: Task 70, after verified Task 69. Task 69's manifest covers
+  34 forms, 561 precedence pairs, and 34 associativity rules, and its complete
+  verification cycle passes. Task 70 remains `partially_implemented`.
 
-The generated audit emits all 770 records and classifies Task 68 as verified.
-The Stage 0/reference
-evaluator boundary remains explicit; no native or self-hosting claim is made.
+The generated audit emits all 770 records and classifies Task 68 and Task 69
+as verified. The Stage 0/reference-evaluator boundary remains explicit; no
+native or self-hosting claim is made.
 
-Current local verification measured focused Task 68/lexer/compiler tests 19/19
-in 0.047 seconds; the complete suite 333 tests OK with 2 expected skips in
-317.148 seconds; and the roadmap audit 4/4 in 147.798 seconds. Documentation
-links are checked=145/local_links=53/errors=0; Stage 0 is
+Current local verification measured the Task 69 plus Task 44/Task 64 slice
+14/14 in 0.019 seconds; the complete suite 339 tests OK with 2 expected skips
+in 325.864 seconds. Documentation links are checked=146/local_links=53/errors=0;
+Stage 0 is
 bootstrap_compiler/native_output=false; toolchain lock_valid=true with native
 status blocked; the board is 64 phases/860 tasks; and git diff --check passes.
-The generated 770-record audit classifies Task 68 as verified. The final
-evidence commit and remote parity are recorded in the project-management note.
+The independent clean-clone gate against implementation revision
+`064d9155cfe51cdb2447777538a8875671caf325` passed all 126 recorded checks,
+including a 339-test nested suite with 2 expected skips in 33.245 seconds. The
+generated 770-record audit classifies Task 69 as verified. The final evidence
+commit and remote parity are recorded in the project-management note.

@@ -1,6 +1,6 @@
 # Global Task 69 — precedence and associativity test matrix
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -57,8 +57,35 @@ The dedicated test was added before the manifest and this record. The initial
 focused run was intentionally red: the record and manifest were absent. A
 second focused run found a manifest-ordering mismatch caused by locale sorting;
 the manifest was regenerated with the same code-point ordering used by the
-Python test. The remaining verification run is the gate for promotion to
-`verified`.
+Python test. The final focused, complete-suite, clean-clone, audit, and
+repository gates passed.
+
+## Verification record
+
+Task 69 is verified against the exact definition because the complete matrix
+and all required verification gates pass:
+
+- The focused Task 69 plus Task 44 and Task 64 regression slice passed 14/14
+  in 0.019 seconds.
+- The complete repository suite passed 339 tests with `OK` and 2 expected
+  skips in 325.864 seconds.
+- The normal audit generator passed and emitted 770 records; the generated
+  audit classifies Task 69 as `verified`, and the project board contains 64
+  phases and 860 task cards.
+- Documentation links passed with `checked=146 local_links=53 errors=0`;
+  Stage 0 reported `bootstrap_compiler`/`native_output=false`; toolchain
+  validation reported `lock_valid=true` with native status `blocked`; and
+  `git diff --check` passed.
+- Independent clean-clone reproduction of implementation revision
+  `064d9155cfe51cdb2447777538a8875671caf325` passed all 126 recorded checks
+  with `all_checks_passed=true`, `clean_git_clone=true`, and
+  `clean_tree_after_checks=true`. Its nested suite passed 339 tests with 2
+  expected skips in 33.245 seconds; documentation links were
+  `checked=146 local_links=53 errors=0`; the generated audit contained 770
+  records; and the clone tree remained clean.
+- The implementation and evidence are committed in
+  `064d9155cfe51cdb2447777538a8875671caf325` (`feat: add task 69 precedence
+  associativity matrix`).
 
 ## Verification boundary
 

@@ -561,9 +561,9 @@
       "task": 69,
       "definition": "Create test cases for every operator-precedence pair and every associativity rule.",
       "spec_source": "Arc.md:8015",
-      "status": "implemented_not_verified",
-      "evidence": "docs/task-069-precedence-associativity.json enumerates all 34 selected forms, 561 precedence pairs, and 34 associativity rules; tests/test_task_69_precedence_associativity.py covers the manifest and the supported parser matrix.",
-      "limitation": "The focused matrix exists and passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-069-precedence-associativity.json enumerates all 34 selected binary/prefix/postfix forms, all 561 precedence pairs, and all 34 associativity rules. docs/task-069-precedence-associativity.md records the policy/Stage 0 boundary; tests/test_task_69_precedence_associativity.py covers the complete manifest, 105 supported non-assignment parser pairs, 15 assignment pairs, 9 prefix chains, and 4 postfix chains, with Task 44/64 precedence regressions passing.",
+      "limitation": "This verifies source-level precedence and associativity against the temporary Python Stage 0 parser subset and normative policy rows. It does not claim native compilation, permanent Python removal, evaluator/native equivalence, or Arc self-hosting."
     },
     {
       "task": 70,

@@ -934,16 +934,15 @@ incomplete task, Task 791 as implemented_not_verified, and Task 812 as
 completed_out_of_sequence. The current globally eligible task is Task 69; no
 later Part XL work is used to bypass the global sequence.
 
-The 100-fixture negative corpus and exact diagnostic/source-range manifest are
-present, and the focused, complete-suite, clean-clone, Git, and project-record
-gates pass. The temporary Python
-Stage 0/reference-evaluator boundary remains unchanged.
+The 100-fixture negative corpus and the Task 69 precedence/associativity
+manifest are present, and the focused, complete-suite, clean-clone, Git, and
+project-record gates pass. The temporary Python Stage 0/reference-evaluator
+boundary remains unchanged.
 
-Current local verification measured focused Task 68/lexer/compiler tests 19/19
-in 0.047 seconds; the complete suite 333 tests OK with 2 expected skips in
-317.148 seconds; and the roadmap audit 4/4 in 147.798 seconds. The independent
-clean clone of implementation revision `aaa66761679c2fd2d54ab686f8ec8f59b6b23bd2`
-passed all 126 recorded checks, including a 333-test nested suite with 2
-expected skips in 34.846 seconds. Task 68 is verified; Task 69 is
-`implemented_not_verified`; and Task 777, Task 791, and Task 812 retain their
-existing classifications.
+Current local verification measured the Task 69 plus Task 44/Task 64 slice
+14/14 in 0.019 seconds; the complete suite 339 tests OK with 2 expected skips
+in 325.864 seconds. The independent clean clone of implementation revision
+`064d9155cfe51cdb2447777538a8875671caf325` passed all 126 recorded checks,
+including a 339-test nested suite with 2 expected skips in 33.245 seconds.
+Task 68 and Task 69 are verified; Task 70 remains `partially_implemented`; and
+Task 777, Task 791, and Task 812 retain their existing classifications.
