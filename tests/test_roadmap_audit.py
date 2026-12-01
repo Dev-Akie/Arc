@@ -485,6 +485,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-071-language-decisions.json", records[70]["evidence"])
         self.assertIn("decisions/0014-task-071-language-decisions.md", records[70]["evidence"])
         self.assertIn("temporary Python Stage 0", records[70]["limitation"])
+        self.assertEqual(
+            records[71]["definition"],
+            "Review the grammar for ambiguity and verify that the parser can implement it deterministically.",
+        )
+        self.assertEqual(records[71]["status"], "partially_implemented")
+        self.assertIn("scripts/check_grammar_determinism.py", records[71]["evidence"])
+        self.assertIn("tests/test_task_72_grammar_determinism.py", records[71]["evidence"])
+        self.assertIn("temporary Python Stage 0", records[71]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

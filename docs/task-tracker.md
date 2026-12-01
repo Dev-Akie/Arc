@@ -1504,3 +1504,22 @@ Task 56 remains explicitly deferred, Task 777 and Task 791 remain
 The next eligible global task is Task 72, whose exact definition is: “Review
 the grammar for ambiguity and verify that the parser can implement it
 deterministically.” No Task 72 work is included in this milestone.
+
+## Current authoritative sequence during Global Task 72 implementation
+
+Task 72 is `implemented_not_verified` against `Arc.md:8018`: “Review the
+grammar for ambiguity and verify that the parser can implement it
+deterministically.” The implementation includes the EBNF analyzer,
+`docs/task-072-grammar-determinism.json`, the detailed review, ADR 0015, and
+`tests/test_task_72_grammar_determinism.py`. The report covers 88 productions,
+53 syntactic productions, no undefined/unreachable/left-recursive productions,
+two explicitly resolved prefix overlaps, seven parser decision rows, four
+lexical boundary rows, and 14 repeatability cases. The focused gate passes
+4/4; the complete and clean-clone verification cycle remains pending, so the
+task is not yet verified.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 remain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Python remains only the temporary Stage 0
+bootstrap, the reference evaluator remains separate from compiler/native
+compilation, and Task 73 is not started.

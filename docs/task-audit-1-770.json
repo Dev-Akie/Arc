@@ -586,8 +586,8 @@
       "definition": "Review the grammar for ambiguity and verify that the parser can implement it deterministically.",
       "spec_source": "Arc.md:8018",
       "status": "partially_implemented",
-      "evidence": "ADRs, parser tests, recovery tests, and deterministic AST tests exist.",
-      "limitation": "The complete grammar ambiguity review and parser determinism gate are absent."
+      "evidence": "scripts/check_grammar_determinism.py analyzes spec/Arc.ebnf; docs/task-072-grammar-determinism.json, docs/task-072-grammar-determinism.md, and decisions/0015-task-072-grammar-determinism.md preserve the 88-production review; tests/test_task_72_grammar_determinism.py passes the focused structural and determinism checks.",
+      "limitation": "The focused grammar review gate passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete. The current implementation remains bounded by the temporary Python Stage 0 parser; it does not claim native compilation, permanent Python, evaluator/native equivalence, or Arc self-hosting."
     },
     {
       "task": 73,

@@ -114,6 +114,7 @@ TASK_68_RECORD = ROOT / "docs" / "task-068-invalid-fixtures.md"
 TASK_69_RECORD = ROOT / "docs" / "task-069-precedence-associativity.md"
 TASK_70_RECORD = ROOT / "docs" / "task-070-nested-fixtures.md"
 TASK_71_RECORD = ROOT / "docs" / "task-071-language-decisions.md"
+TASK_72_RECORD = ROOT / "docs" / "task-072-grammar-determinism.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -1542,6 +1543,35 @@ def task_71_record_is_verified() -> bool:
     return "Status: verified" in text
 
 
+def verify_task_72_focused_tests() -> None:
+    """Require the grammar review and parser determinism gate."""
+    if not TASK_72_RECORD.is_file():
+        raise RuntimeError(f"missing Task 72 grammar-determinism record: {TASK_72_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_72_grammar_determinism", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 72 cannot be promoted until its grammar-determinism tests pass\n"
+            + details
+        )
+
+
+def task_72_record_is_verified() -> bool:
+    """Require the Task 72 review record to be explicitly promoted."""
+    try:
+        text = TASK_72_RECORD.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return "Status: verified" in text
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -1666,6 +1696,7 @@ def classify(
     task_69_verified: bool,
     task_70_verified: bool,
     task_71_verified: bool,
+    task_72_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -2273,7 +2304,24 @@ def classify(
             "docs/task-071-language-decisions.json contains 36 individual LDR records; docs/task-071-language-decisions.md and decisions/0014-task-071-language-decisions.md record the required decision fields; tests/test_task_71_language_decisions.py verifies the manifest and every record section.",
             "The focused decision-ledger gate passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete.",
         )
-    apply_range(records, 72, 72, "partially_implemented", "ADRs, parser tests, recovery tests, and deterministic AST tests exist.", "The complete grammar ambiguity review and parser determinism gate are absent.")
+    if task_72_verified:
+        apply_range(
+            records,
+            72,
+            72,
+            "verified",
+            "scripts/check_grammar_determinism.py analyzes spec/Arc.ebnf; docs/task-072-grammar-determinism.json records 88 productions, 53 syntactic productions, two explicitly resolved FIRST-set overlaps, seven parser decision rows, four lexical boundary rows, and 14 repeated parser cases; docs/task-072-grammar-determinism.md and decisions/0015-task-072-grammar-determinism.md preserve the review; tests/test_task_72_grammar_determinism.py passes the structural and determinism gates.",
+            "This verifies the current Arc 0.1 grammar and temporary Python Stage 0 parser boundary. It does not claim native compilation, permanent Python, evaluator/native equivalence, or Arc self-hosting; Task 73 edition freeze remains separate.",
+        )
+    else:
+        apply_range(
+            records,
+            72,
+            72,
+            "partially_implemented",
+            "scripts/check_grammar_determinism.py analyzes spec/Arc.ebnf; docs/task-072-grammar-determinism.json, docs/task-072-grammar-determinism.md, and decisions/0015-task-072-grammar-determinism.md preserve the 88-production review; tests/test_task_72_grammar_determinism.py passes the focused structural and determinism checks.",
+            "The focused grammar review gate passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete. The current implementation remains bounded by the temporary Python Stage 0 parser; it does not claim native compilation, permanent Python, evaluator/native equivalence, or Arc self-hosting.",
+        )
     apply_range(records, 73, 73, "deferred", "The project intentionally supports a documented Stage 0 subset while full Arc 0.1 conformance remains incomplete.")
 
     apply_range(records, 74, 76, "verified", "decisions/0007–0009, docs/bootstrap-dependency-register.json, README.md, and tests establish the temporary Python boundary and no-transpilation rule.")
@@ -2412,8 +2460,9 @@ def main() -> int:
     verify_task_69_focused_tests()
     verify_task_70_focused_tests()
     verify_task_71_focused_tests()
+    verify_task_72_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified())
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

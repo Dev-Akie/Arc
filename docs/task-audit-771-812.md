@@ -969,3 +969,14 @@ the active-phase earliest incomplete task and `implemented_not_verified`, Task
 the grammar for ambiguity and verify that the parser can implement it
 deterministically.” No Part XL task or Task 72 work is being used to bypass the
 global sequence.
+
+## Cross-range context during Global Task 72 implementation
+
+Global Task 72 is the current global task and is `partially_implemented` in
+the Tasks 1–770 audit. Its grammar analyzer and deterministic-parser evidence
+are present, and the focused gate passes 4/4, but the full verification cycle
+is still pending. This does not change the Part XL classifications: Task 777
+remains the active-phase earliest incomplete task and
+`implemented_not_verified`, Task 791 remains `implemented_not_verified`, and
+Task 812 remains `completed_out_of_sequence`. No Part XL task is being used to
+skip Task 72, and Task 73 has not started.

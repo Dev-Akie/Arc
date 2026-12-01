@@ -14679,3 +14679,28 @@ existing `implemented_not_verified` classifications, and Task 812 remains
 The next eligible global task is Task 72, whose exact definition is:
 “Review the grammar for ambiguity and verify that the parser can implement it
 deterministically.” No Task 72 work is included in this milestone.
+
+## Current authoritative sequence during Global Task 72 implementation
+
+Global Task 72 is `implemented_not_verified` against its exact authoritative
+definition at `Arc.md:8018`: “Review the grammar for ambiguity and verify that
+the parser can implement it deterministically.” The implementation adds
+`scripts/check_grammar_determinism.py`, the machine-readable grammar report,
+the human-readable review, ADR 0015, and focused tests. The analyzer reviews
+the actual `spec/Arc.ebnf` and reports 88 productions, 53 syntactic
+productions, no undefined/unreachable/left-recursive productions, two
+explicitly resolved FIRST-set overlaps, seven parser decision rows, four
+lexical boundary rows, and 14 repeatable parser cases.
+
+The focused Task 72 gate passes 4/4, and the generated individual audit keeps
+Task 72 `partially_implemented` until the complete repository, clean-clone,
+synchronized-record, and remote-parity verification cycle is complete. This
+status does not claim native compilation, permanent Python, evaluator/native
+equivalence, or Arc self-hosting. The separate reference evaluator remains a
+semantic oracle and is not native compilation. Task 73 remains separate and
+is not started.
+
+Task 56 remains explicitly deferred; Task 777 and Task 791 retain
+`implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. The next eligible global task remains Task 72
+until its final verification gates pass.

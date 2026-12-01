@@ -1429,3 +1429,26 @@ Task 56 remains explicitly deferred. Task 777 and Task 791 retain
 The next eligible global task is Task 72, whose exact definition is: “Review
 the grammar for ambiguity and verify that the parser can implement it
 deterministically.” No Task 72 work is included in this milestone.
+
+## Current authoritative sequence during Global Task 72 implementation
+
+The individual generated audit records Global Task 72 as
+`partially_implemented`. Its exact definition is at `Arc.md:8018`: “Review
+the grammar for ambiguity and verify that the parser can implement it
+deterministically.” The implementation artifacts are
+`scripts/check_grammar_determinism.py`,
+`docs/task-072-grammar-determinism.json`,
+`docs/task-072-grammar-determinism.md`,
+`decisions/0015-task-072-grammar-determinism.md`, and
+`tests/test_task_72_grammar_determinism.py`. The focused gate passes 4/4 and
+the report covers 88 productions, 53 syntactic productions, no unresolved
+structural problems, seven parser decisions, four lexical boundaries, and 14
+repeatability cases. The complete repository, clean-clone,
+synchronized-record, and remote-parity gates remain pending; therefore Task
+72 is not yet `verified`.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 retain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0 and the
+reference evaluator remains separate from compiler/native compilation. Task
+73 is not started.
