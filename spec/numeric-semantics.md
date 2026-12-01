@@ -1,3 +1,132 @@
+# Arc 0.1 fixed-width numeric semantics
+
+> **Authoritative definition:** “Write `spec/numeric-semantics.md` with
+> fixed-width arithmetic and floating-point policy.” (`Arc.md:8011`, Global
+> Task 65)
+
+Verbatim Task 65 sentence: **Write `spec/numeric-semantics.md` with fixed-width arithmetic and floating-point policy.**
+
+## Task 65 decision
+
+This document is the normative Arc 0.1 numeric contract. It consolidates the
+integer edge rules frozen by Global Task 47 and the floating-point rules frozen
+by Global Task 48, then adds the complete fixed-width inventory and the
+relationship between a source type's width and its arithmetic. A host language
+must not silently widen, wrap, or replace these rules with whatever its native
+integer or floating-point operations happen to do.
+
+## Fixed-width integer inventory
+
+Arc 0.1 has the following integer types. Signed values use two's-complement
+representation; unsigned values range from zero through the maximum shown.
+The signed integer and unsigned integer families are distinct types.
+The beginner-facing `int` spelling is the canonical alias for `i64` and
+`float` is the canonical alias for `f64`. The aliases do not introduce a
+second arithmetic width.
+
+| Type | Signed/unsigned | Minimum | Maximum | Width |
+| --- | --- | ---: | ---: | ---: |
+| `i8` | signed | -2^7 | 2^7 - 1 | 8 bits |
+| `i16` | signed | -2^15 | 2^15 - 1 | 16 bits |
+| `i32` | signed | -2^31 | 2^31 - 1 | 32 bits |
+| `i64` / `int` | signed | -2^63 | 2^63 - 1 | 64 bits |
+| `i128` | signed | -2^127 | 2^127 - 1 | 128 bits |
+| `u8` | unsigned | 0 | 2^8 - 1 | 8 bits |
+| `u16` | unsigned | 0 | 2^16 - 1 | 16 bits |
+| `u32` | unsigned | 0 | 2^32 - 1 | 32 bits |
+| `u64` | unsigned | 0 | 2^64 - 1 | 64 bits |
+| `u128` | unsigned | 0 | 2^128 - 1 | 128 bits |
+
+The source type is part of an expression's type identity. Arc does not
+implicitly promote `i32` to `i64`, mix signed and unsigned operands, or choose
+a wider type because a host operation would be convenient. An operation whose
+operands have different numeric types requires an explicit conversion first.
+
+## Integer arithmetic policy
+
+- Addition, subtraction, and multiplication are checked for the selected
+  width. A result outside the type's range raises a language-defined overflow
+  failure; it never silently wraps or becomes an arbitrary-precision value.
+- Arc 0.1 has no implicit wrapping mode and no wrapping operator. A future
+  wrapping operation would need its own syntax, specification, diagnostics,
+  and tests.
+- Signed division truncates toward zero and signed remainder is
+  `a - (a / b) * b`, so the remainder has the dividend's sign or is zero.
+  Unsigned division and remainder use nonnegative quotient/remainder rules.
+- Division by zero and remainder by zero are runtime failures before the
+  arithmetic operation is attempted. `INT_MIN / -1` is an overflow because
+  its mathematical quotient is not representable; `INT_MIN % -1` is zero.
+- Literal values must fit their declared/frozen width. The temporary Stage 0
+  evaluator currently executes the canonical `int`/`i64` path and reports
+  `ARC439` for its checked signed-64 overflow, `ARC423` for division by zero,
+  and `ARC424` for remainder by zero.
+
+Worked examples:
+
+```text
+i8  127 + 1       -> checked overflow (not -128)
+i8 -128 / -1      -> checked overflow
+i16 -7 / 3        -> -2
+i16 -7 % 3        -> -1
+u8  255 + 1       -> checked overflow (not 0)
+u8  7 / 3          -> 2, remainder 1
+```
+
+## Floating-point inventory and behavior
+
+`f32` is IEEE-754 binary32 and `f64`/`float` is IEEE-754 binary64. Both use
+round-to-nearest, ties-to-even for representable results. Signed zero,
+subnormal values, positive and negative infinity, and NaN are distinct values
+of the corresponding format. Arithmetic may produce infinity or NaN according
+to IEEE-style rules, but Arc's checked zero-divisor rule still makes division
+or remainder by either signed zero a runtime failure (`ARC423` or `ARC424`).
+
+NaN is unordered: comparisons with NaN are false except `!=`, which is true.
+`+0.0 == -0.0` is true. Same-sign infinities compare equal and order beyond
+finite values. Floating remainder follows the dividend-sign `fmod` rule;
+invalid non-finite remainder operands produce NaN after the explicit zero
+divisor check.
+
+Float conversions are explicit. Integer-to-float conversion rounds to the
+target format. Float-to-integer conversion truncates toward zero only for a
+finite, representable result; NaN, infinity, and out-of-range values fail with
+`ARC427` on the supported Stage 0 path. Text conversion accepts finite decimal
+text and case-insensitive `nan`, `inf`, and `infinity` spellings with an
+optional sign; invalid text or finite-range overflow fails with `ARC430`.
+Float-to-string uses lowercase `nan`, `inf`, and `-inf`, preserves `-0.0`,
+and uses a shortest round-tripping decimal representation for finite values.
+
+## Numeric relationships and conversion examples
+
+```arc
+public int main() {
+    var ratio = ("1.5" -> f64);       // explicit text-to-f64 conversion
+    var rounded = ((ratio + 0.5) -> int); // explicit truncating conversion
+    return rounded;                    // 2
+};
+```
+
+The expression `1 + 0.5` is not accepted merely because a host language can
+coerce it; write an explicit conversion. Likewise, converting an `i64` value
+to a narrower integer must be explicit and must check representability. A
+conversion does not change the arithmetic policy of the target type.
+
+## Implementation and evidence boundary
+
+`compiler/stage0/arc0/semantics.py` registers the complete named fixed-width
+inventory and canonical `int`/`float` aliases. The temporary Stage 0 evaluator
+executes the tested signed-64 and floating subset with checked edges; its IR
+currently erases integer/floating widths, so it is not evidence of a native
+width-preserving backend. The separate reference evaluator is semantic
+evidence, not the actual compiler.
+
+This task is **not native compilation**. Python remains only the temporary
+Stage 0 bootstrap; the reference evaluator remains separate from
+compiler/native compilation; selected fixed-width native ABI behavior, native
+code generation, an Arc-written compiler, evaluator/native equivalence, and
+self-hosting remain later work. The normative rules above must be preserved by
+those future implementations rather than retrofitted from host behavior.
+
 # Arc 0.1 numeric semantics
 
 ## Global Task 47 integer policy

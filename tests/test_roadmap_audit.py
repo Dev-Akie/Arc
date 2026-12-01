@@ -427,6 +427,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("spec/evaluation-order.md", records[63]["evidence"])
         self.assertIn("docs/task-064-evaluation-order.md", records[63]["evidence"])
         self.assertIn("tests/test_task_64_evaluation_order.py", records[63]["evidence"])
+        self.assertEqual(
+            records[64]["definition"],
+            "Write `spec/numeric-semantics.md` with fixed-width arithmetic and floating-point policy.",
+        )
+        self.assertEqual(records[64]["status"], "verified")
+        self.assertIn("spec/numeric-semantics.md", records[64]["evidence"])
+        self.assertIn("docs/task-065-numeric-semantics.md", records[64]["evidence"])
+        self.assertIn("tests/test_task_65_numeric_semantics.py", records[64]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -513,6 +521,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task **63**", tracker)
         self.assertIn("Task 63 is now `verified`", tracker)
         self.assertIn("Task **64**", tracker)
+        self.assertIn("Task **65**", tracker)
         self.assertIn("Task **63**", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)
@@ -544,6 +553,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(document["records"][42]["status"], "verified")
         self.assertEqual(document["records"][41]["status"], "verified")
         self.assertEqual(document["records"][63]["status"], "verified")
+        self.assertEqual(document["records"][64]["status"], "verified")
 
 
 if __name__ == "__main__":

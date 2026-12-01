@@ -107,6 +107,7 @@ TASK_61_RECORD = ROOT / "docs" / "task-061-grammar.md"
 TASK_62_RECORD = ROOT / "spec" / "lexical-rules.md"
 TASK_63_RECORD = ROOT / "spec" / "type-system.md"
 TASK_64_RECORD = ROOT / "docs" / "task-064-evaluation-order.md"
+TASK_65_RECORD = ROOT / "docs" / "task-065-numeric-semantics.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -1310,6 +1311,38 @@ def verify_task_64_focused_tests() -> None:
         )
 
 
+def verify_task_65_focused_tests() -> None:
+    """Require the consolidated fixed-width and floating-point numeric gate."""
+    if not TASK_65_RECORD.is_file():
+        raise RuntimeError(f"missing Task 65 numeric-semantics record: {TASK_65_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_65_numeric_semantics",
+            "tests.test_task_47_numeric_semantics",
+            "tests.test_task_48_floating_semantics",
+            "tests.test_task_39_primitive_types",
+            "tests.test_task_63_type_system",
+            "tests.test_compiler",
+            "tests.test_ir",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 65 cannot be marked verified until its numeric-semantics tests pass\n"
+            + details
+        )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -1427,6 +1460,7 @@ def classify(
     task_62_verified: bool,
     task_63_verified: bool,
     task_64_verified: bool,
+    task_65_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -1936,7 +1970,18 @@ def classify(
         )
     else:
         apply_range(records, 64, 64, "implemented_not_verified", "spec/evaluation-order.md and the existing Task 44/45 extracts cover the current precedence and evaluation-order subset.", "The dedicated Task 64 record, focused behavior comparison, and complete verification gates are incomplete.")
-    apply_range(records, 65, 66, "implemented_not_verified", "The numeric/runtime extracts exist.", "They cover the implemented subset, not the complete Arc 0.1 specification.")
+    if task_65_verified:
+        apply_range(
+            records,
+            65,
+            65,
+            "verified",
+            "spec/numeric-semantics.md and docs/task-065-numeric-semantics.md define the complete Arc 0.1 fixed-width signed/unsigned integer inventory, ranges, checked arithmetic and no-implicit-wrapping rule, division/remainder and zero-divisor behavior, IEEE-754 f32/f64 policy, NaN/infinity/signed-zero handling, and explicit conversion boundaries. compiler/stage0/arc0/semantics.py provides the named width registry and aliases; tests/test_task_65_numeric_semantics.py plus Task 39, 47, 48, 63, compiler, and IR regressions pass.",
+            "This verifies the normative policy and supported temporary Stage 0/reference-evaluator subset. Width-preserving native arithmetic, native f32/ABI behavior, evaluator/native equivalence, native compilation, permanent Python removal, Arc self-hosting, and future narrow-width runtime diagnostics remain incomplete.",
+        )
+    else:
+        apply_range(records, 65, 65, "implemented_not_verified", "spec/numeric-semantics.md and the existing Task 47/48 numeric extracts exist for the current subset.", "The dedicated Task 65 record, complete fixed-width inventory verification, and full numeric evidence gates are incomplete.")
+    apply_range(records, 66, 66, "implemented_not_verified", "The runtime semantics extract exists.", "The dedicated Task 66 artifact and complete runtime verification remain outstanding.")
     apply_range(records, 67, 68, "not_started", "Only three valid examples and five invalid fixtures exist; the required 100+ corpora do not.")
     apply_range(records, 69, 70, "partially_implemented", "Focused precedence, nested control-flow, recursion, and scope tests exist.", "The complete pairwise/associativity and fixture corpus is absent.")
     apply_range(records, 71, 72, "partially_implemented", "ADRs, parser tests, recovery tests, and deterministic AST tests exist.", "The complete disputed-syntax decision set and ambiguity/fuzz review are absent.")
@@ -2071,8 +2116,9 @@ def main() -> int:
     verify_task_62_focused_tests()
     verify_task_63_focused_tests()
     verify_task_64_focused_tests()
+    verify_task_65_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",
