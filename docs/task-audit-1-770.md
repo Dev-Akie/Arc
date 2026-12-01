@@ -1166,6 +1166,26 @@ gate against implementation revision `2a2591a` passed all 26 checks with
 `clean_tree_after_checks=true`; its nested suite passed 307 tests with 2
 expected skips in 23.185 seconds and emitted 770 audit records.
 
+## Current global sequence context after Global Task 63
+
+Task 63 is now `verified` against its exact definition at `Arc.md:8009`:
+“Write `spec/type-system.md` with every 0.1 type and conversion rule.” Evidence
+created so far is `spec/type-system.md`, `docs/task-063-type-system.md`, and
+`tests/test_task_63_type_system.py`; the focused and integration suites pass.
+Complete-suite, generated-audit, documentation, toolchain, clean-clone, and
+final synchronization evidence is recorded in the final verification record.
+
+- **Earliest incomplete task globally:** Task **56**, explicitly `deferred`.
+- **Earliest incomplete in the active Part XL phase:** Task **777**,
+  `implemented_not_verified`.
+- **Next eligible global task after verified Task 63:** Task **64**, whose exact definition is “Write
+  `spec/evaluation-order.md` with operator precedence and expression
+  sequencing.”
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`; this sequencing record does not use either later
+status to skip Task 63.
+
 ## Current global sequence context after Global Task 62
 
 Task 62 is now `verified` against the exact definition at `Arc.md:8008`:

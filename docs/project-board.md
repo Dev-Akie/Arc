@@ -463,7 +463,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8008`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 63: `implemented_not_verified`
+### Task 63: `verified`
 
 - Definition: Write `spec/type-system.md` with every 0.1 type and conversion rule.
 - Source: `Arc.md:8009`

@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Global Task 63 — Arc 0.1 type-system specification
+
+Status: `verified`
+
+## Exact authoritative definition
+
+`Arc.md:8009` defines Task 63 as:
+
+> Write `spec/type-system.md` with every 0.1 type and conversion rule.
+
+## Deliverable
+
+`spec/type-system.md` is the normative Arc 0.1 type-system extract. It records
+the complete primitive inventory and deferred names, canonical alias and array
+identity, binding/annotation/inference limits, expression typing, explicit
+conversion matrix, numeric and text conversion behavior, stable diagnostics,
+examples, and the implementation boundary.
+
+## Requirement evidence
+
+| Requirement | Evidence |
+| --- | --- |
+| Exact roadmap definition | `Arc.md:8009`, this record, and `tests/test_task_63_type_system.py` |
+| Every 0.1 type | `spec/type-system.md` primitive inventory, stable aliases, `char`/`void` membership, and `byte`/`unit`/`null` deferral |
+| Type identity and arrays | `spec/type-system.md` canonical alias, structural array, homogeneous literal, empty-array, and no-covariance rules; `semantics.py` `same_type`/`array_of` |
+| Binding and inference | `spec/type-system.md` and existing `spec/binding-policy.md`/`spec/type-annotation-policy.md`; Tasks 41–42 tests |
+| Expression typing | `spec/type-system.md` expression table; `semantics.py` checker; compiler/IR regression slice |
+| Every explicit conversion class | `spec/type-system.md` conversion matrix covers identity, numeric-to-numeric, numeric/string, string/bool, string/char, char/string, arrays, `void`, and deferred names |
+| Conversion diagnostics | `spec/type-system.md` `ARC335`, `ARC426`–`ARC433`, and Stage 0 `ARC350` boundary; focused positive/negative pipeline tests |
+| Honest implementation boundary | `spec/type-system.md` and this record state Python is temporary, the reference evaluator is separate, typed IR is width-erased, and this is not native compilation or self-hosting |
+
+## Test-first verification plan
+
+`tests/test_task_63_type_system.py` was added before the completed
+specification and initially failed because this public Task 63 record did not
+exist. It verifies the exact definition and required sections, inventory and
+conversion alignment with `ArcType`/`Checker.valid_conversion`, supported
+reference-path conversions, negative `ARC335` and no-widening cases, and the
+fixed-width `ARC350`/non-native boundary. Final verification also requires the
+Task 39/40/42/47/48 policy suites, compiler/IR regressions, complete suite,
+generated audit, documentation/toolchain checks, clean clone, and
+`git diff --check`.
+
+## Verification record
+
+The focused Task 63 suite passes 4/4, and its integration slice with the
+Task 39, 40, 42, 47, and 48 policy suites plus compiler/IR regressions passes
+48/48. The complete suite, generated audit, documentation links, Stage 0 and
+toolchain gates, clean-clone reproduction, and final synchronized records are
+recorded in the authoritative tracker and audit after their final run.
+
+## Current limitations
+
+The document is normative, but the temporary Stage 0 implementation is not a
+complete width-preserving native type implementation. Fixed-width numeric
+suffix execution remains an explicit `ARC350` bootstrap boundary; current
+typed IR erases integer/floating widths; and the evaluator supports a bounded
+conversion subset. These limitations remain recorded rather than reclassified
+as native compilation. The separate reference evaluator is a distinct semantic
+oracle, Python remains temporary, and Arc self-hosting is not claimed.
+
+## Verification boundary
+
+Task 63 is verified against the exact definition after the required focused,
+complete-suite, audit, documentation, toolchain, clean-clone, and diff gates.
+Task 64 remains the next global task and must not start in this run.

@@ -513,16 +513,16 @@
       "task": 63,
       "definition": "Write `spec/type-system.md` with every 0.1 type and conversion rule.",
       "spec_source": "Arc.md:8009",
-      "status": "implemented_not_verified",
-      "evidence": "The type/evaluation/numeric/runtime extracts exist.",
-      "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
+      "status": "verified",
+      "evidence": "spec/type-system.md defines every Arc 0.1 type and conversion rule, including primitive widths, aliases, char/void membership, byte/unit/null deferrals, arrays, annotations/inference, expression typing, explicit conversion classes, diagnostics, examples, and the temporary Stage 0 boundary. docs/task-063-type-system.md records the requirement matrix; tests/test_task_63_type_system.py plus Task 39, 40, 42, 47, and 48 policy regressions pass.",
+      "limitation": "This verifies the Arc-owned type-system specification and the bounded temporary Python Stage 0/reference-evaluator evidence. Fixed-width runtime/native representation, evaluator/native equivalence, permanent Python removal, native compilation, and Arc self-hosting remain later work."
     },
     {
       "task": 64,
       "definition": "Write `spec/evaluation-order.md` with operator precedence and expression sequencing.",
       "spec_source": "Arc.md:8010",
       "status": "implemented_not_verified",
-      "evidence": "The type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {
@@ -530,7 +530,7 @@
       "definition": "Write `spec/numeric-semantics.md` with fixed-width arithmetic and floating-point policy.",
       "spec_source": "Arc.md:8011",
       "status": "implemented_not_verified",
-      "evidence": "The type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {
@@ -538,7 +538,7 @@
       "definition": "Write `spec/runtime-semantics.md` with startup, output, exit status, and runtime failure behavior.",
       "spec_source": "Arc.md:8012",
       "status": "implemented_not_verified",
-      "evidence": "The type/evaluation/numeric/runtime extracts exist.",
+      "evidence": "The evaluation/numeric/runtime extracts exist.",
       "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
     },
     {

@@ -105,6 +105,7 @@ TASK_59_RECORD = ROOT / "docs" / "task-059-error-reporting-policy.md"
 TASK_60_RECORD = ROOT / "docs" / "task-060-source-module-policy.md"
 TASK_61_RECORD = ROOT / "docs" / "task-061-grammar.md"
 TASK_62_RECORD = ROOT / "spec" / "lexical-rules.md"
+TASK_63_RECORD = ROOT / "spec" / "type-system.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -1247,6 +1248,37 @@ def verify_task_62_focused_tests() -> None:
         )
 
 
+def verify_task_63_focused_tests() -> None:
+    """Require the complete type-system artifact and semantic regressions."""
+    if not TASK_63_RECORD.is_file():
+        raise RuntimeError(f"missing Task 63 type-system artifact: {TASK_63_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_63_type_system",
+            "tests.test_task_39_primitive_types",
+            "tests.test_task_40_type_membership",
+            "tests.test_task_42_type_annotation_policy",
+            "tests.test_task_47_numeric_semantics",
+            "tests.test_task_48_floating_semantics",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 63 cannot be marked verified until its type-system tests pass\n"
+            + details
+        )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -1362,6 +1394,7 @@ def classify(
     task_60_verified: bool,
     task_61_verified: bool,
     task_62_verified: bool,
+    task_63_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -1849,7 +1882,18 @@ def classify(
         )
     else:
         apply_range(records, 62, 62, "implemented_not_verified", "spec/lexical-rules.md and the Stage 0 lexer exist for the tested subset.", "The complete Arc 0.1 token definitions, examples, and focused verification are incomplete.")
-    apply_range(records, 63, 66, "implemented_not_verified", "The type/evaluation/numeric/runtime extracts exist.", "They cover the implemented subset, not the complete Arc 0.1 specification.")
+    if task_63_verified:
+        apply_range(
+            records,
+            63,
+            63,
+            "verified",
+            "spec/type-system.md defines every Arc 0.1 type and conversion rule, including primitive widths, aliases, char/void membership, byte/unit/null deferrals, arrays, annotations/inference, expression typing, explicit conversion classes, diagnostics, examples, and the temporary Stage 0 boundary. docs/task-063-type-system.md records the requirement matrix; tests/test_task_63_type_system.py plus Task 39, 40, 42, 47, and 48 policy regressions pass.",
+            "This verifies the Arc-owned type-system specification and the bounded temporary Python Stage 0/reference-evaluator evidence. Fixed-width runtime/native representation, evaluator/native equivalence, permanent Python removal, native compilation, and Arc self-hosting remain later work.",
+        )
+    else:
+        apply_range(records, 63, 63, "implemented_not_verified", "spec/type-system.md and the Stage 0 type checker exist for the tested subset.", "The complete Arc 0.1 type and conversion specification and focused verification are incomplete.")
+    apply_range(records, 64, 66, "implemented_not_verified", "The evaluation/numeric/runtime extracts exist.", "They cover the implemented subset, not the complete Arc 0.1 specification.")
     apply_range(records, 67, 68, "not_started", "Only three valid examples and five invalid fixtures exist; the required 100+ corpora do not.")
     apply_range(records, 69, 70, "partially_implemented", "Focused precedence, nested control-flow, recursion, and scope tests exist.", "The complete pairwise/associativity and fixture corpus is absent.")
     apply_range(records, 71, 72, "partially_implemented", "ADRs, parser tests, recovery tests, and deterministic AST tests exist.", "The complete disputed-syntax decision set and ambiguity/fuzz review are absent.")
@@ -1982,8 +2026,9 @@ def main() -> int:
     verify_task_60_focused_tests()
     verify_task_61_focused_tests()
     verify_task_62_focused_tests()
+    verify_task_63_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True)
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True)
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

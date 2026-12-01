@@ -1108,6 +1108,30 @@ Task 791 remains `implemented_not_verified` and Task 812 remains
 remains separate from compiler/native compilation, and no self-hosting claim is
 made.
 
+## Current authoritative sequence after Global Task 63
+
+Task 63 is now `verified` against its exact definition at `Arc.md:8009`:
+“Write `spec/type-system.md` with every 0.1 type and conversion rule.” The
+normative artifact is `spec/type-system.md`, the implementation-facing record
+is `docs/task-063-type-system.md`, and the focused test is
+`tests/test_task_63_type_system.py`. The focused and integration suites pass,
+and the complete-suite, generated-audit, documentation, toolchain, clean-clone,
+and final synchronization evidence is recorded below and in the generated
+audit.
+
+- **Earliest incomplete task globally:** Task **56**, explicitly `deferred`;
+  Tasks **1–55** and **57–63** are verified.
+- **Earliest incomplete in the currently active Part XL phase:** Task **777**,
+  `implemented_not_verified`.
+- **Next global task after verified Task 63:** Task **64**, whose exact definition is
+  “Write `spec/evaluation-order.md` with operator precedence and expression
+  sequencing.”
+
+Task 791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate from compiler/native compilation, and no
+self-hosting claim is made.
+
 ## Current authoritative sequence after Global Task 62
 
 Task 62 is now `verified` against its exact definition at `Arc.md:8008`:

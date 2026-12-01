@@ -411,6 +411,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("spec/lexical-rules.md", records[61]["evidence"])
         self.assertIn("tests/test_task_62_lexical_rules.py", records[61]["evidence"])
         self.assertIn("token model", records[61]["evidence"])
+        self.assertEqual(
+            records[62]["definition"],
+            "Write `spec/type-system.md` with every 0.1 type and conversion rule.",
+        )
+        self.assertEqual(records[62]["status"], "verified")
+        self.assertIn("spec/type-system.md", records[62]["evidence"])
+        self.assertIn("docs/task-063-type-system.md", records[62]["evidence"])
+        self.assertIn("tests/test_task_63_type_system.py", records[62]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -494,6 +502,9 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task 61 is now `verified`", tracker)
         self.assertIn("Task **62**", tracker)
         self.assertIn("Task 62 is now `verified`", tracker)
+        self.assertIn("Task **63**", tracker)
+        self.assertIn("Task 63 is now `verified`", tracker)
+        self.assertIn("Task **64**", tracker)
         self.assertIn("Task **63**", tracker)
         self.assertIn("Earliest incomplete in the currently active Part XL phase:** Task 777", tracker)
         self.assertNotIn("earliest incomplete official task\nis Task 784", tracker)

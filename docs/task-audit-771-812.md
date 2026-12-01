@@ -780,6 +780,23 @@ gate against implementation revision `2a2591a` passed all 26 checks with
 `clean_tree_after_checks=true`; its nested suite passed 307 tests with 2
 expected skips in 23.185 seconds and emitted 770 audit records.
 
+## Cross-range current sequence after Global Task 63
+
+The active global sequence has verified Task 63 against its exact
+definition is “Write `spec/type-system.md` with every 0.1 type and conversion
+rule.” Its artifacts are `spec/type-system.md`,
+`docs/task-063-type-system.md`, and `tests/test_task_63_type_system.py`; the
+focused and integration suites pass, and the complete suite and final
+audit/toolchain gates are recorded in the synchronized global records. Task 64,
+“Write `spec/evaluation-order.md` with operator precedence and expression
+sequencing,” is the next global task.
+
+This Part XL audit still records Task 777 as the active-phase earliest
+incomplete task, Task 791 as `implemented_not_verified`, and Task 812 as
+`completed_out_of_sequence`; none of those later records supersedes or justifies
+skipping Task 63. Python remains temporary Stage 0 and the reference evaluator
+remains separate from compiler/native compilation.
+
 ## Cross-range current sequence after Global Task 62
 
 The active global sequence has completed Task 62, whose exact definition is
