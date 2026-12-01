@@ -1344,10 +1344,15 @@ expected skips in 218.368 seconds; roadmap audit 4/4 in 116.241 seconds;
 `checked=142 local_links=53 errors=0`; Stage 0 `bootstrap_compiler` with
 `native_output=false`; toolchain `lock_valid=true` with native status
 `blocked`; project board 64 phases/860 tasks; and `git diff --check` passed.
-The independent clean-clone result is to be recorded with the final
-synchronized evidence commit before Task 66 starts.
+The independent clean-clone reproduction against synchronized revision
+`7fbf751902a71d7339bb04d99570194622cd1776` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 323 tests with 2
+expected skips in 24.714 seconds. The final evidence-record commit follows
+this reproduction and contains only synchronized records.
 
-Implementation commit: `da87727`; generated-audit refresh: `d47c7cc`.
-Aggregate-record and final clone-evidence commit hashes will be recorded after
-the clean-clone gate. The working tree must remain clean and remote parity
-must be checked before Task 66 is eligible.
+Implementation commit: `da87727`; generated-audit refresh: `d47c7cc`; and
+synchronized aggregate-record commit: `7fbf751`. The final evidence-record
+commit hash is recorded in the Obsidian project memory after it is created.
+The working tree must remain clean and remote parity must be checked before
+Task 66 is eligible.

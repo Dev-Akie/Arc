@@ -881,5 +881,8 @@ the authoritative roadmap, not Task 777 or any later Part XL task.
 The Task 65 policy is documented in `spec/numeric-semantics.md` and
 `docs/task-065-numeric-semantics.md`; it does not claim native compilation,
 permanent Python implementation, or self-hosting. The global sequence still
-records Task 56 as explicitly `deferred`. The independent clean-clone result
-for the synchronized Task 65 evidence is recorded before Task 66 begins.
+records Task 56 as explicitly `deferred`. The independent clean-clone
+reproduction for synchronized revision
+`7fbf751902a71d7339bb04d99570194622cd1776` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; it is recorded before Task 66 begins.

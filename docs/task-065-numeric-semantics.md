@@ -80,8 +80,18 @@ behavior, IEEE-style float behavior, and explicit conversion diagnostics.
 - Project board generation: 64 phases and 860 task cards.
 - `git diff --check`: passed.
 
-The final synchronized clean-clone evidence is recorded after the complete
-Task 65 documentation state is committed.
+Independent clean-clone reproduction against synchronized revision
+`7fbf751902a71d7339bb04d99570194622cd1776`: all 26 checks passed with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; the nested suite passed 323 tests with 2
+expected skips in 24.714 seconds. The clone also verified documentation
+links `checked=142 local_links=53 errors=0`, 770 generated audit records,
+Stage 0 `bootstrap_compiler`/`native_output=false`, and locked toolchain
+status `blocked` for native generation.
+
+The final evidence-record commit follows this clean-clone reproduction and
+contains only synchronized Task 65 records; the reproduced implementation and
+verification result are preserved unchanged.
 
 ## Honest limits
 

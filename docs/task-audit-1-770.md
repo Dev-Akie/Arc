@@ -1293,5 +1293,9 @@ sequence. Task 65's focused suite passed 4/4, the semantic/compiler/IR slice
 passed 44/44, the complete suite passed 323 tests with 2 expected skips, and
 the standalone roadmap audit passed 4/4. Audit generation emitted all 770
 individual records. Documentation, Stage 0, toolchain, board, and
-`git diff --check` results are recorded in the Task 65 record; independent
-clean-clone evidence is the final synchronization gate before Task 66.
+`git diff --check` results are recorded in the Task 65 record. The independent
+clean-clone reproduction against synchronized revision
+`7fbf751902a71d7339bb04d99570194622cd1776` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 323 tests with 2
+expected skips in 24.714 seconds.

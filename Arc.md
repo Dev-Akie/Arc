@@ -14469,13 +14469,19 @@ complete suite 323 tests `OK` in 218.368 seconds; standalone roadmap audit
 documentation links `checked=142 local_links=53 errors=0`; Stage 0 reported
 `bootstrap_compiler` and `native_output=false`; toolchain validation reported
 `lock_valid=true` with native status `blocked`; the project board emitted 64
-phases and 860 tasks; and `git diff --check` passed. The final independent
-clean-clone reproduction is recorded with the synchronized Task 65 evidence
-commit before Task 66 begins.
+phases and 860 tasks; and `git diff --check` passed. The independent
+clean-clone reproduction against synchronized revision
+`7fbf751902a71d7339bb04d99570194622cd1776` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 323 tests with 2
+expected skips in 24.714 seconds. The clone also reported documentation
+links `checked=142 local_links=53 errors=0`, 770 generated audit records,
+Stage 0 `bootstrap_compiler`/`native_output=false`, and native toolchain
+status `blocked`.
 
 Task 65 implementation commit: `da87727` (`feat: define task 65 numeric
 semantics`). The generated-audit refresh is `d47c7cc` (`docs: refresh task 65
-audit`); the synchronized aggregate-record commit and final clean-clone
-evidence commit are recorded in the project audit and Obsidian memory after
-the independent reproduction. All changes preserve prior history and do not
+audit`); synchronized aggregate records are in `7fbf751`. The final
+evidence-record commit follows the independent reproduction and contains only
+the synchronized Task 65 records. All changes preserve prior history and do not
 alter compiler architecture unrelated to this specification task.
