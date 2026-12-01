@@ -545,7 +545,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8030`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 76: `verified`
+### Task 76: `implemented_not_verified`
 
 - Definition: Define the boundary between Stage 0 and Arc: Stage 0 may implement the compiler, but must not transpile Arc source into another high-level language.
 - Source: `Arc.md:8031`

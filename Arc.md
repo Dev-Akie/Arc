@@ -14882,3 +14882,23 @@ equivalence, or Arc self-hosting claim is made.
 Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 `implemented_not_verified`, and Task 812 remains
 `completed_out_of_sequence`.
+
+## Current authoritative sequence during Global Task 76 implementation
+
+Global Task 76 is currently `implemented_not_verified` against its exact
+definition at `Arc.md:8031`: “Define the boundary between Stage 0 and Arc:
+Stage 0 may implement the compiler, but must not transpile Arc source into
+another high-level language.” `docs/task-076-stage0-arc-boundary.md` and
+`decisions/0019-task-076-stage0-arc-boundary.md` define the allowed temporary
+compiler-hosting role, prohibit high-level source translation, preserve Arc's
+authoritative syntax/type/IR ownership, keep the reference evaluator separate,
+and maintain the native/self-hosting boundaries. The focused
+`tests/test_task_76_stage0_arc_boundary.py` suite passes 5/5 after an initial
+red run found the missing record/ADR; the complete verification cycle remains
+pending, so Task 77 must not start.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 remain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Python remains strictly temporary Stage 0, and
+no native-output, permanent-Python, evaluator/native-equivalence, or Arc
+self-hosting claim is made.

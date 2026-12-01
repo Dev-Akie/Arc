@@ -517,6 +517,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-075-stage0-toolchain.md", records[74]["evidence"])
         self.assertIn("tests/test_task_75_toolchain_pin.py", records[74]["evidence"])
         self.assertIn("does not claim native output", records[74]["limitation"])
+        self.assertEqual(
+            records[75]["definition"],
+            "Define the boundary between Stage 0 and Arc: Stage 0 may implement the compiler, but must not transpile Arc source into another high-level language.",
+        )
+        self.assertEqual(records[75]["status"], "implemented_not_verified")
+        self.assertIn("docs/task-076-stage0-arc-boundary.md", records[75]["evidence"])
+        self.assertIn("tests/test_task_76_stage0_arc_boundary.py", records[75]["evidence"])
+        self.assertIn("complete repository", records[75]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

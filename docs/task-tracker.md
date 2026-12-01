@@ -1607,6 +1607,24 @@ Task 56 remains explicitly deferred; Task 777 and Task 791 remain
 evaluator remains separate from compiler/native compilation, and no native,
 permanent-Python, evaluator/native-equivalence, or self-hosting claim is made.
 
+## Current authoritative sequence during Global Task 76 implementation
+
+Global Task 76 is `implemented_not_verified` against `Arc.md:8031`: “Define
+the boundary between Stage 0 and Arc: Stage 0 may implement the compiler, but
+must not transpile Arc source into another high-level language.”
+`docs/task-076-stage0-arc-boundary.md` and ADR 0019 define the permitted
+temporary compiler-hosting role, prohibit high-level source translation, keep
+the reference evaluator separate, and preserve the native/self-hosting
+boundaries. The focused Task 76 suite passes 5/5; the complete suite,
+normal audit/clean-clone parity, synchronized records, and final verification
+commit remain pending. Task 77 must not start.
+
+Task 56 remains explicitly deferred; Task 777 and Task 791 remain
+`implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0 and no native,
+permanent-Python, evaluator/native-equivalence, or Arc self-hosting claim is
+made.
+
 ## Current authoritative sequence after Global Task 73
 
 Task 73 is `verified` against `Arc.md:8019`: “Freeze the Arc 0.1 language
