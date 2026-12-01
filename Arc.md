@@ -14676,10 +14676,6 @@ made. Task 56 remains explicitly deferred; Task 777 and Task 791 retain their
 existing `implemented_not_verified` classifications, and Task 812 remains
 `completed_out_of_sequence`.
 
-The next eligible global task is Task 72, whose exact definition is:
-“Review the grammar for ambiguity and verify that the parser can implement it
-deterministically.” No Task 72 work is included in this milestone.
-
 ## Current authoritative sequence during Global Task 72 implementation
 
 Global Task 72 is `implemented_not_verified` against its exact authoritative
@@ -14740,3 +14736,34 @@ evaluator/native equivalence, or Arc self-hosting. Task 73 is now the next
 eligible global task; Task 56 remains explicitly deferred, Task 777 and Task
 791 retain `implemented_not_verified`, and Task 812 remains
 `completed_out_of_sequence`.
+
+## Current authoritative sequence during Global Task 73 implementation
+
+Global Task 73 is `partially_implemented` against its exact authoritative
+definition at `Arc.md:8019`: “Freeze the Arc 0.1 language edition and reject
+unreviewed syntax additions until the first conformance suite passes.” The
+implementation adds `spec/arc-0.1-edition.json`,
+`docs/task-073-edition-freeze.md`, ADR 0016,
+`scripts/check_edition_freeze.py`, the CI invocation, and focused tests. The
+manifest freezes canonical hashes for 16 grammar/policy sources, records the
+deferred syntax inventory, requires a reviewed change process, and explicitly
+keeps the first complete conformance suite `not_yet_passed`.
+
+The focused Task 73 gate passes 5/5; the edition checker passes; the roadmap
+audit passes 4/4; the complete local suite passes 355 tests with one expected
+skip; documentation links pass `153/53/0`; Stage 0 reports
+`bootstrap_compiler`/`native_output=false`; toolchain validation reports
+`lock_valid=true` with native status `blocked`; the board contains 64 phases
+and 860 tasks; and `git diff --check` passes. The clean-clone and final
+record-synchronization gates remain pending until the implementation commit is
+published and independently reproduced. This does not claim full Arc 1.6
+conformance, native compilation, permanent Python, evaluator/native
+equivalence, or Arc self-hosting.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 remain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Python remains only the temporary Stage 0
+bootstrap, the reference evaluator remains separate from compiler/native
+compilation, and Task 74 has not started. Task 73 remains the current global
+task until its final verification gates pass; Task 74 is the next global task
+after that promotion.

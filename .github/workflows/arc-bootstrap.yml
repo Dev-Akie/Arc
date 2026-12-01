@@ -18,6 +18,8 @@ jobs:
           python-version: "3.13"
       - name: Check repository diff formatting
         run: git diff --check
+      - name: Check frozen Arc 0.1 edition boundary
+        run: python scripts/check_edition_freeze.py
       - name: Check documentation links
         run: python scripts/check_documentation_links.py
       - name: Check canonical repository structure

@@ -1543,6 +1543,21 @@ Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 definition is “Freeze the Arc 0.1 language edition and reject unreviewed
 syntax additions until the first conformance suite passes.”
 
+## Current authoritative sequence during Global Task 73 implementation
+
+Task 73 is `partially_implemented` against `Arc.md:8019`. Its freeze manifest,
+review record, ADR 0016, hash/rejection checker, CI gate, and focused tests are
+present. The manifest records 16 canonical authoritative-source hashes, the
+deferred syntax inventory, the required review steps, and a first-conformance
+state of `not_yet_passed`; the focused gate passes 5/5. The complete
+repository, clean-clone, synchronized-record, and remote-parity gates remain
+pending, so Task 73 is not yet verified. Task 74 is not started.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 remain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0 and the
+reference evaluator remains separate from compiler/native compilation.
+
 Final synchronized evidence commit `d6edf5f3b1b8a636307265cc9c09dd3055833bb1`
 (`docs: verify task 72 grammar determinism`) is pushed to `origin/main` and
 passes the independent public clone gate 126/126. Local and remote revisions

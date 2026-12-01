@@ -1476,3 +1476,14 @@ The final synchronized Task 72 evidence commit is
 `d6edf5f3b1b8a636307265cc9c09dd3055833bb1`; its public clone passes 126/126
 checks with a clean tree. Local and remote revisions are equal and no
 compiler source changed.
+
+## Current authoritative sequence during Global Task 73 implementation
+
+The individual audit records Task 73 as `partially_implemented` against its
+exact definition at `Arc.md:8019`. The freeze manifest, detailed record, ADR
+0016, checker, CI invocation, and focused tests are present. The checker
+validates 16 canonical authoritative-source hashes and rejects a changed
+grammar with `ARC_EDITION_UNREVIEWED`; the focused gate passes 5/5. The first
+complete Arc 0.1 conformance suite remains explicitly `not_yet_passed`, and
+the complete repository, clean-clone, synchronized-record, and remote-parity
+gates are pending. Task 74 has not started.

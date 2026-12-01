@@ -1,0 +1,58 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+# ADR 0016: Global Task 73 Arc 0.1 edition freeze
+
+Status: Accepted; implementation complete, verification pending for Global Task 73
+
+Authority: Global Task 73 at `Arc.md:8019`:
+
+> Freeze the Arc 0.1 language edition and reject unreviewed syntax additions until the first conformance suite passes.
+
+## Decision
+
+Freeze the selected Arc 0.1 grammar and semantic policy surface described by
+`spec/arc-0.1-edition.json`. Treat the manifest's canonical hashes as the
+reviewed edition boundary. Until the first complete Arc 0.1 conformance suite
+passes, any changed grammar or policy source is an unreviewed syntax/semantic
+addition and must be rejected by the repository/CI freeze checker.
+
+ADR 0012 remains authoritative for the relationship between the broader Arc
+1.6 language authority and this bounded Arc 0.1 implementation edition. This
+ADR does not redefine Arc 1.6 or claim that the Stage 0 subset implements it.
+
+## Required change process
+
+No new syntax may be accepted by silently changing the parser, grammar, or
+policy document. A future change must:
+
+1. add or update an authoritative language decision record;
+2. update the frozen manifest's reviewed hashes and scope inventory;
+3. add positive, negative, diagnostic, and conformance coverage; and
+4. pass the complete repository gate before the edition status changes.
+
+`unreviewed_additions` is empty for the current edition. The freeze checker
+reports `ARC_EDITION_UNREVIEWED` for a changed frozen source or malformed
+review state.
+
+No unreviewed syntax additions are present in the current frozen manifest.
+
+## Evidence
+
+- `spec/arc-0.1-edition.json` contains the edition identity, exact definition,
+  frozen source hashes, deferred syntax inventory, rejection policy, and
+  pending conformance status.
+- `scripts/check_edition_freeze.py` validates the manifest and rejects a
+  changed frozen source.
+- `docs/task-073-edition-freeze.md` records the scope and boundary.
+- `tests/test_task_73_edition_freeze.py` verifies the public checker seam,
+  manifest coverage, CI integration, and mutation rejection.
+
+## Boundaries
+
+Python remains only the temporary Stage 0 bootstrap. The separate reference
+evaluator is a semantic oracle, not native compilation. This decision does
+not claim native output, permanent Python, evaluator/native equivalence, or
+Arc self-hosting. The first complete Arc 0.1 conformance suite remains a
+future gate and has not yet passed.
+
+No later global task is used to satisfy Task 73.

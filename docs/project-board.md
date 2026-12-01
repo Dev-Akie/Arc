@@ -523,7 +523,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8018`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 73: `deferred`
+### Task 73: `partially_implemented`
 
 - Definition: Freeze the Arc 0.1 language edition and reject unreviewed syntax additions until the first conformance suite passes.
 - Source: `Arc.md:8019`

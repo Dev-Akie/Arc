@@ -1,0 +1,63 @@
+{
+  "schema": "arc-language-edition-freeze-v1",
+  "task": 73,
+  "edition": "Arc 0.1",
+  "definition": "Freeze the Arc 0.1 language edition and reject unreviewed syntax additions until the first conformance suite passes.",
+  "freeze_state": "frozen_until_first_conformance_suite_passes",
+  "review_record": "decisions/0016-task-073-arc-0-1-edition-freeze.md",
+  "authoritative_files": {
+    "spec/Arc.ebnf": "6daade89af83b751b0e0c2ec6c53bad70d26d13a0d33370415cd2e29a256d270",
+    "spec/lexical-rules.md": "9291ad689ee095d5b5454b2dc81982359923cb4d15d6748dec078596a061c378",
+    "spec/type-system.md": "23a74d445c8cb6e40d8d425df33954fac4baf3dc954e57791bc1d9f37f5ef8c4",
+    "spec/evaluation-order.md": "d659018620da4404ba15442902277b041510a023220ddc462ef625efb65b1a56",
+    "spec/numeric-semantics.md": "6839b5da5819536ad61ae434b334e527b683d6a03cff8b69eb3f8e02cbd9896e",
+    "spec/runtime-semantics.md": "2c721c33ffdcd5ff8157cebf4fa8b4ebcb0738c44a8e63304b8c947a5169887a",
+    "spec/source-policy.md": "4b6e32fa560a3320c783993dcea21cb7c3dcd9dce29d11d038def48d03effd5a",
+    "spec/comment-policy.md": "c4ea842b3234a0b9be941e54ad3fbf1b2119f3de405d8b311b7a59a52a37766a",
+    "spec/identifier-policy.md": "c99de80ed3edb902cc1a69c9974a942379db1cfa1ff35377cfc71f2f01461ae2",
+    "spec/string-policy.md": "85711d864b317c5d06f8621ab3353e3df39e73a38197d3e0a62a582ea1b4cd89",
+    "spec/numeric-literal-policy.md": "5f46c391f35c5da14c743daf36797a6507dc20bb54791fb3f7654df819558c08",
+    "spec/operator-policy.md": "dcafef052e308a654b9b99333f6c5bafd587ba4f1f8ed9235a44266cd29f75c6",
+    "spec/binding-policy.md": "25ac5c0ac1ffc7e08589331c6797a498f4c1914e9b8c3664a4b4df7709630d3d",
+    "spec/function-policy.md": "879626e545dc020e7daed1c87a75fb092e2b9c82c22264b64f3f6e568c604329",
+    "decisions/0003-arc-0.1-language-subset.md": "def4001149589afa8bac6a1f0b1961e63635180d5bce6b019d54f5888b75bbce",
+    "decisions/0012-language-edition.md": "cb28745d0299177e1b5f361309d2450815da85a82c1d192bf94a35c49aca90c0"
+  },
+  "deferred_syntax": [
+    "import",
+    "export",
+    "class",
+    "record",
+    "trait",
+    "interface",
+    "generic",
+    "async",
+    "ownership",
+    "borrowing",
+    "raw_pointer",
+    "macro",
+    "reflection",
+    "package"
+  ],
+  "syntax_addition_policy": {
+    "reject_unreviewed": true,
+    "unreviewed_additions": [],
+    "required_review_steps": [
+      "Add or update an authoritative syntax/type decision record.",
+      "Update the frozen edition manifest and its reviewed hashes.",
+      "Add positive, negative, and diagnostic conformance coverage.",
+      "Run the complete repository verification gate before changing edition status."
+    ]
+  },
+  "conformance_suite": {
+    "status": "not_yet_passed",
+    "required_before_unfreezing": true,
+    "scope": "The first complete Arc 0.1 conformance suite is a later roadmap gate; current Stage 0 tests are not misreported as that suite."
+  },
+  "boundaries": {
+    "bootstrap": "Python is temporary Stage 0 only.",
+    "reference_evaluator": "Separate semantic oracle, not native compilation.",
+    "native": "No native output or evaluator/native equivalence is claimed.",
+    "self_hosting": "The long-term Arc-written compiler and self-hosting objective remain incomplete."
+  }
+}

@@ -593,9 +593,9 @@
       "task": 73,
       "definition": "Freeze the Arc 0.1 language edition and reject unreviewed syntax additions until the first conformance suite passes.",
       "spec_source": "Arc.md:8019",
-      "status": "deferred",
-      "evidence": "The project intentionally supports a documented Stage 0 subset while full Arc 0.1 conformance remains incomplete.",
-      "limitation": ""
+      "status": "partially_implemented",
+      "evidence": "spec/arc-0.1-edition.json, docs/task-073-edition-freeze.md, decisions/0016-task-073-arc-0-1-edition-freeze.md, scripts/check_edition_freeze.py, the CI gate, and tests/test_task_73_edition_freeze.py implement the edition-freeze boundary and focused rejection checks.",
+      "limitation": "The focused edition-freeze gate passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete. The first complete Arc 0.1 conformance suite remains not_yet_passed; no native, permanent-Python, evaluator/native-equivalence, or self-hosting claim is made."
     },
     {
       "task": 74,

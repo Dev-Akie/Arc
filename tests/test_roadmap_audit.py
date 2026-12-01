@@ -493,6 +493,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("scripts/check_grammar_determinism.py", records[71]["evidence"])
         self.assertIn("tests/test_task_72_grammar_determinism.py", records[71]["evidence"])
         self.assertIn("temporary Python Stage 0", records[71]["limitation"])
+        self.assertEqual(
+            records[72]["definition"],
+            "Freeze the Arc 0.1 language edition and reject unreviewed syntax additions until the first conformance suite passes.",
+        )
+        self.assertEqual(records[72]["status"], "partially_implemented")
+        self.assertIn("scripts/check_edition_freeze.py", records[72]["evidence"])
+        self.assertIn("tests/test_task_73_edition_freeze.py", records[72]["evidence"])
+        self.assertIn("not_yet_passed", records[72]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
