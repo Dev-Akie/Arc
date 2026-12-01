@@ -56,10 +56,11 @@ documentation-link gate, project-board generation, clean public clone, and
 ## Verification evidence
 
 Task 78 is verified by implementation commit
-`a2756cebd880c480dedda1257bfb563c492ccd1c` and the synchronized verification
+`a2756cebd880c480dedda1257bfb563c492ccd1c`, verification commit
+`48a5ae5d39042c1ca35263b6a4aac4dae828a6c8`, and the synchronized verification
 records. The focused suite passed 5/5, the existing CLI regression suite plus
-the focused suite passed 10/10, and the complete local suite passed 380 tests
-in 324.527 seconds with `OK`. Normal audit generation passed and emitted 770
+the focused suite passed 10/10, and the final complete local suite passed 380
+tests in 333.220 seconds with `OK`. Normal audit generation passed and emitted 770
 records; the roadmap-audit suite passed 4/4 in 153.170 seconds; documentation
 links passed `checked=163 local_links=53 errors=0`; the project-board suite
 passed 5/5; toolchain validation reported `lock_valid=true` with native
@@ -67,7 +68,7 @@ status `blocked`; Python byte compilation passed; and `git diff --check`
 passed.
 
 The independent public clone at
-`a2756cebd880c480dedda1257bfb563c492ccd1c` reported
+`48a5ae5d39042c1ca35263b6a4aac4dae828a6c8` reported
 `all_checks_passed=true`, `clean_git_clone=true`,
 `clean_tree_after_checks=true`, 380 tests with two expected skips, a passing
 770-record audit, passing valid/invalid fixture checks, passing Stage 0

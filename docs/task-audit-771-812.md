@@ -1084,7 +1084,7 @@ status, or Task 812's `completed_out_of_sequence` status.
 
 Global Task 78 is verified in the Tasks 1–770 audit against `Arc.md:8033`.
 Its focused CLI gate passed 5/5, the complete suite passed 380 tests, and the
-independent public clone at `a2756ce` passed all recorded checks with a clean
+independent public clone at `48a5ae5` passed all recorded checks with a clean
 tree. This Part XL audit records the progress without changing its own
 statuses: Task 777 remains `implemented_not_verified`, Task 791 remains
 `implemented_not_verified`, and Task 812 remains `completed_out_of_sequence`.

@@ -14958,9 +14958,9 @@ Global Task 78 is `verified` against the exact roadmap definition at
 commands.” The implementation and verification records are
 `compiler/stage0/arc0/cli.py`, `docs/task-078-cli-arguments.md`,
 `decisions/0021-task-078-cli-arguments.md`, and
-`tests/test_task_78_cli_arguments.py`. The focused gate passed 5/5, the
+`tests/test_task_78_cli_arguments.py`. The focused gate passed 5/5, the final
 complete suite passed 380 tests, the generated audit emitted 770 records, the
-public clone at `a2756ce` passed all checks, and the synchronized documentation
+public clone at `48a5ae5` passed all checks, and the synchronized documentation
 and board gates passed.
 
 Task 79 is the next global task and has not started. Its exact definition at

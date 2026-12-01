@@ -1762,9 +1762,9 @@ focused suite passed 5/5, the combined CLI suite passed 10/10, the complete
 local suite passed 380 tests in 324.527 seconds, the roadmap-audit suite
 passed 4/4, normal audit generation emitted 770 records, documentation links
 passed `163/53/0`, the board suite passed 5/5, toolchain validation passed
-with native status `blocked`, and `git diff --check` passed. The public clone
-at `a2756ce` reported `all_checks_passed=true`, a clean clone/tree, and 380
-tests with two expected skips.
+with native status `blocked`, and `git diff --check` passed. The final public
+clone at `48a5ae5` reported `all_checks_passed=true`, a clean clone/tree, and
+380 tests with two expected skips.
 
 Task 79 is the next global task and has not started. Its exact definition at
 `Arc.md:8034` is: “Implement source-file loading with UTF-8 validation and
