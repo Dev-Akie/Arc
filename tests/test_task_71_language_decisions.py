@@ -37,10 +37,11 @@ class Task71LanguageDecisionTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         self.assertTrue(ADR.is_file())
         record = RECORD.read_text(encoding="utf-8")
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn("temporary Python Stage 0", record)
         self.assertIn("separate reference evaluator", record)
         self.assertIn("not native compilation", record)
+        self.assertIn("Verification record", record)
 
     def test_manifest_has_one_complete_record_for_each_covered_point(self):
         data = json.loads(MANIFEST.read_text(encoding="utf-8"))

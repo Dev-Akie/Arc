@@ -2,7 +2,7 @@
 
 # ADR 0014: Task 71 language decision ledger
 
-Status: Implementing; the complete Task 71 coverage gate is pending
+Status: Accepted and verified for Global Task 71
 
 Authority: Global Task 71 at `Arc.md:8017`:
 
@@ -62,3 +62,15 @@ freeze remain separate roadmap tasks.
   boundaries.
 
 No Task 72 work is included in this ADR.
+
+## Verification record
+
+The test-first focused gate passed 4/4 in 0.016 seconds after the initial
+artifact-missing red run. The complete local repository suite passed 346 tests
+with 2 expected skips; the normal generated audit emitted 770 records; and an
+independent clean clone of public `Dev-Akie/Arc` at revision
+`be9d9e3ea94de61c98fc88044aad05355d5d65ed` passed all 126 recorded checks,
+including its 346-test suite, with a clean tree. These checks verify the
+decision-record coverage only. They do not implement deferred features or
+claim native compilation, permanent Python, evaluator/native equivalence, or
+Arc self-hosting.

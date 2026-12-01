@@ -14646,3 +14646,35 @@ Stage 0 bootstrap, the reference evaluator remains separate from
 compiler/native compilation, and the ledger does not claim native output,
 evaluator/native equivalence, permanent Python, or Arc self-hosting. Task 72
 grammar ambiguity review remains separate and has not started.
+
+## Current authoritative sequence after Global Task 71
+
+Global Task 71 is now `verified` against its exact definition at `Arc.md:8017`:
+“Create a language decision record for every disputed or deferred
+syntax/semantics point.” Its machine-readable manifest contains 36 individual
+records: 22 Arc 0.1 disputed/deferred entries and 14 future-edition deferrals.
+The human-readable ledger, ADR, focused coverage test, generated audit, and
+board are synchronized. The ledger verifies decision-record coverage; it does
+not implement deferred features.
+
+The focused Task 71 gate passed 4/4 in 0.016 seconds after the initial
+artifact-missing red run. The complete local suite passed 346 tests with `OK`
+and 2 expected skips in 274.237 seconds; the normal audit emitted 770 records;
+documentation links passed `149/53/0`; Stage 0 reported
+`bootstrap_compiler`/`native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the board remained 64 phases
+and 860 tasks; and `git diff --check` passed. The independent clean clone of
+public `Dev-Akie/Arc` at `be9d9e3ea94de61c98fc88044aad05355d5d65ed` passed all
+126 recorded checks, including its 346-test suite with 2 expected skips, and
+left a clean tree.
+
+Python remains only the temporary Stage 0 bootstrap, the reference evaluator
+remains separate from compiler/native compilation, and no native-output,
+evaluator/native-equivalence, permanent-Python, or Arc-self-hosting claim is
+made. Task 56 remains explicitly deferred; Task 777 and Task 791 retain their
+existing `implemented_not_verified` classifications, and Task 812 remains
+`completed_out_of_sequence`.
+
+The next eligible global task is Task 72, whose exact definition is:
+“Review the grammar for ambiguity and verify that the parser can implement it
+deterministically.” No Task 72 work is included in this milestone.

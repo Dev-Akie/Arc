@@ -1486,3 +1486,21 @@ remote-parity gates remain pending.
 The focused Task 71 ledger gate passes 4/4. Python remains only the temporary
 Stage 0 bootstrap and the reference evaluator remains separate. Task 72 has
 not started.
+
+## Current authoritative sequence after Global Task 71
+
+Task 71 is `verified` against the exact definition at `Arc.md:8017`: “Create
+a language decision record for every disputed or deferred syntax/semantics
+point.” The manifest contains 36 individual LDR records, and the ledger, ADR,
+focused test, generated audit, and board are synchronized. The focused gate
+passed 4/4 in 0.016 seconds after the initial artifact-missing red run; the
+complete local suite passed 346 tests with `OK` and 2 expected skips; the
+public clean clone at `be9d9e3ea94de61c98fc88044aad05355d5d65ed` passed all
+126 recorded checks with a clean tree; and the normal audit emitted 770
+records. Stage 0/reference-evaluator boundaries remain explicit.
+
+Task 56 remains explicitly deferred, Task 777 and Task 791 remain
+`implemented_not_verified`, and Task 812 remains `completed_out_of_sequence`.
+The next eligible global task is Task 72, whose exact definition is: “Review
+the grammar for ambiguity and verify that the parser can implement it
+deterministically.” No Task 72 work is included in this milestone.

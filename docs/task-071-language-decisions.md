@@ -1,6 +1,6 @@
 # Global Task 71 — language decision records
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -865,6 +865,41 @@ The F-series records the unresolved choices listed in the future-edition decisio
 ## Verification boundary
 
 This record verifies decision coverage through source/specification artifacts and public tests. It is not native compilation. Python remains only the temporary Stage 0 bootstrap; the reference evaluator remains a separate semantic oracle and is not compiler/native compilation. The ledger does not claim evaluator/native equivalence, permanent Python, native output, or Arc self-hosting.
+
+## Verification record
+
+- Test-first evidence: the initial focused run was intentionally executed
+  before the Task 71 artifacts existed and failed because the manifest and
+  language-decision record were missing. After the 36 records and ADR were
+  added, `python -m unittest tests.test_task_71_language_decisions -q`
+  passed all 4 tests in 0.016 seconds.
+- The standalone roadmap audit gate passed 4 tests in 133.793 seconds, and
+  the complete local repository suite passed 346 tests with `OK` and 2
+  expected skips in 274.237 seconds.
+- The normal audit generator passed and emitted 770 individual records. The
+  generated board remains 64 phases and 860 task cards. Documentation links
+  passed with `checked=149 local_links=53 errors=0`; Stage 0 reports
+  `bootstrap_compiler` with `native_output=false`; toolchain validation
+  reports `lock_valid=true` with native status `blocked`; and
+  `git diff --check` passed.
+- The independent clean-clone reproduction of the pushed public
+  `https://github.com/Dev-Akie/Arc.git` `main` revision
+  `be9d9e3ea94de61c98fc88044aad05355d5d65ed` passed all 126 recorded checks
+  with `clean_git_clone=true`, `all_checks_passed=true`, and
+  `clean_tree_after_checks=true`. Its nested complete suite passed 346 tests
+  with `OK` and 2 expected skips in 30.208 seconds; documentation links
+  remained `149/53/0`; the generated audit contained 770 records; and the
+  clone tree remained clean.
+- The implementation commit is
+  `be9d9e3ea94de61c98fc88044aad05355d5d65ed` (`feat: add task 71 language
+  decision ledger`). The synchronized verification commit and final remote
+  parity commit are recorded in the follow-up project records. No existing
+  compiler source or Git history was rewritten.
+- GitHub accepted the push while reporting the protected-main administrator
+  bypass for the pull-request rule and the expected `stage0` required-check
+  message. That is hosted push behavior, not evidence of a passing hosted
+  status check; the independent clean clone is the verification evidence
+  recorded above.
 
 ## Honest limits
 

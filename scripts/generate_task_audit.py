@@ -2262,7 +2262,7 @@ def classify(
             71,
             "verified",
             "docs/task-071-language-decisions.json contains 36 individual LDR records covering the Arc 0.1 disputed/deferred inventory and future-edition deferrals; docs/task-071-language-decisions.md and decisions/0014-task-071-language-decisions.md preserve all required problem/options/rule/rejection/compatibility/security/performance/example/test fields; tests/test_task_71_language_decisions.py verifies the manifest and every record section.",
-            "This verifies decision-record coverage through source/specification artifacts and tests. It does not implement deferred features, perform Task 72 grammar ambiguity review, claim native compilation, make Python permanent, merge the reference evaluator with the compiler, or claim Arc self-hosting.",
+            "This verifies decision-record coverage through source/specification artifacts and tests bounded by the temporary Python Stage 0 bootstrap and separate reference evaluator. It does not implement deferred features, perform Task 72 grammar ambiguity review, claim native compilation, make Python permanent, merge the reference evaluator with the compiler, or claim Arc self-hosting.",
         )
     else:
         apply_range(
