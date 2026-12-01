@@ -2,7 +2,7 @@
 
 # ADR 0018: Global Task 75 Stage 0 toolchain pin
 
-Status: Accepted; implementation complete, verification pending for Global Task 75
+Status: Accepted; Global Task 75 verified
 
 Authority: Global Task 75 at `Arc.md:8030`:
 
@@ -43,3 +43,21 @@ available; native status remains explicitly blocked.
 
 No native-output, permanent-Python, evaluator/native-equivalence, or Arc
 self-hosting claim follows from this pin.
+
+## Verification evidence
+
+The implementation and evidence commit is
+`9acc746edc197e496d1edd8555a1db5a8ea15eaf`. The focused Task 75 suite passed
+5/5; the complete local suite passed 365 tests in 284.811 seconds; normal
+audit generation emitted 770 records; documentation links passed
+`157/53/0`; the project-board suite passed 5/5; Stage 0 reported
+`bootstrap_compiler`/`native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; reproducibility reported
+`clean_copy=true`, `manifest_match=true`, and `tests_passed=true`; and
+`git diff --check` passed.
+
+An independent public clone of `https://github.com/Dev-Akie/Arc.git` at the
+same revision reported `all_checks_passed=true`,
+`clean_git_clone=true`, `clean_tree_after_checks=true`, no hidden local files,
+and 365 tests with two expected skips. Global Task 75 is therefore verified;
+the result remains limited to the temporary Stage 0 pin and procedure.

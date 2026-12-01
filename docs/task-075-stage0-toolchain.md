@@ -2,7 +2,7 @@
 
 # Global Task 75 — Stage 0 toolchain pin and procedure
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -109,5 +109,25 @@ clean build without the Python source implementation.
 - Test-first evidence: the initial Task 75 focused run failed because this
   record and ADR 0018 were absent; the missing artifacts were reported by the
   focused tests.
-- Final focused, complete-suite, audit-generation, clean-clone, and project
-  record evidence will be appended after the Task 75 promotion gates pass.
+- Implementation commit: `9acc746edc197e496d1edd8555a1db5a8ea15eaf`
+  (`feat: record task 75 stage0 toolchain procedure`) is pushed to
+  `origin/main`.
+- Focused Task 75 suite: 5/5 passed.
+- Complete local suite: 365 tests passed in 284.811 seconds.
+- Normal audit generation: 770 individual records emitted successfully.
+- Documentation links: `checked=157 local_links=53 errors=0`.
+- Project-board suite: 5/5 passed; board remains 64 phases and 860 tasks.
+- Stage 0 check: `status=bootstrap_compiler`, `native_output=false`.
+- Toolchain validator: `lock_valid=true`, host tools `pinned`, native status
+  `blocked` with the documented Windows/Linux-ELF limitation.
+- Reproducibility check: `clean_copy=true`, `manifest_match=true`,
+  `tests_passed=true`.
+- `git diff --check`: passed.
+- Independent public clone of `https://github.com/Dev-Akie/Arc.git` at
+  revision `9acc746edc197e496d1edd8555a1db5a8ea15eaf`: all recorded checks
+  passed, clean clone/tree, 365 tests with two expected skips, and generated
+  770-record audit.
+
+These results verify the Task 75 pin and procedure only. They do not claim
+native output, a permanent Python compiler, evaluator/native equivalence, or
+Arc self-hosting.

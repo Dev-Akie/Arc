@@ -14857,7 +14857,7 @@ procedure.”
 
 ## Current authoritative sequence during Global Task 75 implementation
 
-Global Task 75 is currently `implemented_not_verified` against its exact
+Global Task 75 is now `verified` against its exact
 definition at `Arc.md:8030`: “Pin the Stage 0 toolchain version and record its
 exact installation/build procedure.” `docs/task-075-stage0-toolchain.md` and
 `decisions/0018-task-075-stage0-toolchain.md` record Python 3.13.17, the
@@ -14865,12 +14865,16 @@ verified executable path, standard-library-only policy, official winget
 package/version metadata and installer SHA-256, and the exact installation,
 build, test, reproducibility, and diff-check procedure. The focused
 `tests/test_task_75_toolchain_pin.py` gate passes 5/5 after its test-first red
-run; the guarded audit generator emits an individual `implemented_not_verified`
-record for Task 75.
+run; the generated audit emits an individual `verified` record for Task 75.
 
-The complete suite, normal audit-generation, clean-clone, synchronized-record,
-and remote-parity gates remain pending, so Task 75 is not yet verified and
-Task 76 must not start. Python remains strictly temporary Stage 0
+The focused gate passed 5/5; the complete local suite passed 365 tests in
+284.811 seconds; normal audit generation emitted 770 records; documentation
+links passed `157/53/0`; the board suite passed 5/5; Stage 0 and toolchain
+checks passed with native status `blocked`; reproducibility passed;
+`git diff --check` passed; and the independent public clone at
+`9acc746edc197e496d1edd8555a1db5a8ea15eaf` passed all recorded checks with a
+clean tree and 365 tests with two expected skips. Task 76 is the next global
+task. Python remains strictly temporary Stage 0
 infrastructure; the reference evaluator remains separate from compiler/native
 compilation; and no native-output, permanent-Python, evaluator/native-
 equivalence, or Arc self-hosting claim is made.

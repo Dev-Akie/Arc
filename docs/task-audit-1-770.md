@@ -255,7 +255,7 @@ tests prove only that subset.
 | Tasks | Status | Evidence and limitation |
 |---:|---|---|
 | 74 | `implemented` / `verified` for the bootstrap decision | `decisions/0001-bootstrap-policy.md` and the Stage 0 source document the temporary Python bootstrap boundary. |
-| 75 | `implemented_not_verified` | `docs/task-075-stage0-toolchain.md` and ADR 0018 pin Python 3.13.17, the official winget package/version and installer digest, the exact installation/build procedure, and the temporary/native-unavailable boundary; `tests/test_task_75_toolchain_pin.py` is the focused gate. The complete verification cycle is pending. |
+| 75 | `verified` | `docs/task-075-stage0-toolchain.md` and ADR 0018 pin Python 3.13.17, the official winget package/version and installer digest, the exact installation/build procedure, and the temporary/native-unavailable boundary. `tests/test_task_75_toolchain_pin.py` passes 5/5; the complete suite passes 365 tests; normal audit generation emits 770 records; the public clone at `9acc746` passes all recorded checks. |
 | 76 | `implemented` | `compiler/stage0/arc0` is a real Python package with source loading, diagnostics, and pipeline modules. |
 | 77 | `partially_implemented` | `arc-seed.py` and module entry points exist; no complete deterministic build script/package exists. |
 | 78 | `partially_implemented` | CLI commands exist for inspection/checking/evaluation/formatting/IR; `build` intentionally reports that native backend is not implemented. |
@@ -1527,21 +1527,26 @@ generated audit contains 770 records. Task 75 is the next global task.
 
 ## Current authoritative sequence during Global Task 75 implementation
 
-The generated individual audit records Task 75 as `implemented_not_verified`
-against its exact definition at `Arc.md:8030`: “Pin the Stage 0 toolchain
-version and record its exact installation/build procedure.” The task record
-and ADR 0018 pin Python 3.13.17, its verified Windows executable path,
-standard-library-only policy, official winget package/version metadata and
-installer SHA-256, and the exact installation/build/verification command
-sequence. They preserve the explicit `bootstrap_compiler`/`native_output=false`
-boundary and the current native status `blocked` on the Windows host.
+The generated individual audit records Task 75 as `verified` against its exact
+definition at `Arc.md:8030`: “Pin the Stage 0 toolchain version and record its
+exact installation/build procedure.” The task record and ADR 0018 pin Python
+3.13.17, its verified Windows executable path, standard-library-only policy,
+official winget package/version metadata and installer SHA-256, and the exact
+installation/build/verification command sequence. They preserve the explicit
+`bootstrap_compiler`/`native_output=false` boundary and the current native
+status `blocked` on the Windows host.
 
 The test-first Task 75 focused suite passes 5/5 after an initial red run
-identified the missing task artifacts. The guarded audit generator emits 770
-individual records and records Task 75 as `implemented_not_verified`. The
-complete suite, normal audit-generation, clean-clone, synchronized-record, and
-remote-parity gates remain pending; therefore Task 75 is not yet `verified`.
-Task 76 must not start before that promotion.
+identified the missing task artifacts. The complete local suite passes 365
+tests in 284.811 seconds; normal audit generation emits 770 records;
+documentation links pass `157/53/0`; the board suite passes 5/5; Stage 0 and
+toolchain checks pass with native status `blocked`; reproducibility reports
+`clean_copy=true`, `manifest_match=true`, and `tests_passed=true`; and
+`git diff --check` passes. The public clone of
+`https://github.com/Dev-Akie/Arc.git` at
+`9acc746edc197e496d1edd8555a1db5a8ea15eaf` passes all recorded checks with a
+clean clone/tree and 365 tests with two expected skips. Task 75 is verified;
+Task 76 is the next global task.
 
 Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 `implemented_not_verified`, and Task 812 remains

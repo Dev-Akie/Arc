@@ -609,9 +609,9 @@
       "task": 75,
       "definition": "Pin the Stage 0 toolchain version and record its exact installation/build procedure.",
       "spec_source": "Arc.md:8030",
-      "status": "implemented_not_verified",
-      "evidence": "docs/task-075-stage0-toolchain.md and decisions/0018-task-075-stage0-toolchain.md record the Python 3.13.17 pin, official winget metadata, exact installation/build procedure, and temporary Stage 0 boundaries; tests/test_task_75_toolchain_pin.py provides the focused gate.",
-      "limitation": "The focused Task 75 gate may pass, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete. No native, permanent-Python, evaluator/native-equivalence, or Arc self-hosting claim is made."
+      "status": "verified",
+      "evidence": "docs/task-075-stage0-toolchain.md and decisions/0018-task-075-stage0-toolchain.md pin Python 3.13.17, its exact executable path, standard-library-only policy, official winget package/version/install procedure, installer SHA-256, deterministic Stage 0 build commands, and expected native-unavailable boundary; docs/toolchain-lock.json, docs/build-stage0.md, tests/test_task_75_toolchain_pin.py, and the focused gate verify the record.",
+      "limitation": "This verifies the temporary Stage 0 toolchain pin and procedure only. It does not claim native output, a permanent Python compiler, evaluator/native equivalence, or Arc self-hosting; the documented Arc-written replacement and native bootstrap exit criteria remain later work."
     },
     {
       "task": 76,

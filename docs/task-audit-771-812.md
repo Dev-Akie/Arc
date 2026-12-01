@@ -1032,11 +1032,12 @@ is being used to bypass the global sequence.
 
 ## Cross-range context during Global Task 75 implementation
 
-Global Task 75 is the current global task in the Tasks 1–770 audit and is
-`implemented_not_verified`. This Part XL audit does not change its status and
-does not authorize later Part XL implementation. Task 777 remains the
+Global Task 75 is verified in the Tasks 1–770 audit. This Part XL audit does
+not change that status and does not authorize later Part XL implementation.
+Task 777 remains the
 active-phase earliest incomplete task and `implemented_not_verified`, Task 791
 remains `implemented_not_verified`, and Task 812 remains
-`completed_out_of_sequence`. The Task 75 record pins the temporary Python
-Stage 0 toolchain only; it makes no native, permanent-Python, evaluator/native
-equivalence, or self-hosting claim.
+`completed_out_of_sequence`. The Task 75 record and public clone evidence pin
+the temporary Python Stage 0 toolchain only; they make no native,
+permanent-Python, evaluator/native equivalence, or self-hosting claim. The next
+global task is Task 76.
