@@ -140,8 +140,12 @@ reclassified as implemented.
   `6c1a8504300f39c17fb83a73868ca4a92436782a` passes 126/126 checks, including
   a 350-test suite with two expected skips, `checked=151 local_links=53
   errors=0`, a 770-record audit, and a clean tree after checks. The final
-  synchronized verification commit and its clone evidence are recorded in the
-  project records after promotion.
+  synchronized verification commit is `d6edf5f3b1b8a636307265cc9c09dd3055833bb1`
+  (`docs: verify task 72 grammar determinism`). Its independent public clone
+  passes 126/126 checks, including a 350-test suite with two expected skips,
+  `checked=151 local_links=53 errors=0`, a 770-record audit, and a clean tree
+  after checks. Local `HEAD`, `origin/main`, and their merge base are all
+  `d6edf5f3b1b8a636307265cc9c09dd3055833bb1`; no compiler source changed.
 
 ## Honest limits
 

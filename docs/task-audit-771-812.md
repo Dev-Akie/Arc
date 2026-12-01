@@ -989,3 +989,7 @@ incomplete task and `implemented_not_verified`, Task 791 remains
 `implemented_not_verified`, and Task 812 remains
 `completed_out_of_sequence`. The next global task is Task 73; no Part XL task
 is being used to bypass the global sequence, and no Task 73 work has started.
+
+The final global Task 72 evidence commit is
+`d6edf5f3b1b8a636307265cc9c09dd3055833bb1`; it does not alter the Part XL
+classifications or authorize work on Task 73 in this Part XL audit.

@@ -1542,3 +1542,8 @@ Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 `completed_out_of_sequence`. The next global task is Task 73, whose exact
 definition is “Freeze the Arc 0.1 language edition and reject unreviewed
 syntax additions until the first conformance suite passes.”
+
+Final synchronized evidence commit `d6edf5f3b1b8a636307265cc9c09dd3055833bb1`
+(`docs: verify task 72 grammar determinism`) is pushed to `origin/main` and
+passes the independent public clone gate 126/126. Local and remote revisions
+are equal, the working tree is clean, and no compiler source changed.

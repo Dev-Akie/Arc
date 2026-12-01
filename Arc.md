@@ -14705,6 +14705,13 @@ Task 56 remains explicitly deferred; Task 777 and Task 791 retain
 `completed_out_of_sequence`. The next eligible global task remains Task 72
 until its final verification gates pass.
 
+Final synchronized evidence is commit
+`d6edf5f3b1b8a636307265cc9c09dd3055833bb1` (`docs: verify task 72 grammar
+determinism`). Its public clone passes 126/126 checks with 350 tests and two
+expected skips; local `HEAD`, `origin/main`, and their merge base are equal;
+the working tree is clean; and no compiler source changed. The next eligible
+global task is Task 73.
+
 ## Current authoritative sequence after Global Task 72
 
 Global Task 72 is now `verified` against its exact authoritative definition

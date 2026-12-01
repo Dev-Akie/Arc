@@ -1471,3 +1471,8 @@ Task 56 remains explicitly deferred. Task 777 and Task 791 retain
 `implemented_not_verified`, and Task 812 remains
 `completed_out_of_sequence`. Task 73 is the next globally eligible task; no
 Task 73 implementation is included here.
+
+The final synchronized Task 72 evidence commit is
+`d6edf5f3b1b8a636307265cc9c09dd3055833bb1`; its public clone passes 126/126
+checks with a clean tree. Local and remote revisions are equal and no
+compiler source changed.
