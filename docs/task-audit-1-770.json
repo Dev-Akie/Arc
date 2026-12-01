@@ -529,17 +529,17 @@
       "task": 65,
       "definition": "Write `spec/numeric-semantics.md` with fixed-width arithmetic and floating-point policy.",
       "spec_source": "Arc.md:8011",
-      "status": "implemented_not_verified",
-      "evidence": "The numeric/runtime extracts exist.",
-      "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
+      "status": "verified",
+      "evidence": "spec/numeric-semantics.md and docs/task-065-numeric-semantics.md define the complete Arc 0.1 fixed-width signed/unsigned integer inventory, ranges, checked arithmetic and no-implicit-wrapping rule, division/remainder and zero-divisor behavior, IEEE-754 f32/f64 policy, NaN/infinity/signed-zero handling, and explicit conversion boundaries. compiler/stage0/arc0/semantics.py provides the named width registry and aliases; tests/test_task_65_numeric_semantics.py plus Task 39, 47, 48, 63, compiler, and IR regressions pass.",
+      "limitation": "This verifies the normative policy and supported temporary Stage 0/reference-evaluator subset. Width-preserving native arithmetic, native f32/ABI behavior, evaluator/native equivalence, native compilation, permanent Python removal, Arc self-hosting, and future narrow-width runtime diagnostics remain incomplete."
     },
     {
       "task": 66,
       "definition": "Write `spec/runtime-semantics.md` with startup, output, exit status, and runtime failure behavior.",
       "spec_source": "Arc.md:8012",
       "status": "implemented_not_verified",
-      "evidence": "The numeric/runtime extracts exist.",
-      "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
+      "evidence": "The runtime semantics extract exists.",
+      "limitation": "The dedicated Task 66 artifact and complete runtime verification remain outstanding."
     },
     {
       "task": 67,
