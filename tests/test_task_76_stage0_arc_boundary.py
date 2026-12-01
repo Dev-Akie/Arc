@@ -29,7 +29,7 @@ class Task76Stage0BoundaryTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         self.assertTrue(ADR.is_file())
         record = RECORD.read_text(encoding="utf-8")
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn(self.exact_definition, record)
 
     def test_boundary_allows_bootstrap_compiler_but_prohibits_transpilation(self):

@@ -14885,7 +14885,7 @@ Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 
 ## Current authoritative sequence during Global Task 76 implementation
 
-Global Task 76 is currently `implemented_not_verified` against its exact
+Global Task 76 is now `verified` against its exact
 definition at `Arc.md:8031`: “Define the boundary between Stage 0 and Arc:
 Stage 0 may implement the compiler, but must not transpile Arc source into
 another high-level language.” `docs/task-076-stage0-arc-boundary.md` and
@@ -14894,8 +14894,14 @@ compiler-hosting role, prohibit high-level source translation, preserve Arc's
 authoritative syntax/type/IR ownership, keep the reference evaluator separate,
 and maintain the native/self-hosting boundaries. The focused
 `tests/test_task_76_stage0_arc_boundary.py` suite passes 5/5 after an initial
-red run found the missing record/ADR; the complete verification cycle remains
-pending, so Task 77 must not start.
+red run found the missing record/ADR. The focused gate passed 5/5; the
+complete local suite passed 370 tests in 288.015 seconds; normal audit
+generation emitted 770 records; documentation links passed `159/53/0`; the
+board suite passed 5/5; Stage 0/toolchain and reproducibility checks passed;
+`git diff --check` passed; and the independent public clone at
+`1abd2e7993c47e4e9e9dde1166d13d647aa30117` passed all recorded checks with a
+clean tree and 370 tests with two expected skips. Task 77 is the next global
+task.
 
 Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 `implemented_not_verified`, and Task 812 remains

@@ -256,7 +256,7 @@ tests prove only that subset.
 |---:|---|---|
 | 74 | `implemented` / `verified` for the bootstrap decision | `decisions/0001-bootstrap-policy.md` and the Stage 0 source document the temporary Python bootstrap boundary. |
 | 75 | `verified` | `docs/task-075-stage0-toolchain.md` and ADR 0018 pin Python 3.13.17, the official winget package/version and installer digest, the exact installation/build procedure, and the temporary/native-unavailable boundary. `tests/test_task_75_toolchain_pin.py` passes 5/5; the complete suite passes 365 tests; normal audit generation emits 770 records; the public clone at `9acc746` passes all recorded checks. |
-| 76 | `implemented_not_verified` | `docs/task-076-stage0-arc-boundary.md` and ADR 0019 define the allowed temporary Stage 0 compiler-hosting role and prohibit transpiling Arc source into another high-level language; `tests/test_task_76_stage0_arc_boundary.py` is the focused gate. |
+| 76 | `verified` | `docs/task-076-stage0-arc-boundary.md` and ADR 0019 define the allowed temporary Stage 0 compiler-hosting role and prohibit transpiling Arc source into another high-level language. `tests/test_task_76_stage0_arc_boundary.py` passes 5/5; the complete suite passes 370 tests; normal audit generation emits 770 records; and the public clone at `1abd2e7` passes all recorded checks. |
 | 77 | `partially_implemented` | `arc-seed.py` and module entry points exist; no complete deterministic build script/package exists. |
 | 78 | `partially_implemented` | CLI commands exist for inspection/checking/evaluation/formatting/IR; `build` intentionally reports that native backend is not implemented. |
 | 79–82 | `implemented` / `verified` for the Stage 0 subset | Source loading, diagnostics, lexing, parsing, AST, and semantic pipeline are exercised by the baseline tests. |
@@ -1557,16 +1557,21 @@ compilation, and no native, permanent-Python, evaluator/native-equivalence,
 
 ## Current authoritative sequence during Global Task 76 implementation
 
-The generated individual audit records Task 76 as `implemented_not_verified`
-against its exact definition at `Arc.md:8031`: “Define the boundary between
-Stage 0 and Arc: Stage 0 may implement the compiler, but must not transpile Arc
-source into another high-level language.” The task record and ADR 0019 define
-the allowed compiler-hosting role, the prohibited high-level translation role,
-the Arc-owned syntax/type/IR boundary, the separate reference evaluator, the
+The generated individual audit records Task 76 as `verified` against its exact
+definition at `Arc.md:8031`: “Define the boundary between Stage 0 and Arc:
+Stage 0 may implement the compiler, but must not transpile Arc source into
+another high-level language.” The task record and ADR 0019 define the allowed
+compiler-hosting role, the prohibited high-level translation role, the
+Arc-owned syntax/type/IR boundary, the separate reference evaluator, the
 native-output limitation, and the Arc self-hosting exit criteria. The focused
-Task 76 suite passes 5/5; the complete repository, clean-clone,
-synchronized-record, and remote-parity gates remain pending, so Task 76 is not
-yet `verified` and Task 77 must not start.
+Task 76 suite passes 5/5; the complete local suite passes 370 tests in
+288.015 seconds; normal audit generation emits 770 records; documentation
+links pass `159/53/0`; the board suite passes 5/5; Stage 0/toolchain and
+reproducibility checks pass; and `git diff --check` passes. The public clone of
+`https://github.com/Dev-Akie/Arc.git` at
+`1abd2e7993c47e4e9e9dde1166d13d647aa30117` passes all recorded checks with a
+clean clone/tree and 370 tests with two expected skips. Task 76 is verified;
+Task 77 is the next global task.
 
 Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 `implemented_not_verified`, and Task 812 remains

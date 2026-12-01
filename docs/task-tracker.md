@@ -1609,15 +1609,18 @@ permanent-Python, evaluator/native-equivalence, or self-hosting claim is made.
 
 ## Current authoritative sequence during Global Task 76 implementation
 
-Global Task 76 is `implemented_not_verified` against `Arc.md:8031`: “Define
+Global Task 76 is `verified` against `Arc.md:8031`: “Define
 the boundary between Stage 0 and Arc: Stage 0 may implement the compiler, but
 must not transpile Arc source into another high-level language.”
 `docs/task-076-stage0-arc-boundary.md` and ADR 0019 define the permitted
 temporary compiler-hosting role, prohibit high-level source translation, keep
 the reference evaluator separate, and preserve the native/self-hosting
-boundaries. The focused Task 76 suite passes 5/5; the complete suite,
-normal audit/clean-clone parity, synchronized records, and final verification
-commit remain pending. Task 77 must not start.
+boundaries. The focused Task 76 suite passed 5/5; the complete local suite
+passed 370 tests in 288.015 seconds; documentation links passed `159/53/0`;
+the board suite passed 5/5; Stage 0/toolchain and reproducibility checks
+passed; `git diff --check` passed; and the independent public clone of
+`1abd2e7` passed all recorded checks with a clean tree and 370 tests with two
+expected skips. Task 77 is the next global task.
 
 Task 56 remains explicitly deferred; Task 777 and Task 791 remain
 `implemented_not_verified`; and Task 812 remains

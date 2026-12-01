@@ -2,7 +2,7 @@
 
 # ADR 0019: Global Task 76 Stage 0/Arc boundary
 
-Status: Accepted; implementation complete, verification pending for Global Task 76
+Status: Accepted; Global Task 76 verified
 
 Authority: Global Task 76 at `Arc.md:8031`:
 
@@ -33,3 +33,21 @@ self-hosting generations remain required future evidence.
 The deterministic Stage 0 check therefore reports a bootstrap compiler
 manifest with `native_output=false`; it is not a translated Arc program. The
 focused boundary test is `tests/test_task_76_stage0_arc_boundary.py`.
+
+## Verification evidence
+
+The implementation and evidence commit is
+`1abd2e7993c47e4e9e9dde1166d13d647aa30117`. The focused Task 76 suite passed
+5/5; the complete local suite passed 370 tests in 288.015 seconds; normal
+audit generation emitted 770 records; documentation links passed
+`159/53/0`; the project-board suite passed 5/5; Stage 0 reported
+`bootstrap_compiler`/`native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; reproducibility reported
+`clean_copy=true`, `manifest_match=true`, and `tests_passed=true`; and
+`git diff --check` passed.
+
+An independent public clone of `https://github.com/Dev-Akie/Arc.git` at the
+same revision reported `all_checks_passed=true`,
+`clean_git_clone=true`, `clean_tree_after_checks=true`, no hidden local files,
+and 370 tests with two expected skips. Global Task 76 is therefore verified;
+the result remains limited to the temporary Stage 0/Arc boundary.

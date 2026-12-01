@@ -1044,11 +1044,12 @@ global task is Task 76.
 
 ## Cross-range context during Global Task 76 implementation
 
-Global Task 76 is the current global task in the Tasks 1–770 audit and is
-`implemented_not_verified`. This Part XL audit does not change its status and
-does not authorize later Part XL implementation. Task 777 remains the
+Global Task 76 is verified in the Tasks 1–770 audit. This Part XL audit does
+not change that status and does not authorize later Part XL implementation.
+Task 777 remains the
 active-phase earliest incomplete task and `implemented_not_verified`, Task 791
 remains `implemented_not_verified`, and Task 812 remains
-`completed_out_of_sequence`. The Task 76 boundary record preserves the
-temporary Python/no-transpilation rule, separate evaluator, native limitation,
-and Arc self-hosting requirement.
+`completed_out_of_sequence`. The Task 76 boundary record and public clone
+evidence preserve the temporary Python/no-transpilation rule, separate
+evaluator, native limitation, and Arc self-hosting requirement. The next
+global task is Task 77.

@@ -2,7 +2,7 @@
 
 # Global Task 76 — Stage 0/Arc boundary
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -53,5 +53,28 @@ the allowed compiler-hosting role, the prohibited transpilation role, the
 dependency register's explicit boundaries, the bootstrap manifest's
 `status=bootstrap_compiler`/`native_output=false` result, evaluator separation,
 and the self-hosting/native-output limitations. The complete repository,
-clean-clone, synchronized-record, and remote-parity results will be appended
-after the focused gate and final verification cycle pass.
+## Verification record
+
+- Test-first evidence: the initial focused Task 76 run failed because the
+  boundary record and ADR 0019 were absent; after they were added, the focused
+  suite passed 5/5.
+- Implementation commit: `1abd2e7993c47e4e9e9dde1166d13d647aa30117`
+  (`feat: record task 76 stage0 arc boundary`) is pushed to `origin/main`.
+- Complete local suite: 370 tests passed in 288.015 seconds.
+- Normal audit generation: 770 individual records emitted successfully.
+- Documentation links: `checked=159 local_links=53 errors=0`.
+- Project-board suite: 5/5 passed; board remains 64 phases and 860 tasks.
+- Stage 0 check: `status=bootstrap_compiler`, `native_output=false`.
+- Toolchain validator: `lock_valid=true`, host tools `pinned`, native status
+  `blocked` with the documented Windows/Linux-ELF limitation.
+- Reproducibility check: `clean_copy=true`, `manifest_match=true`,
+  `tests_passed=true`.
+- `git diff --check`: passed.
+- Independent public clone of `https://github.com/Dev-Akie/Arc.git` at
+  revision `1abd2e7993c47e4e9e9dde1166d13d647aa30117`: all recorded checks
+  passed, clean clone/tree, 370 tests with two expected skips, and generated
+  770-record audit.
+
+These results verify the Stage 0/Arc boundary only. They do not claim native
+output, a permanent Python compiler, evaluator/native equivalence, or Arc
+self-hosting.
