@@ -2212,7 +2212,7 @@ def classify(
             70,
             70,
             "verified",
-            "fixtures/task70 contains 25 nested conditional, loop, switch, recursion, and scope fixtures, with docs/task-070-nested-fixtures.json recording each expected category, output, and exit code. docs/task-070-nested-fixtures.md records the temporary Stage 0/reference-evaluator/IR boundary; tests/test_task_70_nested_fixtures.py compiles, runs, and verifies lowered IR for every fixture.",
+            "fixtures/task70 contains 25 nested conditional, loop, switch, recursion, and scope fixtures, with docs/task-070-nested-fixtures.json recording each expected category, output, and exit code. docs/task-070-nested-fixtures.md records the complete local and public clean-clone gates; tests/test_task_70_nested_fixtures.py compiles, runs, and verifies lowered IR for every fixture.",
             "This verifies the required nested fixture corpus against the temporary Python Stage 0/reference-evaluator/typed-IR subset. It does not claim native compilation, permanent Python removal, evaluator/native equivalence, or Arc self-hosting.",
         )
     else:

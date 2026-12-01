@@ -1378,25 +1378,26 @@ each fixture; the 100 new Arc-owned sources carry the Apache-2.0 SPDX header.
 - Earliest incomplete globally: Task 56, explicitly deferred.
 - Earliest incomplete in the active Part XL phase: Task 777,
   implemented_not_verified.
-- Next global task: Task 70, after verified Task 69. Task 69's manifest covers
-  34 forms, 561 precedence pairs, and 34 associativity rules, and its complete
-  verification cycle passes. Task 70 is `implemented_not_verified`: the
-  25-fixture corpus and focused execution/lowering gate are present, while
-  the complete repository, clean-clone, synchronized-record, and remote-
-  parity gates remain pending.
+- Task 70 is now `verified` against its exact definition at `Arc.md:8016`:
+  “Create nested conditional, nested loop, switch, recursion, and scope
+  fixtures.” Its manifest contains 25 fixtures, five for each required
+  category, and all verification gates pass.
+- Next global task: Task 71, whose exact definition is “Create parser tests
+  for every ambiguous construct and disputed syntax decision.” No Task 71
+  work is included in this milestone.
 
-The generated audit emits all 770 records and classifies Task 70 as
-`implemented_not_verified`. The Stage 0/reference-evaluator boundary remains
-explicit; no native or self-hosting claim is made.
+The generated audit emits all 770 records and classifies Task 70 as `verified`.
+The Stage 0/reference-evaluator boundary remains explicit; no native or
+self-hosting claim is made.
 
-Current local verification measured the Task 69 plus Task 44/Task 64 slice
-14/14 in 0.019 seconds; the complete suite 339 tests OK with 2 expected skips
-in 325.864 seconds. Documentation links are checked=146/local_links=53/errors=0;
-Stage 0 is
-bootstrap_compiler/native_output=false; toolchain lock_valid=true with native
-status blocked; the board is 64 phases/860 tasks; and git diff --check passes.
-The independent clean-clone gate against implementation revision
-`064d9155cfe51cdb2447777538a8875671caf325` passed all 126 recorded checks,
-including a 339-test nested suite with 2 expected skips in 33.245 seconds. The
-generated 770-record audit classifies Task 69 as verified. The final evidence
-commit and remote parity are recorded in the project-management note.
+Current Task 70 verification measured the dedicated fixture gate at 3/3 in
+0.029 seconds; the complete local suite passed 342 tests with `OK` in
+273.233 seconds; documentation links are `checked=147/local_links=53/errors=0`;
+Stage 0 is `bootstrap_compiler/native_output=false`; toolchain
+`lock_valid=true` with native status `blocked`; the board is 64 phases/860
+tasks; and `git diff --check` passes. The public clean-clone gate against
+remote revision `d6d2a7627f2360eeffc0a6b1a7a0d57210b509a6` passed all 126
+recorded checks, including a 342-test nested suite with 2 expected skips in
+29.604 seconds. The generated 770-record audit classifies Task 70 as verified.
+The final evidence commit and remote parity are recorded in the
+project-management note.

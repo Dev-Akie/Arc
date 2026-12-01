@@ -1437,7 +1437,7 @@ passed the same 26 checks; its nested suite passed 330 tests with 2 expected
 skips in 30.058 seconds. Remote parity and Obsidian synchronization follow
 this final local evidence.
 
-## Current authoritative sequence during Global Task 68
+## Current authoritative sequence after Global Task 70
 
 Task 68 is verified against the exact definition at
 Arc.md:8014: “Create at least 100 invalid fixtures with the exact expected
@@ -1450,27 +1450,26 @@ diagnostic code, severity, and source range for every fixture.
 - Earliest incomplete globally: Task 56, explicitly deferred.
 - Earliest incomplete in the active Part XL phase: Task 777,
   implemented_not_verified.
-- Next global task: Task 70, after verified Task 69. Task 69's manifest covers
-  34 forms, 561 precedence pairs, and 34 associativity rules; its complete
-  verification cycle passes. Task 70 is `implemented_not_verified`: 25 nested
-  control-flow fixtures and the focused execution/lowering gate are present,
-  but the complete repository, clean-clone, synchronized-record, and
-  remote-parity gates remain pending.
+- Task 70 is now `verified` against its exact definition at `Arc.md:8016`:
+  “Create nested conditional, nested loop, switch, recursion, and scope
+  fixtures.” Its manifest contains 25 fixtures, five for each required
+  category, and all verification gates pass.
+- Next global task: Task 71, whose exact definition is “Create parser tests
+  for every ambiguous construct and disputed syntax decision.” No Task 71
+  work is included in the Task 70 milestone.
 
 The focused Task 70 fixture gate passes 3/3, and the generated audit contains
-770 records and classifies Task 70 as `implemented_not_verified`. Python
-remains only the temporary Stage 0 bootstrap and the reference evaluator
-remains separate.
+770 records and classifies Task 70 as `verified`. Python remains only the
+temporary Stage 0 bootstrap and the reference evaluator remains separate.
 
-Current local verification measured the Task 69 plus Task 44/Task 64 slice
-14/14 in 0.019 seconds; the complete suite 339 tests OK with 2 expected skips
-in 325.864 seconds. Documentation links are checked=146/local_links=53/errors=0;
-Stage 0 is
-bootstrap_compiler/native_output=false; toolchain lock_valid=true with native
-status blocked; the board is 64 phases/860 tasks; and git diff --check passes.
-The independent clean-clone gate against implementation revision
-`064d9155cfe51cdb2447777538a8875671caf325` passed all 126 recorded checks with
-`clean_git_clone=true`, `all_checks_passed=true`, and
-`clean_tree_after_checks=true`; its nested suite passed 339 tests with 2
-expected skips in 33.245 seconds. Task 69 is verified after the clean-clone
-and final-record gates above.
+Current Task 70 verification measured the dedicated fixture gate at 3/3 in
+0.029 seconds; the complete local suite passed 342 tests with `OK` in
+273.233 seconds; documentation links are `checked=147/local_links=53/errors=0`;
+Stage 0 is `bootstrap_compiler/native_output=false`; toolchain
+`lock_valid=true` with native status `blocked`; the board is 64 phases/860
+tasks; and `git diff --check` passes. The public clean-clone gate against
+remote revision `d6d2a7627f2360eeffc0a6b1a7a0d57210b509a6` passed all 126
+recorded checks with `clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 342 tests with 2
+expected skips in 29.604 seconds. Task 70 is verified after the final
+record and remote-parity gates above.

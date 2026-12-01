@@ -521,7 +521,7 @@
         {
           "id": 70,
           "definition": "Create nested conditional, nested loop, switch, recursion, and scope fixtures.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8016
         },

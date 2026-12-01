@@ -14586,7 +14586,7 @@ passed the same 26 checks; its nested suite passed 330 tests with 2 expected
 skips in 30.058 seconds. Remote parity and Obsidian synchronization follow
 this final local evidence.
 
-## Current authoritative sequence during Global Task 68
+## Current authoritative sequence after Global Task 70
 
 Global Task 68 is now verified against its exact
 definition at Arc.md:8014: “Create at least 100 invalid fixtures with the
@@ -14603,31 +14603,30 @@ diagnostic contract.
 - Earliest incomplete task globally: Task 56, explicitly deferred.
 - Earliest incomplete task in the active Part XL phase: Task 777,
   implemented_not_verified.
-- Current next global task: Task 70, after verified Task 69. Task 69's exact
-  definition was “Create test cases for every operator-precedence pair and
-  every associativity rule”; its manifest covers 34 forms, 561 precedence
-  pairs, and 34 associativity rules, and its complete verification cycle
-  passes. Task 70 is `implemented_not_verified`: its 25-fixture corpus and
-  focused execution/lowering gate are present, while the complete
-  repository, clean-clone, synchronized-record, and remote-parity gates are
-  still pending.
+- Task 70 is now `verified` against its exact definition at `Arc.md:8016`:
+  “Create nested conditional, nested loop, switch, recursion, and scope
+  fixtures.” Its manifest contains 25 fixtures, five each for nested
+  conditionals, loops, switch, recursion, and scope; the focused, complete,
+  audit, clean-clone, Git-parity, and project-record gates all pass.
+- Next global task: Task 71. Its exact definition is “Create parser tests for
+  every ambiguous construct and disputed syntax decision.” No Task 71 work is
+  included in the Task 70 milestone.
 
 The focused Task 70 fixture gate passes 3/3; the generated audit emits 770
-records and classifies Task 70 as `implemented_not_verified`. The fixture
-corpus remains bounded by the temporary Python Stage 0/reference-evaluator
-boundary and makes no native-compilation, permanent-Python,
-evaluator/native-equivalence, or Arc-self-hosting claim.
+records and classifies Task 70 as `verified`. The fixture corpus remains
+bounded by the temporary Python Stage 0/reference-evaluator boundary and
+makes no native-compilation, permanent-Python, evaluator/native-equivalence,
+or Arc-self-hosting claim.
 
-Current local verification measured the Task 69 plus Task 44/Task 64 slice
-14/14 in 0.019 seconds; the complete suite 339 tests OK with 2 expected skips
-in 325.864 seconds. Documentation links are checked=146/local_links=53/errors=0;
-Stage 0 is
-bootstrap_compiler with native_output=false; toolchain lock_valid=true with
-native status blocked; the board is 64 phases/860 tasks; and git diff --check
-passes. The independent clean-clone gate against implementation revision
-`064d9155cfe51cdb2447777538a8875671caf325` passed all 126 recorded checks with
-`clean_git_clone=true`, `all_checks_passed=true`, and
-`clean_tree_after_checks=true`; its nested suite passed 339 tests with 2
-expected skips in 33.245 seconds, and its generated audit contained 770
-records. Task 68 and Task 69 are therefore verified; the synchronized evidence
-commit and remote parity are recorded in the project-management notes.
+Current Task 70 verification measured the dedicated fixture gate at 3/3 in
+0.029 seconds; the complete local suite passed 342 tests with `OK` in
+273.233 seconds; documentation links are `checked=147/local_links=53/errors=0`;
+Stage 0 is `bootstrap_compiler` with `native_output=false`; toolchain
+`lock_valid=true` with native status `blocked`; the board is 64 phases/860
+tasks; and `git diff --check` passes. The public clean-clone gate against
+remote revision `d6d2a7627f2360eeffc0a6b1a7a0d57210b509a6` passed all 126
+checks with `clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 342 tests with 2
+expected skips in 29.604 seconds, and its generated audit contained 770
+records. The final synchronized evidence commit and remote parity are
+recorded in the project-management notes.

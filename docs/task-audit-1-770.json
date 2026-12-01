@@ -569,9 +569,9 @@
       "task": 70,
       "definition": "Create nested conditional, nested loop, switch, recursion, and scope fixtures.",
       "spec_source": "Arc.md:8016",
-      "status": "implemented_not_verified",
-      "evidence": "fixtures/task70 contains 25 nested conditional, loop, switch, recursion, and scope fixtures; docs/task-070-nested-fixtures.json records expected results; tests/test_task_70_nested_fixtures.py compiles, runs, and lowers every fixture.",
-      "limitation": "The focused fixture gate passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "fixtures/task70 contains 25 nested conditional, loop, switch, recursion, and scope fixtures, with docs/task-070-nested-fixtures.json recording each expected category, output, and exit code. docs/task-070-nested-fixtures.md records the complete local and public clean-clone gates; tests/test_task_70_nested_fixtures.py compiles, runs, and verifies lowered IR for every fixture.",
+      "limitation": "This verifies the required nested fixture corpus against the temporary Python Stage 0/reference-evaluator/typed-IR subset. It does not claim native compilation, permanent Python removal, evaluator/native equivalence, or Arc self-hosting."
     },
     {
       "task": 71,

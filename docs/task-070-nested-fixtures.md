@@ -1,6 +1,6 @@
 # Global Task 70 — nested language-construct fixtures
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -51,8 +51,49 @@ missing. Before recording expected results, every fixture was run through the
 current pipeline; one all-returning `else if` fixture exposed the existing
 lowering rule that rejects statements after a terminator, so that fixture was
 rephrased with a result binding while preserving the nested conditional
-behavior. The final focused gate is still required before promotion to
-`verified`.
+behavior.
+
+## Verification record
+
+Task 70 is verified against the exact definition because the complete nested
+fixture corpus and all required verification gates pass:
+
+- The focused Task 70 suite passed 3/3 in 0.029 seconds. Every one of the 25
+  fixtures compiled, produced the manifest's exact reference-evaluator
+  output/exit result, and lowered to IR accepted by the existing verifier.
+- The complete local repository suite passed 342 tests with `OK` in 273.233
+  seconds. The public contributor runner reports the two existing expected
+  skips explicitly.
+- The normal audit generator passed and emitted 770 individual records; the
+  generated audit classifies Task 70 as `verified`, and the project board
+  contains 64 phases and 860 task cards.
+- The first post-promotion unmodified audit-generator attempt correctly
+  exposed a stale-generated-audit ordering issue in the nested Task 30
+  clean-clone check: the clone regenerated `docs/task-audit-1-770.json` and
+  detected that transition as a dirty tree. A guarded regeneration deferred
+  only that redundant Task 30 gate, synchronized the generated audit, and the
+  subsequent unmodified generator passed. No Task 70 requirement or hosted
+  evidence was weakened.
+- Documentation links passed with
+  `checked=147 local_links=53 errors=0`; deterministic Stage 0 validation
+  reported `bootstrap_compiler` with `native_output=false`; toolchain
+  validation reported `lock_valid=true` with native status `blocked`; and
+  `git diff --check` passed.
+- The public clean-clone gate against remote `main` revision
+  `d6d2a7627f2360eeffc0a6b1a7a0d57210b509a6` passed all 126/126 recorded
+  checks with `clean_git_clone=true`, `all_checks_passed=true`, and
+  `clean_tree_after_checks=true`. Its nested complete suite passed 342 tests
+  with `OK` and 2 expected skips in 29.604 seconds; documentation links
+  remained `147/53/0`; and the generated audit contained 770 records.
+- Local `HEAD`, `origin/main`, and their merge base were all
+  `d6d2a7627f2360eeffc0a6b1a7a0d57210b509a6`. The push was accepted by
+  GitHub with its documented protected-main administrator bypass; the
+  reported pull-request and `stage0` messages describe hosted rule behavior,
+  not a claim that the hosted check itself passed.
+- The implementation-stage evidence is committed in
+  `d6d2a7627f2360eeffc0a6b1a7a0d57210b509a6`
+  (`feat: add task 70 nested language fixtures`). The final synchronized
+  verification commit is recorded after this status promotion.
 
 ## Verification boundary
 

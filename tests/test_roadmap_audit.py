@@ -473,10 +473,10 @@ class RoadmapAuditTests(unittest.TestCase):
             records[69]["definition"],
             "Create nested conditional, nested loop, switch, recursion, and scope fixtures.",
         )
-        self.assertEqual(records[69]["status"], "implemented_not_verified")
+        self.assertEqual(records[69]["status"], "verified")
         self.assertIn("fixtures/task70", records[69]["evidence"])
         self.assertIn("tests/test_task_70_nested_fixtures.py", records[69]["evidence"])
-        self.assertIn("complete repository", records[69]["limitation"])
+        self.assertIn("temporary Python Stage 0", records[69]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

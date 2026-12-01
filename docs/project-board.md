@@ -505,7 +505,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8015`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 70: `implemented_not_verified`
+### Task 70: `verified`
 
 - Definition: Create nested conditional, nested loop, switch, recursion, and scope fixtures.
 - Source: `Arc.md:8016`
