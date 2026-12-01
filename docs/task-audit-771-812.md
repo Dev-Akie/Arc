@@ -900,4 +900,7 @@ The Task 66 runtime contract is documented in `spec/runtime-semantics.md` and
 `docs/task-066-runtime-semantics.md`; it preserves the temporary Python Stage
 0/reference-evaluator boundary and makes no native or self-hosting claim. Task
 56 remains explicitly `deferred`. The independent clean-clone result and final
-Git evidence are recorded before Task 67 begins.
+Git evidence for synchronized revision
+`403d020073026d20dfcf1bfbc6e0a7492bd51495` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; it is recorded before Task 67 begins.

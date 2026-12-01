@@ -1387,5 +1387,9 @@ seconds; 770 generated audit records; documentation links
 `checked=143 local_links=53 errors=0`; Stage 0 `bootstrap_compiler` with
 `native_output=false`; toolchain `lock_valid=true` with native status
 `blocked`; project board 64 phases/860 tasks; and `git diff --check` passed.
-The independent clean-clone result and final commit/remote parity are the
-remaining synchronization evidence before Task 67 begins.
+The independent clean-clone reproduction against synchronized revision
+`403d020073026d20dfcf1bfbc6e0a7492bd51495` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 327 tests with 2
+expected skips in 28.110 seconds. The final evidence-record commit follows
+this reproduction; final commit and remote parity are recorded after it.

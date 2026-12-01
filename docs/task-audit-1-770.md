@@ -1325,5 +1325,9 @@ focused suite passed 4/4, the related slice passed 50/50, the complete suite
 passed 327 tests with 2 expected skips, and the roadmap audit passed 4/4.
 Audit generation emitted all 770 individual records; documentation, Stage 0,
 toolchain, board, and `git diff --check` results are in the Task 66 record.
-The independent clean-clone result and final Git evidence are recorded before
-Task 67 begins.
+The independent clean-clone reproduction against synchronized revision
+`403d020073026d20dfcf1bfbc6e0a7492bd51495` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 327 tests with 2
+expected skips in 28.110 seconds. The final evidence-record commit follows
+this reproduction and is recorded before Task 67 begins.

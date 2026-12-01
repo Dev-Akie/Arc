@@ -104,8 +104,18 @@ Task 66 verification record:
 - Project board generation: 64 phases and 860 task cards.
 - `git diff --check`: passed.
 
-The independent clean-clone reproduction and final Git/Obsidian synchronization
-are the remaining final evidence gates before the Task 66 commit is pushed.
+Independent clean-clone reproduction against synchronized revision
+`403d020073026d20dfcf1bfbc6e0a7492bd51495`: all 26 checks passed with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; the nested suite passed 327 tests with 2
+expected skips in 28.110 seconds. The clone also verified documentation links
+`checked=143 local_links=53 errors=0`, 770 generated audit records, Stage 0
+`bootstrap_compiler`/`native_output=false`, and locked native toolchain status
+`blocked`.
+
+The final evidence-record commit follows this clean-clone reproduction and
+contains only synchronized Task 66 records; the implementation and verification
+result are preserved unchanged.
 
 ## Honest limits
 
