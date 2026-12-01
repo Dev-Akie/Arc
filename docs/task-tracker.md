@@ -1558,6 +1558,25 @@ Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 `completed_out_of_sequence`. Python remains temporary Stage 0 and the
 reference evaluator remains separate from compiler/native compilation.
 
+## Current authoritative sequence after Global Task 74
+
+Task 74 is `verified` against `Arc.md:8029`: “Finalize the documented
+bootstrap choice: temporary implementation-language seed compiler, or a
+deliberately larger assembly seed compiler.” Python 3.13.17 is explicitly
+selected as the temporary Stage 0 implementation language; assembly is
+evaluated and not selected. The focused suite passed 5/5; the complete local
+suite passed 360 tests with one expected skip; the generated audit contains
+770 records; documentation links passed `155/53/0`; Stage 0 remains
+`bootstrap_compiler`/`native_output=false`; toolchain status is
+`lock_valid=true`/native `blocked`; the board contains 64 phases and 860
+tasks; and `git diff --check` passed.
+
+Commit `3b55c77b8cd68c9e405ecf95f82363a4950c0588` is pushed to `origin/main`.
+Its independent public clone passed all 126 recorded checks, including 360
+tests with two expected skips, and left a clean tree. The next global task is
+Task 75: “Pin the Stage 0 toolchain version and record its exact
+installation/build procedure.”
+
 Final synchronized evidence commit `d6edf5f3b1b8a636307265cc9c09dd3055833bb1`
 (`docs: verify task 72 grammar determinism`) is pushed to `origin/main` and
 passes the independent public clone gate 126/126. Local and remote revisions

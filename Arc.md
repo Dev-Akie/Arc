@@ -14826,3 +14826,31 @@ Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 bootstrap, and the reference evaluator remains separate from compiler/native
 compilation. Task 74 remains the current global task until its final gates
 pass; Task 75 is the next global task after that promotion.
+
+## Current authoritative sequence after Global Task 74
+
+Global Task 74 is now `verified` against its exact authoritative definition at
+`Arc.md:8029`: “Finalize the documented bootstrap choice: temporary
+implementation-language seed compiler, or a deliberately larger assembly seed
+compiler.” The project explicitly selected Python 3.13.17 as the temporary
+Stage 0 implementation-language seed compiler and evaluated, but did not
+select, a deliberately larger assembly seed compiler. The task record and ADR
+link the earlier bootstrap decisions and dependency register.
+
+The focused Task 74 gate passed 5/5; the complete local suite passed 360 tests
+with one expected skip; normal audit generation emitted 770 records;
+documentation links passed `155/53/0`; Stage 0 reported
+`bootstrap_compiler`/`native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the board contains 64 phases
+and 860 tasks; and `git diff --check` passed. Implementation commit
+`3b55c77b8cd68c9e405ecf95f82363a4950c0588` is pushed to `origin/main`; the
+verification commit follows these synchronized records. An independent public
+clone of the implementation revision passed all 126 recorded checks, including
+360 tests with two expected skips, and left a clean tree.
+
+This is a temporary bootstrap decision only. Python is not Arc's permanent
+compiler or application runtime, the reference evaluator remains separate from
+compiler/native compilation, and no native-output, evaluator/native-equivalence,
+or self-hosting claim is made. Task 75 is the next global task:
+“Pin the Stage 0 toolchain version and record its exact installation/build
+procedure.”

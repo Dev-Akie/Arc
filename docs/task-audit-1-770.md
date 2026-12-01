@@ -1511,3 +1511,16 @@ decisions and dependency register, and preserve the no-transpilation,
 reference-evaluator, and Arc self-hosting boundaries. The focused suite passes
 5/5. The complete repository, clean-clone, synchronized-record, and
 remote-parity gates remain pending; Task 75 has not started.
+
+## Current authoritative sequence after Global Task 74
+
+The generated individual audit now records Task 74 as `verified` against its
+exact definition at `Arc.md:8029`. Evidence is the Task 74 decision record,
+ADR 0017, the linked bootstrap decisions and dependency register, and the
+focused suite. Python 3.13.17 is selected only as temporary Stage 0
+implementation infrastructure; a deliberately larger assembly seed compiler
+was evaluated and not selected. The focused gate passed 5/5; the complete
+local suite passed 360 tests with one expected skip; the independent public
+clone of `3b55c77b8cd68c9e405ecf95f82363a4950c0588` passed all 126 recorded
+checks with a clean tree and 360 tests with two expected skips; and the
+generated audit contains 770 records. Task 75 is the next global task.

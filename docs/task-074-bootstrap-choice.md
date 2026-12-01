@@ -2,7 +2,7 @@
 
 # Global Task 74 — documented bootstrap choice
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -78,6 +78,26 @@ output or Arc self-hosting.
 - Test-first evidence: the initial Task 74 focused run failed because this
   record and ADR 0017 did not exist; the missing artifacts were reported by
   the focused tests.
-- Final verification, audit generation, clean-clone reproduction, and
-  synchronized project records will be appended when the Task 74 promotion
-  gates pass.
+- After the missing artifacts were added, the focused Task 74 suite passed 5/5
+  in 0.015 seconds. It verifies the exact definition, explicit Python versus
+  assembly choice, dependency register, no-transpilation rule, separate
+  reference evaluator, CI integration, and Arc self-hosting exit criteria.
+- The complete local suite passed 360 tests with `OK` and one expected skip in
+  61.219 seconds. The normal audit generator emitted 770 individual records;
+  the promoted Task 74 record is `verified`; documentation links passed
+  `checked=155 local_links=53 errors=0`; the project board contains 64 phases
+  and 860 tasks; Stage 0 reports `bootstrap_compiler` with
+  `native_output=false`; toolchain validation reports `lock_valid=true` with
+  native status `blocked`; and `git diff --check` passed.
+- Implementation commit
+  `3b55c77b8cd68c9e405ecf95f82363a4950c0588` (`feat: document task 74
+  bootstrap choice`) is pushed to `https://github.com/Dev-Akie/Arc.git`. An
+  independent public clone of that exact revision passed all 126 recorded
+  checks with `all_checks_passed=true`, `clean_git_clone=true`, and
+  `clean_tree_after_checks=true`; its complete suite passed 360 tests with
+  `OK` and two expected skips in 30.243 seconds, and its generated audit
+  emitted 770 records.
+- The verification commit and final synchronized project-record state follow
+  this local promotion. No compiler source changed for Task 74. The decision
+  remains a bootstrap choice only and does not claim native output, permanent
+  Python, evaluator/native equivalence, or Arc self-hosting.

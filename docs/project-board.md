@@ -533,7 +533,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 
 Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 
-### Task 74: `implemented_not_verified`
+### Task 74: `verified`
 
 - Definition: Finalize the documented bootstrap choice: temporary implementation-language seed compiler, or a deliberately larger assembly seed compiler.
 - Source: `Arc.md:8029`
