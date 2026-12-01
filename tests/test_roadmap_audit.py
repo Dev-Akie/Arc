@@ -561,7 +561,7 @@ class RoadmapAuditTests(unittest.TestCase):
             records[80]["definition"],
             "Implement diagnostic categories, severity levels, error codes, and stable error-message formatting.",
         )
-        self.assertEqual(records[80]["status"], "implemented_not_verified")
+        self.assertEqual(records[80]["status"], "verified")
         self.assertIn("docs/task-081-diagnostics.md", records[80]["evidence"])
         self.assertIn("tests/test_task_81_diagnostics.py", records[80]["evidence"])
         self.assertIn("Task 82", records[80]["limitation"])
