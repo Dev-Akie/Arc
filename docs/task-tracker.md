@@ -1792,3 +1792,23 @@ global Task 79 evidence. Task 56 remains `deferred`; Task 777 and Task 791
 remain `implemented_not_verified`; and Task 812 remains
 `completed_out_of_sequence`. Python remains only temporary Stage 0, the
 reference evaluator remains separate, and Arc self-hosting remains incomplete.
+
+## Current authoritative sequence after Global Task 79
+
+Global Task 79 is `verified` against its exact `Arc.md:8034` definition:
+“Implement source-file loading with UTF-8 validation and clear file-read
+errors.” The focused Task 79 gate passed 5/5; the combined loader, source
+policy, and error-reporting suites passed 20/20; the complete suite passed 385
+tests in 346.876 seconds; normal audit generation emitted 770 records; the
+roadmap audit passed 4/4; documentation links passed `165/53/0`; the board
+suite passed 5/5; toolchain validation passed with native status `blocked`;
+and `git diff --check` passed. The promoted-record public-clone gate remains
+pending, so Task 80 has not started yet.
+
+Task 80 is the next global task. Its exact definition at `Arc.md:8035` is:
+“Implement source file identity, line/column tracking, byte offsets, and
+source-span data structures.” Task 56 remains `deferred`; Task 777 and Task
+791 remain `implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Python remains only temporary Stage 0, the
+reference evaluator remains separate, native output is not claimed, and Arc
+self-hosting remains incomplete.

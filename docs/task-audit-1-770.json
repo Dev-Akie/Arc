@@ -641,9 +641,9 @@
       "task": 79,
       "definition": "Implement source-file loading with UTF-8 validation and clear file-read errors.",
       "spec_source": "Arc.md:8034",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/source.py and the existing source-loader tests implement strict UTF-8 loading and stable file-read errors; docs/task-079-source-file-loading.md, decisions/0022-task-079-source-file-loading.md, and tests/test_task_79_source_file_loading.py provide the dedicated Task 79 record, ADR, and acceptance gate.",
-      "limitation": "Task 79's dedicated record and focused acceptance verification are incomplete; the earlier Task 791 slice must not be treated as sequential proof."
+      "status": "verified",
+      "evidence": "docs/task-079-source-file-loading.md and decisions/0022-task-079-source-file-loading.md define the exact source-loading contract. compiler/stage0/arc0/source.py reads bytes, validates strict UTF-8, preserves source identity, and reports clear ARC002/ARC003/ARC004 errors; compiler/stage0/arc0/cli.py surfaces those errors without tracebacks; tests/test_task_79_source_file_loading.py provides the dedicated acceptance gate.",
+      "limitation": "This verifies the source-file-loading boundary only. Task 32 newline policy and the historical Task 791 loader slice remain separately recorded; Python remains temporary, native output is not claimed, the reference evaluator remains separate, and Arc self-hosting remains incomplete."
     },
     {
       "task": 80,

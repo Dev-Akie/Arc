@@ -563,7 +563,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8033`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 79: `implemented_not_verified`
+### Task 79: `verified`
 
 - Definition: Implement source-file loading with UTF-8 validation and clear file-read errors.
 - Source: `Arc.md:8034`

@@ -1100,3 +1100,12 @@ canonical loader evidence are in `docs/task-079-source-file-loading.md`,
 `compiler/stage0/arc0/source.py`. This does not alter Task 791's
 `implemented_not_verified` status or Task 812's `completed_out_of_sequence`
 status; Task 80 must not start before Task 79 is verified.
+
+## Cross-range context after Global Task 79
+
+Global Task 79 is verified in the Tasks 1–770 audit against `Arc.md:8034`.
+Its dedicated gate passed 5/5 and the complete suite passed 385 tests. This
+Part XL audit records the progress without changing its own statuses: Task
+791 remains `implemented_not_verified` and Task 812 remains
+`completed_out_of_sequence`. Task 80 is the next global task and has not
+started.

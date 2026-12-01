@@ -2,7 +2,7 @@
 
 # ADR 0022: Global Task 79 source-file loading
 
-Status: Accepted; implementation complete, verification pending for Global Task 79
+Status: Accepted; Global Task 79 verified
 
 Authority: Global Task 79 at `Arc.md:8034`:
 
@@ -31,3 +31,15 @@ is `compiler/stage0/arc0/cli.py`. Existing policy coverage remains in
 `tests/test_source_loader.py` and `tests/test_task_32_source_policy.py`.
 The dedicated Task 79 acceptance coverage is
 `tests/test_task_79_source_file_loading.py`.
+
+## Verification
+
+Implementation commit `2d052d6ee4005a73129ec57044c95ff94485f426` added the
+dedicated record, ADR, acceptance gate, audit gate, CI gate, and the ARC004
+clear-path fix. The Task 79 focused gate passed 5/5; the combined loader,
+source-policy, and error-reporting suite passed 20/20; the complete suite
+passed 385 tests; normal audit generation emitted 770 records; the roadmap
+audit passed 4/4; documentation links passed `165/53/0`; board tests passed
+5/5; toolchain validation passed with native status `blocked`; and
+`git diff --check` passed. Public-clone evidence is required at the final
+verification commit before the task cycle is closed.

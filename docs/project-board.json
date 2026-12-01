@@ -595,7 +595,7 @@
         {
           "id": 79,
           "definition": "Implement source-file loading with UTF-8 validation and clear file-read errors.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8034
         },
