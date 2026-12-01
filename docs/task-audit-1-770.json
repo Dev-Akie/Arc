@@ -521,9 +521,9 @@
       "task": 64,
       "definition": "Write `spec/evaluation-order.md` with operator precedence and expression sequencing.",
       "spec_source": "Arc.md:8010",
-      "status": "implemented_not_verified",
-      "evidence": "The evaluation/numeric/runtime extracts exist.",
-      "limitation": "They cover the implemented subset, not the complete Arc 0.1 specification."
+      "status": "verified",
+      "evidence": "spec/evaluation-order.md and docs/task-064-evaluation-order.md publish the Arc 0.1 precedence/associativity table and exact expression-sequencing contract for operands, unary/binary forms, short-circuiting, arrays, calls/arguments, indexing, members, conversions, declaration initializers, and control-flow expression boundaries. compiler/stage0/arc0/operator_policy.py and parser.py provide source alignment; tests/test_task_64_evaluation_order.py compares the separate reference evaluator with equivalent typed IR and verifies the explicit ** exclusion; Task 44/45 regressions and compiler/IR tests pass.",
+      "limitation": "This verifies the language contract and supported temporary Stage 0/reference-evaluator/typed-IR subset. Selected bitwise/shift execution, fixed-width native behavior, native compilation, permanent Python removal, evaluator/native equivalence, Arc self-hosting, and the complete later conformance corpus remain incomplete."
     },
     {
       "task": 65,
