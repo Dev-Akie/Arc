@@ -551,7 +551,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8031`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 77: `implemented_not_verified`
+### Task 77: `verified`
 
 - Definition: Create the `compiler/stage0` project and its build script.
 - Source: `Arc.md:8032`

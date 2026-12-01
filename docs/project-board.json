@@ -581,7 +581,7 @@
         {
           "id": 77,
           "definition": "Create the `compiler/stage0` project and its build script.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8032
         },
