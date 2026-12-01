@@ -24,7 +24,7 @@ class Task80SourceMappingTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         self.assertTrue(ADR.is_file())
         record = RECORD.read_text(encoding="utf-8")
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn(TASK_DEFINITION, record)
 
     def test_source_identity_and_line_maps_use_utf8_byte_offsets(self):

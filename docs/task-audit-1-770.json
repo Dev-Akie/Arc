@@ -649,9 +649,9 @@
       "task": 80,
       "definition": "Implement source file identity, line/column tracking, byte offsets, and source-span data structures.",
       "spec_source": "Arc.md:8035",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/source.py now has explicit source identity, line/column lookup, UTF-8 byte-boundary maps, and SourceSpan byte endpoints; docs/task-080-source-mapping.md, decisions/0023-task-080-source-mapping.md, and tests/test_task_80_source_mapping.py provide the dedicated record, ADR, and acceptance gate.",
-      "limitation": "Task 80's complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete; later Task 792 evidence is not being used as a sequence skip."
+      "status": "verified",
+      "evidence": "docs/task-080-source-mapping.md and decisions/0023-task-080-source-mapping.md define source identity and mapping. compiler/stage0/arc0/source.py provides line_starts, byte_line_starts, UTF-8 character/byte boundary conversion, line_column_at, and SourceSpan byte endpoints while retaining character-index slicing; tests/test_task_80_source_mapping.py provides the dedicated acceptance gate.",
+      "limitation": "This verifies source mapping for the Stage 0 front end only. Later Part XL Task 792 remains separately classified; Python remains temporary, native output is not claimed, the reference evaluator remains separate, and Arc self-hosting remains incomplete."
     },
     {
       "task": 81,

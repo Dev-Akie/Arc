@@ -1123,3 +1123,17 @@ source-map implementation are in `docs/task-080-source-mapping.md`,
 `implemented_not_verified` status, or Task 812's
 `completed_out_of_sequence` status; Task 81 must not start before Task 80 is
 verified.
+
+## Cross-range context after Global Task 80
+
+Global Task 80 is verified in the Tasks 1–770 audit against `Arc.md:8035`.
+Its source identity/line-column/UTF-8 byte mapping implementation is in
+`compiler/stage0/arc0/source.py`; the dedicated record, ADR, and acceptance
+gate are `docs/task-080-source-mapping.md`,
+`decisions/0023-task-080-source-mapping.md`, and
+`tests/test_task_80_source_mapping.py`. The final public clone at
+`4b57171d630a971a544ee4fe7ba75d277534618c` passed all recorded checks with a
+clean clone/tree and 390 tests. This Part XL audit does not change its own
+statuses: Task 791 remains `implemented_not_verified`, Task 812 remains
+`completed_out_of_sequence`, and Task 792 remains `partially_implemented`.
+Task 81 is the next global task and has not started.

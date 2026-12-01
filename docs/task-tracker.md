@@ -1832,3 +1832,25 @@ Task 777 and Task 791 remain `implemented_not_verified`; and Task 812 remains
 `completed_out_of_sequence`. Python remains temporary Stage 0, the reference
 evaluator remains separate, native output is not claimed, and Arc self-hosting
 remains incomplete.
+
+## Current authoritative sequence after Global Task 80
+
+Global Task 80 is `verified` against its exact `Arc.md:8035` definition:
+“Implement source file identity, line/column tracking, byte offsets, and
+source-span data structures.” Implementation commit
+`4b57171d630a971a544ee4fe7ba75d277534618c` provides the source identity,
+character/byte line maps, UTF-8 boundary conversion, line/column lookup, and
+byte-aware spans. The dedicated gate passed 5/5, the compatibility gate
+passed 37/37, the complete suite passed 390 tests, the roadmap/board gate
+passed 9/9, documentation links passed `checked=167 local_links=53 errors=0`,
+toolchain lock validation was valid with native status `blocked`, and the
+public clean clone passed all recorded checks with a clean clone/tree.
+
+Task 81 is the next globally eligible task and must not be started until this
+record remains synchronized. Its exact definition at `Arc.md:8036` is:
+“Implement diagnostic categories, severity levels, error codes, and stable
+error-message formatting.” Task 56 remains `deferred`; Task 777 and Task 791
+remain `implemented_not_verified`; Task 792 remains `partially_implemented`;
+and Task 812 remains `completed_out_of_sequence`. Python remains temporary
+Stage 0, the reference evaluator remains separate, native output is not
+claimed, and Arc self-hosting remains incomplete.

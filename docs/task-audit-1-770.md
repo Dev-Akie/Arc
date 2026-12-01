@@ -260,7 +260,8 @@ tests prove only that subset.
 | 77 | `verified` | `compiler/stage0/arc0`, `compiler/stage0/README.md`, `scripts/build_stage0.py`, `docs/task-077-stage0-project.md`, and `tests/test_task_77_stage0_project.py` establish and verify the temporary Stage 0 project and deterministic bootstrap manifest entry point. The focused gate passes 5/5; the complete suite passes 375 tests; the independent public clone of `04f8d0f` passes all checks; and documentation links pass 161/53/0. Native output, permanent Python, evaluator/native equivalence, and Arc self-hosting are not claimed. |
 | 78 | `verified` | `compiler/stage0/arc0/cli.py` declares the required `check`, `tokens`, `ast`, `build`, `run`, and `version` commands, requires source paths for source commands, and accepts `--json` before or after the command. `docs/task-078-cli-arguments.md`, ADR 0021, and `tests/test_task_78_cli_arguments.py` record and exercise the public contract. The focused gate passes 5/5, the final complete suite passes 380 tests, the public clone at `48a5ae5` passes all checks, and documentation links pass 163/53/0. Native output is not claimed. |
 | 79 | `verified` | `compiler/stage0/arc0/source.py` reads bytes, validates strict UTF-8, preserves source identity, and reports clear ARC002/ARC003/ARC004 errors; the dedicated record, ADR, and `tests/test_task_79_source_file_loading.py` cover the requirement. The focused gate passes 5/5 and the complete suite passes 385 tests. |
-| 80–82 | `implemented` / `verified` for the Stage 0 subset | Source identity/spans, diagnostics, and compiler result/error seams are exercised by the baseline tests; their earlier statuses remain independently recorded. |
+| 80 | `verified` | `docs/task-080-source-mapping.md` and ADR 0023 define source identity and mapping. `compiler/stage0/arc0/source.py` provides character/byte line maps, exact UTF-8 boundary conversion, line/column lookup, and `SourceSpan` byte endpoints while retaining character-index slicing; `tests/test_task_80_source_mapping.py` passes 5/5. The complete suite passes 390 tests and the public clean clone passes all recorded checks. |
+| 81–82 | `implemented` / `verified` for the Stage 0 subset | Diagnostic categories, severity/error seams, and compiler result/error seams are exercised by the baseline tests; their official global statuses remain independently recorded and Task 81 has not started. |
 | 83 | `not_started` | No complete configuration/target object is implemented. |
 | 84 | `partially_implemented` | JSON diagnostics are available, but structured build logging and full configuration reporting are absent. |
 | 85 | `implemented` / `verified` | The baseline test suite passed for the implemented subset. |
@@ -1698,3 +1699,25 @@ The later Part XL Task 792 source-buffer/span work remains independently
 classified and is not being used to justify a sequence skip. Python remains
 temporary Stage 0, the reference evaluator remains separate, native output is
 not claimed, and Arc self-hosting remains a future requirement.
+
+## Current authoritative sequence after Global Task 80
+
+Global Task 80 is `verified` against the exact `Arc.md:8035` definition:
+“Implement source file identity, line/column tracking, byte offsets, and
+source-span data structures.” The implementation commit is
+`4b57171d630a971a544ee4fe7ba75d277534618c`; the dedicated focused gate passed
+5/5, the compatibility gate passed 37/37, the complete suite passed 390
+tests, the roadmap/board gate passed 9/9, documentation links passed
+`checked=167 local_links=53 errors=0`, toolchain lock validation was valid
+with native status `blocked`, and `git diff --check` passed. The public clone
+at that commit reported `all_checks_passed=true`, clean clone/tree, 390 tests
+with two expected skips, and a passing 770-record audit.
+
+Task 81 is now the next globally eligible task. Its exact definition at
+`Arc.md:8036` is: “Implement diagnostic categories, severity levels, error
+codes, and stable error-message formatting.” Task 56 remains `deferred`;
+Task 777 and Task 791 remain `implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. The later Part XL Task 792 remains
+`partially_implemented` independently. Python remains temporary Stage 0, the
+reference evaluator remains separate, native output is not claimed, and Arc
+self-hosting remains incomplete.
