@@ -2,7 +2,7 @@
 
 # Global Task 77 — Stage 0 project and build script
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -60,6 +60,24 @@ Arc syntax and type-system specifications are unchanged.
 `tests/test_task_77_stage0_project.py` verifies the exact definition, project
 layout, package entry points, SPDX-preserving source inventory, deterministic
 build manifest, explicit `--check` behavior, and the bootstrap/evaluator/
-self-hosting boundaries. The final complete-suite, audit, clean-clone, and
-record-synchronization evidence will be appended after the focused gate and
-promotion cycle pass.
+self-hosting boundaries.
+
+## Verification evidence
+
+The implementation commit is `04f8d0fba545ce0d6ea7c91aacff89a32efd33d8`
+(`feat: record task 77 stage0 project`). The focused Task 77 gate passed 5/5;
+the existing deterministic Stage 0 build gate passed 1/1; the complete local
+suite passed 375 tests in 293.249 seconds; documentation links passed
+`checked=161 local_links=53 errors=0`; and `git diff --check` passed.
+
+The independent public clone of `https://github.com/Dev-Akie/Arc.git` at the
+implementation commit reported `all_checks_passed=true`,
+`clean_git_clone=true`, `clean_tree_after_checks=true`, 375 tests with two
+expected skips, a passing 770-record audit, a passing deterministic
+`bootstrap_compiler` manifest, and passing clean-build reproducibility. The
+records and final audit promotion are committed with the verification cycle.
+
+Task 77 is verified only for the temporary Stage 0 project/build-script
+boundary. It does not claim native output, a permanent Python compiler,
+reference-evaluator/native equivalence, or Arc self-hosting. Task 78 remains
+the next global task and has not started.

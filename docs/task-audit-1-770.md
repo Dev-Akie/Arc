@@ -257,7 +257,7 @@ tests prove only that subset.
 | 74 | `implemented` / `verified` for the bootstrap decision | `decisions/0001-bootstrap-policy.md` and the Stage 0 source document the temporary Python bootstrap boundary. |
 | 75 | `verified` | `docs/task-075-stage0-toolchain.md` and ADR 0018 pin Python 3.13.17, the official winget package/version and installer digest, the exact installation/build procedure, and the temporary/native-unavailable boundary. `tests/test_task_75_toolchain_pin.py` passes 5/5; the complete suite passes 365 tests; normal audit generation emits 770 records; the public clone at `9acc746` passes all recorded checks. |
 | 76 | `verified` | `docs/task-076-stage0-arc-boundary.md` and ADR 0019 define the allowed temporary Stage 0 compiler-hosting role and prohibit transpiling Arc source into another high-level language. `tests/test_task_76_stage0_arc_boundary.py` passes 5/5; the complete suite passes 370 tests; normal audit generation emits 770 records; and the public clone at `1abd2e7` passes all recorded checks. |
-| 77 | `implemented_not_verified` | `compiler/stage0/arc0`, `compiler/stage0/README.md`, `scripts/build_stage0.py`, `docs/task-077-stage0-project.md`, and `tests/test_task_77_stage0_project.py` establish the Stage 0 project and deterministic bootstrap manifest entry point. The focused gate passes 5/5; the complete repository, clean-clone, synchronized-record, and remote-parity gates are still pending. |
+| 77 | `verified` | `compiler/stage0/arc0`, `compiler/stage0/README.md`, `scripts/build_stage0.py`, `docs/task-077-stage0-project.md`, and `tests/test_task_77_stage0_project.py` establish and verify the temporary Stage 0 project and deterministic bootstrap manifest entry point. The focused gate passes 5/5; the complete suite passes 375 tests; the independent public clone of `04f8d0f` passes all checks; and documentation links pass 161/53/0. Native output, permanent Python, evaluator/native equivalence, and Arc self-hosting are not claimed. |
 | 78 | `partially_implemented` | CLI commands exist for inspection/checking/evaluation/formatting/IR; `build` intentionally reports that native backend is not implemented. |
 | 79–82 | `implemented` / `verified` for the Stage 0 subset | Source loading, diagnostics, lexing, parsing, AST, and semantic pipeline are exercised by the baseline tests. |
 | 83 | `not_started` | No complete configuration/target object is implemented. |
@@ -1580,20 +1580,22 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, and no native, permanent-Python, evaluator/native-equivalence,
 or self-hosting claim is made.
 
-## Current authoritative sequence during Global Task 77 implementation
+## Current authoritative sequence after Global Task 77
 
-Global Task 77 is `implemented_not_verified` against its exact authoritative
+Global Task 77 is `verified` against its exact authoritative
 definition at `Arc.md:8032`: “Create the `compiler/stage0` project and its
 build script.” The implementation consists of the existing
 `compiler/stage0/arc0` package, its README and SPDX-preserving source
 inventory, `scripts/build_stage0.py --check`, the Task 77 record and ADR, and
 the focused `tests/test_task_77_stage0_project.py` gate. The focused gate
-passes 5/5 and the guarded generator emits the individual Task 77 record.
+passes 5/5; the complete local suite passes 375 tests in 293.249 seconds;
+the independent public clone of `04f8d0f` passes all recorded checks with a
+clean tree; and documentation links pass `161/53/0`.
 
-The complete suite, clean-clone, synchronized-record, and remote-parity
-verification cycle is still pending. Task 78 must not start. Task 56 remains
-`deferred`; Task 777 and Task 791 remain `implemented_not_verified`; and Task
-812 remains `completed_out_of_sequence`. Python remains temporary Stage 0,
+The synchronized verification records are now complete. Task 78 is the next
+global task and has not started. Task 56 remains `deferred`; Task 777 and Task
+791 remain `implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0,
 the reference evaluator remains separate from compiler/native compilation,
 and no native, permanent-Python, evaluator/native-equivalence, or Arc
 self-hosting claim is made.

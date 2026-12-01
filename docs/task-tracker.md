@@ -1711,19 +1711,24 @@ reference evaluator remains separate from compiler/native compilation.
 
 ## Current authoritative sequence during Global Task 77 implementation
 
-Global Task 77 is `implemented_not_verified` against the exact definition at
+Global Task 77 is `verified` against the exact definition at
 `Arc.md:8032`: “Create the `compiler/stage0` project and its build script.”
 The implementation is recorded in `docs/task-077-stage0-project.md` and
 `decisions/0020-task-077-stage0-project.md`; the deterministic entry point is
 `scripts/build_stage0.py --check`; and
-`tests/test_task_77_stage0_project.py` passes 5/5. The generated individual
-audit and project board preserve the interim status.
+`tests/test_task_77_stage0_project.py` passes 5/5. The complete local suite
+passes 375 tests in 293.249 seconds; the independent public clone of `04f8d0f`
+passes all recorded checks with a clean tree; documentation links pass
+`161/53/0`; and the generated individual audit contains 770 records.
 
-The complete suite, clean-clone, synchronized-record, and remote-parity gates
-are still pending, so Task 77 is not verified and Task 78 must not start.
-Task 56 remains `deferred`; Task 777 and Task 791 remain
+The synchronized verification records are complete. Task 78 is the next
+global task and has not started. Task 56 remains `deferred`; Task 777 and Task
+791 remain
 `implemented_not_verified`; and Task 812 remains
 `completed_out_of_sequence`. Python remains temporary Stage 0, the reference
 evaluator remains separate from compiler/native compilation, and no native,
 permanent-Python, evaluator/native-equivalence, or Arc self-hosting claim is
 made.
+
+The final verification commit is recorded in the project-memory note after
+the synchronized records are committed.

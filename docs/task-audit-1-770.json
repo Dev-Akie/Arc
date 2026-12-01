@@ -625,9 +625,9 @@
       "task": 77,
       "definition": "Create the `compiler/stage0` project and its build script.",
       "spec_source": "Arc.md:8032",
-      "status": "implemented_not_verified",
-      "evidence": "docs/task-077-stage0-project.md and decisions/0020-task-077-stage0-project.md document the existing compiler/stage0/arc0 bootstrap project and scripts/build_stage0.py deterministic manifest entry point; tests/test_task_77_stage0_project.py provides the focused gate.",
-      "limitation": "The focused Task 77 gate may pass, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete. No native, permanent-Python, evaluator/native-equivalence, or Arc self-hosting claim is made."
+      "status": "verified",
+      "evidence": "docs/task-077-stage0-project.md and decisions/0020-task-077-stage0-project.md document the existing compiler/stage0/arc0 bootstrap project and scripts/build_stage0.py deterministic manifest entry point. The project package, README, source inventory, bootstrap manifest, and explicit --check behavior are verified by tests/test_task_77_stage0_project.py and tests/test_build_stage0.py.",
+      "limitation": "This verifies the temporary Stage 0 project and build-script boundary only. It does not claim native output, a permanent Python compiler, evaluator/native equivalence, or Arc self-hosting; later native build and Arc-written replacement criteria remain incomplete."
     },
     {
       "task": 78,

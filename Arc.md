@@ -14909,15 +14909,18 @@ Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 no native-output, permanent-Python, evaluator/native-equivalence, or Arc
 self-hosting claim is made.
 
-## Current implementation record — Global Task 77
+## Current implementation record — Global Task 77 verified
 
-Global Task 77 is `implemented_not_verified` against the exact authoritative
+Global Task 77 is `verified` against the exact authoritative
 definition at `Arc.md:8032`: “Create the `compiler/stage0` project and its
 build script.” The temporary Stage 0 project is under `compiler/stage0/` with
 the `compiler.stage0.arc0` package, and `scripts/build_stage0.py --check`
 validates Python syntax and emits a deterministic, sorted source/hash
 manifest. The focused `tests/test_task_77_stage0_project.py` gate passes
-5/5. The full verification cycle remains pending; Task 78 must not start.
+5/5; the complete local suite passes 375 tests in 293.249 seconds; the
+independent public clone of `04f8d0f` passes all recorded checks with a clean
+tree; and documentation links pass `161/53/0`. Task 78 is the next global
+task and has not started.
 
 This milestone does not change Arc's authoritative syntax or type-system
 specifications. Python remains temporary Stage 0 only, the reference
