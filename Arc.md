@@ -14607,13 +14607,16 @@ diagnostic contract.
   definition was “Create test cases for every operator-precedence pair and
   every associativity rule”; its manifest covers 34 forms, 561 precedence
   pairs, and 34 associativity rules, and its complete verification cycle
-  passes. Task 70 remains `partially_implemented`.
+  passes. Task 70 is `implemented_not_verified`: its 25-fixture corpus and
+  focused execution/lowering gate are present, while the complete
+  repository, clean-clone, synchronized-record, and remote-parity gates are
+  still pending.
 
-The focused Task 69/Task 44/Task 64 slice passes 14/14; the generated audit
-emits 770 records and classifies Task 68 and Task 69 as verified. The matrix
-remains bounded by the temporary Python Stage 0/reference-evaluator boundary
-and makes no native-compilation, permanent-Python, evaluator/native-equivalence,
-or Arc-self-hosting claim.
+The focused Task 70 fixture gate passes 3/3; the generated audit emits 770
+records and classifies Task 70 as `implemented_not_verified`. The fixture
+corpus remains bounded by the temporary Python Stage 0/reference-evaluator
+boundary and makes no native-compilation, permanent-Python,
+evaluator/native-equivalence, or Arc-self-hosting claim.
 
 Current local verification measured the Task 69 plus Task 44/Task 64 slice
 14/14 in 0.019 seconds; the complete suite 339 tests OK with 2 expected skips

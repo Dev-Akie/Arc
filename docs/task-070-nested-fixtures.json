@@ -1,0 +1,168 @@
+{
+  "schema": "arc-task-070-nested-fixtures-v1",
+  "task": 70,
+  "definition": "Create nested conditional, nested loop, switch, recursion, and scope fixtures.",
+  "authority": "Arc.md:8016; docs/task-052-conditional-policy.md; docs/task-053-switch-policy.md; docs/task-054-loop-policy.md; docs/task-057-recursion-policy.md; docs/task-050-scope-visibility-policy.md",
+  "fixture_root": "fixtures/task70",
+  "count": 25,
+  "required_categories": [
+    "conditional",
+    "loop",
+    "switch",
+    "recursion",
+    "scope"
+  ],
+  "verification_boundary": "Each fixture is checked through the temporary Python Stage 0 reference-evaluator pipeline and lowered to verified typed IR. This is not native compilation.",
+  "fixtures": [
+    {
+      "path": "fixtures/task70/01-nested-if-else.Arc",
+      "category": "conditional",
+      "expected_output": "",
+      "expected_exit_code": 12
+    },
+    {
+      "path": "fixtures/task70/02-nested-else-if.Arc",
+      "category": "conditional",
+      "expected_output": "",
+      "expected_exit_code": 22
+    },
+    {
+      "path": "fixtures/task70/03-three-level-conditional.Arc",
+      "category": "conditional",
+      "expected_output": "",
+      "expected_exit_code": 33
+    },
+    {
+      "path": "fixtures/task70/04-conditional-function-scope.Arc",
+      "category": "conditional",
+      "expected_output": "",
+      "expected_exit_code": 41
+    },
+    {
+      "path": "fixtures/task70/05-conditional-expression-nesting.Arc",
+      "category": "conditional",
+      "expected_output": "",
+      "expected_exit_code": 55
+    },
+    {
+      "path": "fixtures/task70/06-nested-repeat-range.Arc",
+      "category": "loop",
+      "expected_output": "",
+      "expected_exit_code": 4
+    },
+    {
+      "path": "fixtures/task70/07-nested-while.Arc",
+      "category": "loop",
+      "expected_output": "",
+      "expected_exit_code": 4
+    },
+    {
+      "path": "fixtures/task70/08-nested-do-while.Arc",
+      "category": "loop",
+      "expected_output": "",
+      "expected_exit_code": 4
+    },
+    {
+      "path": "fixtures/task70/09-nested-repeat-each.Arc",
+      "category": "loop",
+      "expected_output": "",
+      "expected_exit_code": 20
+    },
+    {
+      "path": "fixtures/task70/10-nested-loop-control.Arc",
+      "category": "loop",
+      "expected_output": "",
+      "expected_exit_code": 6
+    },
+    {
+      "path": "fixtures/task70/11-nested-switch.Arc",
+      "category": "switch",
+      "expected_output": "",
+      "expected_exit_code": 112
+    },
+    {
+      "path": "fixtures/task70/12-switch-pattern-guard.Arc",
+      "category": "switch",
+      "expected_output": "",
+      "expected_exit_code": 44
+    },
+    {
+      "path": "fixtures/task70/13-switch-inside-repeat.Arc",
+      "category": "switch",
+      "expected_output": "",
+      "expected_exit_code": 6
+    },
+    {
+      "path": "fixtures/task70/14-switch-default-conditional.Arc",
+      "category": "switch",
+      "expected_output": "",
+      "expected_exit_code": 14
+    },
+    {
+      "path": "fixtures/task70/15-switch-inside-while.Arc",
+      "category": "switch",
+      "expected_output": "",
+      "expected_exit_code": 60
+    },
+    {
+      "path": "fixtures/task70/16-factorial-recursion.Arc",
+      "category": "recursion",
+      "expected_output": "",
+      "expected_exit_code": 24
+    },
+    {
+      "path": "fixtures/task70/17-fibonacci-recursion.Arc",
+      "category": "recursion",
+      "expected_output": "",
+      "expected_exit_code": 5
+    },
+    {
+      "path": "fixtures/task70/18-mutual-recursion.Arc",
+      "category": "recursion",
+      "expected_output": "",
+      "expected_exit_code": 2
+    },
+    {
+      "path": "fixtures/task70/19-recursion-with-nested-scope.Arc",
+      "category": "recursion",
+      "expected_output": "",
+      "expected_exit_code": 10
+    },
+    {
+      "path": "fixtures/task70/20-recursive-countdown.Arc",
+      "category": "recursion",
+      "expected_output": "",
+      "expected_exit_code": 5
+    },
+    {
+      "path": "fixtures/task70/21-shadowed-nested-blocks.Arc",
+      "category": "scope",
+      "expected_output": "3\n2\n1\n",
+      "expected_exit_code": 1
+    },
+    {
+      "path": "fixtures/task70/22-nested-block-scope.Arc",
+      "category": "scope",
+      "expected_output": "",
+      "expected_exit_code": 45
+    },
+    {
+      "path": "fixtures/task70/23-switch-option-scope.Arc",
+      "category": "scope",
+      "expected_output": "",
+      "expected_exit_code": 23
+    },
+    {
+      "path": "fixtures/task70/24-loop-shadow-scope.Arc",
+      "category": "scope",
+      "expected_output": "25\n",
+      "expected_exit_code": 24
+    },
+    {
+      "path": "fixtures/task70/25-function-parameter-scope.Arc",
+      "category": "scope",
+      "expected_output": "26\n",
+      "expected_exit_code": 25
+    }
+  ]
+}

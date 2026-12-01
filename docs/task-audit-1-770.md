@@ -1380,11 +1380,14 @@ each fixture; the 100 new Arc-owned sources carry the Apache-2.0 SPDX header.
   implemented_not_verified.
 - Next global task: Task 70, after verified Task 69. Task 69's manifest covers
   34 forms, 561 precedence pairs, and 34 associativity rules, and its complete
-  verification cycle passes. Task 70 remains `partially_implemented`.
+  verification cycle passes. Task 70 is `implemented_not_verified`: the
+  25-fixture corpus and focused execution/lowering gate are present, while
+  the complete repository, clean-clone, synchronized-record, and remote-
+  parity gates remain pending.
 
-The generated audit emits all 770 records and classifies Task 68 and Task 69
-as verified. The Stage 0/reference-evaluator boundary remains explicit; no
-native or self-hosting claim is made.
+The generated audit emits all 770 records and classifies Task 70 as
+`implemented_not_verified`. The Stage 0/reference-evaluator boundary remains
+explicit; no native or self-hosting claim is made.
 
 Current local verification measured the Task 69 plus Task 44/Task 64 slice
 14/14 in 0.019 seconds; the complete suite 339 tests OK with 2 expected skips

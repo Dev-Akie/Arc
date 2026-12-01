@@ -569,9 +569,9 @@
       "task": 70,
       "definition": "Create nested conditional, nested loop, switch, recursion, and scope fixtures.",
       "spec_source": "Arc.md:8016",
-      "status": "partially_implemented",
-      "evidence": "Focused nested control-flow, recursion, and scope tests exist.",
-      "limitation": "The complete nested fixture corpus is absent."
+      "status": "implemented_not_verified",
+      "evidence": "fixtures/task70 contains 25 nested conditional, loop, switch, recursion, and scope fixtures; docs/task-070-nested-fixtures.json records expected results; tests/test_task_70_nested_fixtures.py compiles, runs, and lowers every fixture.",
+      "limitation": "The focused fixture gate passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete."
     },
     {
       "task": 71,

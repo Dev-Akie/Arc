@@ -1452,10 +1452,13 @@ diagnostic code, severity, and source range for every fixture.
   implemented_not_verified.
 - Next global task: Task 70, after verified Task 69. Task 69's manifest covers
   34 forms, 561 precedence pairs, and 34 associativity rules; its complete
-  verification cycle passes. Task 70 remains `partially_implemented`.
+  verification cycle passes. Task 70 is `implemented_not_verified`: 25 nested
+  control-flow fixtures and the focused execution/lowering gate are present,
+  but the complete repository, clean-clone, synchronized-record, and
+  remote-parity gates remain pending.
 
-The focused Task 69/Task 44/Task 64 gate passes 14/14, and the generated audit
-contains 770 records and classifies Task 68 and Task 69 as verified. Python
+The focused Task 70 fixture gate passes 3/3, and the generated audit contains
+770 records and classifies Task 70 as `implemented_not_verified`. Python
 remains only the temporary Stage 0 bootstrap and the reference evaluator
 remains separate.
 

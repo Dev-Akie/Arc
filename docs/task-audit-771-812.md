@@ -944,5 +944,5 @@ Current local verification measured the Task 69 plus Task 44/Task 64 slice
 in 325.864 seconds. The independent clean clone of implementation revision
 `064d9155cfe51cdb2447777538a8875671caf325` passed all 126 recorded checks,
 including a 339-test nested suite with 2 expected skips in 33.245 seconds.
-Task 68 and Task 69 are verified; Task 70 remains `partially_implemented`; and
+Task 68 and Task 69 are verified; Task 70 is `implemented_not_verified`; and
 Task 777, Task 791, and Task 812 retain their existing classifications.
