@@ -465,9 +465,10 @@ class RoadmapAuditTests(unittest.TestCase):
             records[68]["definition"],
             "Create test cases for every operator-precedence pair and every associativity rule.",
         )
-        self.assertEqual(records[68]["status"], "partially_implemented")
-        self.assertIn("Focused precedence", records[68]["evidence"])
-        self.assertIn("complete pairwise/associativity", records[68]["limitation"])
+        self.assertEqual(records[68]["status"], "implemented_not_verified")
+        self.assertIn("docs/task-069-precedence-associativity.json", records[68]["evidence"])
+        self.assertIn("tests/test_task_69_precedence_associativity.py", records[68]["evidence"])
+        self.assertIn("complete repository", records[68]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

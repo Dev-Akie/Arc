@@ -14604,10 +14604,10 @@ diagnostic contract.
 - Earliest incomplete task in the active Part XL phase: Task 777,
   implemented_not_verified.
 - Current next global task: Task 69, whose exact definition is “Create test
-  cases for every operator-precedence pair and every associativity rule.” The
-  generated audit preserves Task 69 as `partially_implemented`: focused
-  precedence/control-flow/recursion/scope tests exist, but the complete
-  pairwise and associativity corpus is absent.
+  cases for every operator-precedence pair and every associativity rule.” Task
+  69 is now `implemented_not_verified`: its manifest covers 34 forms, 561
+  precedence pairs, and 34 associativity rules; the complete verification
+  cycle is still pending.
 
 The focused Task 68/lexer/compiler slice passes; the generated audit emits 770
 records and classifies Task 68 as verified. The corpus remains bounded by the

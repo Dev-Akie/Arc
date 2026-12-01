@@ -1379,9 +1379,9 @@ each fixture; the 100 new Arc-owned sources carry the Apache-2.0 SPDX header.
 - Earliest incomplete in the active Part XL phase: Task 777,
   implemented_not_verified.
 - Next global task: Task 69 is now eligible because Task 68 has passed the
-  complete verification cycle. Task 69 remains `partially_implemented`:
-  focused precedence/control-flow/recursion/scope tests exist, but the complete
-  pairwise and associativity corpus is absent.
+  complete verification cycle. Task 69 is `implemented_not_verified`: its
+  manifest covers 34 forms, 561 precedence pairs, and 34 associativity rules;
+  the complete verification cycle is still pending.
 
 The generated audit emits all 770 records and classifies Task 68 as verified.
 The Stage 0/reference

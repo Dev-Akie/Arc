@@ -1,0 +1,4497 @@
+{
+  "schema": "arc-task-069-precedence-associativity-v1",
+  "task": 69,
+  "definition": "Create test cases for every operator-precedence pair and every associativity rule.",
+  "authority": "Arc.md:8015; spec/evaluation-order.md; compiler/stage0/arc0/operator_policy.py",
+  "boundary": "The matrix includes normative policy rows for selected bitwise/shift operators and the unsupported prefix `~`; parser cases cover only the current temporary Stage 0 subset.",
+  "forms": [
+    {
+      "id": "binary:!=",
+      "family": "binary",
+      "operator": "!=",
+      "precedence": 7,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:%",
+      "family": "binary",
+      "operator": "%",
+      "precedence": 11,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:%=",
+      "family": "binary",
+      "operator": "%=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:&",
+      "family": "binary",
+      "operator": "&",
+      "precedence": 6,
+      "associativity": "left",
+      "stage0": false
+    },
+    {
+      "id": "binary:&&",
+      "family": "binary",
+      "operator": "&&",
+      "precedence": 3,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:*",
+      "family": "binary",
+      "operator": "*",
+      "precedence": 11,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:*=",
+      "family": "binary",
+      "operator": "*=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:+",
+      "family": "binary",
+      "operator": "+",
+      "precedence": 10,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:+=",
+      "family": "binary",
+      "operator": "+=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:-",
+      "family": "binary",
+      "operator": "-",
+      "precedence": 10,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:-=",
+      "family": "binary",
+      "operator": "-=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:/",
+      "family": "binary",
+      "operator": "/",
+      "precedence": 11,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:/=",
+      "family": "binary",
+      "operator": "/=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:<",
+      "family": "binary",
+      "operator": "<",
+      "precedence": 8,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:<<",
+      "family": "binary",
+      "operator": "<<",
+      "precedence": 9,
+      "associativity": "left",
+      "stage0": false
+    },
+    {
+      "id": "binary:<=",
+      "family": "binary",
+      "operator": "<=",
+      "precedence": 8,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:=",
+      "family": "binary",
+      "operator": "=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:==",
+      "family": "binary",
+      "operator": "==",
+      "precedence": 7,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:>",
+      "family": "binary",
+      "operator": ">",
+      "precedence": 8,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:>=",
+      "family": "binary",
+      "operator": ">=",
+      "precedence": 8,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:>>",
+      "family": "binary",
+      "operator": ">>",
+      "precedence": 9,
+      "associativity": "left",
+      "stage0": false
+    },
+    {
+      "id": "binary:^",
+      "family": "binary",
+      "operator": "^",
+      "precedence": 5,
+      "associativity": "left",
+      "stage0": false
+    },
+    {
+      "id": "binary:and",
+      "family": "binary",
+      "operator": "and",
+      "precedence": 3,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:or",
+      "family": "binary",
+      "operator": "or",
+      "precedence": 2,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:|",
+      "family": "binary",
+      "operator": "|",
+      "precedence": 4,
+      "associativity": "left",
+      "stage0": false
+    },
+    {
+      "id": "binary:||",
+      "family": "binary",
+      "operator": "||",
+      "precedence": 2,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "postfix:call",
+      "family": "postfix",
+      "operator": "call",
+      "precedence": 13,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "postfix:conversion",
+      "family": "postfix",
+      "operator": "conversion",
+      "precedence": 13,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "postfix:index",
+      "family": "postfix",
+      "operator": "index",
+      "precedence": 13,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "postfix:member",
+      "family": "postfix",
+      "operator": "member",
+      "precedence": 13,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "prefix:!",
+      "family": "prefix",
+      "operator": "!",
+      "precedence": 12,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "prefix:unary +",
+      "family": "prefix",
+      "operator": "unary +",
+      "precedence": 12,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "prefix:unary -",
+      "family": "prefix",
+      "operator": "unary -",
+      "precedence": 12,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "prefix:~",
+      "family": "prefix",
+      "operator": "~",
+      "precedence": 12,
+      "associativity": "right",
+      "stage0": false
+    }
+  ],
+  "precedence_pairs": [
+    {
+      "left": "binary:!=",
+      "right": "binary:%",
+      "left_precedence": 7,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:%=",
+      "left_precedence": 7,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:&",
+      "left_precedence": 7,
+      "right_precedence": 6,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:&&",
+      "left_precedence": 7,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:*",
+      "left_precedence": 7,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:*=",
+      "left_precedence": 7,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:+",
+      "left_precedence": 7,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:+=",
+      "left_precedence": 7,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:-",
+      "left_precedence": 7,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:-=",
+      "left_precedence": 7,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:/",
+      "left_precedence": 7,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:/=",
+      "left_precedence": 7,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:<",
+      "left_precedence": 7,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:<<",
+      "left_precedence": 7,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:<=",
+      "left_precedence": 7,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:=",
+      "left_precedence": 7,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:==",
+      "left_precedence": 7,
+      "right_precedence": 7,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:>",
+      "left_precedence": 7,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:>=",
+      "left_precedence": 7,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:>>",
+      "left_precedence": 7,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:^",
+      "left_precedence": 7,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:and",
+      "left_precedence": 7,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:or",
+      "left_precedence": 7,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:|",
+      "left_precedence": 7,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "binary:||",
+      "left_precedence": 7,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "postfix:call",
+      "left_precedence": 7,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "postfix:conversion",
+      "left_precedence": 7,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "postfix:index",
+      "left_precedence": 7,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "postfix:member",
+      "left_precedence": 7,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "prefix:!",
+      "left_precedence": 7,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "prefix:unary +",
+      "left_precedence": 7,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "prefix:unary -",
+      "left_precedence": 7,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:!=",
+      "right": "prefix:~",
+      "left_precedence": 7,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:%=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:&",
+      "left_precedence": 11,
+      "right_precedence": 6,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:&&",
+      "left_precedence": 11,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:*",
+      "left_precedence": 11,
+      "right_precedence": 11,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:*=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:+",
+      "left_precedence": 11,
+      "right_precedence": 10,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:+=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:-",
+      "left_precedence": 11,
+      "right_precedence": 10,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:-=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:/",
+      "left_precedence": 11,
+      "right_precedence": 11,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:/=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:<",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:<<",
+      "left_precedence": 11,
+      "right_precedence": 9,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:<=",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:==",
+      "left_precedence": 11,
+      "right_precedence": 7,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:>",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:>=",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:>>",
+      "left_precedence": 11,
+      "right_precedence": 9,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:^",
+      "left_precedence": 11,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:and",
+      "left_precedence": 11,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:or",
+      "left_precedence": 11,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:|",
+      "left_precedence": 11,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "binary:||",
+      "left_precedence": 11,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "postfix:call",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "postfix:conversion",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "postfix:index",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "postfix:member",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "prefix:!",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "prefix:unary +",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "prefix:unary -",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%",
+      "right": "prefix:~",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:&",
+      "left_precedence": 1,
+      "right_precedence": 6,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:&&",
+      "left_precedence": 1,
+      "right_precedence": 3,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:*",
+      "left_precedence": 1,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:*=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:+",
+      "left_precedence": 1,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:+=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:-",
+      "left_precedence": 1,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:-=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:/",
+      "left_precedence": 1,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:/=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:<",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:<<",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:<=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:==",
+      "left_precedence": 1,
+      "right_precedence": 7,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:>",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:>=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:>>",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:^",
+      "left_precedence": 1,
+      "right_precedence": 5,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:and",
+      "left_precedence": 1,
+      "right_precedence": 3,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:or",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:|",
+      "left_precedence": 1,
+      "right_precedence": 4,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "binary:||",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "postfix:call",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "postfix:conversion",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "postfix:index",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "postfix:member",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "prefix:!",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "prefix:unary +",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "prefix:unary -",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:%=",
+      "right": "prefix:~",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:&&",
+      "left_precedence": 6,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:*",
+      "left_precedence": 6,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:*=",
+      "left_precedence": 6,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:+",
+      "left_precedence": 6,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:+=",
+      "left_precedence": 6,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:-",
+      "left_precedence": 6,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:-=",
+      "left_precedence": 6,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:/",
+      "left_precedence": 6,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:/=",
+      "left_precedence": 6,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:<",
+      "left_precedence": 6,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:<<",
+      "left_precedence": 6,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:<=",
+      "left_precedence": 6,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:=",
+      "left_precedence": 6,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:==",
+      "left_precedence": 6,
+      "right_precedence": 7,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:>",
+      "left_precedence": 6,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:>=",
+      "left_precedence": 6,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:>>",
+      "left_precedence": 6,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:^",
+      "left_precedence": 6,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:and",
+      "left_precedence": 6,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:or",
+      "left_precedence": 6,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:|",
+      "left_precedence": 6,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "binary:||",
+      "left_precedence": 6,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "postfix:call",
+      "left_precedence": 6,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "postfix:conversion",
+      "left_precedence": 6,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "postfix:index",
+      "left_precedence": 6,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "postfix:member",
+      "left_precedence": 6,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "prefix:!",
+      "left_precedence": 6,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "prefix:unary +",
+      "left_precedence": 6,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "prefix:unary -",
+      "left_precedence": 6,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&",
+      "right": "prefix:~",
+      "left_precedence": 6,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:*",
+      "left_precedence": 3,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:*=",
+      "left_precedence": 3,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:+",
+      "left_precedence": 3,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:+=",
+      "left_precedence": 3,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:-",
+      "left_precedence": 3,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:-=",
+      "left_precedence": 3,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:/",
+      "left_precedence": 3,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:/=",
+      "left_precedence": 3,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:<",
+      "left_precedence": 3,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:<<",
+      "left_precedence": 3,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:<=",
+      "left_precedence": 3,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:=",
+      "left_precedence": 3,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:==",
+      "left_precedence": 3,
+      "right_precedence": 7,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:>",
+      "left_precedence": 3,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:>=",
+      "left_precedence": 3,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:>>",
+      "left_precedence": 3,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:^",
+      "left_precedence": 3,
+      "right_precedence": 5,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:and",
+      "left_precedence": 3,
+      "right_precedence": 3,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:or",
+      "left_precedence": 3,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:|",
+      "left_precedence": 3,
+      "right_precedence": 4,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "binary:||",
+      "left_precedence": 3,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "postfix:call",
+      "left_precedence": 3,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "postfix:conversion",
+      "left_precedence": 3,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "postfix:index",
+      "left_precedence": 3,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "postfix:member",
+      "left_precedence": 3,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "prefix:!",
+      "left_precedence": 3,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "prefix:unary +",
+      "left_precedence": 3,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "prefix:unary -",
+      "left_precedence": 3,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:&&",
+      "right": "prefix:~",
+      "left_precedence": 3,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:*=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:+",
+      "left_precedence": 11,
+      "right_precedence": 10,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:+=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:-",
+      "left_precedence": 11,
+      "right_precedence": 10,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:-=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:/",
+      "left_precedence": 11,
+      "right_precedence": 11,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:/=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:<",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:<<",
+      "left_precedence": 11,
+      "right_precedence": 9,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:<=",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:==",
+      "left_precedence": 11,
+      "right_precedence": 7,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:>",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:>=",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:>>",
+      "left_precedence": 11,
+      "right_precedence": 9,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:^",
+      "left_precedence": 11,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:and",
+      "left_precedence": 11,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:or",
+      "left_precedence": 11,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:|",
+      "left_precedence": 11,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "binary:||",
+      "left_precedence": 11,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "postfix:call",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "postfix:conversion",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "postfix:index",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "postfix:member",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "prefix:!",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "prefix:unary +",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "prefix:unary -",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*",
+      "right": "prefix:~",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:+",
+      "left_precedence": 1,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:+=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:-",
+      "left_precedence": 1,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:-=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:/",
+      "left_precedence": 1,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:/=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:<",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:<<",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:<=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:==",
+      "left_precedence": 1,
+      "right_precedence": 7,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:>",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:>=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:>>",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:^",
+      "left_precedence": 1,
+      "right_precedence": 5,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:and",
+      "left_precedence": 1,
+      "right_precedence": 3,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:or",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:|",
+      "left_precedence": 1,
+      "right_precedence": 4,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "binary:||",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "postfix:call",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "postfix:conversion",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "postfix:index",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "postfix:member",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "prefix:!",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "prefix:unary +",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "prefix:unary -",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:*=",
+      "right": "prefix:~",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:+=",
+      "left_precedence": 10,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:-",
+      "left_precedence": 10,
+      "right_precedence": 10,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:-=",
+      "left_precedence": 10,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:/",
+      "left_precedence": 10,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:/=",
+      "left_precedence": 10,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:<",
+      "left_precedence": 10,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:<<",
+      "left_precedence": 10,
+      "right_precedence": 9,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:<=",
+      "left_precedence": 10,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:=",
+      "left_precedence": 10,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:==",
+      "left_precedence": 10,
+      "right_precedence": 7,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:>",
+      "left_precedence": 10,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:>=",
+      "left_precedence": 10,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:>>",
+      "left_precedence": 10,
+      "right_precedence": 9,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:^",
+      "left_precedence": 10,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:and",
+      "left_precedence": 10,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:or",
+      "left_precedence": 10,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:|",
+      "left_precedence": 10,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "binary:||",
+      "left_precedence": 10,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "postfix:call",
+      "left_precedence": 10,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "postfix:conversion",
+      "left_precedence": 10,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "postfix:index",
+      "left_precedence": 10,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "postfix:member",
+      "left_precedence": 10,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "prefix:!",
+      "left_precedence": 10,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "prefix:unary +",
+      "left_precedence": 10,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "prefix:unary -",
+      "left_precedence": 10,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+",
+      "right": "prefix:~",
+      "left_precedence": 10,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:-",
+      "left_precedence": 1,
+      "right_precedence": 10,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:-=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:/",
+      "left_precedence": 1,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:/=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:<",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:<<",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:<=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:==",
+      "left_precedence": 1,
+      "right_precedence": 7,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:>",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:>=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:>>",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:^",
+      "left_precedence": 1,
+      "right_precedence": 5,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:and",
+      "left_precedence": 1,
+      "right_precedence": 3,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:or",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:|",
+      "left_precedence": 1,
+      "right_precedence": 4,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "binary:||",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "postfix:call",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "postfix:conversion",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "postfix:index",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "postfix:member",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "prefix:!",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "prefix:unary +",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "prefix:unary -",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:+=",
+      "right": "prefix:~",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:-=",
+      "left_precedence": 10,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:/",
+      "left_precedence": 10,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:/=",
+      "left_precedence": 10,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:<",
+      "left_precedence": 10,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:<<",
+      "left_precedence": 10,
+      "right_precedence": 9,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:<=",
+      "left_precedence": 10,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:=",
+      "left_precedence": 10,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:==",
+      "left_precedence": 10,
+      "right_precedence": 7,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:>",
+      "left_precedence": 10,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:>=",
+      "left_precedence": 10,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:>>",
+      "left_precedence": 10,
+      "right_precedence": 9,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:^",
+      "left_precedence": 10,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:and",
+      "left_precedence": 10,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:or",
+      "left_precedence": 10,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:|",
+      "left_precedence": 10,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "binary:||",
+      "left_precedence": 10,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "postfix:call",
+      "left_precedence": 10,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "postfix:conversion",
+      "left_precedence": 10,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "postfix:index",
+      "left_precedence": 10,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "postfix:member",
+      "left_precedence": 10,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "prefix:!",
+      "left_precedence": 10,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "prefix:unary +",
+      "left_precedence": 10,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "prefix:unary -",
+      "left_precedence": 10,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-",
+      "right": "prefix:~",
+      "left_precedence": 10,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:/",
+      "left_precedence": 1,
+      "right_precedence": 11,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:/=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:<",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:<<",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:<=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:==",
+      "left_precedence": 1,
+      "right_precedence": 7,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:>",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:>=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:>>",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:^",
+      "left_precedence": 1,
+      "right_precedence": 5,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:and",
+      "left_precedence": 1,
+      "right_precedence": 3,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:or",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:|",
+      "left_precedence": 1,
+      "right_precedence": 4,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "binary:||",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "postfix:call",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "postfix:conversion",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "postfix:index",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "postfix:member",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "prefix:!",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "prefix:unary +",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "prefix:unary -",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:-=",
+      "right": "prefix:~",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:/=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:<",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:<<",
+      "left_precedence": 11,
+      "right_precedence": 9,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:<=",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:=",
+      "left_precedence": 11,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:==",
+      "left_precedence": 11,
+      "right_precedence": 7,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:>",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:>=",
+      "left_precedence": 11,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:>>",
+      "left_precedence": 11,
+      "right_precedence": 9,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:^",
+      "left_precedence": 11,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:and",
+      "left_precedence": 11,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:or",
+      "left_precedence": 11,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:|",
+      "left_precedence": 11,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "binary:||",
+      "left_precedence": 11,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "postfix:call",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "postfix:conversion",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "postfix:index",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "postfix:member",
+      "left_precedence": 11,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "prefix:!",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "prefix:unary +",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "prefix:unary -",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/",
+      "right": "prefix:~",
+      "left_precedence": 11,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:<",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:<<",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:<=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:=",
+      "left_precedence": 1,
+      "right_precedence": 1,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:==",
+      "left_precedence": 1,
+      "right_precedence": 7,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:>",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:>=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:>>",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:^",
+      "left_precedence": 1,
+      "right_precedence": 5,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:and",
+      "left_precedence": 1,
+      "right_precedence": 3,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:or",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:|",
+      "left_precedence": 1,
+      "right_precedence": 4,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "binary:||",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "postfix:call",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "postfix:conversion",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "postfix:index",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "postfix:member",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "prefix:!",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "prefix:unary +",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "prefix:unary -",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:/=",
+      "right": "prefix:~",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:<<",
+      "left_precedence": 8,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:<=",
+      "left_precedence": 8,
+      "right_precedence": 8,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:=",
+      "left_precedence": 8,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:==",
+      "left_precedence": 8,
+      "right_precedence": 7,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:>",
+      "left_precedence": 8,
+      "right_precedence": 8,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:>=",
+      "left_precedence": 8,
+      "right_precedence": 8,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:>>",
+      "left_precedence": 8,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:^",
+      "left_precedence": 8,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:and",
+      "left_precedence": 8,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:or",
+      "left_precedence": 8,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:|",
+      "left_precedence": 8,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "binary:||",
+      "left_precedence": 8,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "postfix:call",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "postfix:conversion",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "postfix:index",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "postfix:member",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "prefix:!",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "prefix:unary +",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "prefix:unary -",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<",
+      "right": "prefix:~",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:<=",
+      "left_precedence": 9,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:=",
+      "left_precedence": 9,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:==",
+      "left_precedence": 9,
+      "right_precedence": 7,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:>",
+      "left_precedence": 9,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:>=",
+      "left_precedence": 9,
+      "right_precedence": 8,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:>>",
+      "left_precedence": 9,
+      "right_precedence": 9,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:^",
+      "left_precedence": 9,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:and",
+      "left_precedence": 9,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:or",
+      "left_precedence": 9,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:|",
+      "left_precedence": 9,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "binary:||",
+      "left_precedence": 9,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "postfix:call",
+      "left_precedence": 9,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "postfix:conversion",
+      "left_precedence": 9,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "postfix:index",
+      "left_precedence": 9,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "postfix:member",
+      "left_precedence": 9,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "prefix:!",
+      "left_precedence": 9,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "prefix:unary +",
+      "left_precedence": 9,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "prefix:unary -",
+      "left_precedence": 9,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<<",
+      "right": "prefix:~",
+      "left_precedence": 9,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "binary:=",
+      "left_precedence": 8,
+      "right_precedence": 1,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "binary:==",
+      "left_precedence": 8,
+      "right_precedence": 7,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "binary:>",
+      "left_precedence": 8,
+      "right_precedence": 8,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:<=",
+      "right": "binary:>=",
+      "left_precedence": 8,
+      "right_precedence": 8,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:<=",
+      "right": "binary:>>",
+      "left_precedence": 8,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "binary:^",
+      "left_precedence": 8,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "binary:and",
+      "left_precedence": 8,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "binary:or",
+      "left_precedence": 8,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "binary:|",
+      "left_precedence": 8,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "binary:||",
+      "left_precedence": 8,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "postfix:call",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "postfix:conversion",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "postfix:index",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "postfix:member",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "prefix:!",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "prefix:unary +",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "prefix:unary -",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:<=",
+      "right": "prefix:~",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "binary:==",
+      "left_precedence": 1,
+      "right_precedence": 7,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "binary:>",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "binary:>=",
+      "left_precedence": 1,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "binary:>>",
+      "left_precedence": 1,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "binary:^",
+      "left_precedence": 1,
+      "right_precedence": 5,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "binary:and",
+      "left_precedence": 1,
+      "right_precedence": 3,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "binary:or",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "binary:|",
+      "left_precedence": 1,
+      "right_precedence": 4,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "binary:||",
+      "left_precedence": 1,
+      "right_precedence": 2,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "postfix:call",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "postfix:conversion",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "postfix:index",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "postfix:member",
+      "left_precedence": 1,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "prefix:!",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "prefix:unary +",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "prefix:unary -",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:=",
+      "right": "prefix:~",
+      "left_precedence": 1,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "binary:>",
+      "left_precedence": 7,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "binary:>=",
+      "left_precedence": 7,
+      "right_precedence": 8,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "binary:>>",
+      "left_precedence": 7,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "binary:^",
+      "left_precedence": 7,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "binary:and",
+      "left_precedence": 7,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "binary:or",
+      "left_precedence": 7,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "binary:|",
+      "left_precedence": 7,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "binary:||",
+      "left_precedence": 7,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "postfix:call",
+      "left_precedence": 7,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "postfix:conversion",
+      "left_precedence": 7,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "postfix:index",
+      "left_precedence": 7,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "postfix:member",
+      "left_precedence": 7,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "prefix:!",
+      "left_precedence": 7,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "prefix:unary +",
+      "left_precedence": 7,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "prefix:unary -",
+      "left_precedence": 7,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:==",
+      "right": "prefix:~",
+      "left_precedence": 7,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "binary:>=",
+      "left_precedence": 8,
+      "right_precedence": 8,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:>",
+      "right": "binary:>>",
+      "left_precedence": 8,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "binary:^",
+      "left_precedence": 8,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "binary:and",
+      "left_precedence": 8,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "binary:or",
+      "left_precedence": 8,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "binary:|",
+      "left_precedence": 8,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "binary:||",
+      "left_precedence": 8,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "postfix:call",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "postfix:conversion",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "postfix:index",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "postfix:member",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "prefix:!",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "prefix:unary +",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "prefix:unary -",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>",
+      "right": "prefix:~",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "binary:>>",
+      "left_precedence": 8,
+      "right_precedence": 9,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "binary:^",
+      "left_precedence": 8,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "binary:and",
+      "left_precedence": 8,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "binary:or",
+      "left_precedence": 8,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "binary:|",
+      "left_precedence": 8,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "binary:||",
+      "left_precedence": 8,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "postfix:call",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "postfix:conversion",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "postfix:index",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "postfix:member",
+      "left_precedence": 8,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "prefix:!",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "prefix:unary +",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "prefix:unary -",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>=",
+      "right": "prefix:~",
+      "left_precedence": 8,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "binary:^",
+      "left_precedence": 9,
+      "right_precedence": 5,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "binary:and",
+      "left_precedence": 9,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "binary:or",
+      "left_precedence": 9,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "binary:|",
+      "left_precedence": 9,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "binary:||",
+      "left_precedence": 9,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "postfix:call",
+      "left_precedence": 9,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "postfix:conversion",
+      "left_precedence": 9,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "postfix:index",
+      "left_precedence": 9,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "postfix:member",
+      "left_precedence": 9,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "prefix:!",
+      "left_precedence": 9,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "prefix:unary +",
+      "left_precedence": 9,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "prefix:unary -",
+      "left_precedence": 9,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:>>",
+      "right": "prefix:~",
+      "left_precedence": 9,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "binary:and",
+      "left_precedence": 5,
+      "right_precedence": 3,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "binary:or",
+      "left_precedence": 5,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "binary:|",
+      "left_precedence": 5,
+      "right_precedence": 4,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "binary:||",
+      "left_precedence": 5,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "postfix:call",
+      "left_precedence": 5,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "postfix:conversion",
+      "left_precedence": 5,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "postfix:index",
+      "left_precedence": 5,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "postfix:member",
+      "left_precedence": 5,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "prefix:!",
+      "left_precedence": 5,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "prefix:unary +",
+      "left_precedence": 5,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "prefix:unary -",
+      "left_precedence": 5,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:^",
+      "right": "prefix:~",
+      "left_precedence": 5,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "binary:or",
+      "left_precedence": 3,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "binary:|",
+      "left_precedence": 3,
+      "right_precedence": 4,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "binary:||",
+      "left_precedence": 3,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "postfix:call",
+      "left_precedence": 3,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "postfix:conversion",
+      "left_precedence": 3,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "postfix:index",
+      "left_precedence": 3,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "postfix:member",
+      "left_precedence": 3,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "prefix:!",
+      "left_precedence": 3,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "prefix:unary +",
+      "left_precedence": 3,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "prefix:unary -",
+      "left_precedence": 3,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:and",
+      "right": "prefix:~",
+      "left_precedence": 3,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:or",
+      "right": "binary:|",
+      "left_precedence": 2,
+      "right_precedence": 4,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:or",
+      "right": "binary:||",
+      "left_precedence": 2,
+      "right_precedence": 2,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "binary:or",
+      "right": "postfix:call",
+      "left_precedence": 2,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:or",
+      "right": "postfix:conversion",
+      "left_precedence": 2,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:or",
+      "right": "postfix:index",
+      "left_precedence": 2,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:or",
+      "right": "postfix:member",
+      "left_precedence": 2,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:or",
+      "right": "prefix:!",
+      "left_precedence": 2,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:or",
+      "right": "prefix:unary +",
+      "left_precedence": 2,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:or",
+      "right": "prefix:unary -",
+      "left_precedence": 2,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:or",
+      "right": "prefix:~",
+      "left_precedence": 2,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:|",
+      "right": "binary:||",
+      "left_precedence": 4,
+      "right_precedence": 2,
+      "relation": "left_higher"
+    },
+    {
+      "left": "binary:|",
+      "right": "postfix:call",
+      "left_precedence": 4,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:|",
+      "right": "postfix:conversion",
+      "left_precedence": 4,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:|",
+      "right": "postfix:index",
+      "left_precedence": 4,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:|",
+      "right": "postfix:member",
+      "left_precedence": 4,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:|",
+      "right": "prefix:!",
+      "left_precedence": 4,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:|",
+      "right": "prefix:unary +",
+      "left_precedence": 4,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:|",
+      "right": "prefix:unary -",
+      "left_precedence": 4,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:|",
+      "right": "prefix:~",
+      "left_precedence": 4,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:||",
+      "right": "postfix:call",
+      "left_precedence": 2,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:||",
+      "right": "postfix:conversion",
+      "left_precedence": 2,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:||",
+      "right": "postfix:index",
+      "left_precedence": 2,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:||",
+      "right": "postfix:member",
+      "left_precedence": 2,
+      "right_precedence": 13,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:||",
+      "right": "prefix:!",
+      "left_precedence": 2,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:||",
+      "right": "prefix:unary +",
+      "left_precedence": 2,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:||",
+      "right": "prefix:unary -",
+      "left_precedence": 2,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "binary:||",
+      "right": "prefix:~",
+      "left_precedence": 2,
+      "right_precedence": 12,
+      "relation": "right_higher"
+    },
+    {
+      "left": "postfix:call",
+      "right": "postfix:conversion",
+      "left_precedence": 13,
+      "right_precedence": 13,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "postfix:call",
+      "right": "postfix:index",
+      "left_precedence": 13,
+      "right_precedence": 13,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "postfix:call",
+      "right": "postfix:member",
+      "left_precedence": 13,
+      "right_precedence": 13,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "postfix:call",
+      "right": "prefix:!",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:call",
+      "right": "prefix:unary +",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:call",
+      "right": "prefix:unary -",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:call",
+      "right": "prefix:~",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:conversion",
+      "right": "postfix:index",
+      "left_precedence": 13,
+      "right_precedence": 13,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "postfix:conversion",
+      "right": "postfix:member",
+      "left_precedence": 13,
+      "right_precedence": 13,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "postfix:conversion",
+      "right": "prefix:!",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:conversion",
+      "right": "prefix:unary +",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:conversion",
+      "right": "prefix:unary -",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:conversion",
+      "right": "prefix:~",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:index",
+      "right": "postfix:member",
+      "left_precedence": 13,
+      "right_precedence": 13,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "postfix:index",
+      "right": "prefix:!",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:index",
+      "right": "prefix:unary +",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:index",
+      "right": "prefix:unary -",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:index",
+      "right": "prefix:~",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:member",
+      "right": "prefix:!",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:member",
+      "right": "prefix:unary +",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:member",
+      "right": "prefix:unary -",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "postfix:member",
+      "right": "prefix:~",
+      "left_precedence": 13,
+      "right_precedence": 12,
+      "relation": "left_higher"
+    },
+    {
+      "left": "prefix:!",
+      "right": "prefix:unary +",
+      "left_precedence": 12,
+      "right_precedence": 12,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "prefix:!",
+      "right": "prefix:unary -",
+      "left_precedence": 12,
+      "right_precedence": 12,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "prefix:!",
+      "right": "prefix:~",
+      "left_precedence": 12,
+      "right_precedence": 12,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "prefix:unary +",
+      "right": "prefix:unary -",
+      "left_precedence": 12,
+      "right_precedence": 12,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "prefix:unary +",
+      "right": "prefix:~",
+      "left_precedence": 12,
+      "right_precedence": 12,
+      "relation": "same_precedence"
+    },
+    {
+      "left": "prefix:unary -",
+      "right": "prefix:~",
+      "left_precedence": 12,
+      "right_precedence": 12,
+      "relation": "same_precedence"
+    }
+  ],
+  "associativity_rules": [
+    {
+      "id": "binary:!=",
+      "family": "binary",
+      "operator": "!=",
+      "precedence": 7,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:%",
+      "family": "binary",
+      "operator": "%",
+      "precedence": 11,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:%=",
+      "family": "binary",
+      "operator": "%=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:&",
+      "family": "binary",
+      "operator": "&",
+      "precedence": 6,
+      "associativity": "left",
+      "stage0": false
+    },
+    {
+      "id": "binary:&&",
+      "family": "binary",
+      "operator": "&&",
+      "precedence": 3,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:*",
+      "family": "binary",
+      "operator": "*",
+      "precedence": 11,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:*=",
+      "family": "binary",
+      "operator": "*=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:+",
+      "family": "binary",
+      "operator": "+",
+      "precedence": 10,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:+=",
+      "family": "binary",
+      "operator": "+=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:-",
+      "family": "binary",
+      "operator": "-",
+      "precedence": 10,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:-=",
+      "family": "binary",
+      "operator": "-=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:/",
+      "family": "binary",
+      "operator": "/",
+      "precedence": 11,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:/=",
+      "family": "binary",
+      "operator": "/=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:<",
+      "family": "binary",
+      "operator": "<",
+      "precedence": 8,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:<<",
+      "family": "binary",
+      "operator": "<<",
+      "precedence": 9,
+      "associativity": "left",
+      "stage0": false
+    },
+    {
+      "id": "binary:<=",
+      "family": "binary",
+      "operator": "<=",
+      "precedence": 8,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:=",
+      "family": "binary",
+      "operator": "=",
+      "precedence": 1,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "binary:==",
+      "family": "binary",
+      "operator": "==",
+      "precedence": 7,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:>",
+      "family": "binary",
+      "operator": ">",
+      "precedence": 8,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:>=",
+      "family": "binary",
+      "operator": ">=",
+      "precedence": 8,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:>>",
+      "family": "binary",
+      "operator": ">>",
+      "precedence": 9,
+      "associativity": "left",
+      "stage0": false
+    },
+    {
+      "id": "binary:^",
+      "family": "binary",
+      "operator": "^",
+      "precedence": 5,
+      "associativity": "left",
+      "stage0": false
+    },
+    {
+      "id": "binary:and",
+      "family": "binary",
+      "operator": "and",
+      "precedence": 3,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:or",
+      "family": "binary",
+      "operator": "or",
+      "precedence": 2,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "binary:|",
+      "family": "binary",
+      "operator": "|",
+      "precedence": 4,
+      "associativity": "left",
+      "stage0": false
+    },
+    {
+      "id": "binary:||",
+      "family": "binary",
+      "operator": "||",
+      "precedence": 2,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "postfix:call",
+      "family": "postfix",
+      "operator": "call",
+      "precedence": 13,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "postfix:conversion",
+      "family": "postfix",
+      "operator": "conversion",
+      "precedence": 13,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "postfix:index",
+      "family": "postfix",
+      "operator": "index",
+      "precedence": 13,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "postfix:member",
+      "family": "postfix",
+      "operator": "member",
+      "precedence": 13,
+      "associativity": "left",
+      "stage0": true
+    },
+    {
+      "id": "prefix:!",
+      "family": "prefix",
+      "operator": "!",
+      "precedence": 12,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "prefix:unary +",
+      "family": "prefix",
+      "operator": "unary +",
+      "precedence": 12,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "prefix:unary -",
+      "family": "prefix",
+      "operator": "unary -",
+      "precedence": 12,
+      "associativity": "right",
+      "stage0": true
+    },
+    {
+      "id": "prefix:~",
+      "family": "prefix",
+      "operator": "~",
+      "precedence": 12,
+      "associativity": "right",
+      "stage0": false
+    }
+  ],
+  "parser_cases": {
+    "supported_nonassignment_pairs": 105,
+    "supported_assignment_pairs": 15,
+    "prefix_chain_cases": 9,
+    "postfix_chain_cases": 4
+  },
+  "coverage": {
+    "form_count": 34,
+    "binary_form_count": 26,
+    "precedence_pair_count": 561,
+    "binary_precedence_pair_count": 325,
+    "associativity_rule_count": 34
+  }
+}

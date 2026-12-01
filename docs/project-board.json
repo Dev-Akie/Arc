@@ -514,7 +514,7 @@
         {
           "id": 69,
           "definition": "Create test cases for every operator-precedence pair and every associativity rule.",
-          "status": "partially_implemented",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8015
         },

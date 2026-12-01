@@ -944,6 +944,6 @@ in 0.047 seconds; the complete suite 333 tests OK with 2 expected skips in
 317.148 seconds; and the roadmap audit 4/4 in 147.798 seconds. The independent
 clean clone of implementation revision `aaa66761679c2fd2d54ab686f8ec8f59b6b23bd2`
 passed all 126 recorded checks, including a 333-test nested suite with 2
-expected skips in 34.846 seconds. Task 68 is verified; Task 69 remains
-`partially_implemented`; and Task 777, Task 791, and Task 812 retain their
+expected skips in 34.846 seconds. Task 68 is verified; Task 69 is
+`implemented_not_verified`; and Task 777, Task 791, and Task 812 retain their
 existing classifications.

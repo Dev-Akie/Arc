@@ -1451,9 +1451,9 @@ diagnostic code, severity, and source range for every fixture.
 - Earliest incomplete in the active Part XL phase: Task 777,
   implemented_not_verified.
 - Next global task: Task 69 is now the next task eligible for sequential
-  implementation. Its current status is `partially_implemented`: focused
-  precedence/control-flow/recursion/scope tests exist, but the complete
-  pairwise and associativity corpus is absent.
+  implementation. Its current status is `implemented_not_verified`: the
+  manifest covers 34 forms, 561 precedence pairs, and 34 associativity rules;
+  the complete verification cycle is still pending.
 
 The focused negative-fixture/lexer/compiler gate passes, and the generated
 audit contains 770 records and classifies Task 68 as verified. Python remains only the temporary

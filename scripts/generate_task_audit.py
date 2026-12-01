@@ -111,6 +111,7 @@ TASK_65_RECORD = ROOT / "docs" / "task-065-numeric-semantics.md"
 TASK_66_RECORD = ROOT / "docs" / "task-066-runtime-semantics.md"
 TASK_67_RECORD = ROOT / "docs" / "task-067-valid-fixtures.md"
 TASK_68_RECORD = ROOT / "docs" / "task-068-invalid-fixtures.md"
+TASK_69_RECORD = ROOT / "docs" / "task-069-precedence-associativity.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -1444,6 +1445,43 @@ def task_68_record_is_verified() -> bool:
     return "Status: verified" in text
 
 
+def verify_task_69_focused_tests() -> None:
+    """Require the complete precedence/associativity matrix gate."""
+    if not TASK_69_RECORD.is_file():
+        raise RuntimeError(f"missing Task 69 precedence-associativity record: {TASK_69_RECORD}")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests.test_task_69_precedence_associativity",
+            "tests.test_task_44_precedence_policy",
+            "tests.test_task_64_evaluation_order",
+            "-q",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 69 cannot be promoted until its precedence/associativity tests pass\n"
+            + details
+        )
+
+
+def task_69_record_is_verified() -> bool:
+    """Require the evidence record to be promoted only after final gates."""
+    try:
+        text = TASK_69_RECORD.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return "Status: verified" in text
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -1565,6 +1603,7 @@ def classify(
     task_66_verified: bool,
     task_67_verified: bool,
     task_68_verified: bool,
+    task_69_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -2118,7 +2157,25 @@ def classify(
         )
     else:
         apply_range(records, 68, 68, "implemented_not_verified", "fixtures/invalid contains 100 numbered invalid fixtures; docs/task-068-invalid-fixtures.json records their expected diagnostics; docs/task-068-invalid-fixtures.md and tests/test_task_68_invalid_fixtures.py define and exercise the exact category/source-span gate.", "The complete suite, independent clean clone, Git parity, synchronized records, and final verification cycle are incomplete.")
-    apply_range(records, 69, 70, "partially_implemented", "Focused precedence, nested control-flow, recursion, and scope tests exist.", "The complete pairwise/associativity and fixture corpus is absent.")
+    if task_69_verified:
+        apply_range(
+            records,
+            69,
+            69,
+            "verified",
+            "docs/task-069-precedence-associativity.json enumerates all 34 selected binary/prefix/postfix forms, all 561 precedence pairs, and all 34 associativity rules. docs/task-069-precedence-associativity.md records the policy/Stage 0 boundary; tests/test_task_69_precedence_associativity.py covers the complete manifest, 105 supported non-assignment parser pairs, 15 assignment pairs, 9 prefix chains, and 4 postfix chains, with Task 44/64 precedence regressions passing.",
+            "This verifies source-level precedence and associativity against the temporary Python Stage 0 parser subset and normative policy rows. It does not claim native compilation, permanent Python removal, evaluator/native equivalence, or Arc self-hosting.",
+        )
+    else:
+        apply_range(
+            records,
+            69,
+            69,
+            "implemented_not_verified",
+            "docs/task-069-precedence-associativity.json enumerates all 34 selected forms, 561 precedence pairs, and 34 associativity rules; tests/test_task_69_precedence_associativity.py covers the manifest and the supported parser matrix.",
+            "The focused matrix exists and passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete.",
+        )
+    apply_range(records, 70, 70, "partially_implemented", "Focused nested control-flow, recursion, and scope tests exist.", "The complete nested fixture corpus is absent.")
     apply_range(records, 71, 72, "partially_implemented", "ADRs, parser tests, recovery tests, and deterministic AST tests exist.", "The complete disputed-syntax decision set and ambiguity/fuzz review are absent.")
     apply_range(records, 73, 73, "deferred", "The project intentionally supports a documented Stage 0 subset while full Arc 0.1 conformance remains incomplete.")
 
@@ -2255,8 +2312,9 @@ def main() -> int:
     verify_task_66_focused_tests()
     verify_task_67_focused_tests()
     verify_task_68_focused_tests()
+    verify_task_69_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified())
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",
