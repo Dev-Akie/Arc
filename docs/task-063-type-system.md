@@ -60,6 +60,11 @@ The independent contributor reproduction against implementation commit
 `clean_git_clone=true`, `all_checks_passed=true`, and
 `clean_tree_after_checks=true`. Its nested complete suite passes 315 tests with
 2 expected skips in 24.530 seconds and its generated audit emits 770 records.
+The final synchronized documentation state was independently reproduced at
+`47813de42ea62ed81b195d150415d0beb019aa83`; that run again passed all 26
+checks with `clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`, and its nested complete suite passed 315 tests
+with 2 expected skips in 34.398 seconds.
 
 ## Current limitations
 

@@ -1197,6 +1197,10 @@ The independent clean-clone gate against implementation revision `5c9033d8`
 passed all 26 checks with `clean_git_clone=true`, `all_checks_passed=true`,
 and `clean_tree_after_checks=true`; its nested suite passed 315 tests with 2
 expected skips in 24.530 seconds and emitted 770 audit records.
+The final synchronized documentation state was independently reproduced at
+`47813de4`; that run again passed all 26 checks with `clean_git_clone=true`,
+`all_checks_passed=true`, and `clean_tree_after_checks=true`; its nested suite
+passed 315 tests with 2 expected skips in 34.398 seconds.
 
 ## Current global sequence context after Global Task 62
 
