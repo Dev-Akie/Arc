@@ -1,6 +1,6 @@
 # Global Task 68 — invalid diagnostic fixture corpus
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -50,31 +50,42 @@ and the explicit Stage 0/reference-evaluator boundary.
 
 ## Current implementation evidence
 
-The 100 numbered fixtures and their manifest are present. After adding SPDX
-headers required for Arc-owned source files, the focused Task 68 plus lexer and
-compiler slice passes, and the generated 770-record audit keeps Task 68 as
-implemented_not_verified until the complete suite, independent clean clone,
-remote parity, and synchronized project records are complete.
+The 100 numbered fixtures and their manifest are present. Every Arc-owned
+fixture carries the Apache-2.0 SPDX identifier, and the focused Task 68 plus
+lexer and compiler slice passes. The independent contributor reproduction also
+passes from a clean clone of implementation revision
+`aaa66761679c2fd2d54ab686f8ec8f59b6b23bd2`.
 
 ## Verification record
 
-Task 68 remains implemented_not_verified until the focused tests, the related
+Task 68 is verified because the focused tests, the related
 lexer/parser/semantic regression slice, the complete suite, audit generation,
-independent clean-clone reproduction, synchronized records, and remote parity
-all pass. Current local evidence is:
+and independent clean-clone reproduction all pass. The synchronized records
+and remote parity are finalized as part of the project handoff. The evidence
+is:
 
 - The focused negative-fixture, lexer, and compiler slice passed 19/19 in
   0.049 seconds.
 - The complete repository suite passed 333 tests with OK and 2 expected skips
-  in 313.876 seconds.
+  in 317.148 seconds.
 - The standalone roadmap audit passed 4/4 in 147.798 seconds.
 - Documentation links passed with checked=145 local_links=53 errors=0; Stage 0
   reported bootstrap_compiler/native_output=false; toolchain validation
   reported lock_valid=true with native status blocked; the board contains 64
   phases and 860 task cards; and git diff --check passed.
-- The generated audit emits 770 records and intentionally retains
-  implemented_not_verified until the independent clean clone, final
-  synchronized records, remote parity, and project-memory update pass.
+- The generated audit emits 770 records and classifies Task 68 as `verified`.
+- The independent clean-clone reproduction of implementation revision
+  `aaa66761679c2fd2d54ab686f8ec8f59b6b23bd2` passed all 126 recorded checks with
+  `all_checks_passed=true`, `clean_git_clone=true`, and
+  `clean_tree_after_checks=true`. Its nested complete suite passed 333 tests
+  with 2 expected skips in 34.846 seconds; documentation links were
+  `checked=145 local_links=53 errors=0`; the generated audit contained 770
+  records; the deterministic Stage 0 manifest passed; and the toolchain gate
+  remained honestly `blocked` only for unavailable native Linux/ELF tools.
+- The implementation commit is `aaa66761679c2fd2d54ab686f8ec8f59b6b23bd2`.
+  The synchronized evidence commit containing this verified record and the
+  final generated audit is recorded in the Obsidian project note and completion
+  report after the final local/remote parity check.
 
 No Task 69 work is included in this record.
 

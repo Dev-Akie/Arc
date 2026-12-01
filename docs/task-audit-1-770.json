@@ -553,9 +553,9 @@
       "task": 68,
       "definition": "Create at least 100 invalid fixtures with the exact expected diagnostic category and source span.",
       "spec_source": "Arc.md:8014",
-      "status": "implemented_not_verified",
-      "evidence": "fixtures/invalid contains 100 numbered invalid fixtures; docs/task-068-invalid-fixtures.json records their expected diagnostics; docs/task-068-invalid-fixtures.md and tests/test_task_68_invalid_fixtures.py define and exercise the exact category/source-span gate.",
-      "limitation": "The complete suite, independent clean clone, Git parity, synchronized records, and final verification cycle are incomplete."
+      "status": "verified",
+      "evidence": "fixtures/invalid contains 100 numbered invalid Arc fixtures and docs/task-068-invalid-fixtures.json records exactly one expected diagnostic code, severity, and source range for each. docs/task-068-invalid-fixtures.md defines the negative-front-end boundary; tests/test_task_68_invalid_fixtures.py verifies the exact 100-file inventory and every compiler diagnostic/span, with lexer/parser/compiler regressions passing.",
+      "limitation": "This verifies the required invalid fixture corpus against the current temporary Python Stage 0 diagnostic boundary. It does not claim native compilation, permanent Python removal, evaluator/native equivalence, or Arc self-hosting."
     },
     {
       "task": 69,

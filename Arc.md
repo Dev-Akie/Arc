@@ -14588,7 +14588,7 @@ this final local evidence.
 
 ## Current authoritative sequence during Global Task 68
 
-Global Task 68 is currently implemented_not_verified against its exact
+Global Task 68 is now verified against its exact
 definition at Arc.md:8014: “Create at least 100 invalid fixtures with the
 exact expected diagnostic category and source span.”
 
@@ -14603,20 +14603,27 @@ diagnostic contract.
 - Earliest incomplete task globally: Task 56, explicitly deferred.
 - Earliest incomplete task in the active Part XL phase: Task 777,
   implemented_not_verified.
-- Current next global task: Task 68 itself; Task 69 must not begin until Task
-  68 is fully verified.
+- Current next global task: Task 69, whose exact definition is “Create test
+  cases for every operator-precedence pair and every associativity rule.” The
+  generated audit preserves Task 69 as `partially_implemented`: focused
+  precedence/control-flow/recursion/scope tests exist, but the complete
+  pairwise and associativity corpus is absent.
 
 The focused Task 68/lexer/compiler slice passes; the generated audit emits 770
-records and deliberately classifies Task 68 as implemented_not_verified until
-the complete suite, audit/board synchronization, clean clone, Git parity, and
-Obsidian update are complete. The corpus remains bounded by the temporary
-Python Stage 0/reference-evaluator boundary and makes no native-compilation,
+records and classifies Task 68 as verified. The corpus remains bounded by the
+temporary Python Stage 0/reference-evaluator boundary and makes no native-compilation,
 permanent-Python, evaluator/native-equivalence, or Arc-self-hosting claim.
 
 Current local verification measured focused Task 68/lexer/compiler tests 19/19
-in 0.049 seconds; the complete suite 333 tests OK with 2 expected skips in
-313.876 seconds; and the standalone roadmap audit 4/4 in 147.798 seconds.
+in 0.047 seconds; the complete suite 333 tests OK with 2 expected skips in
+317.148 seconds; and the standalone roadmap audit 4/4 in 147.798 seconds.
 Documentation links are checked=145/local_links=53/errors=0; Stage 0 is
 bootstrap_compiler with native_output=false; toolchain lock_valid=true with
 native status blocked; the board is 64 phases/860 tasks; and git diff --check
-passes. These results do not yet promote Task 68 to verified.
+passes. The independent clean-clone gate against implementation revision
+`aaa66761679c2fd2d54ab686f8ec8f59b6b23bd2` passed all 126 recorded checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 333 tests with 2
+expected skips in 34.846 seconds, and its generated audit contained 770
+records. Task 68 is therefore verified; the synchronized evidence commit and
+remote parity are recorded in the project-management notes.

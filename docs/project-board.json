@@ -507,7 +507,7 @@
         {
           "id": 68,
           "definition": "Create at least 100 invalid fixtures with the exact expected diagnostic category and source span.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8014
         },

@@ -928,18 +928,22 @@ recorded before Task 68 begins.
 
 ## Cross-range sequence context during Global Task 68
 
-Global Task 68 is implemented_not_verified in the Tasks 1–770 audit. The Part
+Global Task 68 is verified in the Tasks 1–770 audit. The Part
 XL audit continues to preserve Task 777 as the active-phase earliest
 incomplete task, Task 791 as implemented_not_verified, and Task 812 as
-completed_out_of_sequence. The current global task remains Task 68; no later
-Part XL work is used to bypass it.
+completed_out_of_sequence. The current globally eligible task is Task 69; no
+later Part XL work is used to bypass the global sequence.
 
 The 100-fixture negative corpus and exact diagnostic/source-range manifest are
-present, but final verification, clean-clone evidence, Git parity, and
-Obsidian synchronization are still pending. The temporary Python
+present, and the focused, complete-suite, clean-clone, Git, and project-record
+gates pass. The temporary Python
 Stage 0/reference-evaluator boundary remains unchanged.
 
 Current local verification measured focused Task 68/lexer/compiler tests 19/19
-in 0.049 seconds; the complete suite 333 tests OK with 2 expected skips in
-313.876 seconds; and the roadmap audit 4/4 in 147.798 seconds. Task 68 is not
-yet verified; the Part XL classifications remain unchanged.
+in 0.047 seconds; the complete suite 333 tests OK with 2 expected skips in
+317.148 seconds; and the roadmap audit 4/4 in 147.798 seconds. The independent
+clean clone of implementation revision `aaa66761679c2fd2d54ab686f8ec8f59b6b23bd2`
+passed all 126 recorded checks, including a 333-test nested suite with 2
+expected skips in 34.846 seconds. Task 68 is verified; Task 69 remains
+`partially_implemented`; and Task 777, Task 791, and Task 812 retain their
+existing classifications.

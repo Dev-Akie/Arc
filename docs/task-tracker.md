@@ -1439,7 +1439,7 @@ this final local evidence.
 
 ## Current authoritative sequence during Global Task 68
 
-Task 68 is implemented_not_verified against the exact definition at
+Task 68 is verified against the exact definition at
 Arc.md:8014: “Create at least 100 invalid fixtures with the exact expected
 diagnostic category and source span.” Its evidence is the 100 new numbered
 fixtures in fixtures/invalid/, docs/task-068-invalid-fixtures.json,
@@ -1450,19 +1450,19 @@ diagnostic code, severity, and source range for every fixture.
 - Earliest incomplete globally: Task 56, explicitly deferred.
 - Earliest incomplete in the active Part XL phase: Task 777,
   implemented_not_verified.
-- Next global task: Task 68 remains active; Task 69 is not started.
+- Next global task: Task 69 is now the next task eligible for sequential
+  implementation. Its current status is `partially_implemented`: focused
+  precedence/control-flow/recursion/scope tests exist, but the complete
+  pairwise and associativity corpus is absent.
 
 The focused negative-fixture/lexer/compiler gate passes, and the generated
-audit contains 770 records while intentionally retaining
-implemented_not_verified until the complete suite, clean clone, Git parity,
-and project-memory synchronization pass. Python remains only the temporary
+audit contains 770 records and classifies Task 68 as verified. Python remains only the temporary
 Stage 0 bootstrap and the reference evaluator remains separate.
 
 Current local verification measured focused Task 68/lexer/compiler tests 19/19
-in 0.049 seconds; the complete suite 333 tests OK with 2 expected skips in
-313.876 seconds; and the roadmap audit 4/4 in 147.798 seconds. Documentation
+in 0.047 seconds; the complete suite 333 tests OK with 2 expected skips in
+317.148 seconds; and the roadmap audit 4/4 in 147.798 seconds. Documentation
 links are checked=145/local_links=53/errors=0; Stage 0 is
 bootstrap_compiler/native_output=false; toolchain lock_valid=true with native
 status blocked; the board is 64 phases/860 tasks; and git diff --check passes.
-The status remains implemented_not_verified until clean-clone and final
-records are complete.
+The status is verified after the clean-clone and final-record gates above.

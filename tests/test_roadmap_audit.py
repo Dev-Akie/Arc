@@ -456,11 +456,18 @@ class RoadmapAuditTests(unittest.TestCase):
             records[67]["definition"],
             "Create at least 100 invalid fixtures with the exact expected diagnostic category and source span.",
         )
-        self.assertEqual(records[67]["status"], "implemented_not_verified")
+        self.assertEqual(records[67]["status"], "verified")
         self.assertIn("fixtures/invalid", records[67]["evidence"])
         self.assertIn("docs/task-068-invalid-fixtures.json", records[67]["evidence"])
         self.assertIn("docs/task-068-invalid-fixtures.md", records[67]["evidence"])
         self.assertIn("tests/test_task_68_invalid_fixtures.py", records[67]["evidence"])
+        self.assertEqual(
+            records[68]["definition"],
+            "Create test cases for every operator-precedence pair and every associativity rule.",
+        )
+        self.assertEqual(records[68]["status"], "partially_implemented")
+        self.assertIn("Focused precedence", records[68]["evidence"])
+        self.assertIn("complete pairwise/associativity", records[68]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

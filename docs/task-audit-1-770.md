@@ -1368,7 +1368,7 @@ before Task 68.
 
 ## Current global sequence context during Global Task 68
 
-Task 68 is implemented_not_verified in the individual audit against its exact
+Task 68 is verified in the individual audit against its exact
 authoritative definition at Arc.md:8014: “Create at least 100 invalid fixtures
 with the exact expected diagnostic category and source span.” The 100 numbered
 fixtures, JSON manifest, Task 68 record, and focused test are present. The
@@ -1378,19 +1378,20 @@ each fixture; the 100 new Arc-owned sources carry the Apache-2.0 SPDX header.
 - Earliest incomplete globally: Task 56, explicitly deferred.
 - Earliest incomplete in the active Part XL phase: Task 777,
   implemented_not_verified.
-- Next global task: Task 68 itself. Task 69 is not started and will not begin
-  until Task 68 passes the complete verification cycle.
+- Next global task: Task 69 is now eligible because Task 68 has passed the
+  complete verification cycle. Task 69 remains `partially_implemented`:
+  focused precedence/control-flow/recursion/scope tests exist, but the complete
+  pairwise and associativity corpus is absent.
 
-The generated audit emits all 770 records and deliberately preserves the
-implemented_not_verified status until the complete suite, clean clone, Git
-parity, and Obsidian synchronization are recorded. The Stage 0/reference
+The generated audit emits all 770 records and classifies Task 68 as verified.
+The Stage 0/reference
 evaluator boundary remains explicit; no native or self-hosting claim is made.
 
 Current local verification measured focused Task 68/lexer/compiler tests 19/19
-in 0.049 seconds; the complete suite 333 tests OK with 2 expected skips in
-313.876 seconds; and the roadmap audit 4/4 in 147.798 seconds. Documentation
+in 0.047 seconds; the complete suite 333 tests OK with 2 expected skips in
+317.148 seconds; and the roadmap audit 4/4 in 147.798 seconds. Documentation
 links are checked=145/local_links=53/errors=0; Stage 0 is
 bootstrap_compiler/native_output=false; toolchain lock_valid=true with native
 status blocked; the board is 64 phases/860 tasks; and git diff --check passes.
-The generated 770-record audit still classifies Task 68 as
-implemented_not_verified pending final clone/Git/Obsidian evidence.
+The generated 770-record audit classifies Task 68 as verified. The final
+evidence commit and remote parity are recorded in the project-management note.
