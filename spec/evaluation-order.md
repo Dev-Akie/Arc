@@ -1,3 +1,163 @@
+# Arc 0.1 evaluation order and precedence contract
+
+> **Authoritative definition:** “Write `spec/evaluation-order.md` with
+> operator precedence and expression sequencing.” (`Arc.md:8010`, Global Task
+> 64)
+
+Verbatim Task 64 sentence: **Write `spec/evaluation-order.md` with operator precedence and expression sequencing.**
+
+## Task 64 decision
+
+This file is the normative Arc 0.1 expression-order contract. The complete
+precedence and associativity table appears below in the Task 44 section and is
+part of this same specification; the expression-sequencing rules in this
+section apply after parsing has grouped an expression. The source-level policy
+is centralized in `compiler/stage0/arc0/operator_policy.py`, while the parser,
+separate reference evaluator, and typed Stage 0 IR lowering consume the
+implemented subset of that policy.
+
+Arc 0.1 uses left-to-right evaluation wherever this contract says “source
+order.” A language implementation must not reorder observable side effects,
+argument evaluation, or collection/index expressions merely because an
+expression's precedence or associativity permits a different tree grouping.
+Precedence answers **which operands belong to which operator**; sequencing
+answers **when each already-grouped operand is evaluated**. They are related,
+but they are not interchangeable rules.
+
+## Precedence contract
+
+The table below is the single precedence table for the selected Arc 0.1
+operators and postfix forms. Higher levels bind more tightly. Binary operators
+at one level associate left-to-right, except assignment and compound
+assignment, which associate right-to-left. Prefix operators nest right-to-left
+and postfix operations chain left-to-right. The parser's implemented binary
+levels are checked against this policy; selected bitwise and shift rows remain
+language-specification rows until their later execution work is complete.
+
+`**` is excluded from Arc 0.1 because no exact precedence and associativity
+are defined for it. A parser, evaluator, or compiler must reject it rather
+than infer a power-operator rule from another language.
+
+## Expression sequencing contract
+
+### General rule
+
+For a non-short-circuit expression, evaluate child expressions in the order
+listed by the syntax below, then apply the enclosing operator. An expression
+is complete only after its child evaluations and its own operation have
+completed. A later expression in a statement or initializer begins only after
+the preceding expression has completed.
+
+1. **Unary expressions:** evaluate the operand, then apply `!`, unary `+`,
+   unary `-`, or `~`. Prefix nesting therefore evaluates the inner operand
+   before the outer operation.
+2. **Binary arithmetic, comparison, equality, and bitwise/shift expressions:**
+   evaluate the left operand fully, then the right operand fully, then apply
+   the operator. Left associativity changes the tree, not this child order.
+3. **Logical short-circuit expressions:** evaluate the left operand first.
+   For `&&`/`and`, evaluate the right operand only when the left value is
+   truthy; for `||`/`or`, evaluate it only when the left value is falsey. The
+   skipped operand has no side effect and cannot raise a runtime failure. The
+   complete `!` and short-circuit policy is also recorded by Global Task 46;
+   this section establishes its position in the broader expression sequence.
+4. **Array literals:** evaluate element expressions from first to last, then
+   construct the array in that same order.
+5. **Calls:** resolve the statically named callee, evaluate arguments from
+   first to last, and invoke the callee only after every argument has
+   completed. A nested call completes its own argument sequence before it
+   returns to the surrounding expression. Calls are not evaluated in an
+   arbitrary order just because their results are independent.
+6. **Indexing:** evaluate the collection expression first, then the index
+   expression, then perform bounds checking and the load/store. For an
+   assignment, an implementation evaluates the lvalue target once, evaluates
+   the right-hand side, and performs the compound operation/store; an
+   effectful target must not be silently evaluated twice.
+7. **Member access:** evaluate the object expression first, then read the
+   member. The Stage 0 subset has the side-effect-free `.length` member for
+   arrays and strings and no user-defined property getters.
+8. **Explicit conversion:** evaluate the source expression first, then apply
+   the `expression -> Type` conversion. Conversion does not move evaluation
+   ahead of the source expression.
+
+### Declaration initializers and statement boundaries
+
+For a declaration such as `int result = expression;`, the initializer is
+evaluated exactly once before the initialized binding can be observed by a
+following statement. A binding cannot read its own uninitialized initializer;
+the definite-initialization diagnostics in the Task 49 policy remain in force.
+For a sequence of declarations or expression statements, source order is
+execution order:
+
+```text
+statement 1: evaluate all of its expressions and effects
+       |
+       v
+statement 2: evaluate its initializer/condition/call
+       |
+       v
+statement 3: continue only after statement 2 completes
+```
+
+Control-flow statements evaluate a condition only when control reaches that
+condition. `if` tests branches in source order and evaluates only the selected
+body; `switch` tests options in source order and evaluates only the selected
+body/default; `while`, `do while`, and `repeat` preserve their policy-defined
+condition/body timing. A branch or loop body does not cause a later sibling
+expression to run early. The detailed statement rules remain in the Task
+52–55 records, while this document fixes the ordering of their expressions.
+
+### Observable worked example
+
+```arc
+public int mark(int value) {
+    print(value);
+    return value;
+};
+
+public int combine(int left, int right) {
+    print(30);
+    return left + right;
+};
+
+public int main() {
+    int arithmetic = 2 + 3 * 4;
+    int operands = mark(1) + mark(2);
+    int arguments = combine(mark(3), mark(4));
+    int[] values = [mark(5), mark(6)];
+    int indexed = values[mark(0)];
+    bool short_and = false && (1 / 0 == 0);
+    bool short_or = true || (1 / 0 == 0);
+    return arithmetic + operands + arguments + indexed;
+};
+```
+
+The grouping is `2 + (3 * 4)`, so `arithmetic` is 14. The required visible
+output is `1`, `2`, `3`, `4`, `30`, `5`, `6`, `0`, one value per line: the two
+operands, the two arguments before `combine`, the array elements, and the
+index. The division-by-zero expressions are skipped by short-circuiting. The
+exit value is 29. This example demonstrates that precedence and sequencing
+are both observable: changing either rule changes the result or the output.
+
+## Implementation and evidence boundary
+
+`compiler/stage0/arc0/operator_policy.py` is the source-level precedence and
+associativity inventory; `parser.py` derives its implemented binary levels
+from it. `evaluator.py` evaluates the supported operands, arguments, array
+elements, indexing, members, conversions, declarations, and short-circuit
+conditions in the order specified here. `lowering.py` emits equivalent typed
+IR operands in source order and materializes lazy logical values with CFG
+blocks. The Task 64 test runs the worked program through the separate
+reference evaluator and through the test-only IR machine and compares output
+and exit status.
+
+The selected bitwise/shift rows are normative syntax/policy rows, but their
+Stage 0 execution remains later work. This task is a language specification
+and bounded behavior verification; it is **not native compilation**. Python
+remains only the temporary Stage 0 bootstrap, the reference evaluator remains
+separate from compiler/native compilation, and no native output, permanent
+Python implementation, evaluator/native equivalence, Arc-written compiler, or
+self-hosting claim is made here.
+
 # Arc 0.1 operator precedence and associativity
 
 > **Authoritative definition:** “Publish a complete operator-precedence and
