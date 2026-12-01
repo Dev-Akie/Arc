@@ -487,7 +487,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8012`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 67: `not_started`
+### Task 67: `verified`
 
 - Definition: Create at least 100 valid source fixtures that cover every 0.1 grammar production.
 - Source: `Arc.md:8013`

@@ -1393,3 +1393,35 @@ The independent clean-clone reproduction against synchronized revision
 `clean_tree_after_checks=true`; its nested suite passed 327 tests with 2
 expected skips in 28.110 seconds. The final evidence-record commit follows
 this reproduction; final commit and remote parity are recorded after it.
+
+## Current authoritative sequence after Global Task 67
+
+Task 67 is `verified` against the exact definition at `Arc.md:8013`:
+“Create at least 100 valid source fixtures that cover every 0.1 grammar
+production.” Its evidence is the 100-file `fixtures/valid/` corpus,
+`docs/task-067-valid-fixtures.json`,
+`docs/task-067-valid-fixtures.md`, and
+`tests/test_task_67_valid_fixtures.py`. The manifest covers every production
+from `spec/Arc.ebnf`, while clearly distinguishing 91 executable Stage 0 files
+from 9 grammar-only policy files.
+
+- **Earliest incomplete globally:** Task **56**, explicitly `deferred`.
+- **Earliest incomplete in the active Part XL phase:** Task **777**,
+  `implemented_not_verified`.
+- **Next global task after verified Task 67:** Task **68**, whose exact
+  definition is “Create at least 100 invalid fixtures with the exact expected
+  diagnostic category and source span.”
+
+Task 68 remains `not_started`; Task 791 remains
+`implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. No later work is used to justify skipping Task
+68 or Task 56's explicit deferral.
+
+Task 67 verification measured focused 3/3 in 0.056 seconds; the grammar/
+compiler slice 16/16 in 0.046 seconds; complete suite 330 tests `OK` with 2
+expected skips in 240.953 seconds; roadmap audit 4/4 in 116.049 seconds; 770
+generated audit records; documentation links `checked=144 local_links=53
+errors=0`; Stage 0 `bootstrap_compiler` with `native_output=false`; toolchain
+`lock_valid=true` with native status `blocked`; project board 64 phases/860
+tasks; and `git diff --check` passed. Clean-clone and final Git evidence are
+the remaining final synchronization gates before Task 68.

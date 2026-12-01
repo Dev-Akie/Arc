@@ -1,0 +1,794 @@
+{
+  "schema": "arc-task-067-valid-fixtures-v1",
+  "authoritative_definition": "Create at least 100 valid source fixtures that cover every 0.1 grammar production.",
+  "fixture_root": "fixtures/valid",
+  "count": 100,
+  "validation_boundary": "stage0 entries must compile with the temporary Python Stage 0; grammar_only entries are valid under the authoritative Arc 0.1 lexical/grammar surface but remain outside the current Stage 0 operator/fixed-width implementation boundary.",
+  "fixtures": [
+    {
+      "path": "001-basic-return.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "002-main-output.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "003-private-helper.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "004-protected-helper.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "005-internal-helper.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "006-global-var.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "007-global-const.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "008-inferred-var.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "009-annotated-var.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "010-type-first-var.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "011-array-literal.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "012-empty-array.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "013-string-literal.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "014-raw-string.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "015-character-literal.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "016-boolean-literal.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "017-float-literal.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "018-binary-integer.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "019-octal-integer.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "020-hex-integer.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "021-decimal-underscores.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "022-string-escape.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "023-string-interpolation.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "024-escaped-braces.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "025-unary-not.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "026-unary-signs.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "027-addition.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "028-subtraction.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "029-multiplication.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "030-division.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "031-remainder.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "032-comparison.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "033-equality.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "034-logical-aliases.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "035-assignment.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "036-plus-assignment.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "037-minus-assignment.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "038-multiply-assignment.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "039-divide-assignment.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "040-remainder-assignment.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "041-parenthesized-expression.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "042-function-parameters.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "043-string-function.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "044-bool-function.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "045-float-function.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "046-char-function.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "047-void-function.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "048-function-call-arguments.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "049-nested-block.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "050-documentation-comment.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "051-line-comment.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "052-block-comment.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "053-top-level-function-and-global.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "054-if-statement.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "055-if-else-if.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "056-if-else.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "057-switch-single-option.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "058-switch-multiple-patterns.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "059-switch-guard.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "060-switch-default.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "061-repeat-range.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "062-repeat-step.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "063-repeat-descending.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "064-repeat-each.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "065-repeat-each-index.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "066-while-loop.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "067-do-while-loop.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "068-break-statement.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "069-continue-statement.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "070-nested-loop.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "071-array-index.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "072-array-length-member.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "073-string-length-member.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "074-int-to-string-conversion.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "075-string-to-int-conversion.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "076-string-to-float-conversion.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "077-string-to-bool-conversion.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "078-string-to-char-conversion.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "079-short-circuit.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "080-ordered-string-comparison.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "081-assignment-chain.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "082-call-expression-statement.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "083-array-of-strings.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "084-array-of-bools.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "085-array-of-chars.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "086-recursive-call.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "087-top-level-order.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "088-input-call.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "089-nested-conditional.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "090-nested-block-and-shadow.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    },
+    {
+      "path": "091-bitwise-and-grammar.Arc",
+      "validation": "grammar_only",
+      "required_lexemes": [
+        "&"
+      ]
+    },
+    {
+      "path": "092-bitwise-or-grammar.Arc",
+      "validation": "grammar_only",
+      "required_lexemes": [
+        "|"
+      ]
+    },
+    {
+      "path": "093-bitwise-xor-grammar.Arc",
+      "validation": "grammar_only",
+      "required_lexemes": [
+        "^"
+      ]
+    },
+    {
+      "path": "094-bitwise-not-grammar.Arc",
+      "validation": "grammar_only",
+      "required_lexemes": [
+        "~"
+      ]
+    },
+    {
+      "path": "095-shift-left-grammar.Arc",
+      "validation": "grammar_only",
+      "required_lexemes": [
+        "<<"
+      ]
+    },
+    {
+      "path": "096-shift-right-grammar.Arc",
+      "validation": "grammar_only",
+      "required_lexemes": [
+        ">>"
+      ]
+    },
+    {
+      "path": "097-integer-suffix-grammar.Arc",
+      "validation": "grammar_only",
+      "required_lexemes": [
+        "1i8"
+      ]
+    },
+    {
+      "path": "098-float-suffix-grammar.Arc",
+      "validation": "grammar_only",
+      "required_lexemes": [
+        "1.0f32"
+      ]
+    },
+    {
+      "path": "099-fixed-width-type-grammar.Arc",
+      "validation": "grammar_only",
+      "required_lexemes": [
+        "i8",
+        "1i8"
+      ]
+    },
+    {
+      "path": "100-full-comment-trivia.Arc",
+      "validation": "stage0",
+      "required_lexemes": []
+    }
+  ],
+  "coverage": {
+    "CompilationUnit": [
+      "001-basic-return.Arc"
+    ],
+    "Declaration": [
+      "042-function-parameters.Arc"
+    ],
+    "FunctionDeclaration": [
+      "042-function-parameters.Arc"
+    ],
+    "ParameterList": [
+      "042-function-parameters.Arc"
+    ],
+    "Parameter": [
+      "042-function-parameters.Arc"
+    ],
+    "Visibility": [
+      "003-private-helper.Arc"
+    ],
+    "VariableDeclaration": [
+      "009-annotated-var.Arc"
+    ],
+    "InferredVariableDeclaration": [
+      "009-annotated-var.Arc"
+    ],
+    "TypeFirstVariableDeclaration": [
+      "010-type-first-var.Arc"
+    ],
+    "Statement": [
+      "001-basic-return.Arc"
+    ],
+    "ExpressionStatement": [
+      "082-call-expression-statement.Arc"
+    ],
+    "ReturnStatement": [
+      "001-basic-return.Arc"
+    ],
+    "NestedBlockStatement": [
+      "049-nested-block.Arc"
+    ],
+    "BreakStatement": [
+      "068-break-statement.Arc"
+    ],
+    "ContinueStatement": [
+      "069-continue-statement.Arc"
+    ],
+    "Block": [
+      "001-basic-return.Arc"
+    ],
+    "IfStatement": [
+      "055-if-else-if.Arc"
+    ],
+    "SwitchStatement": [
+      "057-switch-single-option.Arc"
+    ],
+    "OptionClause": [
+      "058-switch-multiple-patterns.Arc"
+    ],
+    "DefaultClause": [
+      "060-switch-default.Arc"
+    ],
+    "RepeatStatement": [
+      "061-repeat-range.Arc"
+    ],
+    "RepeatRangeStatement": [
+      "062-repeat-step.Arc"
+    ],
+    "RepeatEachStatement": [
+      "065-repeat-each-index.Arc"
+    ],
+    "WhileStatement": [
+      "066-while-loop.Arc"
+    ],
+    "DoWhileStatement": [
+      "067-do-while-loop.Arc"
+    ],
+    "Expression": [
+      "027-addition.Arc"
+    ],
+    "AssignmentExpression": [
+      "035-assignment.Arc"
+    ],
+    "AssignmentOperator": [
+      "035-assignment.Arc"
+    ],
+    "LogicalOrExpression": [
+      "034-logical-aliases.Arc"
+    ],
+    "LogicalAndExpression": [
+      "033-equality.Arc"
+    ],
+    "BitwiseOrExpression": [
+      "092-bitwise-or-grammar.Arc"
+    ],
+    "BitwiseXorExpression": [
+      "093-bitwise-xor-grammar.Arc"
+    ],
+    "BitwiseAndExpression": [
+      "091-bitwise-and-grammar.Arc"
+    ],
+    "EqualityExpression": [
+      "033-equality.Arc"
+    ],
+    "RelationalExpression": [
+      "032-comparison.Arc"
+    ],
+    "ShiftExpression": [
+      "095-shift-left-grammar.Arc"
+    ],
+    "AdditiveExpression": [
+      "027-addition.Arc"
+    ],
+    "MultiplicativeExpression": [
+      "029-multiplication.Arc"
+    ],
+    "UnaryExpression": [
+      "025-unary-not.Arc"
+    ],
+    "UnaryOperator": [
+      "025-unary-not.Arc"
+    ],
+    "PostfixExpression": [
+      "071-array-index.Arc"
+    ],
+    "PostfixOperation": [
+      "071-array-index.Arc"
+    ],
+    "Call": [
+      "048-function-call-arguments.Arc"
+    ],
+    "ArgumentList": [
+      "048-function-call-arguments.Arc"
+    ],
+    "Index": [
+      "071-array-index.Arc"
+    ],
+    "Member": [
+      "072-array-length-member.Arc"
+    ],
+    "Conversion": [
+      "074-int-to-string-conversion.Arc"
+    ],
+    "PrimaryExpression": [
+      "001-basic-return.Arc"
+    ],
+    "BooleanLiteral": [
+      "016-boolean-literal.Arc"
+    ],
+    "ArrayLiteral": [
+      "011-array-literal.Arc"
+    ],
+    "Type": [
+      "010-type-first-var.Arc"
+    ],
+    "ArraySuffix": [
+      "011-array-literal.Arc"
+    ],
+    "TypeName": [
+      "010-type-first-var.Arc"
+    ],
+    "IntegerLiteral": [
+      "001-basic-return.Arc"
+    ],
+    "DecimalInteger": [
+      "001-basic-return.Arc"
+    ],
+    "BinaryInteger": [
+      "018-binary-integer.Arc"
+    ],
+    "OctalInteger": [
+      "019-octal-integer.Arc"
+    ],
+    "HexInteger": [
+      "020-hex-integer.Arc"
+    ],
+    "FloatLiteral": [
+      "017-float-literal.Arc"
+    ],
+    "DecimalFloat": [
+      "017-float-literal.Arc"
+    ],
+    "Exponent": [
+      "017-float-literal.Arc"
+    ],
+    "IntegerSuffix": [
+      "097-integer-suffix-grammar.Arc"
+    ],
+    "FloatSuffix": [
+      "098-float-suffix-grammar.Arc"
+    ],
+    "StringLiteral": [
+      "013-string-literal.Arc"
+    ],
+    "NormalStringLiteral": [
+      "013-string-literal.Arc"
+    ],
+    "RawStringLiteral": [
+      "014-raw-string.Arc"
+    ],
+    "Interpolation": [
+      "023-string-interpolation.Arc"
+    ],
+    "CharacterLiteral": [
+      "015-character-literal.Arc"
+    ],
+    "CharacterContent": [
+      "015-character-literal.Arc"
+    ],
+    "Escape": [
+      "022-string-escape.Arc"
+    ],
+    "CharacterEscape": [
+      "015-character-literal.Arc"
+    ],
+    "StringCharacter": [
+      "013-string-literal.Arc"
+    ],
+    "RawStringCharacter": [
+      "014-raw-string.Arc"
+    ],
+    "Character": [
+      "015-character-literal.Arc"
+    ],
+    "Identifier": [
+      "001-basic-return.Arc"
+    ],
+    "DecimalDigits": [
+      "001-basic-return.Arc"
+    ],
+    "BinaryDigits": [
+      "018-binary-integer.Arc"
+    ],
+    "OctalDigits": [
+      "019-octal-integer.Arc"
+    ],
+    "HexDigits": [
+      "020-hex-integer.Arc"
+    ],
+    "binaryDigit": [
+      "018-binary-integer.Arc"
+    ],
+    "octalDigit": [
+      "019-octal-integer.Arc"
+    ],
+    "hexDigit": [
+      "020-hex-integer.Arc"
+    ],
+    "digit": [
+      "001-basic-return.Arc"
+    ],
+    "letter": [
+      "001-basic-return.Arc"
+    ],
+    "Whitespace": [
+      "001-basic-return.Arc"
+    ],
+    "LineComment": [
+      "051-line-comment.Arc"
+    ],
+    "DocumentationComment": [
+      "050-documentation-comment.Arc"
+    ],
+    "BlockComment": [
+      "052-block-comment.Arc"
+    ]
+  }
+}

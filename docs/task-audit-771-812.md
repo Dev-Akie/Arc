@@ -904,3 +904,16 @@ Git evidence for synchronized revision
 `403d020073026d20dfcf1bfbc6e0a7492bd51495` passed all 26 checks with
 `clean_git_clone=true`, `all_checks_passed=true`, and
 `clean_tree_after_checks=true`; it is recorded before Task 67 begins.
+
+## Cross-range sequence update after Global Task 67
+
+Global Task 67 is now `verified` in the Tasks 1–770 audit. The Part XL audit
+continues to preserve Task 777 as the active-phase earliest incomplete task
+(`implemented_not_verified`), Task 791 as `implemented_not_verified`, and Task
+812 as `completed_out_of_sequence`. The next globally eligible task is Task 68
+from the global roadmap, not Task 777 or a later Part XL task.
+
+The Task 67 fixture corpus and manifest cover the authoritative grammar while
+preserving the temporary Python Stage 0/reference-evaluator boundary. Task 56
+remains explicitly `deferred`; no Task 68 work is included. Clean-clone and
+final Git evidence are recorded before Task 68 begins.

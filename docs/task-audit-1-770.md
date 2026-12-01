@@ -1331,3 +1331,27 @@ The independent clean-clone reproduction against synchronized revision
 `clean_tree_after_checks=true`; its nested suite passed 327 tests with 2
 expected skips in 28.110 seconds. The final evidence-record commit follows
 this reproduction and is recorded before Task 67 begins.
+
+## Current global sequence context after Global Task 67
+
+Task 67 is `verified` in the individual audit against its exact authoritative
+definition at `Arc.md:8013`: “Create at least 100 valid source fixtures that
+cover every 0.1 grammar production.” The machine-readable record names the
+100-file `fixtures/valid/` corpus, its JSON coverage manifest, the Task 67
+record, and the passing fixture/grammar/compiler tests. The record explicitly
+separates executable Stage 0 fixtures from grammar-only policy fixtures.
+
+- **Earliest incomplete globally:** Task **56**, explicitly `deferred`.
+- **Earliest incomplete in the active Part XL phase:** Task **777**,
+  `implemented_not_verified`.
+- **Next globally eligible task after verified Task 67:** Task **68**, whose
+  exact definition is “Create at least 100 invalid fixtures with the exact
+  expected diagnostic category and source span.”
+
+Task 68 remains `not_started`; Task 791 remains
+`implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Task 67's focused suite passed 3/3, the related
+slice passed 16/16, the complete suite passed 330 tests with 2 expected skips,
+and the roadmap audit passed 4/4. Audit generation emitted all 770 records;
+the docs, Stage 0, toolchain, board, and diff-check results are in the Task 67
+record. Clean-clone and final Git evidence are recorded before Task 68.

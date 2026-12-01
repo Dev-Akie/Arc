@@ -500,7 +500,7 @@
         {
           "id": 67,
           "definition": "Create at least 100 valid source fixtures that cover every 0.1 grammar production.",
-          "status": "not_started",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8013
         },

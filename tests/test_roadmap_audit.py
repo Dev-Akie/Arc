@@ -443,6 +443,15 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("spec/runtime-semantics.md", records[65]["evidence"])
         self.assertIn("docs/task-066-runtime-semantics.md", records[65]["evidence"])
         self.assertIn("tests/test_task_66_runtime_semantics.py", records[65]["evidence"])
+        self.assertEqual(
+            records[66]["definition"],
+            "Create at least 100 valid source fixtures that cover every 0.1 grammar production.",
+        )
+        self.assertEqual(records[66]["status"], "verified")
+        self.assertIn("fixtures/valid", records[66]["evidence"])
+        self.assertIn("docs/task-067-valid-fixtures.json", records[66]["evidence"])
+        self.assertIn("docs/task-067-valid-fixtures.md", records[66]["evidence"])
+        self.assertIn("tests/test_task_67_valid_fixtures.py", records[66]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

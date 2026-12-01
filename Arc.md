@@ -14533,6 +14533,47 @@ phases and 860 tasks; and `git diff --check` passed. The independent
 clean-clone reproduction and final commit/remote evidence are recorded before
 Task 67 begins.
 
+## Current authoritative sequence after Global Task 67
+
+Task 67 is now `verified` against its exact definition at `Arc.md:8013`:
+“Create at least 100 valid source fixtures that cover every 0.1 grammar
+production.” The evidence is exactly 100 fixtures under `fixtures/valid/`,
+`docs/task-067-valid-fixtures.json`,
+`docs/task-067-valid-fixtures.md`, and
+`tests/test_task_67_valid_fixtures.py`.
+
+The manifest maps every production extracted from `spec/Arc.ebnf` to actual
+fixture paths. Ninety-one fixtures compile successfully through the temporary
+Python Stage 0; nine grammar-valid fixtures are lexically verified and are
+explicitly marked grammar-only because Task 43 still places selected
+bitwise/shift and fixed-width forms outside the current Stage 0 parser/type/
+evaluator boundary. This does not claim native compilation, permanent Python,
+evaluator/native equivalence, or Arc self-hosting.
+
+- **Earliest incomplete task globally:** Task **56**, explicitly `deferred`;
+  Tasks **1–55** and **57–67** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next globally eligible task:** Task **68**, whose exact definition is
+  “Create at least 100 invalid fixtures with the exact expected diagnostic
+  category and source span.”
+
+Task 68 remains `not_started`; Task 791 remains
+`implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. No Task 68 or later implementation is included
+in the Task 67 milestone.
+
+Task 67 verification measured: focused fixture suite 3/3 in 0.056 seconds;
+Task 67 plus Task 61 grammar and compiler regression slice 16/16 in 0.046
+seconds; complete suite 330 tests `OK` with 2 expected skips in 240.953
+seconds; standalone roadmap audit 4/4 in 116.049 seconds; staged audit
+generation emitted 770 records; documentation links `checked=144 local_links=53
+errors=0`; Stage 0 reported `bootstrap_compiler` and `native_output=false`;
+toolchain validation reported `lock_valid=true` with native status `blocked`;
+the project board emitted 64 phases and 860 tasks; and `git diff --check`
+passed. The independent clean-clone reproduction and final Git/Obsidian
+evidence are recorded before Task 68 begins.
+
 The independent clean-clone reproduction against synchronized revision
 `403d020073026d20dfcf1bfbc6e0a7492bd51495` passed all 26 checks with
 `clean_git_clone=true`, `all_checks_passed=true`, and

@@ -545,16 +545,16 @@
       "task": 67,
       "definition": "Create at least 100 valid source fixtures that cover every 0.1 grammar production.",
       "spec_source": "Arc.md:8013",
-      "status": "not_started",
-      "evidence": "Only three valid examples and five invalid fixtures exist; the required 100+ corpora do not.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "fixtures/valid contains 100 unique Arc source fixtures and docs/task-067-valid-fixtures.json maps every production extracted from spec/Arc.ebnf to concrete fixture paths. docs/task-067-valid-fixtures.md records the Stage 0-valid versus grammar-only boundary; tests/test_task_67_valid_fixtures.py verifies the inventory, full grammar-production coverage, successful compilation of 91 Stage 0 fixtures, and lexical validity of the 9 policy-only fixtures. Task 61 grammar and compiler regressions pass.",
+      "limitation": "This verifies source-level Arc 0.1 fixture coverage and the bounded temporary Python Stage 0 subset. Grammar-only bitwise/shift/fixed-width fixtures remain outside current Stage 0 execution; native compilation, permanent Python removal, evaluator/native equivalence, and Arc self-hosting remain incomplete."
     },
     {
       "task": 68,
       "definition": "Create at least 100 invalid fixtures with the exact expected diagnostic category and source span.",
       "spec_source": "Arc.md:8014",
       "status": "not_started",
-      "evidence": "Only three valid examples and five invalid fixtures exist; the required 100+ corpora do not.",
+      "evidence": "Only five invalid fixtures exist; the required 100+ invalid corpus is not part of Task 67.",
       "limitation": ""
     },
     {
