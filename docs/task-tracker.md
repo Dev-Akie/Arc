@@ -1473,3 +1473,16 @@ recorded checks with `clean_git_clone=true`, `all_checks_passed=true`, and
 `clean_tree_after_checks=true`; its nested suite passed 342 tests with 2
 expected skips in 29.604 seconds. Task 70 is verified after the final
 record and remote-parity gates above.
+
+## Current authoritative sequence during Global Task 71
+
+Task 71 is `implemented_not_verified` against the exact definition at
+`Arc.md:8017`: “Create a language decision record for every disputed or
+deferred syntax/semantics point.” The manifest contains 36 individual LDR
+records, and the ledger, ADR, focused test, generated audit, and board are
+present. The complete repository, clean-clone, synchronized-record, and
+remote-parity gates remain pending.
+
+The focused Task 71 ledger gate passes 4/4. Python remains only the temporary
+Stage 0 bootstrap and the reference evaluator remains separate. Task 72 has
+not started.

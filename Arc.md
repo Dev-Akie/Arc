@@ -14630,3 +14630,19 @@ checks with `clean_git_clone=true`, `all_checks_passed=true`, and
 expected skips in 29.604 seconds, and its generated audit contained 770
 records. The final synchronized evidence commit and remote parity are
 recorded in the project-management notes.
+
+## Current authoritative sequence during Global Task 71
+
+Global Task 71 is now `implemented_not_verified` against its exact definition
+at `Arc.md:8017`: “Create a language decision record for every disputed or
+deferred syntax/semantics point.” The decision manifest contains 36 individual
+records: 22 Arc 0.1 disputed/deferred entries and 14 future-edition deferrals.
+The human-readable ledger, ADR, focused coverage test, generated audit, and
+board are present; the complete verification and remote-parity cycle remains
+pending.
+
+The focused Task 71 ledger gate passes 4/4. Python remains only the temporary
+Stage 0 bootstrap, the reference evaluator remains separate from
+compiler/native compilation, and the ledger does not claim native output,
+evaluator/native equivalence, permanent Python, or Arc self-hosting. Task 72
+grammar ambiguity review remains separate and has not started.

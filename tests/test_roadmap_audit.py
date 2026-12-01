@@ -477,6 +477,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("fixtures/task70", records[69]["evidence"])
         self.assertIn("tests/test_task_70_nested_fixtures.py", records[69]["evidence"])
         self.assertIn("temporary Python Stage 0", records[69]["limitation"])
+        self.assertEqual(
+            records[70]["definition"],
+            "Create a language decision record for every disputed or deferred syntax/semantics point.",
+        )
+        self.assertEqual(records[70]["status"], "implemented_not_verified")
+        self.assertIn("docs/task-071-language-decisions.json", records[70]["evidence"])
+        self.assertIn("decisions/0014-task-071-language-decisions.md", records[70]["evidence"])
+        self.assertIn("complete repository", records[70]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

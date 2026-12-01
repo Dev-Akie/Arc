@@ -577,9 +577,9 @@
       "task": 71,
       "definition": "Create a language decision record for every disputed or deferred syntax/semantics point.",
       "spec_source": "Arc.md:8017",
-      "status": "partially_implemented",
-      "evidence": "ADRs, parser tests, recovery tests, and deterministic AST tests exist.",
-      "limitation": "The complete disputed-syntax decision set and ambiguity/fuzz review are absent."
+      "status": "implemented_not_verified",
+      "evidence": "docs/task-071-language-decisions.json contains 36 individual LDR records; docs/task-071-language-decisions.md and decisions/0014-task-071-language-decisions.md record the required decision fields; tests/test_task_71_language_decisions.py verifies the manifest and every record section.",
+      "limitation": "The focused decision-ledger gate passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete."
     },
     {
       "task": 72,
@@ -587,7 +587,7 @@
       "spec_source": "Arc.md:8018",
       "status": "partially_implemented",
       "evidence": "ADRs, parser tests, recovery tests, and deterministic AST tests exist.",
-      "limitation": "The complete disputed-syntax decision set and ambiguity/fuzz review are absent."
+      "limitation": "The complete grammar ambiguity review and parser determinism gate are absent."
     },
     {
       "task": 73,

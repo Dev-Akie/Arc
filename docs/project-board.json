@@ -528,7 +528,7 @@
         {
           "id": 71,
           "definition": "Create a language decision record for every disputed or deferred syntax/semantics point.",
-          "status": "partially_implemented",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8017
         },

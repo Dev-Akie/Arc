@@ -948,3 +948,11 @@ Task 68, Task 69, and Task 70 are verified; Task 777, Task 791, and Task 812
 retain their existing classifications. The next global task is Task 71; this
 does not alter the active-phase status of Task 777 or the out-of-sequence
 classification of Task 812.
+
+## Cross-range sequence context during Global Task 71
+
+Global Task 71 remains in the Tasks 1–770 audit as
+`implemented_not_verified`; no Part XL task is being used to bypass it. Task
+777 remains the active-phase earliest incomplete task, Task 791 remains
+`implemented_not_verified`, and Task 812 remains `completed_out_of_sequence`.
+Task 72 has not started.

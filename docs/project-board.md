@@ -511,7 +511,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8016`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 71: `partially_implemented`
+### Task 71: `implemented_not_verified`
 
 - Definition: Create a language decision record for every disputed or deferred syntax/semantics point.
 - Source: `Arc.md:8017`

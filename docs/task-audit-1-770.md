@@ -1401,3 +1401,13 @@ recorded checks, including a 342-test nested suite with 2 expected skips in
 29.604 seconds. The generated 770-record audit classifies Task 70 as verified.
 The final evidence commit and remote parity are recorded in the
 project-management note.
+
+## Current authoritative sequence during Global Task 71
+
+Task 71 is `implemented_not_verified` against its exact definition at
+`Arc.md:8017`: “Create a language decision record for every disputed or
+deferred syntax/semantics point.” The manifest contains 36 individual LDR
+records; the ledger, ADR, focused test, generated audit, and board are present.
+The complete repository, clean-clone, synchronized-record, and remote-parity
+gates remain pending. The focused Task 71 gate passes 4/4. Task 72 has not
+started.
