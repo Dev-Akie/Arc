@@ -14799,3 +14799,30 @@ compilation, and no native, permanent-Python, evaluator/native-equivalence,
 or self-hosting claim is made. The next global task is Task 74:
 “Finalize the documented bootstrap choice: temporary implementation-language
 seed compiler, or a deliberately larger assembly seed compiler.”
+
+## Current authoritative sequence during Global Task 74 implementation
+
+Global Task 74 is `implemented_not_verified` against its exact authoritative
+definition at `Arc.md:8029`: “Finalize the documented bootstrap choice:
+temporary implementation-language seed compiler, or a deliberately larger
+assembly seed compiler.” Existing ADRs 0001, 0008, 0009, and 0010 already
+select Python 3.13.17 as the temporary Stage 0 implementation language and
+evaluate assembly as not selected; Task 74 now consolidates that choice in
+`docs/task-074-bootstrap-choice.md` and
+`decisions/0017-task-074-bootstrap-choice.md`.
+
+The focused Task 74 gate passes 5/5. It verifies the exact definition, the
+Python-versus-assembly decision, the bootstrap dependency register, the
+separate reference-evaluator boundary, the no-transpilation rule, and the
+long-term Arc self-hosting exit criteria. The generated audit records
+`implemented_not_verified` until the complete repository, clean-clone,
+synchronized-record, and remote-parity cycle passes. This does not claim
+native output, a permanent Python compiler, evaluator/native equivalence, or
+Arc self-hosting. Task 75 has not started.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 remain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Python remains only the temporary Stage 0
+bootstrap, and the reference evaluator remains separate from compiler/native
+compilation. Task 74 remains the current global task until its final gates
+pass; Task 75 is the next global task after that promotion.

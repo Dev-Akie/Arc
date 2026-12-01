@@ -523,7 +523,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8018`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 73: `partially_implemented`
+### Task 73: `verified`
 
 - Definition: Freeze the Arc 0.1 language edition and reject unreviewed syntax additions until the first conformance suite passes.
 - Source: `Arc.md:8019`
@@ -533,7 +533,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 
 Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 
-### Task 74: `verified`
+### Task 74: `implemented_not_verified`
 
 - Definition: Finalize the documented bootstrap choice: temporary implementation-language seed compiler, or a deliberately larger assembly seed compiler.
 - Source: `Arc.md:8029`

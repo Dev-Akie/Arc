@@ -542,7 +542,7 @@
         {
           "id": 73,
           "definition": "Freeze the Arc 0.1 language edition and reject unreviewed syntax additions until the first conformance suite passes.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8019
         }
@@ -560,7 +560,7 @@
         {
           "id": 74,
           "definition": "Finalize the documented bootstrap choice: temporary implementation-language seed compiler, or a deliberately larger assembly seed compiler.",
-          "status": "verified",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8029
         },

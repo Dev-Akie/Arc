@@ -20,6 +20,8 @@ jobs:
         run: git diff --check
       - name: Check frozen Arc 0.1 edition boundary
         run: python scripts/check_edition_freeze.py
+      - name: Check bootstrap choice boundary
+        run: python -m unittest tests.test_task_74_bootstrap_choice -q
       - name: Check documentation links
         run: python scripts/check_documentation_links.py
       - name: Check canonical repository structure

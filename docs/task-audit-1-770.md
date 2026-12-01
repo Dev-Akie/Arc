@@ -1500,3 +1500,14 @@ skip; the independent public clone of
 a clean tree and 355 tests with two expected skips; and the generated audit
 contains 770 records. The first complete conformance suite remains
 `not_yet_passed` by design. Task 74 is the next global task.
+
+## Current authoritative sequence during Global Task 74 implementation
+
+The generated individual audit records Task 74 as `implemented_not_verified`
+against `Arc.md:8029`. The Task 74 record and ADR finalize the existing
+Python 3.13.17 temporary implementation-language choice, evaluate and reject
+a deliberately larger assembly seed compiler, link the prior bootstrap
+decisions and dependency register, and preserve the no-transpilation,
+reference-evaluator, and Arc self-hosting boundaries. The focused suite passes
+5/5. The complete repository, clean-clone, synchronized-record, and
+remote-parity gates remain pending; Task 75 has not started.

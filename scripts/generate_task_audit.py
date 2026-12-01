@@ -116,6 +116,7 @@ TASK_70_RECORD = ROOT / "docs" / "task-070-nested-fixtures.md"
 TASK_71_RECORD = ROOT / "docs" / "task-071-language-decisions.md"
 TASK_72_RECORD = ROOT / "docs" / "task-072-grammar-determinism.md"
 TASK_73_RECORD = ROOT / "docs" / "task-073-edition-freeze.md"
+TASK_74_RECORD = ROOT / "docs" / "task-074-bootstrap-choice.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -1602,6 +1603,35 @@ def task_73_record_is_verified() -> bool:
     return any(line.strip() == "Status: verified" for line in text.splitlines())
 
 
+def verify_task_74_focused_tests() -> None:
+    """Require the explicit bootstrap-choice decision and boundary tests."""
+    if not TASK_74_RECORD.is_file():
+        raise RuntimeError(f"missing Task 74 bootstrap-choice record: {TASK_74_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_74_bootstrap_choice", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 74 cannot be promoted until its bootstrap-choice tests pass\n"
+            + details
+        )
+
+
+def task_74_record_is_verified() -> bool:
+    """Require the Task 74 bootstrap-choice record to be explicitly promoted."""
+    try:
+        text = TASK_74_RECORD.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return any(line.strip() == "Status: verified" for line in text.splitlines())
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -1728,6 +1758,7 @@ def classify(
     task_71_verified: bool,
     task_72_verified: bool,
     task_73_verified: bool,
+    task_74_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -2372,7 +2403,25 @@ def classify(
             "The focused edition-freeze gate passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete. The first complete Arc 0.1 conformance suite remains not_yet_passed; no native, permanent-Python, evaluator/native-equivalence, or self-hosting claim is made.",
         )
 
-    apply_range(records, 74, 76, "verified", "decisions/0007–0009, docs/bootstrap-dependency-register.json, README.md, and tests establish the temporary Python boundary and no-transpilation rule.")
+    if task_74_verified:
+        apply_range(
+            records,
+            74,
+            74,
+            "verified",
+            "docs/task-074-bootstrap-choice.md and decisions/0017-task-074-bootstrap-choice.md finalize the temporary Python 3.13.17 implementation-language seed compiler choice, evaluate and reject a deliberately larger assembly seed compiler, preserve the no-transpilation boundary, and link the prior bootstrap decisions; tests/test_task_74_bootstrap_choice.py verifies the exact definition, alternatives, dependency register, evaluator separation, and self-hosting boundary.",
+            "The choice is verified as a temporary bootstrap decision. It does not claim native output, a permanent Python compiler, evaluator/native equivalence, or Arc self-hosting; the documented Arc-written replacement and bootstrap exit criteria remain later work.",
+        )
+    else:
+        apply_range(
+            records,
+            74,
+            74,
+            "implemented_not_verified",
+            "docs/task-074-bootstrap-choice.md and decisions/0017-task-074-bootstrap-choice.md document the temporary Python 3.13.17 implementation-language seed compiler choice, evaluate and reject a deliberately larger assembly seed compiler, preserve the no-transpilation boundary, and link the prior bootstrap decisions; tests/test_task_74_bootstrap_choice.py provides the focused gate.",
+            "The focused bootstrap-choice gate passes, but the complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete. No native, permanent-Python, evaluator/native-equivalence, or Arc self-hosting claim is made.",
+        )
+    apply_range(records, 75, 76, "verified", "decisions/0007–0009, docs/bootstrap-dependency-register.json, README.md, and tests establish the temporary Python boundary and no-transpilation rule.")
     apply_range(records, 77, 78, "implemented_not_verified", "compiler/stage0, arc-seed.py, scripts/build_stage0.py, and the CLI commands exist.", "Native build remains unavailable and the full clean-executable acceptance gate is incomplete.")
     apply_range(records, 79, 82, "verified", "source.py, CLI diagnostics, pipeline result types, and the 36-test suite cover the implemented Stage 0 source/diagnostic seams.")
     apply_range(records, 83, 84, "partially_implemented", "config.py/version JSON reporting and machine-readable diagnostics exist.", "There is no complete compiler configuration object or deterministic build-log contract.")
@@ -2510,8 +2559,9 @@ def main() -> int:
     verify_task_71_focused_tests()
     verify_task_72_focused_tests()
     verify_task_73_focused_tests()
+    verify_task_74_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified())
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

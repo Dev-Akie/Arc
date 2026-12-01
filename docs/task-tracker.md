@@ -1588,3 +1588,20 @@ boundaries remain unchanged.
 The next global task is Task 74: “Finalize the documented bootstrap choice:
 temporary implementation-language seed compiler, or a deliberately larger
 assembly seed compiler.”
+
+## Current authoritative sequence during Global Task 74 implementation
+
+Task 74 is `implemented_not_verified` against `Arc.md:8029`: “Finalize the
+documented bootstrap choice: temporary implementation-language seed compiler,
+or a deliberately larger assembly seed compiler.” The focused Task 74 suite
+passes 5/5 and verifies the exact decision, the evaluated-but-not-selected
+assembly alternative, the Python 3.13.17 dependency register, the
+no-transpilation rule, reference-evaluator separation, and self-hosting exit
+criteria. The task-specific record and ADR are present; full repository,
+clean-clone, synchronized-record, and remote-parity gates remain pending.
+Task 75 has not started.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 remain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0 and the
+reference evaluator remains separate from compiler/native compilation.

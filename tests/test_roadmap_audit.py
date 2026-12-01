@@ -501,6 +501,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("scripts/check_edition_freeze.py", records[72]["evidence"])
         self.assertIn("tests/test_task_73_edition_freeze.py", records[72]["evidence"])
         self.assertIn("not_yet_passed", records[72]["limitation"])
+        self.assertEqual(
+            records[73]["definition"],
+            "Finalize the documented bootstrap choice: temporary implementation-language seed compiler, or a deliberately larger assembly seed compiler.",
+        )
+        self.assertEqual(records[73]["status"], "implemented_not_verified")
+        self.assertIn("docs/task-074-bootstrap-choice.md", records[73]["evidence"])
+        self.assertIn("tests/test_task_74_bootstrap_choice.py", records[73]["evidence"])
+        self.assertIn("No native", records[73]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
