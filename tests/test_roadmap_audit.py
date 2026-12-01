@@ -549,6 +549,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-079-source-file-loading.md", records[78]["evidence"])
         self.assertIn("tests/test_task_79_source_file_loading.py", records[78]["evidence"])
         self.assertIn("source-file-loading boundary", records[78]["limitation"])
+        self.assertEqual(
+            records[79]["definition"],
+            "Implement source file identity, line/column tracking, byte offsets, and source-span data structures.",
+        )
+        self.assertEqual(records[79]["status"], "implemented_not_verified")
+        self.assertIn("docs/task-080-source-mapping.md", records[79]["evidence"])
+        self.assertIn("tests/test_task_80_source_mapping.py", records[79]["evidence"])
+        self.assertIn("complete repository", records[79]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

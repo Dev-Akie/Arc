@@ -602,7 +602,7 @@
         {
           "id": 80,
           "definition": "Implement source file identity, line/column tracking, byte offsets, and source-span data structures.",
-          "status": "verified",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8035
         },

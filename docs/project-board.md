@@ -569,7 +569,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8034`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 80: `verified`
+### Task 80: `implemented_not_verified`
 
 - Definition: Implement source file identity, line/column tracking, byte offsets, and source-span data structures.
 - Source: `Arc.md:8035`

@@ -15011,3 +15011,26 @@ source-span data structures.” Task 56 remains `deferred`; Task 777 and Task
 `completed_out_of_sequence`. Python remains temporary Stage 0, the reference
 evaluator remains separate from compiler/native compilation, native output is
 not claimed, and the Arc-written self-hosting objective remains unchanged.
+
+## Current authoritative sequence during Global Task 80 implementation
+
+Global Task 80 is `implemented_not_verified` against its exact `Arc.md:8035`
+definition: “Implement source file identity, line/column tracking, byte
+offsets, and source-span data structures.” `compiler/stage0/arc0/source.py`
+now supplies stable source identity, character/byte line maps, exact UTF-8
+boundary conversion, one-based line/column lookup, and `SourceSpan` byte
+endpoints while retaining character-index slicing. The focused Task 80 gate
+passes 5/5; its task record and ADR are present, but the complete suite,
+clean-clone, synchronized-record, and remote-parity gates remain pending.
+Task 81 must not start.
+
+Part XL Task 792 remains `partially_implemented` independently; its status is
+not being silently replaced by Global Task 80. Task 56 remains `deferred`;
+Task 777 and Task 791 remain `implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate, native output is not claimed, and Arc self-hosting
+remains incomplete.
+
+Task 81 is the next global task only after Task 80 is verified. Its exact
+definition at `Arc.md:8036` is: “Implement diagnostic categories, severity
+levels, error codes, and stable error-message formatting.”

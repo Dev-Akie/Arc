@@ -1110,3 +1110,16 @@ clone/tree. This Part XL audit records the progress without changing its own sta
 791 remains `implemented_not_verified` and Task 812 remains
 `completed_out_of_sequence`. Task 80 is the next global task and has not
 started.
+
+## Cross-range context during Global Task 80 implementation
+
+Global Task 80 is a Tasks 1–770 task and is currently
+`implemented_not_verified`. Its dedicated record, ADR, focused 5/5 gate, and
+source-map implementation are in `docs/task-080-source-mapping.md`,
+`decisions/0023-task-080-source-mapping.md`,
+`tests/test_task_80_source_mapping.py`, and
+`compiler/stage0/arc0/source.py`. This does not alter the later Task 792
+`partially_implemented` classification, Task 791's
+`implemented_not_verified` status, or Task 812's
+`completed_out_of_sequence` status; Task 81 must not start before Task 80 is
+verified.

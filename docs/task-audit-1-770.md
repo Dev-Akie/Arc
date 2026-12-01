@@ -1681,3 +1681,20 @@ tracking, byte offsets, and source-span data structures.” Task 56 remains
 812 remains `completed_out_of_sequence`. Python remains temporary Stage 0,
 the reference evaluator remains separate, native output is not claimed, and
 Arc self-hosting remains a future requirement.
+
+## Current authoritative sequence during Global Task 80 implementation
+
+Global Task 80 is `implemented_not_verified` against the exact `Arc.md:8035`
+definition: “Implement source file identity, line/column tracking, byte
+offsets, and source-span data structures.” `SourceFile` now exposes stable
+identity, character and byte line maps, UTF-8 boundary conversion, and
+line/column lookup; `SourceSpan` now retains character indices plus explicit
+byte endpoints. The focused `tests/test_task_80_source_mapping.py` gate
+passes 5/5, and the task record plus ADR are present. Complete repository,
+clean-clone, synchronized-record, and remote-parity verification remain
+pending, so Task 81 has not started.
+
+The later Part XL Task 792 source-buffer/span work remains independently
+classified and is not being used to justify a sequence skip. Python remains
+temporary Stage 0, the reference evaluator remains separate, native output is
+not claimed, and Arc self-hosting remains a future requirement.
