@@ -15001,8 +15001,8 @@ gate are `docs/task-079-source-file-loading.md`,
 `decisions/0022-task-079-source-file-loading.md`, and
 `tests/test_task_79_source_file_loading.py`. The focused gate passed 5/5, the
 complete suite passed 385 tests, and the synchronized audit/board gates passed.
-The promoted-record clean public-clone gate remains pending before the final
-verification commit, so Task 80 has not started.
+The final public clone at `65750e0` passed all 126 recorded checks with a clean
+clone/tree and 385 tests with two expected skips, so Task 80 has not started.
 
 Task 80 is the next global task. Its exact definition at `Arc.md:8035` is:
 “Implement source file identity, line/column tracking, byte offsets, and

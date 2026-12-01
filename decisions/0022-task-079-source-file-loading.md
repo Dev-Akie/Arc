@@ -41,5 +41,8 @@ source-policy, and error-reporting suite passed 20/20; the complete suite
 passed 385 tests; normal audit generation emitted 770 records; the roadmap
 audit passed 4/4; documentation links passed `165/53/0`; board tests passed
 5/5; toolchain validation passed with native status `blocked`; and
-`git diff --check` passed. Public-clone evidence is required at the final
-verification commit before the task cycle is closed.
+`git diff --check` passed. Final verification commit
+`65750e007d9e72c2e98371b8c8e4fd5583925398` was independently reproduced from
+the public remote with `126/126` checks passed, a clean clone/tree, 385 tests
+with two expected skips, a passing 770-record audit, reproducibility, fixture
+checks, and documentation links `165/53/0`.

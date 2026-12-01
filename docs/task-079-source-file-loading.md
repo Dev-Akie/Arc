@@ -65,9 +65,14 @@ passed 5/5; toolchain validation reported `lock_valid=true` with native
 status `blocked`; Python byte compilation passed; and `git diff --check`
 passed.
 
-The final public-clone revision and final verification commit will be added
-after the promoted record, generated audit, complete-suite rerun, and clean
-remote-clone gate pass. Task 79 verification covers source-file loading only:
+The final verification commit is
+`65750e007d9e72c2e98371b8c8e4fd5583925398`. The independent public clone at
+that revision reported `all_checks_passed=true`, `126/126` checks passed,
+`clean_git_clone=true`, `clean_tree_after_checks=true`, 385 tests with two
+expected skips, a passing 770-record audit, valid/invalid fixture checks,
+Stage 0 reproducibility, and documentation links `165/53/0`. GitHub's direct
+push again reported only the known protected-main bypass notices; no hosted
+CI pass is claimed. Task 79 verification covers source-file loading only:
 Task 32 newline policy and the historical Task 791 slice remain separate,
 Python remains temporary Stage 0, native output is not claimed, the reference
 evaluator remains separate, and Arc self-hosting remains incomplete.

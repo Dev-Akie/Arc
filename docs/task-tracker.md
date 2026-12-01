@@ -1802,8 +1802,9 @@ policy, and error-reporting suites passed 20/20; the complete suite passed 385
 tests in 346.876 seconds; normal audit generation emitted 770 records; the
 roadmap audit passed 4/4; documentation links passed `165/53/0`; the board
 suite passed 5/5; toolchain validation passed with native status `blocked`;
-and `git diff --check` passed. The promoted-record public-clone gate remains
-pending, so Task 80 has not started yet.
+and `git diff --check` passed. The final public clone at `65750e0` passed
+`126/126` checks with a clean clone/tree and 385 tests with two expected
+skips, so Task 80 has not started yet.
 
 Task 80 is the next global task. Its exact definition at `Arc.md:8035` is:
 “Implement source file identity, line/column tracking, byte offsets, and
