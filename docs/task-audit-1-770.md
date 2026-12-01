@@ -255,7 +255,7 @@ tests prove only that subset.
 | Tasks | Status | Evidence and limitation |
 |---:|---|---|
 | 74 | `implemented` / `verified` for the bootstrap decision | `decisions/0001-bootstrap-policy.md` and the Stage 0 source document the temporary Python bootstrap boundary. |
-| 75 | `partially_implemented` | The Python version and command are documented; there is no reproducible installer or pinned clean-machine environment. |
+| 75 | `implemented_not_verified` | `docs/task-075-stage0-toolchain.md` and ADR 0018 pin Python 3.13.17, the official winget package/version and installer digest, the exact installation/build procedure, and the temporary/native-unavailable boundary; `tests/test_task_75_toolchain_pin.py` is the focused gate. The complete verification cycle is pending. |
 | 76 | `implemented` | `compiler/stage0/arc0` is a real Python package with source loading, diagnostics, and pipeline modules. |
 | 77 | `partially_implemented` | `arc-seed.py` and module entry points exist; no complete deterministic build script/package exists. |
 | 78 | `partially_implemented` | CLI commands exist for inspection/checking/evaluation/formatting/IR; `build` intentionally reports that native backend is not implemented. |
@@ -1524,3 +1524,28 @@ local suite passed 360 tests with one expected skip; the independent public
 clone of `3b55c77b8cd68c9e405ecf95f82363a4950c0588` passed all 126 recorded
 checks with a clean tree and 360 tests with two expected skips; and the
 generated audit contains 770 records. Task 75 is the next global task.
+
+## Current authoritative sequence during Global Task 75 implementation
+
+The generated individual audit records Task 75 as `implemented_not_verified`
+against its exact definition at `Arc.md:8030`: “Pin the Stage 0 toolchain
+version and record its exact installation/build procedure.” The task record
+and ADR 0018 pin Python 3.13.17, its verified Windows executable path,
+standard-library-only policy, official winget package/version metadata and
+installer SHA-256, and the exact installation/build/verification command
+sequence. They preserve the explicit `bootstrap_compiler`/`native_output=false`
+boundary and the current native status `blocked` on the Windows host.
+
+The test-first Task 75 focused suite passes 5/5 after an initial red run
+identified the missing task artifacts. The guarded audit generator emits 770
+individual records and records Task 75 as `implemented_not_verified`. The
+complete suite, normal audit-generation, clean-clone, synchronized-record, and
+remote-parity gates remain pending; therefore Task 75 is not yet `verified`.
+Task 76 must not start before that promotion.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 remain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Python remains only the temporary Stage 0
+bootstrap, the reference evaluator remains separate from compiler/native
+compilation, and no native, permanent-Python, evaluator/native-equivalence,
+or self-hosting claim is made.

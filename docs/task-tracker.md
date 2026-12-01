@@ -1582,6 +1582,27 @@ Final synchronized evidence commit `d6edf5f3b1b8a636307265cc9c09dd3055833bb1`
 passes the independent public clone gate 126/126. Local and remote revisions
 are equal, the working tree is clean, and no compiler source changed.
 
+## Current authoritative sequence during Global Task 75 implementation
+
+Global Task 75 is `implemented_not_verified` against `Arc.md:8030`: “Pin the
+Stage 0 toolchain version and record its exact installation/build procedure.”
+`docs/task-075-stage0-toolchain.md` and ADR 0018 pin Python 3.13.17, its
+verified Windows executable path, the standard-library-only policy, official
+winget package/version metadata and installer SHA-256, and the exact
+installation/build/verification procedure. The record preserves the
+`bootstrap_compiler`/`native_output=false` boundary and native status
+`blocked` on the current Windows host. `tests/test_task_75_toolchain_pin.py`
+passes 5/5 after its test-first red run; the guarded audit generator emits 770
+individual records with Task 75 still `implemented_not_verified`.
+
+The complete suite, normal audit-generation, clean-clone, synchronized-record,
+and remote-parity gates remain pending. Task 75 is not verified and Task 76
+must not start. Task 56 remains explicitly deferred; Task 777 and Task 791
+remain `implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. Python remains temporary Stage 0, the reference
+evaluator remains separate from compiler/native compilation, and no native,
+permanent-Python, evaluator/native-equivalence, or self-hosting claim is made.
+
 ## Current authoritative sequence after Global Task 73
 
 Task 73 is `verified` against `Arc.md:8019`: “Freeze the Arc 0.1 language

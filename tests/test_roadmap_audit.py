@@ -509,6 +509,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-074-bootstrap-choice.md", records[73]["evidence"])
         self.assertIn("tests/test_task_74_bootstrap_choice.py", records[73]["evidence"])
         self.assertIn("does not claim native output", records[73]["limitation"])
+        self.assertEqual(
+            records[74]["definition"],
+            "Pin the Stage 0 toolchain version and record its exact installation/build procedure.",
+        )
+        self.assertEqual(records[74]["status"], "implemented_not_verified")
+        self.assertIn("docs/task-075-stage0-toolchain.md", records[74]["evidence"])
+        self.assertIn("tests/test_task_75_toolchain_pin.py", records[74]["evidence"])
+        self.assertIn("complete repository", records[74]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
