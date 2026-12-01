@@ -1179,7 +1179,10 @@ links report `checked=141 local_links=53 errors=0`; Stage 0 reports
 `native_output=false`; toolchain validation reports `lock_valid=true` with
 native status `blocked`; the board emits 64 phases/860 tasks; and
 `git diff --check` passes. Final clean-clone evidence is recorded in the
-synchronized handoff section after it runs.
+synchronized handoff section: revision `d591a524dfabbc139dea778bf52780241486c0c5`
+passed all 26 checks with `clean_git_clone=true`, `all_checks_passed=true`,
+and `clean_tree_after_checks=true`; its nested suite passed 319 tests with 2
+expected skips in 24.827 seconds.
 
 Task 62 final verification measured: focused lexical suite 4/4; Task
 62/33/35/37 integration slice 27/27 in 0.033 seconds; complete suite 311

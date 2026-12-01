@@ -14420,5 +14420,9 @@ phases and 860 tasks; and `git diff --check` passed.
 
 The implementation commit is `c7dd0d9` (`feat: define task 64 evaluation
 order`); generated-audit synchronization is `a1a1bd6` and `49a6e33`. A final
-clean-clone reproduction against the synchronized evidence commit remains the
-last evidence item to record before Task 65 begins.
+clean-clone reproduction against synchronized revision
+`d591a524dfabbc139dea778bf52780241486c0c5` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 319 tests with 2
+expected skips in 24.827 seconds. The final evidence-record commit follows
+this reproduction and preserves the same clean-clone result.

@@ -863,4 +863,8 @@ Task 65 or any earlier global task. The Task 64 evidence is
 `tests/test_task_64_evaluation_order.py`. Python remains temporary Stage 0,
 the reference evaluator remains separate from compiler/native compilation,
 and no native/self-hosting claim is made. The next Part XL task remains Task
-777 independently of this global sequence.
+777 independently of this global sequence. The synchronized Task 64 clone
+evidence at `d591a524dfabbc139dea778bf52780241486c0c5` passed all 26 checks
+with `clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; this cross-range record does not alter Task
+791 or Task 812.

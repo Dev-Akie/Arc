@@ -91,6 +91,14 @@ recorded in the project tracker and Obsidian project note. A final clean-clone
 reproduction against the synchronized evidence commit is required before the
 handoff is complete and is recorded below.
 
+Independent clean-clone reproduction against synchronized revision
+`d591a524dfabbc139dea778bf52780241486c0c5` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`. Its nested complete suite passed 319 tests with
+2 expected skips in 24.827 seconds. The clone independently reported
+documentation links `checked=141 local_links=53 errors=0`, generated 770 audit
+records, `native_output=false`, and native toolchain status `blocked`.
+
 ## Honest limits
 
 This specification does not claim that selected bitwise/shift operators,

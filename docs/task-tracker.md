@@ -1214,8 +1214,12 @@ generated audit 770 records; documentation links `checked=141 local_links=53
 errors=0`; Stage 0 `native_output=false`; toolchain `lock_valid=true` with
 native status `blocked`; board 64 phases/860 tasks; and `git diff --check`
 passed. The implementation commit is `c7dd0d9`; generated-audit commits are
-`a1a1bd6` and `49a6e33`. Final clean-clone evidence is the remaining recorded
-handoff item before Task 65 begins.
+`a1a1bd6` and `49a6e33`. The independent clean-clone reproduction against
+`d591a524dfabbc139dea778bf52780241486c0c5` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 319 tests with 2
+expected skips in 24.827 seconds. The final evidence-record commit preserves
+this result before Task 65 begins.
 
 Task 60 verification measured: focused source-module suite 4/4; focused
 source-module/CLI/source-loader slice 14/14 in 1.551 seconds; complete suite
