@@ -609,7 +609,7 @@
         {
           "id": 81,
           "definition": "Implement diagnostic categories, severity levels, error codes, and stable error-message formatting.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8036
         },

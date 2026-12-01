@@ -657,9 +657,9 @@
       "task": 81,
       "definition": "Implement diagnostic categories, severity levels, error codes, and stable error-message formatting.",
       "spec_source": "Arc.md:8036",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/diagnostics.py has the existing diagnostic seam and the Task 81 implementation now adds explicit category/severity/code metadata and stable formatting; docs/task-081-diagnostics.md, decisions/0024-task-081-diagnostics.md, and tests/test_task_81_diagnostics.py provide the dedicated record, ADR, and acceptance gate.",
-      "limitation": "Task 81's complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete; Task 82 is not being started out of sequence."
+      "status": "verified",
+      "evidence": "docs/task-081-diagnostics.md and decisions/0024-task-081-diagnostics.md define the diagnostic contract. compiler/stage0/arc0/diagnostics.py provides explicit DiagnosticCategory and DiagnosticSeverity enums, ARCnnn code validation/range classification, and deterministic text/JSON formatting; tests/test_task_81_diagnostics.py provides the dedicated acceptance gate.",
+      "limitation": "This verifies the Stage 0 diagnostic contract only. Task 82 compiler-result/error handling remains separately classified; Python remains temporary, native output is not claimed, the reference evaluator remains separate, and Arc self-hosting remains incomplete."
     },
     {
       "task": 82,

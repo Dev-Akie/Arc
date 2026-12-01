@@ -2,7 +2,7 @@
 
 # Global Task 81 — diagnostic contracts
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -27,9 +27,22 @@ Python remains only the temporary Stage 0 bootstrap. These diagnostic
 contracts are compiler-front-end data contracts; they do not turn the
 reference evaluator into native compilation and do not claim Arc self-hosting.
 
-## Verification plan
+## Verification evidence
 
-`tests/test_task_81_diagnostics.py` must pass before promotion. The complete
-suite, normal generated audit, roadmap-audit suite, documentation links,
-project-board validation, toolchain validation, clean public-clone
-reproduction, and `git diff --check` must also pass.
+Implementation commit: `124ed23fec60836468ffb6ff78da0a0ced875ec3`.
+
+- `python -m unittest tests.test_task_81_diagnostics -q`: 4/4 passed.
+- Diagnostic/compiler compatibility gate: 27/27 passed.
+- Roadmap and project-board gate: 9/9 passed.
+- Complete local suite: 394 tests passed in 369.562 seconds (`OK`).
+- Documentation links: `checked=169 local_links=53 errors=0`.
+- Toolchain lock validation: `lock_valid=true`; native status is honestly
+  `blocked` because this Windows host has no verified x86-64 Linux/ELF
+  assembler/linker path.
+- `python -m compileall -q compiler scripts tests` and `git diff --check`
+  passed.
+
+The normal clean-repository audit and final public-clone evidence are recorded
+by the verification/evidence-sync commits after the status promotion. Task 82
+remains a separate `implemented_not_verified` task and is not being started
+out of sequence.

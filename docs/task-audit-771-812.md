@@ -1149,3 +1149,15 @@ Global Task 81 is a Tasks 1–770 task and is currently
 own statuses: Task 791 remains `implemented_not_verified`, Task 812 remains
 `completed_out_of_sequence`, and Task 792 remains `partially_implemented`.
 Task 82 must not start before Task 81 is verified.
+
+## Cross-range context after Global Task 81
+
+Global Task 81 is verified in the Tasks 1–770 audit against `Arc.md:8036`.
+Its diagnostic-category/severity/code/formatting implementation is in
+`compiler/stage0/arc0/diagnostics.py`; the dedicated record, ADR, and
+acceptance gate are `docs/task-081-diagnostics.md`,
+`decisions/0024-task-081-diagnostics.md`, and
+`tests/test_task_81_diagnostics.py`. This Part XL audit does not change its
+own statuses: Task 791 remains `implemented_not_verified`, Task 812 remains
+`completed_out_of_sequence`, and Task 792 remains `partially_implemented`.
+Task 82 is the next global task and has not started.
