@@ -14580,5 +14580,8 @@ The independent clean-clone reproduction against implementation revision
 expected skips in 29.182 seconds. The clone also reported documentation links
 `checked=144 local_links=53 errors=0`, 770 generated audit records, Stage 0
 `bootstrap_compiler`/`native_output=false`, and native toolchain status
-`blocked`. The final evidence-record commit, remote parity, and Obsidian
-synchronization follow this implementation reproduction before Task 68.
+`blocked`. The synchronized evidence commit
+`747b8e9026a42945a3905678714d7fd08a30e926` was then independently cloned and
+passed the same 26 checks; its nested suite passed 330 tests with 2 expected
+skips in 30.058 seconds. Remote parity and Obsidian synchronization follow
+this final local evidence.

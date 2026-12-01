@@ -1360,5 +1360,8 @@ revision `c2cc6dd96ab21045a4d6f122a3a9301ebf4a67be` passed all 26 checks with
 `clean_tree_after_checks=true`; its nested suite passed 330 tests with 2
 expected skips in 29.182 seconds, documentation links were
 `checked=144 local_links=53 errors=0`, and the clone tree remained clean. The
-final evidence commit, remote parity, and Obsidian synchronization follow
+synchronized evidence commit
+`747b8e9026a42945a3905678714d7fd08a30e926` was then independently cloned and
+passed the same 26 checks; its nested suite passed 330 tests with 2 expected
+skips in 30.058 seconds. Remote parity and Obsidian synchronization follow
 before Task 68.

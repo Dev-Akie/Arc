@@ -1431,5 +1431,8 @@ The independent clean-clone reproduction against implementation revision
 `clean_tree_after_checks=true`; its nested suite passed 330 tests with 2
 expected skips in 29.182 seconds. Documentation links were
 `checked=144 local_links=53 errors=0`, the generated audit contained 770
-records, and the clone tree remained clean. The final evidence commit, remote
-parity, and Obsidian synchronization follow this implementation revision.
+records, and the clone tree remained clean. The synchronized evidence commit
+`747b8e9026a42945a3905678714d7fd08a30e926` was then independently cloned and
+passed the same 26 checks; its nested suite passed 330 tests with 2 expected
+skips in 30.058 seconds. Remote parity and Obsidian synchronization follow
+this final local evidence.

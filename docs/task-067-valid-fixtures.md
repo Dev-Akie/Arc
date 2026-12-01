@@ -122,9 +122,10 @@ and native toolchain status remained `blocked`.
 
 The clean clone also verified the required valid examples, all five existing
 invalid fixtures, and the tracked contributor files. `git diff --check` and
-the clone's post-check tree check both passed. The implementation revision is
-ready for the final evidence-record commit, remote parity check, and Obsidian
-synchronization. No Task 68 work is included in this record.
+the clone's post-check tree check both passed. The synchronized evidence
+commit `747b8e9026a42945a3905678714d7fd08a30e926` was then independently
+cloned and passed the same 26 checks; its nested suite passed 330 tests with 2
+expected skips in 30.058 seconds. No Task 68 work is included in this record.
 
 ## Honest limits
 
