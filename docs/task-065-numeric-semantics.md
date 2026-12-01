@@ -67,12 +67,21 @@ behavior, IEEE-style float behavior, and explicit conversion diagnostics.
 ## Verification record
 
 - Focused Task 65 suite: 4 tests passed.
-- Task 65 plus Task 47/48/type/compiler/IR regression slice: recorded after
-  the complete audit cycle.
-- Complete repository suite, standalone roadmap audit, generated 770-record
-  audit, documentation links, Stage 0/toolchain checks, clean-clone
-  reproduction, and `git diff --check`: required before the generated audit
-  emits Task 65 as `verified`.
+- Task 65 plus Task 47/48/type/compiler/IR regression slice: 44 tests passed
+  in 0.497 seconds.
+- Complete repository suite: 323 tests passed with `OK` in 218.368 seconds.
+- Standalone roadmap audit: 4 tests passed with `OK` in 116.241 seconds.
+- Audit generation: 770 individual task records emitted; Task 65 is
+  `verified` and Task 66 remains `implemented_not_verified`.
+- Documentation links: `checked=142 local_links=53 errors=0`.
+- Stage 0 check: `bootstrap_compiler`, `native_output=false`.
+- Toolchain validation: `lock_valid=true`; native status `blocked` because the
+  current Windows host has no verified x86-64 Linux/ELF assembler-linker path.
+- Project board generation: 64 phases and 860 task cards.
+- `git diff --check`: passed.
+
+The final synchronized clean-clone evidence is recorded after the complete
+Task 65 documentation state is committed.
 
 ## Honest limits
 

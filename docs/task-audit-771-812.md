@@ -868,3 +868,18 @@ evidence at `d591a524dfabbc139dea778bf52780241486c0c5` passed all 26 checks
 with `clean_git_clone=true`, `all_checks_passed=true`, and
 `clean_tree_after_checks=true`; this cross-range record does not alter Task
 791 or Task 812.
+
+## Cross-range sequence update after Global Task 65
+
+Global Task 65 is now `verified` in the Tasks 1–770 audit. This Part XL audit
+continues to preserve its own statuses: Task 777 is the earliest incomplete
+task in the active Part XL phase and remains `implemented_not_verified`, Task
+791 remains `implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. The next globally eligible task is Task 66 from
+the authoritative roadmap, not Task 777 or any later Part XL task.
+
+The Task 65 policy is documented in `spec/numeric-semantics.md` and
+`docs/task-065-numeric-semantics.md`; it does not claim native compilation,
+permanent Python implementation, or self-hosting. The global sequence still
+records Task 56 as explicitly `deferred`. The independent clean-clone result
+for the synchronized Task 65 evidence is recorded before Task 66 begins.

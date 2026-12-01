@@ -475,7 +475,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8010`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 65: `implemented_not_verified`
+### Task 65: `verified`
 
 - Definition: Write `spec/numeric-semantics.md` with fixed-width arithmetic and floating-point policy.
 - Source: `Arc.md:8011`

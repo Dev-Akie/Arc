@@ -14426,3 +14426,56 @@ clean-clone reproduction against synchronized revision
 `clean_tree_after_checks=true`; its nested suite passed 319 tests with 2
 expected skips in 24.827 seconds. The final evidence-record commit follows
 this reproduction and preserves the same clean-clone result.
+
+## Current authoritative sequence after Global Task 65
+
+Task 65 is now `verified` against its exact definition at `Arc.md:8011`:
+“Write `spec/numeric-semantics.md` with fixed-width arithmetic and
+floating-point policy.” The normative artifact is
+`spec/numeric-semantics.md`, the implementation-facing record is
+`docs/task-065-numeric-semantics.md`, and the focused test is
+`tests/test_task_65_numeric_semantics.py`.
+
+The Task 65 contract defines the complete signed `i8`/`i16`/`i32`/`i64`/`i128`
+and unsigned `u8`/`u16`/`u32`/`u64`/`u128` inventory, ranges, signed and
+unsigned families, canonical `int`/`i64` and `float`/`f64` aliases, checked
+arithmetic and no-implicit-wrapping rules, division/remainder and zero
+divisor behavior, IEEE-754 binary32/binary64 policy, NaN/infinity/signed-zero
+handling, and explicit conversion boundaries. The specification and record
+state the honest implementation boundary: Python remains only the temporary
+Stage 0 bootstrap, the reference evaluator remains separate from the actual
+compiler/native compilation, and native width-preserving code generation,
+Arc compiler implementation, and self-hosting remain incomplete.
+
+- **Earliest incomplete task globally:** Task **56**, explicitly `deferred`;
+  Tasks **1–55** and **57–65** are verified.
+- **Earliest incomplete in the active Part XL phase:** Task **777**, still
+  `implemented_not_verified`.
+- **Next globally eligible task:** Task **66**, whose exact definition is
+  “Write `spec/runtime-semantics.md` with startup, output, exit status, and
+  runtime failure behavior.”
+
+Task 66 remains `implemented_not_verified` because its dedicated artifact and
+complete verification are still outstanding. Task 791 remains
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`; neither later status is used to skip the global
+sequence. Task 56 remains an explicit roadmap deferral rather than a hidden
+completion.
+
+Task 65 verification measured: focused suite 4/4; Task 65 plus Task 47/48,
+type-system, compiler, and IR regression slice 44/44 in 0.497 seconds;
+complete suite 323 tests `OK` in 218.368 seconds; standalone roadmap audit
+4/4 in 116.241 seconds; audit generation emitted 770 individual records;
+documentation links `checked=142 local_links=53 errors=0`; Stage 0 reported
+`bootstrap_compiler` and `native_output=false`; toolchain validation reported
+`lock_valid=true` with native status `blocked`; the project board emitted 64
+phases and 860 tasks; and `git diff --check` passed. The final independent
+clean-clone reproduction is recorded with the synchronized Task 65 evidence
+commit before Task 66 begins.
+
+Task 65 implementation commit: `da87727` (`feat: define task 65 numeric
+semantics`). The generated-audit refresh is `d47c7cc` (`docs: refresh task 65
+audit`); the synchronized aggregate-record commit and final clean-clone
+evidence commit are recorded in the project audit and Obsidian memory after
+the independent reproduction. All changes preserve prior history and do not
+alter compiler architecture unrelated to this specification task.

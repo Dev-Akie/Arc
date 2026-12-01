@@ -242,7 +242,8 @@ tests prove only that subset.
 | 62 | `verified` | `spec/lexical-rules.md`, `docs/task-062-lexical-rules.md`, and `tests/test_task_62_lexical_rules.py` establish the token definitions, scanning rules, examples, and diagnostic boundary. |
 | 63 | `verified` | `spec/type-system.md`, `docs/task-063-type-system.md`, and `tests/test_task_63_type_system.py` establish the Arc 0.1 type inventory, aliases, expression typing, and conversion rules. |
 | 64 | `verified` | `spec/evaluation-order.md`, `docs/task-064-evaluation-order.md`, `compiler/stage0/arc0/operator_policy.py`, `parser.py`, and `tests/test_task_64_evaluation_order.py` establish the complete precedence/associativity and expression-sequencing contract. The focused evaluator/typed-IR comparison passes; this is not native compilation. |
-| 65–66 | `implemented_not_verified` | `spec/numeric-semantics.md` and `spec/runtime-semantics.md` extracts exist, but their dedicated complete evidence and verification gates remain outstanding. |
+| 65 | `verified` | `spec/numeric-semantics.md`, `docs/task-065-numeric-semantics.md`, `compiler/stage0/arc0/semantics.py`, and `tests/test_task_65_numeric_semantics.py` establish the fixed-width signed/unsigned inventory, checked arithmetic, IEEE-754 f32/f64 policy, conversions, and honest Stage 0 boundary. Task 39/47/48/63/compiler/IR regressions pass. |
+| 66 | `implemented_not_verified` | `spec/runtime-semantics.md` exists, but the dedicated Task 66 artifact and complete runtime verification remain outstanding. |
 | 67–68 | `partially_implemented` | Three valid examples and five invalid fixtures exist; the roadmap's larger conformance corpus is not present. |
 | 69–70 | `partially_implemented` | The CLI and formatter have focused coverage, but no complete edition freeze and compatibility corpus is evidenced. |
 | 71 | `partially_implemented` | ADRs document selected decisions, not every required freeze/deviation decision. |
@@ -1266,3 +1267,31 @@ Task 791 remains `implemented_not_verified`; Task 812 remains
 `completed_out_of_sequence`; Python remains temporary Stage 0; the reference
 evaluator remains separate from compiler/native compilation; and native
 self-hosting remains later roadmap work.
+
+## Current global sequence context after Global Task 65
+
+Task 65 is `verified` in the individual audit against its exact authoritative
+definition at `Arc.md:8011`: “Write `spec/numeric-semantics.md` with fixed-width
+arithmetic and floating-point policy.” The machine-readable record for task
+65 is `verified`; its evidence names the normative numeric specification, the
+Task 65 record, the Stage 0 width registry, and the passing Task 65 plus
+related semantic/compiler/IR tests. The limitation remains explicit: this is
+the normative policy and supported temporary Stage 0/reference-evaluator
+scope, not width-preserving native compilation or Arc self-hosting.
+
+- **Earliest incomplete globally:** Task **56**, explicitly `deferred`.
+- **Earliest incomplete in the active Part XL phase:** Task **777**,
+  `implemented_not_verified`.
+- **Next globally eligible task after verified Task 65:** Task **66**, whose
+  exact definition is “Write `spec/runtime-semantics.md` with startup, output,
+  exit status, and runtime failure behavior.”
+
+Task 66 remains `implemented_not_verified`. Task 791 remains
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`; those later records do not alter the global
+sequence. Task 65's focused suite passed 4/4, the semantic/compiler/IR slice
+passed 44/44, the complete suite passed 323 tests with 2 expected skips, and
+the standalone roadmap audit passed 4/4. Audit generation emitted all 770
+individual records. Documentation, Stage 0, toolchain, board, and
+`git diff --check` results are recorded in the Task 65 record; independent
+clean-clone evidence is the final synchronization gate before Task 66.

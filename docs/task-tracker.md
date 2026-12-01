@@ -1311,3 +1311,43 @@ Task 791 remains `implemented_not_verified` and Task 812 remains
 `completed_out_of_sequence`. Python remains temporary Stage 0, the evaluator
 remains separate from compiler/native compilation, and no self-hosting claim is
 made.
+
+## Current authoritative sequence after Global Task 65
+
+Task 65 is `verified` against the exact definition at `Arc.md:8011`:
+“Write `spec/numeric-semantics.md` with fixed-width arithmetic and
+floating-point policy.” Its evidence is `spec/numeric-semantics.md`,
+`docs/task-065-numeric-semantics.md`,
+`tests/test_task_65_numeric_semantics.py`, the named-width registry in
+`compiler/stage0/arc0/semantics.py`, and the passing focused and regression
+suites. The record preserves the distinction between the normative policy and
+the bounded temporary implementation: Python is only Stage 0, the reference
+evaluator is not native compilation, and width-preserving native lowering and
+self-hosting remain incomplete.
+
+- **Earliest incomplete globally:** Task **56**, explicitly `deferred`.
+- **Earliest incomplete in the active Part XL phase:** Task **777**,
+  `implemented_not_verified`.
+- **Next global task after verified Task 65:** Task **66**, whose exact
+  definition is “Write `spec/runtime-semantics.md` with startup, output, exit
+  status, and runtime failure behavior.”
+
+Task 66 remains `implemented_not_verified`; Task 791 remains
+`implemented_not_verified`; and Task 812 remains
+`completed_out_of_sequence`. No later implementation is used to justify
+skipping Task 66 or Task 56's explicit deferral.
+
+Task 65 verification measured focused 4/4; the Task 65/47/48/type/compiler/IR
+slice 44/44 in 0.497 seconds; the complete suite 323 tests `OK` with 2
+expected skips in 218.368 seconds; roadmap audit 4/4 in 116.241 seconds;
+770 generated individual records; documentation links
+`checked=142 local_links=53 errors=0`; Stage 0 `bootstrap_compiler` with
+`native_output=false`; toolchain `lock_valid=true` with native status
+`blocked`; project board 64 phases/860 tasks; and `git diff --check` passed.
+The independent clean-clone result is to be recorded with the final
+synchronized evidence commit before Task 66 starts.
+
+Implementation commit: `da87727`; generated-audit refresh: `d47c7cc`.
+Aggregate-record and final clone-evidence commit hashes will be recorded after
+the clean-clone gate. The working tree must remain clean and remote parity
+must be checked before Task 66 is eligible.

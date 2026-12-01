@@ -486,7 +486,7 @@
         {
           "id": 65,
           "definition": "Write `spec/numeric-semantics.md` with fixed-width arithmetic and floating-point policy.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8011
         },
