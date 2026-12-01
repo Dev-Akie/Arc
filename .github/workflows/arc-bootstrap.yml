@@ -26,6 +26,8 @@ jobs:
         run: python -m unittest tests.test_task_75_toolchain_pin -q
       - name: Check Stage 0/Arc boundary
         run: python -m unittest tests.test_task_76_stage0_arc_boundary -q
+      - name: Check Stage 0 project and build script
+        run: python -m unittest tests.test_task_77_stage0_project -q
       - name: Check documentation links
         run: python scripts/check_documentation_links.py
       - name: Check canonical repository structure

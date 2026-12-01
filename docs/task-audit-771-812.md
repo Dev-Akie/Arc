@@ -1053,3 +1053,16 @@ remains `implemented_not_verified`, and Task 812 remains
 evidence preserve the temporary Python/no-transpilation rule, separate
 evaluator, native limitation, and Arc self-hosting requirement. The next
 global task is Task 77.
+
+## Cross-range context during Global Task 77 implementation
+
+Global Task 77 is `implemented_not_verified` in the Tasks 1–770 audit against
+the exact definition at `Arc.md:8032`: “Create the `compiler/stage0` project
+and its build script.” This Part XL audit records the progress without
+changing its own statuses: Task 777 remains the active-phase earliest
+incomplete task and `implemented_not_verified`, Task 791 remains
+`implemented_not_verified`, and Task 812 remains `completed_out_of_sequence`.
+The Task 77 focused project/build-script gate passes 5/5; the complete
+repository, clean-clone, synchronized-record, and remote-parity gates remain
+pending. No Part XL implementation is being used to bypass Task 77, and Task
+78 has not started.

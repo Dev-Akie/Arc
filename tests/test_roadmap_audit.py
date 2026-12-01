@@ -525,6 +525,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-076-stage0-arc-boundary.md", records[75]["evidence"])
         self.assertIn("tests/test_task_76_stage0_arc_boundary.py", records[75]["evidence"])
         self.assertIn("does not claim native output", records[75]["limitation"])
+        self.assertEqual(
+            records[76]["definition"],
+            "Create the `compiler/stage0` project and its build script.",
+        )
+        self.assertEqual(records[76]["status"], "implemented_not_verified")
+        self.assertIn("docs/task-077-stage0-project.md", records[76]["evidence"])
+        self.assertIn("tests/test_task_77_stage0_project.py", records[76]["evidence"])
+        self.assertIn("complete repository", records[76]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
