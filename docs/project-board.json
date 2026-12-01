@@ -535,7 +535,7 @@
         {
           "id": 72,
           "definition": "Review the grammar for ambiguity and verify that the parser can implement it deterministically.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8018
         },

@@ -517,7 +517,7 @@ Source: Part XXXI, `Arc.md:7962`. Task cards 31–73; 43 cards.
 - Source: `Arc.md:8017`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 72: `partially_implemented`
+### Task 72: `verified`
 
 - Definition: Review the grammar for ambiguity and verify that the parser can implement it deterministically.
 - Source: `Arc.md:8018`

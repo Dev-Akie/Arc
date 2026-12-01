@@ -1452,3 +1452,22 @@ Task 56 remains explicitly deferred. Task 777 and Task 791 retain
 `completed_out_of_sequence`. Python remains temporary Stage 0 and the
 reference evaluator remains separate from compiler/native compilation. Task
 73 is not started.
+
+## Current authoritative sequence after Global Task 72
+
+The individual generated audit now records Task 72 as `verified` against its
+exact definition at `Arc.md:8018`. Evidence is the grammar analyzer and
+canonical-hash report, the detailed review, ADR 0015, and the focused test
+suite. The analyzer reports 88 productions, 53 syntactic productions, no
+undefined/unreachable/left-recursive productions, two explicitly resolved
+FIRST-set overlaps, seven parser decisions, four lexical boundaries, and 14
+repeatability cases. The focused gate passes 4/4, the complete local suite
+passes 350 tests with one expected skip, and the public clone at
+`6c1a8504300f39c17fb83a73868ca4a92436782a` passes 126/126 checks with a clean
+tree and 350 tests with two expected skips. The generated audit contains 770
+individual records and documentation links pass `151/53/0`.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 retain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. Task 73 is the next globally eligible task; no
+Task 73 implementation is included here.

@@ -14704,3 +14704,32 @@ Task 56 remains explicitly deferred; Task 777 and Task 791 retain
 `implemented_not_verified`; and Task 812 remains
 `completed_out_of_sequence`. The next eligible global task remains Task 72
 until its final verification gates pass.
+
+## Current authoritative sequence after Global Task 72
+
+Global Task 72 is now `verified` against its exact authoritative definition
+at `Arc.md:8018`: “Review the grammar for ambiguity and verify that the
+parser can implement it deterministically.” The grammar analyzer and report
+review the actual `spec/Arc.ebnf` with 88 productions, 53 syntactic
+productions, no undefined/unreachable/left-recursive productions, two
+explicitly resolved FIRST-set overlaps, seven parser decision rows, four
+lexical boundary rows, and 14 deterministic parser cases. The canonical LF
+hash makes this evidence stable across Windows checkout line endings.
+
+The focused Task 72 gate passes 4/4; the complete local suite passes 350
+tests with one expected skip; the normal audit emits 770 individual records;
+documentation links pass `151/53/0`; Stage 0 reports
+`bootstrap_compiler`/`native_output=false`; toolchain validation reports
+`lock_valid=true` with native status `blocked`; the board contains 64 phases
+and 860 tasks; and `git diff --check` passes. The independent public clone at
+implementation revision `6c1a8504300f39c17fb83a73868ca4a92436782a` passes
+126/126 checks, including 350 tests with two expected skips, and leaves a
+clean tree.
+
+Python remains only the temporary Stage 0 bootstrap. The reference evaluator
+remains separate from compiler/native compilation and is not native
+compilation. This milestone does not claim native output, permanent Python,
+evaluator/native equivalence, or Arc self-hosting. Task 73 is now the next
+eligible global task; Task 56 remains explicitly deferred, Task 777 and Task
+791 retain `implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`.

@@ -1,6 +1,6 @@
 # Global Task 72 — grammar ambiguity and parser determinism
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -124,17 +124,28 @@ reclassified as implemented.
 - `python scripts/check_grammar_determinism.py` produced a verified report
   from the current grammar with 88 productions and 14 determinism cases.
 - `tests/test_task_72_grammar_determinism.py` verifies the exact definition,
-  grammar hash, structural findings, decision inventory, lexical boundaries,
-  and repeated AST/diagnostic equivalence for every case.
+  canonical grammar hash, structural findings, decision inventory, lexical
+  boundaries, and repeated AST/diagnostic equivalence for every case.
 - The complete repository, audit-generator, clean-clone, Git-parity, and
-  project-record results remain pending for the final verification cycle.
+  project-record gates pass. The focused Task 72 suite passes 4/4; the
+  complete local suite passes 350 tests with one expected skip; the normal
+  audit emits 770 individual records; documentation links pass
+  `checked=151 local_links=53 errors=0`; `scripts/build_stage0.py --check`
+  reports `bootstrap_compiler` and `native_output=false`; toolchain
+  validation reports `lock_valid=true` with native status `blocked`; the
+  project board contains 64 phases and 860 tasks; and `git diff --check`
+  passes.
+- The independent public clean clone of `https://github.com/Dev-Akie/Arc.git`
+  at implementation revision
+  `6c1a8504300f39c17fb83a73868ca4a92436782a` passes 126/126 checks, including
+  a 350-test suite with two expected skips, `checked=151 local_links=53
+  errors=0`, a 770-record audit, and a clean tree after checks. The final
+  synchronized verification commit and its clone evidence are recorded in the
+  project records after promotion.
 
 ## Honest limits
 
 This is a structural ambiguity review plus a bounded deterministic-parser
-implementation for the current Arc 0.1 grammar and Stage 0 parser boundary.
-The focused implementation gate passes, but the task remains
-`implemented_not_verified` until the complete repository, clean-clone,
-synchronized-record, and remote-parity gates pass. It
+verification for the current Arc 0.1 grammar and Stage 0 parser boundary. It
 is not a complete conformance proof for every future edition, a native backend
 test, or a self-hosting milestone. Task 73's edition freeze remains separate.

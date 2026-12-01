@@ -1523,3 +1523,22 @@ Task 56 remains explicitly deferred. Task 777 and Task 791 remain
 `completed_out_of_sequence`. Python remains only the temporary Stage 0
 bootstrap, the reference evaluator remains separate from compiler/native
 compilation, and Task 73 is not started.
+
+## Current authoritative sequence after Global Task 72
+
+Task 72 is `verified` against `Arc.md:8018`: “Review the grammar for
+ambiguity and verify that the parser can implement it deterministically.” Its
+analyzer, 88-production report, detailed review, ADR, focused tests, complete
+suite, generated audit, and public clean-clone evidence are synchronized. The
+focused gate passes 4/4; the local suite passes 350 tests with one expected
+skip; the public implementation clone at
+`6c1a8504300f39c17fb83a73868ca4a92436782a` passes 126/126 checks with 350
+tests and two expected skips; documentation links are `151/53/0`; Stage 0
+remains bootstrap-only; and the native target remains blocked on this Windows
+host.
+
+Task 56 remains explicitly deferred. Task 777 and Task 791 remain
+`implemented_not_verified`, and Task 812 remains
+`completed_out_of_sequence`. The next global task is Task 73, whose exact
+definition is “Freeze the Arc 0.1 language edition and reject unreviewed
+syntax additions until the first conformance suite passes.”

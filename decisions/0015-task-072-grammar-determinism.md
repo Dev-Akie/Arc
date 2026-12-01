@@ -2,7 +2,7 @@
 
 # ADR 0015: Task 72 grammar determinism review
 
-Status: Accepted; implementation complete, verification pending for Global Task 72
+Status: Accepted and verified for Global Task 72
 
 Authority: Global Task 72 at `Arc.md:8018`:
 
