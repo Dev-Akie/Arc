@@ -45,11 +45,21 @@ generated audit, documentation/toolchain checks, clean clone, and
 
 ## Verification record
 
-The focused Task 63 suite passes 4/4, and its integration slice with the
-Task 39, 40, 42, 47, and 48 policy suites plus compiler/IR regressions passes
-48/48. The complete suite, generated audit, documentation links, Stage 0 and
-toolchain gates, clean-clone reproduction, and final synchronized records are
-recorded in the authoritative tracker and audit after their final run.
+The focused Task 63 suite passes 4/4; the Task 63 plus Task 39, 40, 42, 47,
+and 48 policy suites plus compiler/IR regression slice passes 48/48 in 0.320
+seconds; and the complete suite passes 315 tests with `OK` and 2 expected
+skips in 233.194 seconds. The standalone roadmap audit passes 4/4 in 114.572
+seconds and the audit generator emits 770 individual records. Documentation
+links report `checked=140 local_links=53 errors=0`; the Stage 0 manifest reports
+`native_output=false`; toolchain validation reports `lock_valid=true` with
+native status `blocked`; the project board emits 64 phases and 860 tasks; and
+`git diff --check` passes.
+
+The independent contributor reproduction against implementation commit
+`5c9033d8a42c23c8da7128bfd8f6e3c8e035cc06` passes all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`. Its nested complete suite passes 315 tests with
+2 expected skips in 24.530 seconds and its generated audit emits 770 records.
 
 ## Current limitations
 
