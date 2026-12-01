@@ -915,5 +915,10 @@ from the global roadmap, not Task 777 or a later Part XL task.
 
 The Task 67 fixture corpus and manifest cover the authoritative grammar while
 preserving the temporary Python Stage 0/reference-evaluator boundary. Task 56
-remains explicitly `deferred`; no Task 68 work is included. Clean-clone and
-final Git evidence are recorded before Task 68 begins.
+remains explicitly `deferred`; no Task 68 work is included. The independent
+clean-clone reproduction against implementation revision
+`c2cc6dd96ab21045a4d6f122a3a9301ebf4a67be` passed all 26 checks with
+`clean_git_clone=true`, `all_checks_passed=true`, and
+`clean_tree_after_checks=true`; its nested suite passed 330 tests with 2
+expected skips in 29.182 seconds. Final Git evidence and Obsidian
+synchronization are recorded before Task 68 begins.
