@@ -92,8 +92,10 @@ fixture corpus and all required verification gates pass:
   not a claim that the hosted check itself passed.
 - The implementation-stage evidence is committed in
   `d6d2a7627f2360eeffc0a6b1a7a0d57210b509a6`
-  (`feat: add task 70 nested language fixtures`). The final synchronized
-  verification commit is recorded after this status promotion.
+  (`feat: add task 70 nested language fixtures`). The synchronized
+  verification-record commit is
+  `f815a176496d7d299e2d623da587a6afe252a6b7`
+  (`docs: verify task 70 nested fixtures`).
 
 ## Verification boundary
 
