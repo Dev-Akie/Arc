@@ -41,7 +41,8 @@ class Task72GrammarDeterminismTests(unittest.TestCase):
         self.assertEqual(data["schema"], "arc-task-072-grammar-determinism-v1")
         self.assertEqual(data["task"], 72)
         self.assertEqual(data["definition"], self.exact_definition)
-        grammar_hash = hashlib.sha256(GRAMMAR.read_bytes()).hexdigest()
+        canonical_grammar = GRAMMAR.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        grammar_hash = hashlib.sha256(canonical_grammar).hexdigest()
         self.assertEqual(data["grammar_sha256"], grammar_hash)
         analysis = data["analysis"]
         self.assertEqual(analysis["undefined_nonterminals"], [])

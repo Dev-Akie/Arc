@@ -29,6 +29,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 
+def canonical_grammar_bytes() -> bytes:
+    """Hash grammar content independently of Git checkout line endings."""
+    return GRAMMAR.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
 # These productions describe token interiors or lexical categories.  The
 # lexer, not the recursive-descent parser, owns their character-level
 # disambiguation.  Treating them as token-category leaves avoids pretending
@@ -694,7 +699,7 @@ def build_report() -> dict:
         "definition": "Review the grammar for ambiguity and verify that the parser can implement it deterministically.",
         "status": "verified" if structural_ok and cases_ok else "implemented_not_verified",
         "grammar": "spec/Arc.ebnf",
-        "grammar_sha256": hashlib.sha256(GRAMMAR.read_bytes()).hexdigest(),
+        "grammar_sha256": hashlib.sha256(canonical_grammar_bytes()).hexdigest(),
         "parser": "compiler/stage0/arc0/parser.py",
         "analysis": analysis,
         "parser_decisions": PARSER_DECISIONS,
