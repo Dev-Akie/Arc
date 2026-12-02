@@ -163,7 +163,7 @@ def make_span(
         end_line, end_column = source.line_column_at(end)
     else:
         end_line = line
-        end_column = column + max(1, end - start)
+        end_column = column + (end - start)
     return SourceSpan(
         source,
         start,

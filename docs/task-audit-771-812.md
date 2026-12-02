@@ -1303,6 +1303,30 @@ status. Python remains temporary Stage 0, the reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and
 Arc self-hosting remains incomplete.
 
+## Cross-range context during Global Task 95 implementation
+
+Global Task 95 is outside this Part XL task range and is currently
+`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8059`:
+“Implement token spans and a lossless or sufficiently precise source mapping
+for every token.” The Stage 0 lexer attaches immutable `SourceSpan` values to
+every emitted token, preserving source identity, character and UTF-8 byte
+boundaries, lexeme slicing, line/column positions, and exact zero-width EOF.
+The focused contract passes 5/5; the source-mapping compatibility slice
+passes 48/48 in 1.862 seconds; the contributor-gated complete suite passes
+462 tests in 115.995 seconds with one expected skip; the generated audit and
+64-phase/860-card board gates pass; documentation links pass
+`checked=197 local_links=53 errors=0`; toolchain validation is valid with
+native status `blocked`; compileall and `git diff --check` pass. The
+synchronized commit/push and independent public remote-clone reproduction
+remain pending, so Task 96 must not start.
+
+This cross-range evidence preserves Task 777's `implemented_not_verified`
+status, Task 791's `implemented_not_verified` status, Task 792's
+`partially_implemented` status, and Task 812's `completed_out_of_sequence`
+status. Python remains temporary Stage 0, the reference evaluator remains
+separate from compiler/native compilation, native output is not claimed, and
+Arc self-hosting remains incomplete.
+
 ## Cross-range context during Global Task 94 implementation
 
 Global Task 94 is outside this Part XL task range and is `verified` in the

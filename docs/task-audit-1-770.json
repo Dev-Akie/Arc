@@ -770,8 +770,8 @@
       "definition": "Implement token spans and a lossless or sufficiently precise source mapping for every token.",
       "spec_source": "Arc.md:8059",
       "status": "implemented_not_verified",
-      "evidence": "Lexer handles token spans and source mapping for the implemented token subset.",
-      "limitation": "The complete byte-precise source mapping verification required by Task 95 is incomplete."
+      "evidence": "compiler/stage0/arc0/source.py, compiler/stage0/arc0/tokens.py, compiler/stage0/arc0/lexer.py, docs/task-095-token-spans.md, decisions/0038-task-095-token-spans.md, and tests/test_task_95_token_spans.py provide the Task 95 token-span implementation and focused contract.",
+      "limitation": "The complete Task 95 byte-precise source-mapping focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 96,

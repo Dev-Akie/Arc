@@ -1960,6 +1960,35 @@ native/self-hosting objective. Task 56 remains `deferred`; Task 777 and Task
 791 remain `implemented_not_verified`; Task 792 remains
 `partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 95 implementation
+
+Global Task 95 is `implemented_not_verified` against its exact authoritative
+definition at `Arc.md:8059`: “Implement token spans and a lossless or
+sufficiently precise source mapping for every token.” The Stage 0 lexer now
+attaches immutable `SourceSpan` values to every emitted token, including
+documentation comments, identifiers, keywords, numbers, strings, characters,
+operators, punctuation, and zero-width EOF. Each span preserves source
+identity, character and UTF-8 byte boundaries, lexeme slicing, and
+line/column positions; the zero-width EOF end-column defect was corrected.
+
+The test-first focused contract `tests.test_task_95_token_spans` passes 5/5;
+the source-mapping compatibility slice passes 48/48 in 1.862 seconds; the
+contributor-gated complete suite passes 462 tests in 115.995 seconds with one
+expected environment-owned skip; the generated audit writes 770 records; the
+project board regenerates 64 phases and 860 task cards and its focused checks
+pass 10/10; documentation links pass `checked=197 local_links=53 errors=0`;
+toolchain validation is valid with native status `blocked`; compileall and
+`git diff --check` pass. Task 95 remains `implemented_not_verified` until
+the synchronized records are committed and pushed and a clean public remote
+clone independently reproduces the exact final revision. Task 96 must not
+start.
+
+This record preserves the temporary Python Stage 0 boundary, keeps the
+reference evaluator separate from compiler/native compilation, and does not
+claim native output or Arc self-hosting. Task 56 remains `deferred`; Task 777
+and Task 791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 94 implementation
 
 Global Task 94 is `verified` against its exact

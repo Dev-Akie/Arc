@@ -666,6 +666,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(records[93]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-094-operator-tokens.md", records[93]["evidence"])
         self.assertIn("operator", records[93]["limitation"])
+        self.assertEqual(
+            records[94]["definition"],
+            "Implement token spans and a lossless or sufficiently precise source mapping for every token.",
+        )
+        self.assertIn(records[94]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-095-token-spans.md", records[94]["evidence"])
+        self.assertIn("source", records[94]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
