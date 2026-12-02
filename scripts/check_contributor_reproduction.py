@@ -170,6 +170,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
             "complete token enum contract",
             [sys.executable, "-m", "unittest", "tests.test_task_87_token_enum", "-q"],
         ),
+        (
+            "whitespace and newline contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_88_whitespace_newlines", "-q"],
+        ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
     )
     for name, command in commands:

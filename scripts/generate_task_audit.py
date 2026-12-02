@@ -130,6 +130,7 @@ TASK_84_RECORD = ROOT / "docs" / "task-084-build-logs.md"
 TASK_85_RECORD = ROOT / "docs" / "task-085-frontend-tests.md"
 TASK_86_RECORD = ROOT / "docs" / "task-086-clean-checkout-build.md"
 TASK_87_RECORD = ROOT / "docs" / "task-087-token-enum.md"
+TASK_88_RECORD = ROOT / "docs" / "task-088-whitespace-newlines.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -2022,6 +2023,35 @@ def task_87_record_is_verified() -> bool:
     return any(line.strip() == "Status: verified" for line in text.splitlines())
 
 
+def verify_task_88_focused_tests() -> None:
+    """Require the Task 88 whitespace/newline acceptance test."""
+    if not TASK_88_RECORD.is_file():
+        raise RuntimeError(f"missing Task 88 whitespace/newline record: {TASK_88_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_88_whitespace_newlines", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 88 cannot be promoted until its whitespace/newline contract passes\n"
+            + details
+        )
+
+
+def task_88_record_is_verified() -> bool:
+    """Require the Task 88 record to be promoted explicitly."""
+    try:
+        text = TASK_88_RECORD.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return any(line.strip() == "Status: verified" for line in text.splitlines())
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -2162,6 +2192,7 @@ def classify(
     task_85_verified: bool,
     task_86_verified: bool,
     task_87_verified: bool,
+    task_88_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -3059,7 +3090,25 @@ def classify(
             "compiler/stage0/arc0/tokens.py and tests/test_task_87_token_enum.py provide the Task 87 token-enum implementation and focused contract.",
             "The complete Task 87 focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete.",
         )
-    apply_range(records, 88, 90, "implemented_not_verified", "lexer.py/tokens.py implement the tested token, whitespace, comment, identifier, and keyword subset.", "The complete token inventory and lexical conformance corpus are incomplete.")
+    if task_88_verified:
+        apply_range(
+            records,
+            88,
+            88,
+            "verified",
+            "docs/task-088-whitespace-newlines.md and decisions/0031-task-088-whitespace-newlines.md define the exact Task 88 contract. compiler/stage0/arc0/lexer.py explicitly scans contiguous space/tab/LF runs through the cursor advance boundary; compiler/stage0/arc0/source.py preserves the authoritative LF/CRLF normalization and bare-CR rejection; tests/test_task_88_whitespace_newlines.py passes 4/4.",
+            "This verifies whitespace/newline scanning and source-position preservation only. It does not claim comment, identifier, literal, native-output, permanent-Python, evaluator/compiler, or self-hosting completion.",
+        )
+    else:
+        apply_range(
+            records,
+            88,
+            88,
+            "implemented_not_verified",
+            "compiler/stage0/arc0/lexer.py, docs/task-088-whitespace-newlines.md, decisions/0031-task-088-whitespace-newlines.md, and tests/test_task_88_whitespace_newlines.py provide the Task 88 whitespace/newline implementation and focused contract.",
+            "The complete Task 88 focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete.",
+        )
+    apply_range(records, 89, 90, "implemented_not_verified", "lexer.py/tokens.py implement the tested comment, identifier, and keyword subset.", "The complete token inventory and lexical conformance corpus are incomplete.")
     apply_range(records, 91, 92, "partially_implemented", "Basic numbers/strings and unterminated-string diagnostics are tested.", "Other bases, suffixes, full escapes, malformed literals, and Unicode edge cases are incomplete.")
     apply_range(records, 93, 95, "implemented_not_verified", "Lexer handles the implemented punctuation/operators and source spans.", "The complete operator inventory and byte-precise Unicode mapping are incomplete.")
     apply_range(records, 96, 96, "not_started", "No token-stream golden snapshot corpus exists.")
@@ -3204,7 +3253,8 @@ def main() -> int:
     verify_task_85_focused_tests()
     verify_task_86_focused_tests()
     verify_task_87_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified())
+    verify_task_88_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

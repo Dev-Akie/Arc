@@ -614,6 +614,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(records[86]["status"], "verified")
         self.assertIn("tokens.py", records[86]["evidence"])
         self.assertIn("token-vocabulary boundary", records[86]["limitation"])
+        self.assertEqual(
+            records[87]["definition"],
+            "Implement whitespace and newline scanning while preserving source positions.",
+        )
+        self.assertEqual(records[87]["status"], "implemented_not_verified")
+        self.assertIn("task-088-whitespace-newlines.md", records[87]["evidence"])
+        self.assertIn("lexer.py", records[87]["evidence"])
+        self.assertIn("complete Task 88", records[87]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

@@ -714,15 +714,15 @@
       "definition": "Implement whitespace and newline scanning while preserving source positions.",
       "spec_source": "Arc.md:8052",
       "status": "implemented_not_verified",
-      "evidence": "lexer.py/tokens.py implement the tested token, whitespace, comment, identifier, and keyword subset.",
-      "limitation": "The complete token inventory and lexical conformance corpus are incomplete."
+      "evidence": "compiler/stage0/arc0/lexer.py, docs/task-088-whitespace-newlines.md, decisions/0031-task-088-whitespace-newlines.md, and tests/test_task_88_whitespace_newlines.py provide the Task 88 whitespace/newline implementation and focused contract.",
+      "limitation": "The complete Task 88 focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 89,
       "definition": "Implement single-line comments and block comments, including unterminated-comment diagnostics.",
       "spec_source": "Arc.md:8053",
       "status": "implemented_not_verified",
-      "evidence": "lexer.py/tokens.py implement the tested token, whitespace, comment, identifier, and keyword subset.",
+      "evidence": "lexer.py/tokens.py implement the tested comment, identifier, and keyword subset.",
       "limitation": "The complete token inventory and lexical conformance corpus are incomplete."
     },
     {
@@ -730,7 +730,7 @@
       "definition": "Implement identifiers and case-sensitive keyword recognition.",
       "spec_source": "Arc.md:8054",
       "status": "implemented_not_verified",
-      "evidence": "lexer.py/tokens.py implement the tested token, whitespace, comment, identifier, and keyword subset.",
+      "evidence": "lexer.py/tokens.py implement the tested comment, identifier, and keyword subset.",
       "limitation": "The complete token inventory and lexical conformance corpus are incomplete."
     },
     {

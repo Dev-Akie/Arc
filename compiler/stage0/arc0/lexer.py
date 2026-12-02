@@ -115,7 +115,7 @@ class Lexer:
         while self.index < len(self.text):
             ch = self.text[self.index]
             if ch in WHITESPACE_CHARS:
-                self._advance_char()
+                self._scan_whitespace()
                 continue
             if self.text.startswith("///", self.index):
                 self._scan_documentation_comment()
@@ -166,6 +166,19 @@ class Lexer:
                 self.column = 1
             else:
                 self.column += 1
+
+    def _scan_whitespace(self) -> None:
+        """Consume one contiguous canonical whitespace run.
+
+        The source loader has already normalized legal CRLF input to LF and
+        rejected bare CR.  Keeping the run scan here separate from token
+        recognition makes the whitespace boundary explicit while routing each
+        consumed character through ``_advance_char`` so line and column
+        positions remain exact at the next token and at EOF.
+        """
+
+        while self.index < len(self.text) and self.text[self.index] in WHITESPACE_CHARS:
+            self._advance_char()
 
     def _emit(
         self,

@@ -1858,6 +1858,29 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
 
+## Current authoritative sequence during Global Task 88 implementation
+
+Global Task 88 is `implemented_not_verified` against its exact authoritative
+definition at `Arc.md:8052`: “Implement whitespace and newline scanning while
+preserving source positions.” `compiler/stage0/arc0/lexer.py` now exposes an
+explicit `_scan_whitespace()` boundary for contiguous space/tab/canonical-LF
+runs and preserves positions through the existing cursor update. CRLF
+normalization and bare-CR rejection remain at the canonical source-loader
+boundary. The dedicated record, ADR, focused suite, audit-generator gate, CI
+gate, contributor-gate command, and roadmap assertion are present; the focused
+Task 88 suite passes 4/4.
+
+The complete local suite passes 425 tests in 515.192 seconds with `OK`; the
+interim generated audit emits 770 records; the board generates 64 phases and
+860 tasks; and documentation links pass `checked=183 local_links=53 errors=0`.
+Task 88 remains unverified pending synchronized records, clean-tree commit and
+push, and public remote-clone reproduction. Task 89 has not started. Python
+remains only the temporary Stage 0 bootstrap, the reference evaluator remains
+separate from compiler/native compilation, native output is not claimed, and
+Arc self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and
+Task 791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 87 implementation
 
 Global Task 87 is `verified` against its exact authoritative
