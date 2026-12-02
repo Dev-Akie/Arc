@@ -58,6 +58,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "tests.test_task_91_numeric_literals",
             "tests.test_task_92_string_literals",
             "tests.test_task_93_punctuation",
+            "tests.test_task_94_operator_tokens",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

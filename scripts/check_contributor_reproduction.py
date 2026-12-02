@@ -194,6 +194,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
             "punctuation contract",
             [sys.executable, "-m", "unittest", "tests.test_task_93_punctuation", "-q"],
         ),
+        (
+            "operator-token contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_94_operator_tokens", "-q"],
+        ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
     )
     for name, command in commands:

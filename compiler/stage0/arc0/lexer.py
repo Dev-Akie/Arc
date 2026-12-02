@@ -34,7 +34,7 @@ CONTEXTUAL_KEYWORDS = frozenset({"option", "default", "each", "from", "to", "ste
 KEYWORDS = RESERVED_WORDS | CONTEXTUAL_KEYWORDS
 
 TWO_CHAR_OPERATORS = {
-    "==", "!=", "<=", ">=", "&&", "||", "+=", "-=", "*=", "/=", "%=", "->",
+    "==", "!=", "<=", ">=", "&&", "||", "+=", "-=", "*=", "/=", "%=", "<<", ">>", "->",
 }
 ONE_CHAR_OPERATORS = set("+-*/%<>=!&|^~")
 PUNCTUATION = set("(){}[];,.:?")

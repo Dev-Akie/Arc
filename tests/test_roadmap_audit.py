@@ -659,6 +659,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(records[92]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-093-punctuation.md", records[92]["evidence"])
         self.assertIn("punctuation", records[92]["limitation"])
+        self.assertEqual(
+            records[93]["definition"],
+            "Implement all arithmetic, comparison, logical, bitwise, shift, assignment, and compound-assignment tokens selected for 0.1.",
+        )
+        self.assertIn(records[93]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-094-operator-tokens.md", records[93]["evidence"])
+        self.assertIn("operator", records[93]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

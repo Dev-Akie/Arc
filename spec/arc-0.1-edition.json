@@ -7,7 +7,7 @@
   "review_record": "decisions/0016-task-073-arc-0-1-edition-freeze.md",
   "authoritative_files": {
     "spec/Arc.ebnf": "6daade89af83b751b0e0c2ec6c53bad70d26d13a0d33370415cd2e29a256d270",
-    "spec/lexical-rules.md": "9291ad689ee095d5b5454b2dc81982359923cb4d15d6748dec078596a061c378",
+    "spec/lexical-rules.md": "b4b7bec48d50798fc7b242ac8a0c76ab258c7fcd443e287d813ce37d3967b6fe",
     "spec/type-system.md": "23a74d445c8cb6e40d8d425df33954fac4baf3dc954e57791bc1d9f37f5ef8c4",
     "spec/evaluation-order.md": "d659018620da4404ba15442902277b041510a023220ddc462ef625efb65b1a56",
     "spec/numeric-semantics.md": "6839b5da5819536ad61ae434b334e527b683d6a03cff8b69eb3f8e02cbd9896e",

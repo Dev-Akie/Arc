@@ -762,16 +762,16 @@
       "definition": "Implement all arithmetic, comparison, logical, bitwise, shift, assignment, and compound-assignment tokens selected for 0.1.",
       "spec_source": "Arc.md:8058",
       "status": "implemented_not_verified",
-      "evidence": "Lexer handles the implemented operator subset and source spans.",
-      "limitation": "The complete operator inventory and byte-precise Unicode mapping are incomplete."
+      "evidence": "compiler/stage0/arc0/lexer.py, compiler/stage0/arc0/operator_policy.py, spec/operator-policy.md, spec/lexical-rules.md, docs/task-094-operator-tokens.md, decisions/0037-task-094-operator-tokens.md, and tests/test_task_94_operator_tokens.py provide the selected Arc 0.1 operator-token implementation and focused contract.",
+      "limitation": "The complete Task 94 operator-token focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 95,
       "definition": "Implement token spans and a lossless or sufficiently precise source mapping for every token.",
       "spec_source": "Arc.md:8059",
       "status": "implemented_not_verified",
-      "evidence": "Lexer handles the implemented operator subset and source spans.",
-      "limitation": "The complete operator inventory and byte-precise Unicode mapping are incomplete."
+      "evidence": "Lexer handles token spans and source mapping for the implemented token subset.",
+      "limitation": "The complete byte-precise source mapping verification required by Task 95 is incomplete."
     },
     {
       "task": 96,

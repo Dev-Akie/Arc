@@ -170,6 +170,8 @@ operator:
 | `*=` | `total *= factor` |
 | `/=` | `total /= divisor` |
 | `%=` | `total %= modulus` |
+| `<<` | `value << amount` |
+| `>>` | `value >> amount` |
 | `->` | `text -> int` |
 
 The one-character operator inventory is:
@@ -189,6 +191,12 @@ The one-character operator inventory is:
 | `\|` | selected bitwise-or syntax |
 | `^` | selected bitwise-xor syntax |
 | `~` | selected bitwise-not syntax |
+
+The selected shift operators `<<` and `>>` are matched as two-character
+tokens before the one-character `<` and `>` forms. Their integer typing,
+overflow, and shift-count semantics remain governed by the Arc 0.1 operator
+policy and later integer implementation tasks; this lexical rule only defines
+their token boundary.
 
 The selected bitwise operators are lexical Arc 0.1 forms even though their
 temporary Stage 0 typing, evaluation, and lowering remain later work under

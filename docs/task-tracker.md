@@ -1960,6 +1960,32 @@ native/self-hosting objective. Task 56 remains `deferred`; Task 777 and Task
 791 remain `implemented_not_verified`; Task 792 remains
 `partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 94 implementation
+
+Global Task 94 is currently `implemented_not_verified` against its exact
+authoritative definition at `Arc.md:8058`: “Implement all arithmetic,
+comparison, logical, bitwise, shift, assignment, and compound-assignment
+tokens selected for 0.1.” The Stage 0 lexer emits every selected symbolic
+spelling—including `<<` and `>>` as exact longest-match tokens—and keeps
+`and`/`or` as case-sensitive keyword aliases. The dedicated record, ADR,
+focused suite, audit-generator gate, CI gate, contributor-gate command, and
+roadmap assertion are present; `tests.test_task_94_operator_tokens` passes
+5/5; the operator/lexical compatibility slice passes 54/54 in 0.630 seconds;
+and the complete contributor-gated suite passes 457 tests in 127.040 seconds
+with one environment-owned skip. The Task 73 freeze review accepts the
+updated lexical-policy digest; generated audit/board, roadmap audit, toolchain
+lock, documentation links (`checked=195 local_links=53 errors=0`), compileall,
+and `git diff --check` pass. Synchronized status promotion, public push, and
+independent public remote-clone evidence remain pending. Task 95 must not
+start.
+
+This record preserves Task 93's `verified` status, the temporary Python Stage
+0 boundary, the separation of the reference evaluator from compiler/native
+compilation, and the incomplete native/self-hosting objective. Task 56 remains
+`deferred`; Task 777 and Task 791 remain `implemented_not_verified`; Task 792
+remains `partially_implemented`; and Task 812 remains
+`completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 93 implementation
 
 Global Task 93 is `verified` against its exact

@@ -136,6 +136,7 @@ TASK_90_RECORD = ROOT / "docs" / "task-090-identifiers-keywords.md"
 TASK_91_RECORD = ROOT / "docs" / "task-091-numeric-literals.md"
 TASK_92_RECORD = ROOT / "docs" / "task-092-string-literals.md"
 TASK_93_RECORD = ROOT / "docs" / "task-093-punctuation.md"
+TASK_94_RECORD = ROOT / "docs" / "task-094-operator-tokens.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -2202,6 +2203,35 @@ def task_93_record_is_verified() -> bool:
     return any(line.strip() == "Status: verified" for line in text.splitlines())
 
 
+def verify_task_94_focused_tests() -> None:
+    """Require the Task 94 operator-token acceptance test."""
+    if not TASK_94_RECORD.is_file():
+        raise RuntimeError(f"missing Task 94 operator-token record: {TASK_94_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_94_operator_tokens", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 94 cannot be promoted until its operator-token contract passes\n"
+            + details
+        )
+
+
+def task_94_record_is_verified() -> bool:
+    """Require the Task 94 record to be promoted explicitly."""
+    try:
+        text = TASK_94_RECORD.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return any(line.strip() == "Status: verified" for line in text.splitlines())
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -2348,6 +2378,7 @@ def classify(
     task_91_verified: bool,
     task_92_verified: bool,
     task_93_verified: bool,
+    task_94_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -3353,7 +3384,25 @@ def classify(
             "compiler/stage0/arc0/lexer.py, spec/lexical-rules.md, docs/task-093-punctuation.md, decisions/0036-task-093-punctuation.md, and tests/test_task_93_punctuation.py provide the Task 93 punctuation implementation and focused contract.",
             "The complete Task 93 punctuation focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete.",
         )
-    apply_range(records, 94, 95, "implemented_not_verified", "Lexer handles the implemented operator subset and source spans.", "The complete operator inventory and byte-precise Unicode mapping are incomplete.")
+    if task_94_verified:
+        apply_range(
+            records,
+            94,
+            94,
+            "verified",
+            "docs/task-094-operator-tokens.md and decisions/0037-task-094-operator-tokens.md define the exact Task 94 contract. compiler/stage0/arc0/lexer.py emits every selected Arc 0.1 arithmetic, comparison, equality, logical, bitwise, shift, assignment, and compound-assignment spelling as one exact token; `and` and `or` remain case-sensitive keyword aliases; tests/test_task_94_operator_tokens.py passes 5/5.",
+            "This verifies selected operator tokenization only. It does not claim complete operator typing, evaluation, precedence, parser, native-output, permanent-Python, evaluator/compiler, or self-hosting completion.",
+        )
+    else:
+        apply_range(
+            records,
+            94,
+            94,
+            "implemented_not_verified",
+            "compiler/stage0/arc0/lexer.py, compiler/stage0/arc0/operator_policy.py, spec/operator-policy.md, spec/lexical-rules.md, docs/task-094-operator-tokens.md, decisions/0037-task-094-operator-tokens.md, and tests/test_task_94_operator_tokens.py provide the selected Arc 0.1 operator-token implementation and focused contract.",
+            "The complete Task 94 operator-token focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete.",
+        )
+    apply_range(records, 95, 95, "implemented_not_verified", "Lexer handles token spans and source mapping for the implemented token subset.", "The complete byte-precise source mapping verification required by Task 95 is incomplete.")
     apply_range(records, 96, 96, "not_started", "No token-stream golden snapshot corpus exists.")
     apply_range(records, 97, 98, "partially_implemented", "Focused lexer positive/negative tests and invalid fixtures exist.", "The required complete lexical corpus is absent.")
     apply_range(records, 99, 99, "not_started", "No arbitrary-byte/Unicode lexer fuzz harness exists.")
@@ -3502,7 +3551,8 @@ def main() -> int:
     verify_task_91_focused_tests()
     verify_task_92_focused_tests()
     verify_task_93_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified())
+    verify_task_94_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

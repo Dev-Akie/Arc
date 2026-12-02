@@ -1303,6 +1303,33 @@ status. Python remains temporary Stage 0, the reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and
 Arc self-hosting remains incomplete.
 
+## Cross-range context during Global Task 94 implementation
+
+Global Task 94 is outside this Part XL task range and is currently
+`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8058`:
+“Implement all arithmetic, comparison, logical, bitwise, shift, assignment,
+and compound-assignment tokens selected for 0.1.” The Stage 0 lexer now emits
+the selected symbolic operator spellings—including `<<` and `>>` as exact
+longest-match tokens—and retains `and`/`or` as case-sensitive keyword aliases.
+The dedicated record, ADR, focused test, audit-generator gate, CI gate,
+contributor-gate command, and roadmap assertion are present;
+`tests/test_task_94_operator_tokens.py` passes 5/5; the operator/lexical
+compatibility slice passes 54/54 in 0.630 seconds; and the complete
+contributor-gated suite passes 457 tests in 127.040 seconds with one
+environment-owned skip. The Task 73 freeze review accepts the updated
+lexical-policy digest; generated audit/board, roadmap audit, toolchain lock,
+documentation links (`checked=195 local_links=53 errors=0`), compileall, and
+`git diff --check` pass. Synchronized status promotion, public push, and
+independent public remote-clone evidence remain pending, so Task 95 must not
+start.
+
+This cross-range note preserves Task 93's `verified` status, Task 777's
+`implemented_not_verified` status, Task 791's `implemented_not_verified`
+status, Task 792's `partially_implemented` status, and Task 812's
+`completed_out_of_sequence` status. Python remains temporary Stage 0, the
+reference evaluator remains separate from compiler/native compilation, native
+output is not claimed, and Arc self-hosting remains incomplete.
+
 ## Cross-range context during Global Task 93 implementation
 
 Global Task 93 is outside this Part XL task range and is `verified` in the
