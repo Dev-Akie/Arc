@@ -2,7 +2,7 @@
 
 # Global Task 101 — deterministic fixture-corpus tokenization
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -67,19 +67,35 @@ and the explicit Stage 0/reference-evaluator boundary.
   4,575 tokens, 30 diagnostics, two deterministic passes, zero mismatches,
   zero source-load failures, zero invariant failures, and expected digest match.
 - `python scripts/generate_task_audit.py`: emitted 770 individual task records
-  and classified Task 101 as `implemented_not_verified` pending the public
+  and classified Task 101 as `implemented_not_verified` before the public
   parity cycle. Documentation links passed `checked=207 local_links=53
   errors=0`; Stage 0 build manifest passed with `native_output=false`; toolchain
   validation passed with native status honestly `blocked`; compiler bytecode
   compilation passed; and `git diff --check` passed.
+- Independent public remote-clone reproduction of implementation commit
+  `ca68449d7918f2198437722988cf5e5bf8f84396` passed with
+  `all_checks_passed=true`, 141/141 checks, `clean_git_clone=true`,
+  `clean_tree_after_checks=true`, a remote complete suite of 487 tests in
+  60.989 seconds with two expected skips, Task 101 focused 4/4, generated
+  audit output with 770 records, and documentation `checked=207 local_links=53
+  errors=0`.
 
 ## Verification boundary
 
-Task 101 remains `implemented_not_verified` because the local evidence is not
-yet accompanied by the required committed/pushed state and independent public
-remote-clone reproduction. This milestone does not claim native compilation,
+Task 101 is `verified`: its source, focused tests, complete local gates,
+generated audit, pushed implementation commit, and independent public
+remote-clone reproduction all pass. The verified scope is lexer tokenization and
+diagnostic determinism only. It does not claim native compilation,
 evaluator/compiler equivalence, permanent Python, or Arc self-hosting. The
 reference evaluator remains separate from compiler/native compilation.
 
-Task 100 is already verified. After Task 101 is verified, Task 102 is the next
-global task; no later task is included in this record.
+Task 100 was already verified; Task 102 is now the next global task. No Task
+102 implementation is included in this record.
+
+## Verified evidence
+
+Implementation and verification revision: `ca68449d7918f2198437722988cf5e5bf8f84396`.
+The public gate independently cloned `https://github.com/Dev-Akie/Arc.git` at
+that revision and passed all 141 recorded checks. The local promotion commit
+that records this verified status is the commit containing this record and the
+synchronized audit updates.

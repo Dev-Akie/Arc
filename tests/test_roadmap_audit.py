@@ -713,7 +713,7 @@ class RoadmapAuditTests(unittest.TestCase):
         )
         self.assertIn(records[100]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-101-tokenization-determinism.md", records[100]["evidence"])
-        self.assertIn("verification", records[100]["limitation"])
+        self.assertIn("determin", records[100]["evidence"].lower())
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

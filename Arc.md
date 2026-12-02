@@ -14912,6 +14912,57 @@ remains incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and
 Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence after Global Task 101
+
+Global Task 101 is now verified against the exact `Arc.md:8065` definition:
+“Verify that tokenizing the entire valid and invalid fixture corpus is
+deterministic.” The implementation uses the existing canonical source-loader
+and `SourceFile -> DiagnosticBag -> Lexer` seam, with the `arc-token-stream-v1`
+serializer and stable diagnostics compared across two independent runs.
+
+The complete corpus is 100 valid fixtures plus 105 invalid fixtures, including
+the five legacy invalid files. The focused contract passes 4/4; the runner
+reports 205 fixtures, 4,575 tokens, 30 diagnostics, zero mismatches, zero
+source-load failures, and zero EOF/span invariant failures. The local suite
+passes 487 tests in 517.475 seconds. Public revision
+`ca68449d7918f2198437722988cf5e5bf8f84396` independently passes 141/141
+checks with a clean clone/tree, 487 remote tests in 60.989 seconds with two
+expected skips, Task 101 focused 4/4, generated audit 770 records, and
+documentation `checked=207 local_links=53 errors=0`.
+
+Task 102 is now the next global task. This update does not change Task 56's
+`deferred`, Task 777's or Task 791's `implemented_not_verified`, Task 792's
+`partially_implemented`, or Task 812's `completed_out_of_sequence` status.
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed.
+
+## Current authoritative sequence after Global Task 101
+
+Global Task 101 is verified against its exact authoritative definition at
+`Arc.md:8065`: “Verify that tokenizing the entire valid and invalid fixture
+corpus is deterministic.” The implementation uses the existing canonical
+source-loader and `SourceFile -> DiagnosticBag -> Lexer` seam, with the
+`arc-token-stream-v1` serializer and stable diagnostic JSON compared across two
+independent runs.
+
+The complete corpus is 100 valid fixtures plus 105 invalid fixtures, including
+the five legacy invalid files. The focused contract passes 4/4; the runner
+reports 205 fixtures, 4,575 tokens, 30 diagnostics, zero mismatches, zero
+source-load failures, and zero EOF/span invariant failures. The complete local
+suite passes 487 tests in 517.475 seconds; the public remote-clone gate at
+implementation revision `ca68449d7918f2198437722988cf5e5bf8f84396` passes
+141/141 checks, with a clean clone/tree, 487 remote tests in 60.989 seconds
+with two expected skips, Task 101 focused 4/4, generated audit 770 records,
+and documentation `checked=207 local_links=53 errors=0`.
+
+Task 102 is now the next global task. This update does not change Task 56's
+`deferred`, Task 777's or Task 791's `implemented_not_verified`, Task 792's
+`partially_implemented`, or Task 812's `completed_out_of_sequence` status.
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed.
+
 ## Current authoritative sequence during Global Task 99 implementation
 
 Global Task 99 is now the earliest globally incomplete task and is the active
@@ -15825,3 +15876,28 @@ compiler/native compilation, native output is not claimed, and Arc self-hosting
 remains incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and
 Task 812 remains `completed_out_of_sequence`.
+
+## Current authoritative sequence after Global Task 101
+
+Global Task 101 is now verified against the exact `Arc.md:8065` definition:
+“Verify that tokenizing the entire valid and invalid fixture corpus is
+deterministic.” The implementation uses the existing canonical source-loader
+and `SourceFile -> DiagnosticBag -> Lexer` seam, with the `arc-token-stream-v1`
+serializer and stable diagnostics compared across two independent runs.
+
+The complete corpus is 100 valid fixtures plus 105 invalid fixtures, including
+the five legacy invalid files. The focused contract passes 4/4; the runner
+reports 205 fixtures, 4,575 tokens, 30 diagnostics, zero mismatches, zero
+source-load failures, and zero EOF/span invariant failures. The local suite
+passes 487 tests in 517.475 seconds. Public revision
+`ca68449d7918f2198437722988cf5e5bf8f84396` independently passes 141/141
+checks with a clean clone/tree, 487 remote tests in 60.989 seconds with two
+expected skips, Task 101 focused 4/4, generated audit 770 records, and
+documentation `checked=207 local_links=53 errors=0`.
+
+Task 102 is now the next global task. This update does not change Task 56's
+`deferred`, Task 777's or Task 791's `implemented_not_verified`, Task 792's
+`partially_implemented`, or Task 812's `completed_out_of_sequence` status.
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed.

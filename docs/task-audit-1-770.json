@@ -817,9 +817,9 @@
       "task": 101,
       "definition": "Verify that tokenizing the entire valid and invalid fixture corpus is deterministic.",
       "spec_source": "Arc.md:8065",
-      "status": "implemented_not_verified",
-      "evidence": "scripts/check_fixture_tokenization_determinism.py, docs/task-101-tokenization-determinism.json, docs/task-101-tokenization-determinism.md, and tests/test_task_101_tokenization_determinism.py provide the complete valid/invalid fixture-corpus determinism harness. The focused contract passes 4/4 and covers all 100 valid plus 105 invalid fixtures with two canonical lexer passes.",
-      "limitation": "The complete Task 101 focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "scripts/check_fixture_tokenization_determinism.py, docs/task-101-tokenization-determinism.json, docs/task-101-tokenization-determinism.md, and tests/test_task_101_tokenization_determinism.py verify deterministic tokenization of all 100 valid and 105 invalid fixtures. The focused contract passes 4/4; the runner performs two independent canonical lexer passes over 205 fixtures, observes 4,575 tokens and 30 diagnostics, reports zero mismatches/load failures/invariant failures, and matches the committed SHA-256 corpus digests. The complete contributor-gated suite, generated audit, documentation, toolchain, compileall, diff, and public remote-clone evidence are recorded in the task record.",
+      "limitation": "This verifies deterministic lexer tokenization and diagnostics only. It does not claim parser/compiler determinism, native output, permanent Python, evaluator/compiler equivalence, or Arc self-hosting."
     },
     {
       "task": 102,

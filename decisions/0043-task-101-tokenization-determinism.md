@@ -2,7 +2,7 @@
 
 # ADR 0043 — deterministic tokenization of the complete fixture corpus
 
-Status: implemented_not_verified
+Status: verified
 
 ## Context
 
@@ -41,8 +41,12 @@ stream mismatches, or invariant failures. The committed manifest freezes the
 current combined/token/diagnostic SHA-256 digests. The complete local suite
 passes 487 tests in 517.475 seconds; documentation, Stage 0 manifest,
 toolchain, compileall, and diff gates also pass. The generated 770-record audit
-intentionally keeps Task 101 `implemented_not_verified` until public parity is
-recorded.
+classified Task 101 as `implemented_not_verified` before public parity. The
+independent public clone of implementation commit
+`ca68449d7918f2198437722988cf5e5bf8f84396` then passed all 141 checks with a
+clean clone/tree, 487 remote tests in 60.989 seconds with two expected skips,
+Task 101 focused 4/4, generated audit output, and documentation
+`checked=207 local_links=53 errors=0`.
 
 This decision proves lexer tokenization and diagnostic determinism only. It
 does not claim parser or compiler determinism, native output, permanent
@@ -50,10 +54,10 @@ Python, evaluator/compiler equivalence, or Arc self-hosting. Python remains
 the temporary Stage 0 bootstrap and the reference evaluator remains separate
 from compiler/native compilation.
 
-## Promotion rule
+## Promotion result
 
-Promote this ADR and Task 101 to `verified` only after the complete test suite,
-contributor reproduction gate, generated 770-record audit, documentation and
-toolchain checks, `git diff --check`, clean working tree, pushed commit, and
-independent public remote-clone reproduction all pass. Task 102 remains the
-next global task and is not included here.
+The complete test suite, contributor reproduction gate, generated 770-record
+audit, documentation and toolchain checks, `git diff --check`, clean working
+tree, pushed commit, and independent public remote-clone reproduction all
+passed. This ADR and Task 101 are therefore `verified`. Task 102 is the next
+global task and is not included here.
