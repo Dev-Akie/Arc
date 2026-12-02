@@ -14887,6 +14887,31 @@ self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and
 Task 791 remain `implemented_not_verified`; Task 792 remains
 `partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 93 implementation
+
+Global Task 93 is currently `implemented_not_verified` against its exact
+authoritative definition at `Arc.md:8057`: “Implement all punctuation and
+grouping symbols.” The existing Stage 0 lexer emits the complete frozen
+punctuation inventory as exact kind/lexeme pairs, preserves grouping positions,
+distinguishes member-access dots from numeric `.5`, and keeps literal/comment
+payload punctuation within its seam. The dedicated record, ADR, focused suite,
+audit-generator gate, CI gate, contributor-gate command, and roadmap assertion
+are present; `tests.test_task_93_punctuation` passes 5/5; the punctuation
+compatibility slice passes 38/38 in 0.347 seconds; and the complete
+contributor-gated suite passes 452 tests in 113.611 seconds with one
+environment-owned skip. Generated audit/board, roadmap audit, toolchain lock,
+documentation links (`checked=193 local_links=53 errors=0`), compileall, and
+`git diff --check` pass. Synchronized status promotion, public push, and
+independent public remote-clone evidence remain pending. Task 94 must not
+start.
+
+This appendix does not change the official task definition or imply that
+Python is Arc's permanent compiler. The reference evaluator remains separate
+from compiler/native compilation, native output is not claimed, and Arc
+self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and
+Task 791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 88 implementation
 
 Global Task 88 is `verified` against its exact authoritative

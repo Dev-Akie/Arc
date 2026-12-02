@@ -754,15 +754,15 @@
       "definition": "Implement all punctuation and grouping symbols.",
       "spec_source": "Arc.md:8057",
       "status": "implemented_not_verified",
-      "evidence": "Lexer handles the implemented punctuation/operators and source spans.",
-      "limitation": "The complete operator inventory and byte-precise Unicode mapping are incomplete."
+      "evidence": "compiler/stage0/arc0/lexer.py, spec/lexical-rules.md, docs/task-093-punctuation.md, decisions/0036-task-093-punctuation.md, and tests/test_task_93_punctuation.py provide the Task 93 punctuation implementation and focused contract.",
+      "limitation": "The complete Task 93 punctuation focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 94,
       "definition": "Implement all arithmetic, comparison, logical, bitwise, shift, assignment, and compound-assignment tokens selected for 0.1.",
       "spec_source": "Arc.md:8058",
       "status": "implemented_not_verified",
-      "evidence": "Lexer handles the implemented punctuation/operators and source spans.",
+      "evidence": "Lexer handles the implemented operator subset and source spans.",
       "limitation": "The complete operator inventory and byte-precise Unicode mapping are incomplete."
     },
     {
@@ -770,7 +770,7 @@
       "definition": "Implement token spans and a lossless or sufficiently precise source mapping for every token.",
       "spec_source": "Arc.md:8059",
       "status": "implemented_not_verified",
-      "evidence": "Lexer handles the implemented punctuation/operators and source spans.",
+      "evidence": "Lexer handles the implemented operator subset and source spans.",
       "limitation": "The complete operator inventory and byte-precise Unicode mapping are incomplete."
     },
     {

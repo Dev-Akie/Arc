@@ -652,6 +652,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(records[91]["status"], "verified")
         self.assertIn("task-092-string-literals.md", records[91]["evidence"])
         self.assertIn("string", records[91]["limitation"])
+        self.assertEqual(
+            records[92]["definition"],
+            "Implement all punctuation and grouping symbols.",
+        )
+        self.assertIn(records[92]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-093-punctuation.md", records[92]["evidence"])
+        self.assertIn("punctuation", records[92]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
