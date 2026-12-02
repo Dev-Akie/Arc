@@ -48,4 +48,8 @@ pass; native output remains honestly blocked on this host. The pre-promotion
 public clone at `d79429c2f4139afc5a013e8c5cbdfc0a6cbc6e09` passes 132/132
 checks with a clean clone/tree, 441 tests in 55.745 seconds with two expected
 skips, documentation links `checked=189 local_links=53 errors=0`, and zero
-failures. The synchronized promotion remains to be recorded and re-checked.
+failures. The final synchronized promotion commit
+`de8ec3f3672e1736f5872cec877ffe552b277c50` independently passes 132/132
+checks from a fresh public clone/tree, with 441 tests in 55.468 seconds with
+two expected skips, documentation links `checked=189 local_links=53 errors=0`,
+and zero failures. Task 92 is the next global task and has not started.

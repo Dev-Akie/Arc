@@ -14847,12 +14847,11 @@ are present; `tests/test_task_91_numeric_literals.py` passes 6/6 and the Task
 41/41 in 0.341 seconds; and the complete local suite passes 441 tests in
 113.720 seconds with one environment-owned skip. Documentation links pass
 `checked=189 local_links=53 errors=0`; audit/board/toolchain/manifest/compileall,
-roadmap, and diff gates pass. The pre-promotion public clone at
-`d79429c2f4139afc5a013e8c5cbdfc0a6cbc6e09` passes 132/132 checks with a clean
-clone/tree, 441 tests in 55.745 seconds with two expected skips, and
-documentation links `checked=189 local_links=53 errors=0`. The synchronized
-promotion is this update and will be independently re-checked before Task 92
-starts.
+roadmap, and diff gates pass. The final synchronized promotion commit
+`de8ec3f3672e1736f5872cec877ffe552b277c50` passes 132/132 checks from a fresh
+public clone/tree, with 441 tests in 55.468 seconds with two expected skips,
+and documentation links `checked=189 local_links=53 errors=0`. Task 92 is the
+next global task and has not started.
 
 This appendix does not change the official task definition or imply that
 Python is Arc's permanent compiler. The reference evaluator remains separate
