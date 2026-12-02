@@ -14930,7 +14930,9 @@ checks with a clean clone/tree, 487 remote tests in 60.989 seconds with two
 expected skips, Task 101 focused 4/4, generated audit 770 records, and
 documentation `checked=207 local_links=53 errors=0`.
 
-Task 102 is now the next global task. This update does not change Task 56's
+Task 102 was recorded as the next global task at this historical checkpoint;
+this appendix is superseded by the current sequence record. It does not change
+Task 56's
 `deferred`, Task 777's or Task 791's `implemented_not_verified`, Task 792's
 `partially_implemented`, or Task 812's `completed_out_of_sequence` status.
 Python remains only the temporary Stage 0 bootstrap; the reference evaluator
@@ -15022,7 +15024,9 @@ implementation revision `ca68449d7918f2198437722988cf5e5bf8f84396` passes
 with two expected skips, Task 101 focused 4/4, generated audit 770 records,
 and documentation `checked=207 local_links=53 errors=0`.
 
-Task 102 is now the next global task. This update does not change Task 56's
+Task 102 was recorded as the next global task at this historical checkpoint;
+this appendix is superseded by the current sequence record. It does not change
+Task 56's
 `deferred`, Task 777's or Task 791's `implemented_not_verified`, Task 792's
 `partially_implemented`, or Task 812's `completed_out_of_sequence` status.
 Python remains only the temporary Stage 0 bootstrap; the reference evaluator
@@ -15967,3 +15971,39 @@ Task 102 is now the next global task. This update does not change Task 56's
 Python remains only the temporary Stage 0 bootstrap; the reference evaluator
 remains separate from compiler/native compilation; native output and Arc
 self-hosting are not claimed.
+
+## Current authoritative sequence during Global Task 102 implementation
+
+Global Task 101 remains `verified` at final evidence commit
+`887c57973f7dce638b7654fd9b282d743b05eaf9`. The earliest globally incomplete
+task is now Global Task 102, whose exact authoritative definition at
+`Arc.md:8075` is:
+
+> Define AST node types for compilation units, declarations, functions, types, blocks, statements, and expressions.
+
+Task 102 is now `verified`. The existing
+`compiler/stage0/arc0/ast.py` dataclass nodes and
+`compiler/stage0/arc0/parser.py` construction paths are covered by the
+machine-readable inventory `docs/task-102-ast-node-types.json`, the record
+`docs/task-102-ast-node-types.md`, ADR 0044, and
+`tests/test_task_102_ast_node_types.py`. The focused contract passes 4/4 and
+the complete local suite passes 491 tests in 59.617 seconds with two expected
+skips. Documentation links pass `checked=209 local_links=53 errors=0`; Stage 0
+reports `native_output=false`; toolchain validation is valid with native status
+honestly `blocked`; compileall and `git diff --check` pass.
+
+The evidence commit is
+`8a136c2cd8ae8eed952706424d4f789f501fd7c6`, pushed to the authorized public
+remote. Its independent public clean-clone gate reports
+`all_checks_passed=true`, `check_count=142`, `clean_git_clone=true`,
+`clean_tree_after_checks=true`, and no hidden local files; the remote complete
+suite passes 491 tests in 60.878 seconds with two expected skips, the Task 102
+focused contract passes 4/4, the generated audit emits 770 records, and
+documentation links pass `checked=209 local_links=53 errors=0`. Task 103 has
+not started and owns source-span storage and parent/child ownership rules.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791
+remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
+and Task 812 remains `completed_out_of_sequence`.

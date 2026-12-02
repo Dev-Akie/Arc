@@ -1848,7 +1848,8 @@ status `blocked`; and the final public remote clean clone at verified revision
 `9fb28e2e90c1661740b3c1901446f6ae460470a5` passed 126/126 checks with no
 failures, a clean clone, and a clean post-check tree.
 
-Task 83 is now the next globally eligible task. Its exact definition at
+Task 83 was recorded as the next globally eligible task at this historical
+checkpoint. Its exact definition at
 `Arc.md:8038` is: “Implement a compiler configuration object for edition,
 target, optimization mode, output path, and diagnostics format.” Task 56
 remains `deferred`; Task 777 and Task 791 remain `implemented_not_verified`;
@@ -2514,7 +2515,8 @@ board gate passed 9/9; documentation links passed
 status `blocked`; and the public clean clone passed all recorded checks with a
 clean clone and clean post-check tree.
 
-Task 83 is now the next globally eligible task. Its exact definition at
+Task 83 was recorded as the next globally eligible task at this historical
+checkpoint. Its exact definition at
 `Arc.md:8038` is: “Implement a compiler configuration object for edition,
 target, optimization mode, output path, and diagnostics format.” Task 56
 remains `deferred`; Task 777 and Task 791 remain `implemented_not_verified`;
@@ -2616,3 +2618,22 @@ Task 792 remains `partially_implemented`; and Task 812 remains
 bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
+
+## Current authoritative sequence during Global Task 102 verification
+
+Global Task 101 is verified at final evidence commit
+`887c57973f7dce638b7654fd9b282d743b05eaf9`. Global Task 102 is the earliest
+globally incomplete task against `Arc.md:8075`: “Define AST node types for
+compilation units, declarations, functions, types, blocks, statements, and
+expressions.”
+
+Task 102 is `verified`. The focused contract passes 4/4; the complete local
+suite passes 491 tests in 59.617 seconds with two expected skips; generated
+audit emits 770 records; documentation links pass
+`checked=209 local_links=53 errors=0`; Stage 0 reports `native_output=false`;
+toolchain validation is valid with native status `blocked`; compileall and
+`git diff --check` pass. Pushed revision
+`8a136c2cd8ae8eed952706424d4f789f501fd7c6` independently passes all 142 public
+checks with a clean clone/tree, no hidden files, a remote 491-test suite in
+60.878 seconds with two expected skips, and Task 102 focused 4/4. Task 103
+has not started.

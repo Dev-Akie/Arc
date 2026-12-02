@@ -1,6 +1,6 @@
 # Global Task 102 — AST node types
 
-Status: implemented_not_verified
+Status: verified
 
 ## Authoritative definition
 
@@ -78,7 +78,17 @@ build check reports `native_output=false`; toolchain validation is valid with
 native status honestly `blocked`; compileall passes; and `git diff --check`
 passes with only the repository's normal LF/CRLF warnings.
 
-This record remains `implemented_not_verified` until these local results are
-committed and pushed, the public clean-clone gate independently reproduces the
-committed revision, and the final synchronized records are updated with that
-evidence.
+The evidence commit `8a136c2cd8ae8eed952706424d4f789f501fd7c6` was pushed to
+`https://github.com/Dev-Akie/Arc.git`. The independent public clean-clone gate
+at that revision reports `all_checks_passed=true`, `check_count=142`,
+`clean_git_clone=true`, `clean_tree_after_checks=true`, and no hidden local
+files. Its remote complete suite passes 491 tests in 60.878 seconds with two
+expected skips; the Task 102 focused contract passes 4/4; the generated audit
+emits 770 records; and documentation links pass
+`checked=209 local_links=53 errors=0`.
+
+Task 102 is verified. The verified-state commit is recorded by Git alongside
+this status promotion. This verification covers the current AST taxonomy and
+parser construction boundary only; it does not promote Task 103 or claim
+native output, permanent Python, evaluator/compiler equivalence, or Arc
+self-hosting.

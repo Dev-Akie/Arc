@@ -825,9 +825,9 @@
       "task": 102,
       "definition": "Define AST node types for compilation units, declarations, functions, types, blocks, statements, and expressions.",
       "spec_source": "Arc.md:8075",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/ast.py and compiler/stage0/arc0/parser.py define and construct the Task 102 AST taxonomy; docs/task-102-ast-node-types.json, docs/task-102-ast-node-types.md, decisions/0044-task-102-ast-node-types.md, and tests/test_task_102_ast_node_types.py provide the machine-readable inventory, decision record, and focused contract.",
-      "limitation": "The Task 102 focused, complete-suite, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/ast.py and compiler/stage0/arc0/parser.py define and construct the Task 102 AST taxonomy; docs/task-102-ast-node-types.json, docs/task-102-ast-node-types.md, decisions/0044-task-102-ast-node-types.md, and tests/test_task_102_ast_node_types.py provide the machine-readable inventory, decision record, and focused contract. The focused contract passes 4/4 and reaches every required node family in a representative Arc program.",
+      "limitation": "This verifies the current Arc 0.1 AST taxonomy only. It does not claim Task 103 source-span/ownership rules, complete later grammar production, native output, permanent Python, evaluator/compiler equivalence, or Arc self-hosting."
     },
     {
       "task": 103,

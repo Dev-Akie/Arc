@@ -2,7 +2,7 @@
   "schema": "arc-task-102-ast-node-types-v1",
   "task": 102,
   "definition": "Define AST node types for compilation units, declarations, functions, types, blocks, statements, and expressions.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "source": "compiler/stage0/arc0/ast.py",
   "parser_source": "compiler/stage0/arc0/parser.py",
   "node_categories": {
@@ -42,6 +42,18 @@
   "verification": {
     "focused_test": "tests/test_task_102_ast_node_types.py",
     "representative_program": "The focused test parses a compilation unit containing declarations, a typed function and parameter, blocks, every Stage 0 statement form, and every Stage 0 expression node family.",
-    "ast_boundary": "ast_to_data preserves node-kind tags at the compiler boundary while intentionally omitting source spans, whose storage and ownership contract belongs to Task 103."
+    "ast_boundary": "ast_to_data preserves node-kind tags at the compiler boundary while intentionally omitting source spans, whose storage and ownership contract belongs to Task 103.",
+    "focused_result": "4/4 passed",
+    "local_suite": "491 tests passed in 59.617 seconds with two expected skips",
+    "public_gate": {
+      "revision": "8a136c2cd8ae8eed952706424d4f789f501fd7c6",
+      "all_checks_passed": true,
+      "check_count": 142,
+      "clean_git_clone": true,
+      "clean_tree_after_checks": true,
+      "hidden_local_files": [],
+      "remote_suite": "491 tests in 60.878 seconds with two expected skips",
+      "documentation": "checked=209 local_links=53 errors=0"
+    }
   }
 }

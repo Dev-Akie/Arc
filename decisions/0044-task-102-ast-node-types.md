@@ -1,6 +1,6 @@
 # ADR 0044: Task 102 AST node taxonomy
 
-Status: implemented_not_verified
+Status: verified
 
 ## Context
 
@@ -45,5 +45,9 @@ seconds with two expected skips; the generated audit emitted 770 records;
 documentation links passed `checked=209 local_links=53 errors=0`; Stage 0
 reported `native_output=false`; toolchain validation was valid with native
 status `blocked`; compileall passed; and `git diff --check` passed. The task is
-still `implemented_not_verified` until the commit/push and independent public
-remote-clone reproduction are complete.
+verified based on those local gates, the pushed evidence commit
+`8a136c2cd8ae8eed952706424d4f789f501fd7c6`, and its independent public
+clean-clone result: all 142 checks passed, the clone and post-check tree were
+clean, no hidden files were present, the remote suite passed 491 tests in
+60.878 seconds with two expected skips, and the focused Task 102 contract
+passed 4/4. Task 103 remains separate and not started.

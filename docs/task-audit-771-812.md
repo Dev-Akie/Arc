@@ -1205,7 +1205,9 @@ with a clean clone/tree, 487 remote tests in 60.989 seconds with two expected
 skips, Task 101 focused 4/4, generated audit 770 records, and documentation
 `checked=207 local_links=53 errors=0`.
 
-Task 102 is now the next global task. This cross-range update does not change
+Task 102 was recorded as the next global task at this historical checkpoint;
+this cross-range appendix is superseded by the current sequence record. It
+does not change
 Task 777's `implemented_not_verified`, Task 791's `implemented_not_verified`,
 Task 792's `partially_implemented`, or Task 812's `completed_out_of_sequence`
 status. Python remains temporary Stage 0, the reference evaluator remains
@@ -1818,3 +1820,20 @@ Task 792's `partially_implemented`, or Task 812's `completed_out_of_sequence`
 status. Python remains temporary Stage 0, the reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and
 Arc self-hosting remains incomplete.
+
+## Cross-range context during Global Task 102 verification
+
+Global Task 102 is outside this Part XL task range. Its exact authoritative
+definition is `Arc.md:8075`: “Define AST node types for compilation units,
+declarations, functions, types, blocks, statements, and expressions.”
+
+Task 102 is `verified`. The focused contract passes 4/4; the complete local
+suite passes 491 tests in 59.617 seconds with two expected skips; generated
+audit emits 770 records; documentation links pass
+`checked=209 local_links=53 errors=0`; and pushed revision
+`8a136c2cd8ae8eed952706424d4f789f501fd7c6` independently passes all 142 public
+checks with a clean clone/tree, no hidden files, a remote 491-test suite in
+60.878 seconds with two expected skips, and Task 102 focused 4/4. Task 103 has
+not started. This cross-range note preserves Task 777, Task 791, Task 792, and
+Task 812's existing classifications and does not make the Python bootstrap
+permanent or claim native/self-hosted output.
