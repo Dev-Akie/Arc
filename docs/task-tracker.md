@@ -1948,12 +1948,11 @@ and roadmap assertion are present; `tests.test_task_92_string_literals` passes
 complete local suite passes 447 tests in 113.083 seconds with one
 environment-owned skip. Documentation links pass `checked=191 local_links=53
 errors=0`; audit/board/toolchain/manifest/compileall, roadmap, and diff gates
-pass. The pre-promotion public clone at
-`3ffbaf5bcbfd57803da4a749f3ec41da7ae9fde2` passes 133/133 checks with a clean
-clone/tree, 447 tests in 56.072 seconds with two expected skips, and
-documentation links `checked=191 local_links=53 errors=0`. The synchronized
-promotion is this update and will be independently re-checked before Task 93
-starts.
+pass. The final synchronized promotion commit
+`2394441dd92d6b0a6015b1abb6c748ecf5a16d3c` passes 133/133 checks from a fresh
+public clone/tree, with 447 tests in 55.653 seconds with two expected skips,
+and documentation links `checked=191 local_links=53 errors=0`. Task 93 is the
+next global task and has not started.
 
 This record preserves the temporary Python Stage 0 boundary, the separation of
 the reference evaluator from compiler/native compilation, and the incomplete

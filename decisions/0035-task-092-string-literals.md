@@ -44,5 +44,8 @@ toolchain lock, manifest, compileall, roadmap-audit suite, and `git diff
 pre-promotion public clone at `3ffbaf5bcbfd57803da4a749f3ec41da7ae9fde2`
 passes 133/133 checks with a clean clone/tree, 447 tests in 56.072 seconds with
 two expected skips, documentation links `checked=191 local_links=53 errors=0`,
-and zero failures. The synchronized promotion remains to be recorded and
-re-checked.
+and zero failures. The final synchronized promotion commit
+`2394441dd92d6b0a6015b1abb6c748ecf5a16d3c` independently passes 133/133
+checks from a fresh public clone/tree, with 447 tests in 55.653 seconds with
+two expected skips, documentation links `checked=191 local_links=53 errors=0`,
+and zero failures. Task 93 is the next global task and has not started.

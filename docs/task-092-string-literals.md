@@ -66,7 +66,11 @@ the roadmap-audit suite, and `git diff --check` pass. The pre-promotion public
 remote clone at `3ffbaf5bcbfd57803da4a749f3ec41da7ae9fde2` passes 133/133
 checks with a clean clone/tree, 447 tests in 56.072 seconds with two expected
 skips, documentation links `checked=191 local_links=53 errors=0`, and zero
-failures. The synchronized promotion remains to be recorded and re-checked.
+failures. The final synchronized promotion commit
+`2394441dd92d6b0a6015b1abb6c748ecf5a16d3c` independently passes 133/133
+checks from a fresh public clone/tree, with 447 tests in 55.653 seconds with
+two expected skips, documentation links `checked=191 local_links=53 errors=0`,
+and zero failures.
 
 ## Verification boundary
 
@@ -83,5 +87,4 @@ The record is `verified`. The focused and string compatibility suites,
 complete repository suite, generated audit, project board,
 documentation/toolchain/manifest/compileall gates, synchronized project
 records, clean commit/push, and independent public remote-clone reproduction
-all pass. The final synchronized promotion is being committed now; Task 93
-must not start until that promotion is independently re-checked.
+all pass. Task 93 is the next global task and has not started.
