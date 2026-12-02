@@ -714,6 +714,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(records[100]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-101-tokenization-determinism.md", records[100]["evidence"])
         self.assertIn("determin", records[100]["evidence"].lower())
+        self.assertEqual(
+            records[101]["definition"],
+            "Define AST node types for compilation units, declarations, functions, types, blocks, statements, and expressions.",
+        )
+        self.assertIn(records[101]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-102-ast-node-types.md", records[101]["evidence"])
+        self.assertIn("ast.py", records[101]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

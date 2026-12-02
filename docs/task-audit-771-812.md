@@ -1212,6 +1212,21 @@ status. Python remains temporary Stage 0, the reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and
 Arc self-hosting remains incomplete.
 
+## Cross-range context during Global Task 102 implementation
+
+Global Task 102 is outside this Part XL task range and is the current global
+sequence point. Its exact authoritative definition is `Arc.md:8075`: “Define
+AST node types for compilation units, declarations, functions, types, blocks,
+statements, and expressions.”
+
+Task 102 is currently `implemented_not_verified`. The Stage 0 AST source and
+parser are covered by `docs/task-102-ast-node-types.json`, its Markdown record,
+ADR 0044, and the focused 4/4 contract in
+`tests/test_task_102_ast_node_types.py`. Full repository/public verification
+is pending; Task 103 has not started. This cross-range note does not alter
+Task 777, Task 791, Task 792, or Task 812, and it does not turn the Python
+bootstrap into Arc's permanent compiler or claim native/self-hosted output.
+
 ## Cross-range context during Global Task 101 implementation
 
 Global Task 101 is outside this Part XL task range but is now the active global

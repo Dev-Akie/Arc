@@ -287,7 +287,8 @@ tests prove only that subset.
 | 99 | `verified` | `docs/task-099-lexer-fuzz.md`, `docs/task-099-lexer-fuzz.json`, `decisions/0042-task-099-lexer-fuzz.md`, `tests/fuzz/lexer_fuzz.py`, `tests/fuzz/__init__.py`, and `tests/test_task_99_lexer_fuzz.py` provide a bounded deterministic arbitrary-byte/Unicode lexer-fuzz harness. The focused contract passes 4/4 over 128 byte and 128 Unicode cases, with zero failures, exactly one EOF token per case, and token/diagnostic character and UTF-8 span bounds. The complete local discovery suite passes 483 tests in 512.215s with zero failures; documentation links pass `checked=205 local_links=53 errors=0`; toolchain, compileall, and diff gates pass with native status honestly blocked. Implementation commit `91af14637c9622e114bcdac05c78c4f7d7b93a0d`, local-evidence commit `087cb1224dd0fefb254b6d938015cb7a59648893`, and verified-state commit `b41347870b4bb096dc2cd52c0f490436b80f6d85` are pushed. The independent public remote-clone gate at the verified state reports `all_checks_passed=true`, 140 checks, clean clone/tree, 483 tests in 59.151 seconds with two expected skips, Task 99 focused 4/4, a passing generated 770-record audit, and documentation `checked=205 local_links=53 errors=0`. Task 100 is previously verified; Task 101 is next. |
 | 100 | `verified` | The tokens CLI displays token kind, lexeme, and source span and is covered by tests. |
 | 101 | `verified` | `scripts/check_fixture_tokenization_determinism.py`, `docs/task-101-tokenization-determinism.json`, `docs/task-101-tokenization-determinism.md`, ADR 0043, and `tests/test_task_101_tokenization_determinism.py` verify deterministic lexer tokenization for all 100 valid and 105 invalid fixtures. The focused contract passes 4/4; the two-pass runner reports 205 fixtures, 4,575 tokens, 30 diagnostics, no mismatches, no source-load failures, and no EOF/span invariant failures. The local suite passes 487 tests in 517.475 seconds; the independent public gate at `ca68449d7918f2198437722988cf5e5bf8f84396` passes 141/141 checks with a clean clone/tree, 487 remote tests in 60.989 seconds with two expected skips, generated audit 770 records, and documentation `checked=207 local_links=53 errors=0`. This verifies lexer tokenization/diagnostic determinism only; it does not claim native output, permanent Python, evaluator/compiler equivalence, or Arc self-hosting. |
-| 102–121 | `partially_implemented` | `parser.py` and `ast.py` cover the documented subset including core control-flow syntax; full grammar coverage, source-preserving AST rules, golden tests, and adversarial recovery are absent. |
+| 102 | `implemented_not_verified` | `compiler/stage0/arc0/ast.py` and `parser.py` define and construct the required Task 102 AST families. `docs/task-102-ast-node-types.json`, `docs/task-102-ast-node-types.md`, ADR 0044, and `tests/test_task_102_ast_node_types.py` provide the taxonomy, decision record, and 4-test focused contract. Full Task 102 repository/public verification is still pending. |
+| 103–121 | `partially_implemented` | `parser.py` and `ast.py` cover the documented subset including core control-flow syntax; full grammar coverage, source-preserving AST rules, golden tests, and adversarial recovery are absent. |
 | 122–132 | `partially_implemented` | Diagnostics and formatter code/tests exist, including formatter checks; color modes, complete diagnostic corpus, and all specified formatter guarantees are not evidenced. |
 | 133–147 | `partially_implemented` | Name resolution, scopes, unknown-name checks, return/break/continue/switch checks exist in `semantics.py`; full definite-initialization and property-based coverage is missing. |
 | 148–163 | `partially_implemented` | Primitive type checking, calls, arrays, conversions, and return checks exist; canonical full type identities, generics, fixed-width types, and the complete rule set do not. |
@@ -2006,3 +2007,25 @@ Task 102 is now the next global task. This audit update does not change the
 documented statuses of Task 56, Tasks 777/791/792, or Task 812; Python remains
 temporary Stage 0, the reference evaluator remains separate, native output is
 not claimed, and Arc self-hosting remains incomplete.
+
+## Current authoritative sequence during Global Task 102 implementation
+
+Global Task 101 remains `verified` at final evidence commit
+`887c57973f7dce638b7654fd9b282d743b05eaf9`. Task 102 is the earliest globally
+incomplete task against the exact `Arc.md:8075` definition: “Define AST node
+types for compilation units, declarations, functions, types, blocks,
+statements, and expressions.”
+
+The individual Task 102 row is now `implemented_not_verified`. Evidence is
+`compiler/stage0/arc0/ast.py`, `compiler/stage0/arc0/parser.py`,
+`docs/task-102-ast-node-types.json`, `docs/task-102-ast-node-types.md`, ADR
+0044, and `tests/test_task_102_ast_node_types.py`. The focused contract passes
+4/4 and reaches every required node family in a representative parsed program.
+The first test-first run was red because the Task 102 record was absent; the
+green run passed after the record and taxonomy were added.
+
+The complete suite, synchronized final evidence, commit/push, and independent
+public-clone gate remain pending. Task 103 has not started. Python remains
+temporary Stage 0, the reference evaluator remains separate, native output is
+not claimed, and Arc self-hosting remains incomplete; the historical statuses
+for Task 56, Tasks 777/791/792, and Task 812 are unchanged.

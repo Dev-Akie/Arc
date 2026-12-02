@@ -1,0 +1,47 @@
+{
+  "schema": "arc-task-102-ast-node-types-v1",
+  "task": 102,
+  "definition": "Define AST node types for compilation units, declarations, functions, types, blocks, statements, and expressions.",
+  "status": "implemented_not_verified",
+  "source": "compiler/stage0/arc0/ast.py",
+  "parser_source": "compiler/stage0/arc0/parser.py",
+  "node_categories": {
+    "compilation_units": ["Program"],
+    "declarations": ["VarDecl", "FunctionDecl"],
+    "functions": ["FunctionDecl", "Parameter"],
+    "types": ["TypeRef"],
+    "blocks": ["Block"],
+    "statements": [
+      "VarDecl",
+      "Block",
+      "ExprStmt",
+      "ReturnStmt",
+      "IfStmt",
+      "SwitchStmt",
+      "RepeatRangeStmt",
+      "RepeatEachStmt",
+      "WhileStmt",
+      "DoWhileStmt",
+      "BreakStmt",
+      "ContinueStmt"
+    ],
+    "expressions": [
+      "Literal",
+      "Name",
+      "ArrayLiteral",
+      "Unary",
+      "Binary",
+      "Assign",
+      "Call",
+      "Index",
+      "Member",
+      "Conversion"
+    ]
+  },
+  "supporting_nodes": ["SwitchOption"],
+  "verification": {
+    "focused_test": "tests/test_task_102_ast_node_types.py",
+    "representative_program": "The focused test parses a compilation unit containing declarations, a typed function and parameter, blocks, every Stage 0 statement form, and every Stage 0 expression node family.",
+    "ast_boundary": "ast_to_data preserves node-kind tags at the compiler boundary while intentionally omitting source spans, whose storage and ownership contract belongs to Task 103."
+  }
+}

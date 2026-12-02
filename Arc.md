@@ -14937,6 +14937,72 @@ Python remains only the temporary Stage 0 bootstrap; the reference evaluator
 remains separate from compiler/native compilation; native output and Arc
 self-hosting are not claimed.
 
+## Current authoritative sequence during Global Task 102 implementation
+
+Global Task 101 remains `verified` at final evidence commit
+`887c57973f7dce638b7654fd9b282d743b05eaf9`. The earliest globally incomplete
+task is now Global Task 102, whose exact authoritative definition at
+`Arc.md:8075` is:
+
+> Define AST node types for compilation units, declarations, functions, types, blocks, statements, and expressions.
+
+Task 102 is currently `implemented_not_verified`. The existing
+`compiler/stage0/arc0/ast.py` dataclass nodes and
+`compiler/stage0/arc0/parser.py` construction paths are now covered by the
+machine-readable inventory `docs/task-102-ast-node-types.json`, the
+implementation record `docs/task-102-ast-node-types.md`, ADR 0044, and
+`tests/test_task_102_ast_node_types.py`. The focused contract passes 4/4 and
+parses a representative program reaching every required node family, including
+declarations, a typed function and parameter, blocks, all current statement
+forms, all current expression forms, and the supporting `SwitchOption` node.
+
+The first test-first run was intentionally red because the Task 102 evidence
+record did not exist; after adding the record, the focused contract passed 4/4.
+The generated 770-record audit now distinguishes Task 102 from the grouped
+parser rows and records its exact `Arc.md` definition. The complete suite,
+documentation/toolchain/diff gates, commit/push, and independent public clone
+reproduction are still required before promotion to `verified`. Task 103 has
+not started and owns source-span storage and parent/child ownership rules.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791
+remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
+and Task 812 remains `completed_out_of_sequence`.
+
+## Current authoritative sequence during Global Task 102 implementation
+
+Global Task 101 remains `verified` at final evidence commit
+`887c57973f7dce638b7654fd9b282d743b05eaf9`. The earliest globally incomplete
+task is now Global Task 102, whose exact authoritative definition at
+`Arc.md:8075` is:
+
+> Define AST node types for compilation units, declarations, functions, types, blocks, statements, and expressions.
+
+Task 102 is currently `implemented_not_verified`. The existing
+`compiler/stage0/arc0/ast.py` dataclass nodes and
+`compiler/stage0/arc0/parser.py` construction paths are now covered by the
+machine-readable inventory `docs/task-102-ast-node-types.json`, the
+implementation record `docs/task-102-ast-node-types.md`, ADR 0044, and
+`tests/test_task_102_ast_node_types.py`. The focused contract passes 4/4 and
+parses a representative program reaching every required node family, including
+declarations, a typed function and parameter, blocks, all current statement
+forms, all current expression forms, and the supporting `SwitchOption` node.
+
+The first test-first run was intentionally red because the Task 102 evidence
+record did not exist; after adding the record, the focused contract passed 4/4.
+The generated 770-record audit now distinguishes Task 102 from the grouped
+parser rows and records its exact `Arc.md` definition. The complete suite,
+documentation/toolchain/diff gates, commit/push, and independent public clone
+reproduction are still required before promotion to `verified`. Task 103 has
+not started and owns source-span storage and parent/child ownership rules.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791
+remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
+and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence after Global Task 101
 
 Global Task 101 is verified against its exact authoritative definition at

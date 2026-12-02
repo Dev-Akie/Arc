@@ -1858,6 +1858,28 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
 
+## Current authoritative sequence during Global Task 102 implementation
+
+Global Task 101 is verified at final evidence commit
+`887c57973f7dce638b7654fd9b282d743b05eaf9`. Global Task 102 is the earliest
+globally incomplete task against the exact `Arc.md:8075` definition: “Define
+AST node types for compilation units, declarations, functions, types, blocks,
+statements, and expressions.”
+
+Task 102 is `implemented_not_verified`. Existing `ast.py` and `parser.py`
+source is covered by the Task 102 JSON manifest, Markdown record, ADR 0044,
+and `tests/test_task_102_ast_node_types.py`. The focused contract passes 4/4
+and reaches every required node family in a representative parsed program.
+The first test-first run was red only because the new evidence record was
+absent; the green run passed after the record and taxonomy were added.
+
+The generated audit now has an individual Task 102 record and preserves the
+later grouped statuses. The complete suite, synchronized final evidence,
+commit/push, and independent public-clone gate remain pending, so Task 102
+must not yet be called verified and Task 103 must not start. Python remains
+temporary Stage 0, the reference evaluator remains separate, native output is
+not claimed, and Arc self-hosting remains incomplete.
+
 ## Current authoritative sequence after Global Task 101
 
 Global Task 101 is now `verified` against the exact `Arc.md:8065` definition:

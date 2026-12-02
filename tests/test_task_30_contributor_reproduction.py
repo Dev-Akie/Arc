@@ -65,6 +65,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "tests.test_task_98_lexical_negative",
             "tests.test_task_99_lexer_fuzz",
             "tests.test_task_101_tokenization_determinism",
+            "tests.test_task_102_ast_node_types",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)
