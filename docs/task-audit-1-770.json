@@ -697,9 +697,9 @@
       "task": 86,
       "definition": "Add a clean-checkout build test for the Stage 0 executable.",
       "spec_source": "Arc.md:8041",
-      "status": "implemented_not_verified",
-      "evidence": "scripts/check_clean_checkout_stage0.py, tests/test_task_86_clean_checkout.py, docs/task-086-clean-checkout-build.md, and decisions/0029-task-086-clean-checkout-build.md implement the dedicated clean-checkout Stage 0 build-test boundary.",
-      "limitation": "The focused acceptance gate exists at the temporary Stage 0 clean-checkout boundary, but the complete Task 86 suite, synchronized records, commit, push, and public remote-clone evidence are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-086-clean-checkout-build.md and decisions/0029-task-086-clean-checkout-build.md define the clean-checkout build requirement. scripts/check_clean_checkout_stage0.py performs a real Git clone, validates a repeated arc-stage0-build-manifest-v1 result, runs the declared python -m compiler.stage0.arc0 entry point, checks a valid Arc example, and requires clean status before and after; tests/test_task_86_clean_checkout.py passes the focused acceptance gate.",
+      "limitation": "This verifies the temporary Python Stage 0 entry-point/build boundary only. It does not claim native output, a permanent Python compiler, reference-evaluator/native equivalence, or Arc self-hosting."
     },
     {
       "task": 87,

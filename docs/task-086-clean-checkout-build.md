@@ -2,7 +2,7 @@
 
 # Global Task 86 — clean-checkout Stage 0 build test
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -50,5 +50,16 @@ the focused gate passing 2/2; the complete local suite passes 416 tests in
 links pass `checked=179 local_links=53 errors=0`; the board generates 64 phases
 and 860 tasks; toolchain validation passes with `lock_valid=true`, bootstrap
 Python `3.13.17`, and native status `blocked`; compileall and
-`git diff --check` pass. The implementation commit and public remote-clone
-evidence remain pending, so this task is still `implemented_not_verified`.
+`git diff --check` pass. Implementation commit
+`ea250be60f58298929a099c8e583fd318cf873c4` (`feat: add task 86 clean
+checkout build test`) was pushed to `main`. A fresh public remote clone at
+that revision passed the contributor gate with `all_checks_passed=true`,
+`clone_mode=remote_git_clone`, `clean_git_clone=true`,
+`clean_tree_after_checks=true`, and 127 checks including the dedicated
+`clean-checkout Stage 0 executable` check. Its complete suite passed 416 tests
+in 54.234 seconds with two expected skips; its generated audit emitted 770
+records; and documentation links passed `checked=179 local_links=53 errors=0`.
+
+Task 86 is verified for the temporary Python Stage 0 clean-checkout
+entry-point/build boundary only; native output, permanent Python,
+evaluator/native equivalence, and Arc self-hosting are not claimed.

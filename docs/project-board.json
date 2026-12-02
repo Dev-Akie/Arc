@@ -644,7 +644,7 @@
         {
           "id": 86,
           "definition": "Add a clean-checkout build test for the Stage 0 executable.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8041
         }

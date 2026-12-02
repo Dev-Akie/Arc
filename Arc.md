@@ -14776,7 +14776,7 @@ Task 812 remains `completed_out_of_sequence`.
 
 ## Current authoritative sequence during Global Task 86 implementation
 
-Global Task 86 is `implemented_not_verified` against its exact authoritative
+Global Task 86 is `verified` against its exact authoritative
 definition at `Arc.md:8041`: “Add a clean-checkout build test for the Stage 0
 executable.” `scripts/check_clean_checkout_stage0.py` performs a real Git
 clean-checkout test, repeats the deterministic Stage 0 manifest, runs the
@@ -14786,9 +14786,13 @@ Arc example, and requires clean status before and after. The dedicated gate
 passes 6/6; the complete suite passes 416 tests in 455.687 seconds;
 documentation links pass `checked=179 local_links=53 errors=0`; the board
 generates 64 phases and 860 tasks; toolchain validation is valid with native
-status `blocked`; compileall and `git diff --check` pass. The implementation
-commit, push, and public remote-clone evidence remain pending, so Task 87 must
-not start. This appendix does not change the official task definition or
+status `blocked`; compileall and `git diff --check` pass. Implementation
+commit `ea250be60f58298929a099c8e583fd318cf873c4` was pushed to `main`; a
+fresh public remote clone independently passed 127 checks, including the
+clean-checkout Stage 0 executable gate, with 416 tests in 54.234 seconds and
+two expected skips, a passing 770-record audit, documentation links
+`checked=179 local_links=53 errors=0`, and clean clone/tree. Task 86 is
+verified; Task 87 must not start. This appendix does not change the official task definition or
 imply that Python is Arc's permanent compiler. The reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and
 Arc self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and

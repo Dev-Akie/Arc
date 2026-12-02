@@ -603,7 +603,7 @@ class RoadmapAuditTests(unittest.TestCase):
             records[85]["definition"],
             "Add a clean-checkout build test for the Stage 0 executable.",
         )
-        self.assertIn(records[85]["status"], ("implemented_not_verified", "verified"))
+        self.assertEqual(records[85]["status"], "verified")
         self.assertIn("docs/task-086-clean-checkout-build.md", records[85]["evidence"])
         self.assertIn("scripts/check_clean_checkout_stage0.py", records[85]["evidence"])
         self.assertIn("Stage 0", records[85]["limitation"])

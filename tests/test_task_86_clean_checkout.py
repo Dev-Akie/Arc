@@ -28,6 +28,7 @@ class Task86CleanCheckoutTests(unittest.TestCase):
         self.assertTrue(decision.is_file())
         record_text = record.read_text(encoding="utf-8")
         decision_text = decision.read_text(encoding="utf-8")
+        self.assertIn("Status: verified", record_text)
         self.assertIn(TASK_DEFINITION, record_text)
         self.assertIn(TASK_DEFINITION, decision_text)
         self.assertIn("python -m compiler.stage0.arc0", record_text)

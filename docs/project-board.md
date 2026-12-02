@@ -605,7 +605,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8040`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 86: `implemented_not_verified`
+### Task 86: `verified`
 
 - Definition: Add a clean-checkout build test for the Stage 0 executable.
 - Source: `Arc.md:8041`
