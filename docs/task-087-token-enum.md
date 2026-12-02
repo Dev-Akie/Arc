@@ -68,13 +68,16 @@ manifest reports `status=bootstrap_compiler` and `native_output=false`;
 toolchain validation reports `lock_valid=true` with native status
 `blocked`; compileall and `git diff --check` pass. Implementation commit
 `14a9499a339a83ba5c57ae9ba4b72d1a36006f4e`, contributor-gate commit
-`e9b7749359ccb7e676fd51b121e352ee30f61353`, and gate-marker correction
-`5dd27a94f941bd893867fa3dfdec22a422e661b1` were pushed to `main`. A
-fresh public remote clone at `5dd27a94f941bd893867fa3dfdec22a422e661b1`
-passed `all_checks_passed=true`, `clone_mode=remote_git_clone`, clean
-clone/tree, and 128/128 checks including the dedicated Task 87 contract. Its
-complete suite passed 421 tests in 54.790 seconds with two expected skips;
-its generated audit emitted 770 records; and documentation links passed
+`e9b7749359ccb7e676fd51b121e352ee30f61353`, gate-marker correction
+`5dd27a94f941bd893867fa3dfdec22a422e661b1`, and verified-state commit
+`242e426704dcaa842f6eb4986e1912f29b8219ee` were pushed to `main`.
+Project-board synchronization commit
+`5946cab9653385d9afd30044fb93bcecb169a168` is the current remote revision.
+A fresh public remote clone at that revision passed
+`all_checks_passed=true`, `clone_mode=remote_git_clone`, clean clone/tree, and
+128/128 checks including the dedicated Task 87 contract. Its complete suite
+passed 421 tests in 55.562 seconds with two expected skips; its generated
+audit emitted 770 records; and documentation links passed
 `checked=181 local_links=53 errors=0`.
 
 Task 87 is verified for the complete Arc 0.1 token-vocabulary boundary only.
