@@ -2,7 +2,7 @@
 
 # Global Task 98 — negative lexical tests
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -54,12 +54,11 @@ separate roadmap tasks.
 
 ## Verification status
 
-Task 98 remains implemented_not_verified after its focused negative corpus
-passes 5/5; it still requires the lexical compatibility and complete repository suites,
-lexical compatibility and complete repository suites, generated audit and
-project board, documentation/toolchain/compileall/diff gates, synchronized
-records, commit/push, and independent public remote-clone reproduction pass.
-Task 99 must not start before Task 98 is verified.
+Task 98 is verified: the focused negative corpus, lexical compatibility and
+complete repository suites, generated audit and project board,
+documentation/toolchain/compileall/diff gates, synchronized records,
+implementation commit/push, and independent public remote-clone reproduction
+all pass. Task 99 remains a separate later task.
 
 ## Verification performed
 
@@ -75,6 +74,13 @@ Task 99 must not start before Task 98 is verified.
   LF-to-CRLF warnings.
 - Contributor-gated complete suite: 479 tests passed in 135.656s with one
   expected environment-owned skip and zero failures.
+- The public Dev-Akie/Arc remote-clone gate at implementation commit
+  bea050c07c9e8e11745f7f73c5e0a3ab28870474 reports
+  all_checks_passed=true, check_count=139, clone_mode=remote_git_clone,
+  clean_git_clone=true, clean_tree_after_checks=true, the complete remote
+  suite 479 tests in 66.001s with two expected skips, Task 98 focused 5/5,
+  a passing generated 770-record audit, and documentation
+  checked=203 local_links=53 errors=0.
 
-The local evidence is complete, but synchronized commit/push and independent
-public remote-clone verification remain pending.
+The implementation commit is now publicly reproduced; a synchronized
+verified-state record commit is still required before the task handoff.

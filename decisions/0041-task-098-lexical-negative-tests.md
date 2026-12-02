@@ -2,10 +2,10 @@
 
 # ADR 0041: Global Task 98 negative lexical corpus
 
-Status: implemented_not_verified
+Status: verified
 
-Decision status: Accepted for the Task 98 verification cycle; not yet
-verified.
+Decision status: Accepted and verified for the Task 98 negative lexical
+corpus.
 
 Authority: Global Task 98 at Arc.md:8062:
 
@@ -41,6 +41,10 @@ evidence are separated: the compatibility slice passes 85/85, the roadmap and
 board checks pass 14/14, documentation links pass checked=203 local_links=53
 errors=0, the toolchain lock is valid with native status blocked, compileall
 and git diff --check pass, and the contributor-gated suite passes 479 tests in
-135.656 seconds with one expected skip. Synchronized commit/push and public
-remote-clone evidence remain pending, so the decision status remains
-implemented_not_verified.
+135.656 seconds with one expected skip. Implementation commit
+bea050c07c9e8e11745f7f73c5e0a3ab28870474 is pushed. The independent public
+Dev-Akie/Arc remote-clone gate reports all_checks_passed=true, check_count=139,
+clean clone/tree, 479 remote tests in 66.001s with two expected skips, Task 98
+focused 5/5, a passing 770-record audit, and documentation
+checked=203 local_links=53 errors=0. Task 98 is verified; Task 99 fuzzing and
+Task 101 determinism remain separate and incomplete.

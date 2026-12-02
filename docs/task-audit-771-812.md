@@ -1260,7 +1260,7 @@ authoritative sequential target. Its exact definition remains in Arc.md:8062:
 invalid escape sequences.” The Task 98 authority record, ADR 0041, manifest,
 17 isolated fixtures, and focused test are present.
 
-Task 98 is implemented_not_verified: its focused contract passes 5/5 and
+Task 98 is verified: its focused contract passes 5/5 and
 validates manifest-exact diagnostic sequences, lexical categories, source
 starts, and EOF behavior; the lexical/compiler compatibility slice passes
 85/85; the contributor-gated complete suite passes 479 tests in 135.656
@@ -1268,8 +1268,9 @@ seconds with one expected skip; roadmap and board checks pass 14/14 after
 regenerating 64 phases and 860 tasks; documentation links pass
 checked=203 local_links=53 errors=0; and toolchain, compileall, and diff gates
 pass with native status honestly blocked. Synchronized commit/push and public
-remote-clone verification remain pending. Task 99 remains
-not_started and must not start until Task 98 is verified. This cross-range
+remote-clone gate reports all_checks_passed=true, check_count=139, clean
+clone/tree, and 479 remote tests in 66.001 seconds with two expected skips.
+Task 99 remains not_started and is now the next global task. This cross-range
 update does not change Task 777's implemented_not_verified status, Task 791's
 implemented_not_verified status, Task 792's partially_implemented status, or
 Task 812's completed_out_of_sequence status. Python remains temporary Stage 0,

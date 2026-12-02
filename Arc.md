@@ -14751,7 +14751,7 @@ docs/task-098-lexical-negative-tests.json, 17 isolated fixtures under
 tests/golden/lexical_negative/, and the manifest-driven contract
 tests/test_task_98_lexical_negative.py.
 
-Task 98 is implemented_not_verified. Its focused suite passes 5/5 and checks
+Task 98 is verified. Its focused suite passes 5/5 and checks
 the four required categories, manifest-exact diagnostic sequences, lexical
 diagnostic categories, source starts, and exactly one EOF token. The lexical/
 compiler compatibility slice passes 85/85; the contributor-gated complete
@@ -14759,9 +14759,12 @@ suite passes 479 tests in 135.656 seconds with one expected skip; roadmap and
 board checks pass 14/14 after regenerating 64 phases and 860 tasks;
 documentation links pass checked=203 local_links=53 errors=0; and toolchain,
 compileall, and diff gates pass with native status honestly blocked. The
-generated 770-record audit classifies Task 98 as implemented_not_verified and
-Task 99 as not_started. Synchronized commit/push and independent public
-remote-clone verification remain pending, so Task 99 must not start.
+implementation commit bea050c07c9e8e11745f7f73c5e0a3ab28870474 is pushed,
+and the independent public remote-clone gate reports all_checks_passed=true,
+check_count=139, clean clone/tree, 479 remote tests in 66.001 seconds with two
+expected skips, Task 98 focused 5/5, a passing generated 770-record audit, and
+zero failures. The generated audit classifies Task 98 as verified and Task 99
+as not_started. Task 99 is now the next globally eligible task.
 
 This appendix preserves Python as the temporary Stage 0 bootstrap, keeps the
 reference evaluator separate from compiler/native compilation, and does not
