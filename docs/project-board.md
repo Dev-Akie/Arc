@@ -639,7 +639,7 @@ Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 - Source: `Arc.md:8054`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 91: `implemented_not_verified`
+### Task 91: `verified`
 
 - Definition: Implement numeric literals: decimal integers, other approved bases, floating-point numbers, exponents, and suffixes.
 - Source: `Arc.md:8055`

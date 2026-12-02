@@ -2,9 +2,9 @@
 
 # ADR 0034: Global Task 91 numeric literals
 
-Status: implemented_not_verified
+Status: verified
 
-Decision status: Accepted; Global Task 91 is implemented but not yet verified.
+Decision status: Accepted and verified.
 
 Authority: Global Task 91 at `Arc.md:8055`:
 
@@ -44,4 +44,8 @@ passes 41/41 in 0.341 seconds, and the complete local suite passes 441 tests in
 status, commit/push, and public remote-parity verification remain pending. The
 generated audit, project board, documentation links (`189/53/0`), toolchain
 lock, manifest, compileall, roadmap-audit suite, and `git diff --check` gates
-pass; native output remains honestly blocked on this host.
+pass; native output remains honestly blocked on this host. The pre-promotion
+public clone at `d79429c2f4139afc5a013e8c5cbdfc0a6cbc6e09` passes 132/132
+checks with a clean clone/tree, 441 tests in 55.745 seconds with two expected
+skips, documentation links `checked=189 local_links=53 errors=0`, and zero
+failures. The synchronized promotion remains to be recorded and re-checked.

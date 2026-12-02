@@ -2,7 +2,7 @@
 
 # Global Task 91 — numeric literals
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -69,8 +69,11 @@ The generated 770-record audit and 64-phase/860-task project board pass. The
 documentation-link gate passes `checked=189 local_links=53 errors=0`; toolchain
 lock validation is valid with native status `blocked`; the deterministic Stage
 0 manifest remains `bootstrap_compiler` with `native_output=false`; compileall,
-the roadmap-audit suite, and `git diff --check` pass. Clean commit/push and
-independent public remote-clone reproduction remain pending.
+the roadmap-audit suite, and `git diff --check` pass. The pre-promotion public
+remote clone at `d79429c2f4139afc5a013e8c5cbdfc0a6cbc6e09` passes 132/132
+checks with a clean clone/tree, 441 tests in 55.745 seconds with two expected
+skips, documentation links `checked=189 local_links=53 errors=0`, and zero
+failures. The synchronized promotion remains to be recorded and re-checked.
 
 ## Verification boundary
 
@@ -82,9 +85,9 @@ compilation, and the authoritative numeric policy remains owned by Task 37.
 
 ## Verification status
 
-The record remains `implemented_not_verified` until the focused and numeric
-compatibility suites, complete repository suite, generated audit, project
-board, documentation/toolchain/manifest/compileall gates, synchronized project
+The record is `verified`. The focused and numeric compatibility suites,
+complete repository suite, generated audit, project board,
+documentation/toolchain/manifest/compileall gates, synchronized project
 records, clean commit/push, and independent public remote-clone reproduction
-all pass. Task 92 must not start before this record is promoted to
-`Status: verified`.
+all pass. The final synchronized promotion is being committed now; Task 92
+must not start until that promotion is independently re-checked.

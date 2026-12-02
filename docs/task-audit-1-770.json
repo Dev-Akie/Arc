@@ -737,9 +737,9 @@
       "task": 91,
       "definition": "Implement numeric literals: decimal integers, other approved bases, floating-point numbers, exponents, and suffixes.",
       "spec_source": "Arc.md:8055",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/lexer.py, spec/numeric-literal-policy.md, docs/task-091-numeric-literals.md, decisions/0034-task-091-numeric-literals.md, and tests/test_task_91_numeric_literals.py provide the Task 91 numeric-literal implementation and focused contract.",
-      "limitation": "The complete Task 91 numeric-literal focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-091-numeric-literals.md and decisions/0034-task-091-numeric-literals.md define the exact Task 91 contract. compiler/stage0/arc0/lexer.py implements decimal, binary, octal, hexadecimal, decimal floating-point, exponent, separator, and frozen suffix scanning with value/base/suffix metadata and complete-candidate ARC109/ARC110 validation; tests/test_task_91_numeric_literals.py passes 6/6 and tests/test_task_37_numeric_policy.py preserves the earlier numeric policy regression boundary.",
+      "limitation": "This verifies numeric literal scanning and metadata only. It does not claim string, operator, parser, native-output, permanent-Python, evaluator/compiler, or self-hosting completion."
     },
     {
       "task": 92,

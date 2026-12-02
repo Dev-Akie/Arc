@@ -1248,8 +1248,8 @@ Arc self-hosting remains incomplete.
 
 ## Cross-range context during Global Task 91 implementation
 
-Global Task 91 is outside this Part XL task range and is currently
-`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8055`:
+Global Task 91 is outside this Part XL task range and is now
+`verified` in the Tasks 1–770 audit against `Arc.md:8055`:
 “Implement numeric literals: decimal integers, other approved bases,
 floating-point numbers, exponents, and suffixes.” The existing Stage 0 lexer
 implements the Task 37-frozen decimal, binary, octal, hexadecimal, decimal
@@ -1262,8 +1262,12 @@ passes 6/6, the numeric compatibility slice passes 41/41 in 0.341 seconds,
 and the complete local suite passes 441 tests in 113.720 seconds with one
 environment-owned skip. Documentation links pass `checked=189 local_links=53
 errors=0`; audit/board/toolchain/manifest/compileall/roadmap/diff gates pass.
-Synchronized-record, commit/push, and public remote-clone evidence remain
-pending, so Task 92 must not start.
+The pre-promotion public clone at
+`d79429c2f4139afc5a013e8c5cbdfc0a6cbc6e09` passes 132/132 checks with a clean
+clone/tree, 441 tests in 55.745 seconds with two expected skips, documentation
+links `checked=189 local_links=53 errors=0`, and zero failures. The synchronized
+promotion is this update and will be independently re-checked before Task 92
+starts.
 
 This cross-range note does not change Task 777's `implemented_not_verified`
 status, Task 791's `implemented_not_verified` status, Task 792's

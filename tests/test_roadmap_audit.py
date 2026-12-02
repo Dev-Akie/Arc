@@ -642,7 +642,7 @@ class RoadmapAuditTests(unittest.TestCase):
             records[90]["definition"],
             "Implement numeric literals: decimal integers, other approved bases, floating-point numbers, exponents, and suffixes.",
         )
-        self.assertIn(records[90]["status"], {"implemented_not_verified", "verified"})
+        self.assertEqual(records[90]["status"], "verified")
         self.assertIn("task-091-numeric-literals.md", records[90]["evidence"])
         self.assertIn("numeric", records[90]["limitation"])
         self.assertEqual(records[-1]["task"], 770)

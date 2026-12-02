@@ -32,7 +32,7 @@ class Task91NumericLiteralTests(unittest.TestCase):
         self.assertTrue(SPEC.is_file())
         record = RECORD.read_text(encoding="utf-8")
         self.assertIn(TASK_DEFINITION, record)
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn("numeric-literal-policy.md", record)
 
     def test_decimal_integers_approved_bases_and_separators_have_values(self):
