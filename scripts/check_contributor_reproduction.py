@@ -202,6 +202,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
             "token-span contract",
             [sys.executable, "-m", "unittest", "tests.test_task_95_token_spans", "-q"],
         ),
+        (
+            "token-snapshot contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_96_token_snapshots", "-q"],
+        ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
     )
     for name, command in commands:

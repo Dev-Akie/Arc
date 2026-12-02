@@ -1,0 +1,258 @@
+{
+  "schema": "arc-token-stream-v1",
+  "source": "tests/golden/token_streams/unicode.Arc",
+  "tokens": [
+    {
+      "interpolated": true,
+      "kind": "DOC_COMMENT",
+      "lexeme": "/// π and UTF-8 token boundaries",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 1,
+        "end": 32,
+        "end_byte": 33,
+        "end_column": 33,
+        "end_line": 1,
+        "line": 1,
+        "start": 0,
+        "start_byte": 0
+      },
+      "value": "π and UTF-8 token boundaries"
+    },
+    {
+      "interpolated": true,
+      "kind": "IDENT",
+      "lexeme": "string",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 1,
+        "end": 39,
+        "end_byte": 40,
+        "end_column": 7,
+        "end_line": 2,
+        "line": 2,
+        "start": 33,
+        "start_byte": 34
+      },
+      "value": "string"
+    },
+    {
+      "interpolated": true,
+      "kind": "IDENT",
+      "lexeme": "value",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 8,
+        "end": 45,
+        "end_byte": 46,
+        "end_column": 13,
+        "end_line": 2,
+        "line": 2,
+        "start": 40,
+        "start_byte": 41
+      },
+      "value": "value"
+    },
+    {
+      "interpolated": true,
+      "kind": "=",
+      "lexeme": "=",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 14,
+        "end": 47,
+        "end_byte": 48,
+        "end_column": 15,
+        "end_line": 2,
+        "line": 2,
+        "start": 46,
+        "start_byte": 47
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "STRING",
+      "lexeme": "\"é β\"",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 16,
+        "end": 53,
+        "end_byte": 56,
+        "end_column": 21,
+        "end_line": 2,
+        "line": 2,
+        "start": 48,
+        "start_byte": 49
+      },
+      "value": "é β"
+    },
+    {
+      "interpolated": true,
+      "kind": ";",
+      "lexeme": ";",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 21,
+        "end": 54,
+        "end_byte": 57,
+        "end_column": 22,
+        "end_line": 2,
+        "line": 2,
+        "start": 53,
+        "start_byte": 56
+      },
+      "value": null
+    },
+    {
+      "interpolated": false,
+      "kind": "STRING",
+      "lexeme": "r\"\\\\n{value}\"",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 1,
+        "end": 68,
+        "end_byte": 71,
+        "end_column": 14,
+        "end_line": 3,
+        "line": 3,
+        "start": 55,
+        "start_byte": 58
+      },
+      "value": "\\\\n{value}"
+    },
+    {
+      "interpolated": true,
+      "kind": ";",
+      "lexeme": ";",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 14,
+        "end": 69,
+        "end_byte": 72,
+        "end_column": 15,
+        "end_line": 3,
+        "line": 3,
+        "start": 68,
+        "start_byte": 71
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "IDENT",
+      "lexeme": "char",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 1,
+        "end": 74,
+        "end_byte": 77,
+        "end_column": 5,
+        "end_line": 4,
+        "line": 4,
+        "start": 70,
+        "start_byte": 73
+      },
+      "value": "char"
+    },
+    {
+      "interpolated": true,
+      "kind": "IDENT",
+      "lexeme": "letter",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 6,
+        "end": 81,
+        "end_byte": 84,
+        "end_column": 12,
+        "end_line": 4,
+        "line": 4,
+        "start": 75,
+        "start_byte": 78
+      },
+      "value": "letter"
+    },
+    {
+      "interpolated": true,
+      "kind": "=",
+      "lexeme": "=",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 13,
+        "end": 83,
+        "end_byte": 86,
+        "end_column": 14,
+        "end_line": 4,
+        "line": 4,
+        "start": 82,
+        "start_byte": 85
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "CHAR",
+      "lexeme": "'λ'",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 15,
+        "end": 87,
+        "end_byte": 91,
+        "end_column": 18,
+        "end_line": 4,
+        "line": 4,
+        "start": 84,
+        "start_byte": 87
+      },
+      "value": "λ"
+    },
+    {
+      "interpolated": true,
+      "kind": ";",
+      "lexeme": ";",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 18,
+        "end": 88,
+        "end_byte": 92,
+        "end_column": 19,
+        "end_line": 4,
+        "line": 4,
+        "start": 87,
+        "start_byte": 91
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "EOF",
+      "lexeme": "",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 1,
+        "end": 89,
+        "end_byte": 93,
+        "end_column": 1,
+        "end_line": 5,
+        "line": 5,
+        "start": 89,
+        "start_byte": 93
+      },
+      "value": null
+    }
+  ]
+}

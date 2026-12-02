@@ -1,0 +1,348 @@
+{
+  "schema": "arc-token-stream-v1",
+  "source": "tests/golden/token_streams/basic.Arc",
+  "tokens": [
+    {
+      "interpolated": true,
+      "kind": "DOC_COMMENT",
+      "lexeme": "/// basic token stream",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 1,
+        "end": 22,
+        "end_byte": 22,
+        "end_column": 23,
+        "end_line": 1,
+        "line": 1,
+        "start": 0,
+        "start_byte": 0
+      },
+      "value": "basic token stream"
+    },
+    {
+      "interpolated": true,
+      "kind": "KEYWORD",
+      "lexeme": "var",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 1,
+        "end": 26,
+        "end_byte": 26,
+        "end_column": 4,
+        "end_line": 2,
+        "line": 2,
+        "start": 23,
+        "start_byte": 23
+      },
+      "value": "var"
+    },
+    {
+      "interpolated": true,
+      "kind": "IDENT",
+      "lexeme": "total",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 5,
+        "end": 32,
+        "end_byte": 32,
+        "end_column": 10,
+        "end_line": 2,
+        "line": 2,
+        "start": 27,
+        "start_byte": 27
+      },
+      "value": "total"
+    },
+    {
+      "interpolated": true,
+      "kind": "=",
+      "lexeme": "=",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 11,
+        "end": 34,
+        "end_byte": 34,
+        "end_column": 12,
+        "end_line": 2,
+        "line": 2,
+        "start": 33,
+        "start_byte": 33
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "INT",
+      "lexeme": "0x2A",
+      "numeric_base": 16,
+      "numeric_suffix": null,
+      "span": {
+        "column": 13,
+        "end": 39,
+        "end_byte": 39,
+        "end_column": 17,
+        "end_line": 2,
+        "line": 2,
+        "start": 35,
+        "start_byte": 35
+      },
+      "value": 42
+    },
+    {
+      "interpolated": true,
+      "kind": "+",
+      "lexeme": "+",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 18,
+        "end": 41,
+        "end_byte": 41,
+        "end_column": 19,
+        "end_line": 2,
+        "line": 2,
+        "start": 40,
+        "start_byte": 40
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "INT",
+      "lexeme": "1_000i32",
+      "numeric_base": 10,
+      "numeric_suffix": "i32",
+      "span": {
+        "column": 20,
+        "end": 50,
+        "end_byte": 50,
+        "end_column": 28,
+        "end_line": 2,
+        "line": 2,
+        "start": 42,
+        "start_byte": 42
+      },
+      "value": 1000
+    },
+    {
+      "interpolated": true,
+      "kind": ";",
+      "lexeme": ";",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 28,
+        "end": 51,
+        "end_byte": 51,
+        "end_column": 29,
+        "end_line": 2,
+        "line": 2,
+        "start": 50,
+        "start_byte": 50
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "STRING",
+      "lexeme": "\"Arc\\n\"",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 1,
+        "end": 59,
+        "end_byte": 59,
+        "end_column": 8,
+        "end_line": 3,
+        "line": 3,
+        "start": 52,
+        "start_byte": 52
+      },
+      "value": "Arc\n"
+    },
+    {
+      "interpolated": true,
+      "kind": ";",
+      "lexeme": ";",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 8,
+        "end": 60,
+        "end_byte": 60,
+        "end_column": 9,
+        "end_line": 3,
+        "line": 3,
+        "start": 59,
+        "start_byte": 59
+      },
+      "value": null
+    },
+    {
+      "interpolated": false,
+      "kind": "STRING",
+      "lexeme": "r\"{value}\"",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 10,
+        "end": 71,
+        "end_byte": 71,
+        "end_column": 20,
+        "end_line": 3,
+        "line": 3,
+        "start": 61,
+        "start_byte": 61
+      },
+      "value": "{value}"
+    },
+    {
+      "interpolated": true,
+      "kind": ";",
+      "lexeme": ";",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 20,
+        "end": 72,
+        "end_byte": 72,
+        "end_column": 21,
+        "end_line": 3,
+        "line": 3,
+        "start": 71,
+        "start_byte": 71
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "CHAR",
+      "lexeme": "'β'",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 22,
+        "end": 76,
+        "end_byte": 77,
+        "end_column": 25,
+        "end_line": 3,
+        "line": 3,
+        "start": 73,
+        "start_byte": 73
+      },
+      "value": "β"
+    },
+    {
+      "interpolated": true,
+      "kind": ";",
+      "lexeme": ";",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 25,
+        "end": 77,
+        "end_byte": 78,
+        "end_column": 26,
+        "end_line": 3,
+        "line": 3,
+        "start": 76,
+        "start_byte": 77
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "IDENT",
+      "lexeme": "total",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 27,
+        "end": 83,
+        "end_byte": 84,
+        "end_column": 32,
+        "end_line": 3,
+        "line": 3,
+        "start": 78,
+        "start_byte": 79
+      },
+      "value": "total"
+    },
+    {
+      "interpolated": true,
+      "kind": ">>",
+      "lexeme": ">>",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 33,
+        "end": 86,
+        "end_byte": 87,
+        "end_column": 35,
+        "end_line": 3,
+        "line": 3,
+        "start": 84,
+        "start_byte": 85
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "INT",
+      "lexeme": "1",
+      "numeric_base": 10,
+      "numeric_suffix": null,
+      "span": {
+        "column": 36,
+        "end": 88,
+        "end_byte": 89,
+        "end_column": 37,
+        "end_line": 3,
+        "line": 3,
+        "start": 87,
+        "start_byte": 88
+      },
+      "value": 1
+    },
+    {
+      "interpolated": true,
+      "kind": ";",
+      "lexeme": ";",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 37,
+        "end": 89,
+        "end_byte": 90,
+        "end_column": 38,
+        "end_line": 3,
+        "line": 3,
+        "start": 88,
+        "start_byte": 89
+      },
+      "value": null
+    },
+    {
+      "interpolated": true,
+      "kind": "EOF",
+      "lexeme": "",
+      "numeric_base": null,
+      "numeric_suffix": null,
+      "span": {
+        "column": 1,
+        "end": 90,
+        "end_byte": 91,
+        "end_column": 1,
+        "end_line": 4,
+        "line": 4,
+        "start": 90,
+        "start_byte": 91
+      },
+      "value": null
+    }
+  ]
+}

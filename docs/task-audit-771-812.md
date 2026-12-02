@@ -1188,6 +1188,31 @@ status, Task 792's `partially_implemented` status, or Task 812's
 reference evaluator remains separate, native output is not claimed, and Arc
 self-hosting remains incomplete.
 
+## Cross-range context during Global Task 96 implementation
+
+Global Task 96 is outside this Part XL task range and remains
+`implemented_not_verified` in the Tasks 1–770 audit against its exact
+authoritative definition at `Arc.md:8060`: “Implement token-stream snapshots
+for golden tests.” The implementation is the deterministic
+`arc-token-stream-v1` serializer in `compiler/stage0/arc0/snapshots.py`, two
+checked-in golden fixture/snapshot pairs, and the discovering contract in
+`tests/test_task_96_token_snapshots.py`. The focused suite passes 3/3, the
+source-mapping/lexical compatibility slice passes 82/82, the snapshot/board
+checks pass 8/8, the board has 64 phases and 860 tasks, documentation links
+pass `checked=199 local_links=53 errors=0`, toolchain validation is valid with
+native status `blocked`, and compileall/diff checks pass. The complete
+contributor-gated suite passes 465 tests in 121.662 seconds with one
+environment-owned skip, and roadmap audit passes 4/4 in 44.102 seconds.
+Commit/push and public remote-clone parity remain pending; Task 97 is not
+eligible.
+
+This cross-range evidence preserves Task 777's `implemented_not_verified`
+status, Task 791's `implemented_not_verified` status, Task 792's
+`partially_implemented` status, and Task 812's `completed_out_of_sequence`
+status. Python remains temporary Stage 0, the reference evaluator remains
+separate from compiler/native compilation, native output is not claimed, and
+Arc self-hosting remains incomplete.
+
 ## Cross-range context during Global Task 89 implementation
 
 Global Task 89 is outside this Part XL task range and is `verified` in the

@@ -673,6 +673,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(records[94]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-095-token-spans.md", records[94]["evidence"])
         self.assertIn("source", records[94]["limitation"])
+        self.assertEqual(
+            records[95]["definition"],
+            "Implement token-stream snapshots for golden tests.",
+        )
+        self.assertIn(records[95]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-096-token-stream-snapshots.md", records[95]["evidence"])
+        self.assertIn("snapshot", records[95]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

@@ -64,6 +64,8 @@ jobs:
         run: python -m unittest tests.test_task_94_operator_tokens -q
       - name: Check token span contract
         run: python -m unittest tests.test_task_95_token_spans -q
+      - name: Check token snapshot contract
+        run: python -m unittest tests.test_task_96_token_snapshots -q
       - name: Check documentation links
         run: python scripts/check_documentation_links.py
       - name: Check canonical repository structure

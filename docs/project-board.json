@@ -725,7 +725,7 @@
         {
           "id": 96,
           "definition": "Implement token-stream snapshots for golden tests.",
-          "status": "not_started",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8060
         },

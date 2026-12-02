@@ -60,6 +60,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "tests.test_task_93_punctuation",
             "tests.test_task_94_operator_tokens",
             "tests.test_task_95_token_spans",
+            "tests.test_task_96_token_snapshots",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

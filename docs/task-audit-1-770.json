@@ -777,9 +777,9 @@
       "task": 96,
       "definition": "Implement token-stream snapshots for golden tests.",
       "spec_source": "Arc.md:8060",
-      "status": "not_started",
-      "evidence": "No token-stream golden snapshot corpus exists.",
-      "limitation": ""
+      "status": "implemented_not_verified",
+      "evidence": "compiler/stage0/arc0/snapshots.py, tests/golden/token_streams/, docs/task-096-token-stream-snapshots.md, decisions/0039-task-096-token-stream-snapshots.md, and tests/test_task_96_token_snapshots.py provide the deterministic token-stream snapshot implementation and focused contract.",
+      "limitation": "The complete Task 96 token-snapshot focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 97,

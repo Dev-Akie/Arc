@@ -14702,6 +14702,39 @@ incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and
 Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 96 implementation
+
+Global Task 96 is the earliest globally incomplete task and is being handled
+against its exact authoritative definition at `Arc.md:8060`: “Implement
+token-stream snapshots for golden tests.” The implementation adds the public
+`arc-token-stream-v1` canonical JSON serializer in
+`compiler/stage0/arc0/snapshots.py`, two checked-in `.Arc`/`.json` golden pairs,
+and a discovering deterministic contract in
+`tests/test_task_96_token_snapshots.py`. The serializer preserves source
+identity, lexemes, decoded values, interpolation/numeric metadata, character
+and UTF-8 byte spans, and line/column coordinates; it rejects foreign source
+spans and non-JSON token values rather than silently losing information.
+
+Current evidence is intentionally `implemented_not_verified`: the focused
+Task 96 suite passes 3/3; the source-mapping/lexical compatibility slice
+passes 82/82; snapshot plus project-board checks pass 8/8; the board regenerates
+64 phases and 860 task cards; documentation links pass
+`checked=199 local_links=53 errors=0`; toolchain validation is valid with
+native status honestly `blocked`; compileall and `git diff --check` pass. The
+complete contributor-gated suite passes 465 tests in 121.662 seconds with one
+environment-owned skip; the roadmap audit passes 4/4 in 44.102 seconds. The
+synchronized commit/push and independent public remote-clone gate remain
+pending. Task 97’s exact definition is “Implement
+tests for keywords, identifiers, case sensitivity, numbers, strings, comments,
+operators, and semicolons.” Task 97 must not start before Task 96 is promoted
+to `verified`.
+
+This appendix preserves Python as the temporary Stage 0 bootstrap, keeps the
+reference evaluator separate from compiler/native compilation, and does not
+claim native output or Arc self-hosting. Task 56 remains `deferred`; Task 777
+and Task 791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence after Global Task 84 implementation
 
 Global Task 84 is `verified` against the exact authoritative definition at

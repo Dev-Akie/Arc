@@ -1858,6 +1858,36 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
 
+## Current authoritative sequence during Global Task 96 implementation
+
+Global Task 96 is the earliest globally incomplete task and is being handled
+against its exact authoritative definition at `Arc.md:8060`: “Implement
+token-stream snapshots for golden tests.” The new Stage 0 snapshot seam is
+`compiler/stage0/arc0/snapshots.py`; it emits deterministic
+`arc-token-stream-v1` JSON with source identity, token metadata, lexemes,
+decoded values, character/UTF-8 byte spans, and line/column positions. Two
+`.Arc` fixtures and matching `.json` snapshots are checked in under
+`tests/golden/token_streams/`, and
+`tests/test_task_96_token_snapshots.py` discovers all pairs and checks
+byte-for-byte determinism.
+
+Task 96 remains `implemented_not_verified`. The focused suite passes 3/3; the
+source-mapping/lexical compatibility slice passes 82/82; the snapshot/board
+checks pass 8/8; the board regenerates 64 phases and 860 task cards;
+documentation links pass `checked=199 local_links=53 errors=0`; toolchain
+validation is valid with native status honestly `blocked`; compileall and
+`git diff --check` pass. The complete contributor-gated suite passes 465 tests
+in 121.662 seconds with one environment-owned skip, and the roadmap audit
+passes 4/4 in 44.102 seconds. The synchronized commit/push and independent
+public remote-clone parity remain pending. Task 97 must not start;
+its exact definition is “Implement tests for keywords, identifiers, case
+sensitivity, numbers, strings, comments, operators, and semicolons.”
+
+This record preserves Python as the temporary Stage 0 bootstrap, the separate
+reference evaluator, the incomplete native/self-hosting objective, Task 56's
+`deferred` status, Task 777 and Task 791 as `implemented_not_verified`, Task
+792 as `partially_implemented`, and Task 812 as `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 89 implementation
 
 Global Task 89 is now `verified` against its exact
