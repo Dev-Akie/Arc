@@ -634,7 +634,7 @@ class RoadmapAuditTests(unittest.TestCase):
             records[89]["definition"],
             "Implement identifiers and case-sensitive keyword recognition.",
         )
-        self.assertIn(records[89]["status"], {"implemented_not_verified", "verified"})
+        self.assertEqual(records[89]["status"], "verified")
         self.assertIn("task-090-identifiers-keywords.md", records[89]["evidence"])
         self.assertIn("lexer.py", records[89]["evidence"])
         self.assertIn("identifier", records[89]["limitation"])

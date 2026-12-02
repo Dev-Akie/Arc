@@ -633,7 +633,7 @@ Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 - Source: `Arc.md:8053`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 90: `implemented_not_verified`
+### Task 90: `verified`
 
 - Definition: Implement identifiers and case-sensitive keyword recognition.
 - Source: `Arc.md:8054`

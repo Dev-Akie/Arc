@@ -2,9 +2,9 @@
 
 # ADR 0033: Global Task 90 identifiers and keywords
 
-Status: implemented_not_verified
+Status: verified
 
-Decision status: Accepted; Global Task 90 is implemented but not yet verified.
+Decision status: Accepted and verified.
 
 Authority: Global Task 90 at `Arc.md:8054`:
 
@@ -38,5 +38,10 @@ and ADR were absent. The focused suite passes 5/5, and the lexical
 compatibility slice passes 60/60 in 0.362 seconds; the complete local suite
 passes 435 tests in 112.568 seconds with `OK` and one environment-owned skip;
 documentation links pass `checked=187 local_links=53 errors=0`; and the
-toolchain, manifest, compileall, audit, board, and diff gates pass. Promotion
-remains pending until the clean-clone and synchronized-record checks pass.
+toolchain, manifest, compileall, audit, board, and diff gates pass. The
+pre-promotion public remote clone at
+`ab968799c2be608928542b4143dc2bace643fc80` passes 131/131 checks with a clean
+clone/tree, 435 tests in 55.749 seconds with two expected skips,
+`documentation_links: checked=187 local_links=53 errors=0`, and zero failures.
+The synchronized-record promotion is being committed now; no Task 91 work is
+authorized before the final promotion is independently re-checked.

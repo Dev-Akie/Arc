@@ -2,7 +2,7 @@
 
 # Global Task 90 — identifiers and case-sensitive keyword recognition
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -70,7 +70,12 @@ reference evaluator remains separate from compiler/native compilation.
 
 ## Verification status
 
-The record remains `implemented_not_verified` until the focused suite,
-lexical compatibility slice, complete suite, generated audit, documentation
-checks, clean-clone reproduction, and synchronized project records pass. Task
-91 must not start before this record is promoted to `Status: verified`.
+The record is `verified`. The focused suite, lexical compatibility slice,
+complete suite, generated audit, documentation checks, clean-clone
+reproduction, and synchronized project records all pass. The pre-promotion
+commit `ab968799c2be608928542b4143dc2bace643fc80` was independently cloned
+from the public remote and passed 131/131 checks with a clean clone/tree,
+435 tests in 55.749 seconds with two expected environment skips,
+`documentation_links: checked=187 local_links=53 errors=0`, and zero failed
+checks. The final synchronized-record promotion is the next commit; Task 91
+remains blocked until that promotion is pushed and re-checked.

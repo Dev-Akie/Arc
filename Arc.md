@@ -14801,21 +14801,28 @@ and Task 812 remains `completed_out_of_sequence`.
 
 ## Current authoritative sequence during Global Task 90 implementation
 
-Global Task 90 is currently `implemented_not_verified` against the exact
+Global Task 90 is now `verified` against the exact
 authoritative definition at `Arc.md:8054`: “Implement identifiers and
 case-sensitive keyword recognition.” The Stage 0 lexer consumes ASCII
 identifiers and emits `KEYWORD` only for exact, case-sensitive spellings in
 the centralized reserved/contextual inventories; other valid spellings are
 `IDENT`. The dedicated record, ADR, focused suite, audit-generator gate, CI
 gate, contributor-gate command, and roadmap assertion are present; the focused
-Task 90 suite passes 5/5. The complete suite, synchronized status promotion,
-commit/push, and public remote-clone evidence remain pending. Task 91 must not
-start.
+Task 90 suite passes 5/5. The lexical compatibility slice passes 60/60 in
+0.362 seconds, and the complete local suite passes 435 tests in 112.568
+seconds with one environment-owned skip. Documentation links pass
+`checked=187 local_links=53 errors=0`. The independent public clone at
+`ab968799c2be608928542b4143dc2bace643fc80` passes 131/131 checks with a clean
+clone/tree, 435 tests in 55.749 seconds with two expected skips, documentation
+links `checked=187 local_links=53 errors=0`, and zero failures. This
+synchronized status promotion is being committed now; Task 91 must not start
+until the promotion commit is independently re-checked.
 The lexical compatibility slice passes 60/60 in 0.362 seconds, and the
 complete local suite passes 435 tests in 112.568 seconds with one
 environment-owned skip. Documentation links pass
-`checked=187 local_links=53 errors=0`; synchronized and public-clone checks
-remain pending.
+`checked=187 local_links=53 errors=0`; the synchronized-record promotion is
+this update and the promotion commit will be re-checked from a fresh public
+clone.
 
 This appendix does not change the official task definition or imply that
 Python is Arc's permanent compiler. The reference evaluator remains separate

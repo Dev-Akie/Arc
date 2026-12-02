@@ -729,9 +729,9 @@
       "task": 90,
       "definition": "Implement identifiers and case-sensitive keyword recognition.",
       "spec_source": "Arc.md:8054",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/lexer.py, spec/identifier-policy.md, docs/task-090-identifiers-keywords.md, decisions/0033-task-090-identifiers-keywords.md, and tests/test_task_90_identifiers_keywords.py provide the Task 90 identifier/keyword implementation and focused contract.",
-      "limitation": "The complete Task 90 identifier/keyword focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-090-identifiers-keywords.md and decisions/0033-task-090-identifiers-keywords.md define the exact Task 90 contract. compiler/stage0/arc0/lexer.py implements ASCII identifier scanning and exact case-sensitive KEYWORD/IDENT classification from the centralized inventories; tests/test_task_90_identifiers_keywords.py passes 5/5.",
+      "limitation": "This verifies identifier and case-sensitive keyword recognition only. It does not claim numeric, string, operator, parser, native-output, permanent-Python, evaluator/compiler, or self-hosting completion."
     },
     {
       "task": 91,
