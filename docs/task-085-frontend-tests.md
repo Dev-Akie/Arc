@@ -62,5 +62,15 @@ failures, a clean clone/tree, 414 tests in 44.178 seconds with two expected
 skips, a 770-record generated audit, and documentation links
 `checked=177 local_links=53 errors=0`.
 
-The verified-state and final evidence-sync commit hashes will be appended after
-the synchronized public clone cycle.
+Verified-state commit
+`4467a270765410fa39a9629a4a5382a642f842bb` (`docs: verify task 85 frontend
+tests`) was pushed to `main`. A fresh public remote clone at that exact
+revision independently reported `clone_mode=remote_git_clone`,
+`all_checks_passed=true`, 126/126 checks with no failures,
+`clean_git_clone=true`, `clean_tree_after_checks=true`, and a complete suite
+of 414 tests in 44.522 seconds with two expected skips. It also emitted the
+770-record generated audit and passed documentation links with
+`checked=177 local_links=53 errors=0`.
+
+The final evidence-sync commit hash will be appended after the evidence-sync
+revision receives its own fresh public-clone reproduction.

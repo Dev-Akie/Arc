@@ -14791,9 +14791,13 @@ checks with a clean clone/tree, 414 tests in 44.178 seconds with two expected
 skips, a 770-record audit, and documentation links
 `checked=177 local_links=53 errors=0`.
 
-The final verified-state and evidence-sync commit hashes are recorded in the
-Task 85 record and project memory after the synchronized public-clone cycle.
-Task 86 is the next globally eligible task. Its exact definition at
+Verified-state commit `4467a270765410fa39a9629a4a5382a642f842bb` was pushed
+to `main` and independently reproduced from the public remote with 126/126
+checks, clean clone/tree, 414 tests in 44.522 seconds with two expected skips,
+a passing 770-record audit, and documentation links
+`checked=177 local_links=53 errors=0`. The final evidence-sync commit hash
+will be added after its own public-clone reproduction. Task 86 is the next
+globally eligible task. Its exact definition at
 `Arc.md:8041` is: “Add a clean-checkout build test for the Stage 0
 executable.” Do not begin Task 87. This appendix does not change any official
 task definition or imply that Python is Arc’s permanent compiler. The

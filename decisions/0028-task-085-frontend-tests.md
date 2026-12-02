@@ -43,5 +43,11 @@ Implementation commit `9e43d25d0f61158ee5e013629900c4797c3b93af` was pushed to
 Task 85 passed 25/25; the final complete suite passed 414 tests in
 387.725 seconds; docs passed `checked=177 local_links=53 errors=0`; and the
 public implementation clone passed all 126 checks with a clean clone/tree and
-414 tests. The verified-state and final evidence-sync commit hashes will be
-appended after the final verified-state public clone.
+414 tests. Verified-state commit
+`4467a270765410fa39a9629a4a5382a642f842bb` (`docs: verify task 85 frontend
+tests`) was pushed to `main`; a fresh public remote clone at that exact
+revision passed 126/126 checks, remained clean before and after checks, ran
+414 tests in 44.522 seconds with two expected skips, emitted the 770-record
+audit, and passed documentation links with `checked=177 local_links=53
+errors=0`. The final evidence-sync commit hash will be appended after its own
+fresh public-clone reproduction.

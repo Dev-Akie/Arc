@@ -1256,6 +1256,26 @@ change Task 777's `implemented_not_verified` status, Task 791's
 `implemented_not_verified` status, Task 792's `partially_implemented` status,
 or Task 812's `completed_out_of_sequence` status. Task 86 must not start.
 
+## Cross-range context after Global Task 85
+
+Global Task 85 is outside this Part XL task range and is `verified` in the
+Tasks 1–770 audit against `Arc.md:8040`: “Add unit tests for command-line
+parsing, file loading, source mapping, and diagnostic formatting.” The
+dedicated suite passes 6/6, the Task 78–81 compatibility slice plus Task 85
+passes 25/25, the roadmap/audit gate passes 10/10, and the complete suite
+passes 414 tests in 387.725 seconds. Verified-state commit
+`4467a270765410fa39a9629a4a5382a642f842bb` is independently reproduced from
+the public remote with 126/126 checks, clean clone/tree, 414 tests in 44.522
+seconds with two expected skips, a passing 770-record audit, and
+documentation links `checked=177 local_links=53 errors=0`. Task 86 is now the
+next globally eligible task; its exact definition at `Arc.md:8041` is: “Add a
+clean-checkout build test for the Stage 0 executable.” This cross-range note
+does not change Task 777's `implemented_not_verified` status, Task 791's
+`implemented_not_verified` status, Task 792's `partially_implemented` status,
+or Task 812's `completed_out_of_sequence` status. Python remains temporary
+Stage 0, the reference evaluator remains separate, native output is not
+claimed, and Arc self-hosting remains incomplete.
+
 ## Cross-range context after Global Task 83
 
 Global Task 83 is verified in the Tasks 1–770 audit against `Arc.md:8038`.
