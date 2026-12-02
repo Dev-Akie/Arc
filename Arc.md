@@ -14723,6 +14723,24 @@ expected skips, a clean clone/tree, a 770-record audit, and documentation
 links `checked=175 local_links=53 errors=0`. The final evidence-sync must be
 pushed before Task 85 starts.
 
+## Current authoritative sequence during Global Task 85 implementation
+
+Global Task 85 is `implemented_not_verified` against the exact authoritative
+definition at `Arc.md:8040`: “Add unit tests for command-line parsing, file
+loading, source mapping, and diagnostic formatting.” The dedicated
+`tests/test_task_85_frontend_tests.py` public-seam suite passes 6/6 and covers
+all four required areas while preserving the earlier Task 78–81 contracts.
+Its record, ADR, audit-generator gate, and CI gate are present, but the
+generated audit, complete suite, synchronized commits, and public remote-parity
+evidence remain pending. Task 86 must not start.
+
+This remains the temporary Python Stage 0 testing boundary. The reference
+evaluator remains separate from compiler/native compilation, native output is
+not claimed, and Arc self-hosting remains incomplete. Task 56 remains
+`deferred`; Task 777 and Task 791 remain `implemented_not_verified`; Task 792
+remains `partially_implemented`; and Task 812 remains
+`completed_out_of_sequence`.
+
 This remains the temporary Python Stage 0 reporting boundary. The reference
 evaluator remains separate from compiler/native compilation, native output is
 not claimed, and Arc self-hosting remains incomplete. Task 56 remains

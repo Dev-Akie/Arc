@@ -1225,6 +1225,19 @@ change Task 777's `implemented_not_verified` status, Task 791's
 `implemented_not_verified` status, Task 792's `partially_implemented` status,
 or Task 812's `completed_out_of_sequence` status. Task 85 is next globally.
 
+## Cross-range context during Global Task 85 implementation
+
+Global Task 85 is outside this Part XL task range and is currently
+`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8040`:
+“Add unit tests for command-line parsing, file loading, source mapping, and
+diagnostic formatting.” Its dedicated suite
+`tests/test_task_85_frontend_tests.py` passes 6/6; the record, ADR,
+audit-generator gate, and CI gate are present, but full repository and public
+remote-parity verification remain pending. This cross-range note does not
+change Task 777's `implemented_not_verified` status, Task 791's
+`implemented_not_verified` status, Task 792's `partially_implemented` status,
+or Task 812's `completed_out_of_sequence` status. Task 86 must not start.
+
 ## Cross-range context after Global Task 83
 
 Global Task 83 is verified in the Tasks 1–770 audit against `Arc.md:8038`.

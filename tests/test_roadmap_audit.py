@@ -591,6 +591,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("compiler/stage0/arc0/buildlog.py", records[83]["evidence"])
         self.assertIn("tests/test_task_84_build_logs.py", records[83]["evidence"])
         self.assertIn("Stage 0 reporting boundary", records[83]["limitation"])
+        self.assertEqual(
+            records[84]["definition"],
+            "Add unit tests for command-line parsing, file loading, source mapping, and diagnostic formatting.",
+        )
+        self.assertIn(records[84]["status"], ("implemented_not_verified", "verified"))
+        self.assertIn("docs/task-085-frontend-tests.md", records[84]["evidence"])
+        self.assertIn("tests/test_task_85_frontend_tests.py", records[84]["evidence"])
+        self.assertIn("Stage 0 front-end test boundary", records[84]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

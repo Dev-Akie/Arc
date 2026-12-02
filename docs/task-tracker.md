@@ -1858,6 +1858,23 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
 
+## Current authoritative sequence during Global Task 85 implementation
+
+Global Task 85 is `implemented_not_verified` against the exact definition at
+`Arc.md:8040`: “Add unit tests for command-line parsing, file loading, source
+mapping, and diagnostic formatting.” The dedicated
+`tests/test_task_85_frontend_tests.py` suite passes 6/6 across the CLI,
+source-loader, source-mapping, and diagnostic-formatting seams. The dedicated
+record, ADR, audit gate, and CI gate exist; generated-audit promotion, full
+suite, commit, and public-clone evidence remain pending, so Task 86 must not
+start.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output is not
+claimed; and Arc self-hosting remains incomplete. Task 56 remains `deferred`;
+Task 777 and Task 791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 84 implementation
 
 Global Task 84 is `implemented_not_verified` against the exact definition at

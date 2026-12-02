@@ -637,7 +637,7 @@
         {
           "id": 85,
           "definition": "Add unit tests for command-line parsing, file loading, source mapping, and diagnostic formatting.",
-          "status": "verified",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8040
         },

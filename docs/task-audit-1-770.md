@@ -265,7 +265,7 @@ tests prove only that subset.
 | 82 | `verified` | `docs/task-082-compiler-results.md` and ADR 0025 define the result/error contract. `compiler/stage0/arc0/pipeline.py` provides `CompilerResult`/`CompileResult`, `compiler/stage0/arc0/diagnostics.py` provides `CompilerError`, and `tests/test_task_82_compiler_results.py` passes 4/4. The compatibility slice passes 24/24, the complete suite passes 398 tests, the roadmap/board gate passes 9/9, and the public clean clone passes all recorded checks. |
 | 83 | `verified` | `docs/task-083-compiler-config.md` and ADR 0026 define the configuration contract. `compiler/stage0/arc0/config.py` provides immutable `CompilerConfig` values for edition, target, optimization mode, output path, and diagnostics format; `compiler/stage0/arc0/cli.py` accepts the shared options before or after commands; and `tests/test_task_83_compiler_config.py` passes 5/5. The compatibility slice passes 16/16, the complete suite passes 403 tests, the roadmap/board gate passes, and the public remote clone passes all recorded checks. |
 | 84 | `verified` | `docs/task-084-build-logs.md` and `decisions/0027-task-084-build-logs.md` define the deterministic build-log and editor-diagnostic contracts. `compiler/stage0/arc0/buildlog.py`, `compiler/stage0/arc0/diagnostics.py`, and `compiler/stage0/arc0/cli.py` implement them; `tests/test_task_84_build_logs.py` passes 5/5; the compatibility slice passes 34/34; the complete suite passes 408 tests; and the public implementation-commit clone passes all 126 checks. |
-| 85 | `implemented` / `verified` | The baseline test suite passed for the implemented subset. |
+| 85 | `implemented_not_verified` | `docs/task-085-frontend-tests.md`, `decisions/0028-task-085-frontend-tests.md`, and `tests/test_task_85_frontend_tests.py` add the dedicated CLI, file-loading, source-mapping, and diagnostic-formatting regression gate; complete verification remains pending. |
 | 86 | `partially_implemented` | Local clean runs were recorded; no clean-checkout CI gate exists. |
 
 ### Tasks 87–190 — lexer through IR/lowering
@@ -1766,6 +1766,23 @@ Task 56 remains `deferred`; Task 777 and Task 791 remain
 Task 812 remains `completed_out_of_sequence`. Python remains temporary Stage 0,
 the reference evaluator remains separate, native output is not claimed, and
 Arc self-hosting remains incomplete.
+
+## Current authoritative sequence during Global Task 85 implementation
+
+Global Task 85 is `implemented_not_verified` against the exact `Arc.md:8040`
+definition: “Add unit tests for command-line parsing, file loading, source
+mapping, and diagnostic formatting.” The dedicated public-seam suite
+`tests/test_task_85_frontend_tests.py` passes 6/6 and covers the four required
+areas without replacing the earlier Task 78–81 contracts. Its task record, ADR,
+audit-generator gate, and CI gate are present, but the generated-audit
+promotion, complete suite, synchronized commit, and public remote-parity cycle
+remain pending. Task 86 must not start.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation, native output is not
+claimed, and Arc self-hosting remains incomplete. Task 56 remains `deferred`;
+Task 777 and Task 791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
 
 ## Current authoritative sequence during Global Task 84 implementation
 
