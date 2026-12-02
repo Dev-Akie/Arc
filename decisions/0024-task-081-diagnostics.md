@@ -38,4 +38,7 @@ passes 394 tests, the roadmap/board gate passes 9/9, documentation links pass
 `169/53/0`, toolchain lock validation is valid with native status `blocked`,
 and the clean-clone evidence is recorded after promotion. The later Task 82
 compiler-result/error contract remains a separate global task and is not
-silently verified by this decision.
+silently verified by this decision. The final public-clone reproduction at
+`602bd138ceec2da3e6c0a3a89198340a003594f0` reports 126/126 checks passed,
+clean clone/tree, 394 tests with two expected skips, a passing 770-record
+audit, and documentation links `169/53/0`.

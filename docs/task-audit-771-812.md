@@ -1161,3 +1161,8 @@ acceptance gate are `docs/task-081-diagnostics.md`,
 own statuses: Task 791 remains `implemented_not_verified`, Task 812 remains
 `completed_out_of_sequence`, and Task 792 remains `partially_implemented`.
 Task 82 is the next global task and has not started.
+
+The final public clone at
+`602bd138ceec2da3e6c0a3a89198340a003594f0` passed all 126 recorded checks
+with a clean clone/tree and 394 tests with two expected skips. This Part XL
+evidence does not change Task 791 or Task 812 classifications.

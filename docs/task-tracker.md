@@ -1868,6 +1868,12 @@ text/JSON output. The focused gate passed 4/4; the compatibility gate passed
 toolchain lock validation was valid with native status `blocked`; and
 `git diff --check` passed.
 
+The final public clone at
+`602bd138ceec2da3e6c0a3a89198340a003594f0` reported
+`all_checks_passed=true`, `126/126` checks, clean clone/tree, 394 tests with
+two expected skips, a passing 770-record audit, and documentation links
+`checked=169 local_links=53 errors=0`.
+
 Task 82 is the next globally eligible task. Its exact definition at
 `Arc.md:8037` is: “Implement internal compiler result/error types; avoid
 uncontrolled process termination for ordinary source errors.” Task 56 remains
