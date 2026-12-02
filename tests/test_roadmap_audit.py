@@ -578,10 +578,10 @@ class RoadmapAuditTests(unittest.TestCase):
             records[82]["definition"],
             "Implement a compiler configuration object for edition, target, optimization mode, output path, and diagnostics format.",
         )
-        self.assertEqual(records[82]["status"], "implemented_not_verified")
+        self.assertEqual(records[82]["status"], "verified")
         self.assertIn("docs/task-083-compiler-config.md", records[82]["evidence"])
         self.assertIn("tests/test_task_83_compiler_config.py", records[82]["evidence"])
-        self.assertIn("complete repository", records[82]["limitation"])
+        self.assertIn("Stage 0 configuration boundary", records[82]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

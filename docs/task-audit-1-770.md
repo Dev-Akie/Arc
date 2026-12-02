@@ -263,7 +263,7 @@ tests prove only that subset.
 | 80 | `verified` | `docs/task-080-source-mapping.md` and ADR 0023 define source identity and mapping. `compiler/stage0/arc0/source.py` provides character/byte line maps, exact UTF-8 boundary conversion, line/column lookup, and `SourceSpan` byte endpoints while retaining character-index slicing; `tests/test_task_80_source_mapping.py` passes 5/5. The complete suite passes 390 tests and the public clean clone passes all recorded checks. |
 | 81 | `verified` | `docs/task-081-diagnostics.md` and ADR 0024 define the diagnostic contract. `compiler/stage0/arc0/diagnostics.py` provides explicit categories, severities, ARCnnn code-range metadata, and stable text/JSON formatting; `tests/test_task_81_diagnostics.py` passes 4/4, the complete suite passes 394 tests, and the final public clone passes all recorded checks. |
 | 82 | `verified` | `docs/task-082-compiler-results.md` and ADR 0025 define the result/error contract. `compiler/stage0/arc0/pipeline.py` provides `CompilerResult`/`CompileResult`, `compiler/stage0/arc0/diagnostics.py` provides `CompilerError`, and `tests/test_task_82_compiler_results.py` passes 4/4. The compatibility slice passes 24/24, the complete suite passes 398 tests, the roadmap/board gate passes 9/9, and the public clean clone passes all recorded checks. |
-| 83 | `implemented_not_verified` | `compiler/stage0/arc0/config.py` now provides immutable `CompilerConfig` values for edition, target, optimization mode, output path, and diagnostics format; `compiler/stage0/arc0/cli.py` accepts the shared options before or after commands; `docs/task-083-compiler-config.md`, `decisions/0026-task-083-compiler-config.md`, and `tests/test_task_83_compiler_config.py` provide the dedicated record, ADR, and acceptance gate. The complete verification cycle remains pending. |
+| 83 | `verified` | `docs/task-083-compiler-config.md` and ADR 0026 define the configuration contract. `compiler/stage0/arc0/config.py` provides immutable `CompilerConfig` values for edition, target, optimization mode, output path, and diagnostics format; `compiler/stage0/arc0/cli.py` accepts the shared options before or after commands; and `tests/test_task_83_compiler_config.py` passes 5/5. The compatibility slice passes 16/16, the complete suite passes 403 tests, the roadmap/board gate passes, and the public remote clone passes all recorded checks. |
 | 84 | `partially_implemented` | JSON diagnostics are available, but structured build logging and full configuration reporting are absent. |
 | 85 | `implemented` / `verified` | The baseline test suite passed for the implemented subset. |
 | 86 | `partially_implemented` | Local clean runs were recorded; no clean-checkout CI gate exists. |
@@ -1760,6 +1760,29 @@ and clean post-check tree. Task 83 is now the next globally eligible task;
 its exact definition at `Arc.md:8038` is: “Implement a compiler configuration
 object for edition, target, optimization mode, output path, and diagnostics
 format.”
+
+Task 56 remains `deferred`; Task 777 and Task 791 remain
+`implemented_not_verified`; Task 792 remains `partially_implemented`; and
+Task 812 remains `completed_out_of_sequence`. Python remains temporary Stage 0,
+the reference evaluator remains separate, native output is not claimed, and
+Arc self-hosting remains incomplete.
+
+## Current authoritative sequence after Global Task 83
+
+Global Task 83 is `verified` against the exact `Arc.md:8038` definition:
+“Implement a compiler configuration object for edition, target, optimization
+mode, output path, and diagnostics format.” Implementation commit
+`6bd9215bffd2365c0ad2fadb19ceca2c933bb62a` added immutable `CompilerConfig`
+values and shared CLI options, together with the dedicated record, ADR,
+test-first gate, CI gate, and synchronized audit evidence. The focused Task 83
+suite passed 5/5; the compatibility slice passed 16/16; the complete suite
+passed 403 tests in 508.886 seconds; the roadmap/board gate passed; documentation
+links passed `checked=173 local_links=53 errors=0`; toolchain validation passed
+with native status `blocked`; and the public remote clean clone at the
+implementation revision passed 126/126 checks with no failures, a clean clone,
+and a clean post-check tree. Task 84 is now the next globally eligible task;
+its exact definition at `Arc.md:8039` is: “Implement deterministic build logs
+and machine-readable diagnostic output for editor integration.”
 
 Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and

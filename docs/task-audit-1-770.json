@@ -673,9 +673,9 @@
       "task": 83,
       "definition": "Implement a compiler configuration object for edition, target, optimization mode, output path, and diagnostics format.",
       "spec_source": "Arc.md:8038",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/config.py now provides immutable CompilerConfig values and compiler/stage0/arc0/cli.py accepts the shared configuration options; docs/task-083-compiler-config.md, decisions/0026-task-083-compiler-config.md, and tests/test_task_83_compiler_config.py provide the dedicated record, ADR, and acceptance gate.",
-      "limitation": "Task 83's complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete; Task 84 is not being started out of sequence."
+      "status": "verified",
+      "evidence": "docs/task-083-compiler-config.md and decisions/0026-task-083-compiler-config.md define the configuration contract. compiler/stage0/arc0/config.py provides immutable CompilerConfig values for edition, target, optimization mode, output path, and diagnostics format; compiler/stage0/arc0/cli.py accepts the shared options before or after commands; tests/test_task_83_compiler_config.py verifies defaults, normalization, validation, and report integration.",
+      "limitation": "This verifies the Stage 0 configuration boundary only. Task 84 build-log/diagnostic integration remains separate; Python remains temporary, native output is not claimed, the reference evaluator remains separate, and Arc self-hosting remains incomplete."
     },
     {
       "task": 84,

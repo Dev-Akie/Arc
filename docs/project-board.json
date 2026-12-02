@@ -623,7 +623,7 @@
         {
           "id": 83,
           "definition": "Implement a compiler configuration object for edition, target, optimization mode, output path, and diagnostics format.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8038
         },

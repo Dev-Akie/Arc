@@ -14676,6 +14676,31 @@ made. Task 56 remains explicitly deferred; Task 777 and Task 791 retain their
 existing `implemented_not_verified` classifications, and Task 812 remains
 `completed_out_of_sequence`.
 
+## Current authoritative sequence after Global Task 83
+
+Global Task 83 is `verified` against the exact authoritative definition at
+`Arc.md:8038`: “Implement a compiler configuration object for edition,
+target, optimization mode, output path, and diagnostics format.” Implementation
+commit `6bd9215bffd2365c0ad2fadb19ceca2c933bb62a` added immutable
+`CompilerConfig` values and shared CLI options, together with the dedicated
+record, ADR, focused acceptance tests, CI gate, and synchronized audit
+evidence. The focused gate passed 5/5; the compatibility slice passed 16/16;
+the complete suite passed 403 tests in 508.886 seconds; the roadmap/board gate
+passed; documentation links passed `checked=173 local_links=53 errors=0`;
+toolchain validation passed with native status `blocked`; and the public remote
+clean clone passed 126/126 checks with no failures, a clean clone, and a clean
+post-check tree.
+
+Task 84 is now the next globally eligible task. Its exact authoritative
+definition at `Arc.md:8039` is: “Implement deterministic build logs and
+machine-readable diagnostic output for editor integration.” This appendix does
+not change the official task definition or imply that Python is Arc's permanent
+compiler. The reference evaluator remains separate from compiler/native
+compilation, native output is not claimed, and Arc self-hosting remains
+incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
+`implemented_not_verified`; Task 792 remains `partially_implemented`; and
+Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence after Global Task 82
 
 Global Task 82 is `verified` against the exact authoritative definition at

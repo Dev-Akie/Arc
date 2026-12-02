@@ -43,7 +43,7 @@ class Task83CompilerConfigTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         self.assertTrue(ADR.is_file())
         record = " ".join(RECORD.read_text(encoding="utf-8").split())
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn(TASK_DEFINITION, record)
 
     def test_defaults_and_serialization_cover_every_required_field(self):
