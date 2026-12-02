@@ -1275,6 +1275,31 @@ status. Python remains temporary Stage 0, the reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and
 Arc self-hosting remains incomplete.
 
+## Cross-range context during Global Task 92 implementation
+
+Global Task 92 is outside this Part XL task range and is currently
+`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8056`:
+“Implement string literals, escape sequences, invalid escape diagnostics, and
+unterminated-string diagnostics.” The existing Stage 0 lexer implements the
+Task 36-frozen normal/raw string forms, simple and Unicode scalar escapes,
+stable `ARC102`/`ARC103`/`ARC104`/`ARC105` diagnostics, and value/lexeme/
+interpolation preservation. The dedicated record, ADR, focused test,
+audit-generator gate, CI gate, contributor-gate command, and roadmap assertion
+are present; `tests/test_task_92_string_literals.py` passes 6/6, the string
+compatibility slice passes 39/39 in 0.343 seconds, and the complete local suite
+passes 447 tests in 113.083 seconds with one environment-owned skip.
+Documentation links pass `checked=191 local_links=53 errors=0`; audit/board/
+toolchain/manifest/compileall/roadmap/diff gates pass. Synchronized-record,
+commit/push, and public remote-clone evidence remain pending, so Task 93 must
+not start.
+
+This cross-range note does not change Task 777's `implemented_not_verified`
+status, Task 791's `implemented_not_verified` status, Task 792's
+`partially_implemented` status, or Task 812's `completed_out_of_sequence`
+status. Python remains temporary Stage 0, the reference evaluator remains
+separate from compiler/native compilation, native output is not claimed, and
+Arc self-hosting remains incomplete.
+
 ## Cross-range context during Global Task 88 implementation
 
 Global Task 88 is outside this Part XL task range and is `verified` in the

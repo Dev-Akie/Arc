@@ -645,7 +645,7 @@ Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 - Source: `Arc.md:8055`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 92: `partially_implemented`
+### Task 92: `implemented_not_verified`
 
 - Definition: Implement string literals, escape sequences, invalid escape diagnostics, and unterminated-string diagnostics.
 - Source: `Arc.md:8056`

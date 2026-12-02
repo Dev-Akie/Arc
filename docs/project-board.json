@@ -697,7 +697,7 @@
         {
           "id": 92,
           "definition": "Implement string literals, escape sequences, invalid escape diagnostics, and unterminated-string diagnostics.",
-          "status": "partially_implemented",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8056
         },

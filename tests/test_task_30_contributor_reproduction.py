@@ -56,6 +56,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "tests.test_task_89_comments",
             "tests.test_task_90_identifiers_keywords",
             "tests.test_task_91_numeric_literals",
+            "tests.test_task_92_string_literals",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

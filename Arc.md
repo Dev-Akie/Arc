@@ -14860,6 +14860,30 @@ self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and
 Task 791 remain `implemented_not_verified`; Task 792 remains
 `partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 92 implementation
+
+Global Task 92 is currently `implemented_not_verified` against its exact
+authoritative definition at `Arc.md:8056`: “Implement string literals, escape
+sequences, invalid escape diagnostics, and unterminated-string diagnostics.”
+The existing Stage 0 lexer implements the Task 36-frozen normal/raw strings,
+simple and Unicode scalar escapes, stable `ARC102`/`ARC103`/`ARC104`/`ARC105`
+diagnostics, and value/lexeme/interpolation metadata. The dedicated record,
+ADR, focused suite, audit-generator gate, CI gate, contributor-gate command,
+and roadmap assertion are present; `tests.test_task_92_string_literals` passes
+6/6; the string compatibility slice passes 39/39 in 0.343 seconds; and the
+complete local suite passes 447 tests in 113.083 seconds with one
+environment-owned skip. Documentation links pass `checked=191 local_links=53
+errors=0`; audit/board/toolchain/manifest/compileall, roadmap, and diff gates
+pass. The synchronized status promotion, commit/push, and public remote-clone
+evidence remain pending. Task 93 must not start.
+
+This appendix does not change the official task definition or imply that
+Python is Arc's permanent compiler. The reference evaluator remains separate
+from compiler/native compilation, native output is not claimed, and Arc
+self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and
+Task 791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 88 implementation
 
 Global Task 88 is `verified` against its exact authoritative
