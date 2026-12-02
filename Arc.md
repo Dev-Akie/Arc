@@ -14702,6 +14702,29 @@ remains incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and
 Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 83 implementation
+
+Global Task 83 is `implemented_not_verified` against the exact authoritative
+definition at `Arc.md:8038`: “Implement a compiler configuration object for
+edition, target, optimization mode, output path, and diagnostics format.” The
+temporary Stage 0 implementation adds immutable `CompilerConfig` values in
+`compiler/stage0/arc0/config.py`, shared flags in
+`compiler/stage0/arc0/cli.py`, and configuration data in the version report.
+The focused Task 83 gate passes 5/5; the dedicated record, ADR,
+audit-generator gate, CI gate, and project-board status are present. The
+complete suite, clean-clone, synchronized-record, and remote-parity
+verification cycle remains pending. Task 84 has not started; its exact
+definition at `Arc.md:8039` is: “Implement deterministic build logs and
+machine-readable diagnostic output for editor integration.”
+
+This appendix does not modify the official roadmap definition or imply that
+Python is Arc's permanent compiler. The reference evaluator remains separate
+from compiler/native compilation, native output is not claimed, and the
+Arc-written self-hosting objective remains incomplete. Task 56 remains
+`deferred`; Task 777 and Task 791 remain `implemented_not_verified`; Task 792
+remains `partially_implemented`; and Task 812 remains
+`completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 72 implementation
 
 Global Task 72 is `implemented_not_verified` against its exact authoritative

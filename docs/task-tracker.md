@@ -1858,6 +1858,28 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
 
+## Current authoritative sequence during Global Task 83 implementation
+
+Global Task 83 is `implemented_not_verified` against its exact `Arc.md:8038`
+definition: “Implement a compiler configuration object for edition, target,
+optimization mode, output path, and diagnostics format.”
+`compiler/stage0/arc0/config.py` now provides immutable `CompilerConfig`
+values, and `compiler/stage0/arc0/cli.py` accepts the shared configuration
+options before or after commands. The dedicated record, ADR, focused tests,
+generator gate, CI gate, and project-board status are present;
+`tests/test_task_83_compiler_config.py` passes 5/5. The complete suite,
+clean-clone, synchronized-record, and remote-parity gates remain pending, so
+Task 84 has not started. Task 84's exact definition at `Arc.md:8039` is:
+“Implement deterministic build logs and machine-readable diagnostic output for
+editor integration.”
+
+Task 56 remains `deferred`; Task 777 and Task 791 remain
+`implemented_not_verified`; Task 792 remains `partially_implemented`; and
+Task 812 remains `completed_out_of_sequence`. Python remains only the
+temporary Python Stage 0 bootstrap, the reference evaluator remains separate
+from compiler/native compilation, native output is not claimed, and Arc
+self-hosting remains incomplete.
+
 ## Current authoritative sequence after Global Task 80
 
 Global Task 80 is `verified` against its exact `Arc.md:8035` definition:

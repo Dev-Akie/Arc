@@ -1205,3 +1205,24 @@ change Task 777's `implemented_not_verified` status, Task 791's
 `implemented_not_verified` status, Task 792's `partially_implemented` status,
 or Task 812's `completed_out_of_sequence` status. Task 83 is now the next
 global task and has not started.
+
+## Cross-range context during Global Task 83 implementation
+
+Global Task 83 is a Tasks 1–770 task and is currently
+`implemented_not_verified` against `Arc.md:8038`: “Implement a compiler
+configuration object for edition, target, optimization mode, output path, and
+diagnostics format.” Its Stage 0 implementation is in
+`compiler/stage0/arc0/config.py` and `compiler/stage0/arc0/cli.py`; the
+dedicated record, ADR, focused tests, audit-generator gate, and CI gate are
+`docs/task-083-compiler-config.md`,
+`decisions/0026-task-083-compiler-config.md`, and
+`tests/test_task_83_compiler_config.py`. The focused gate passes 5/5, but the
+complete verification cycle and remote-parity evidence are pending, so Task
+84 must not start.
+
+This cross-range note does not change Task 777's
+`implemented_not_verified` status, Task 791's `implemented_not_verified`
+status, Task 792's `partially_implemented` status, or Task 812's
+`completed_out_of_sequence` status. Python remains temporary Stage 0, the
+reference evaluator remains separate, native output is not claimed, and Arc
+self-hosting remains incomplete.

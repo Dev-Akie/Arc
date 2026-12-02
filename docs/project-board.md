@@ -587,7 +587,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8037`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 83: `partially_implemented`
+### Task 83: `implemented_not_verified`
 
 - Definition: Implement a compiler configuration object for edition, target, optimization mode, output path, and diagnostics format.
 - Source: `Arc.md:8038`

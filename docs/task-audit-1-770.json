@@ -673,17 +673,17 @@
       "task": 83,
       "definition": "Implement a compiler configuration object for edition, target, optimization mode, output path, and diagnostics format.",
       "spec_source": "Arc.md:8038",
-      "status": "partially_implemented",
-      "evidence": "config.py/version JSON reporting and machine-readable diagnostics exist.",
-      "limitation": "There is no complete compiler configuration object or deterministic build-log contract."
+      "status": "implemented_not_verified",
+      "evidence": "compiler/stage0/arc0/config.py now provides immutable CompilerConfig values and compiler/stage0/arc0/cli.py accepts the shared configuration options; docs/task-083-compiler-config.md, decisions/0026-task-083-compiler-config.md, and tests/test_task_83_compiler_config.py provide the dedicated record, ADR, and acceptance gate.",
+      "limitation": "Task 83's complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete; Task 84 is not being started out of sequence."
     },
     {
       "task": 84,
       "definition": "Implement deterministic build logs and machine-readable diagnostic output for editor integration.",
       "spec_source": "Arc.md:8039",
       "status": "partially_implemented",
-      "evidence": "config.py/version JSON reporting and machine-readable diagnostics exist.",
-      "limitation": "There is no complete compiler configuration object or deterministic build-log contract."
+      "evidence": "JSON diagnostics are available, but structured build logging and full configuration reporting are absent.",
+      "limitation": "There is no complete deterministic build-log contract."
     },
     {
       "task": 85,
