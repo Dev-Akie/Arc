@@ -14715,7 +14715,7 @@ identity, lexemes, decoded values, interpolation/numeric metadata, character
 and UTF-8 byte spans, and line/column coordinates; it rejects foreign source
 spans and non-JSON token values rather than silently losing information.
 
-Current evidence is intentionally `implemented_not_verified`: the focused
+Task 96 is now `verified`: the focused
 Task 96 suite passes 3/3; the source-mapping/lexical compatibility slice
 passes 82/82; snapshot plus project-board checks pass 8/8; the board regenerates
 64 phases and 860 task cards; documentation links pass
@@ -14723,11 +14723,15 @@ passes 82/82; snapshot plus project-board checks pass 8/8; the board regenerates
 native status honestly `blocked`; compileall and `git diff --check` pass. The
 complete contributor-gated suite passes 465 tests in 121.662 seconds with one
 environment-owned skip; the roadmap audit passes 4/4 in 44.102 seconds. The
-synchronized commit/push and independent public remote-clone gate remain
-pending. Task 97’s exact definition is “Implement
+synchronized implementation/evidence commit
+`e4eb397f80e85ca432ed44784131a4f7207dcba8` is pushed, and its independent
+public remote-clone gate reports `all_checks_passed=true`, 137/137 checks, a
+clean clone/tree, 465 remote tests in 64.339 seconds with two expected skips,
+Task 96 focused 3/3, and zero failures. Task 97’s exact definition is
+“Implement
 tests for keywords, identifiers, case sensitivity, numbers, strings, comments,
-operators, and semicolons.” Task 97 must not start before Task 96 is promoted
-to `verified`.
+operators, and semicolons.” Task 97 must not start until the final synchronized
+record commit is independently reproduced.
 
 This appendix preserves Python as the temporary Stage 0 bootstrap, keeps the
 reference evaluator separate from compiler/native compilation, and does not

@@ -3488,7 +3488,7 @@ def classify(
             96,
             96,
             "verified",
-            "docs/task-096-token-stream-snapshots.md and decisions/0039-task-096-token-stream-snapshots.md define the exact Task 96 contract. compiler/stage0/arc0/snapshots.py emits canonical arc-token-stream-v1 JSON containing source identity, token metadata, character/UTF-8 spans, and line/column positions; tests/test_task_96_token_snapshots.py compares every checked-in fixture with its golden snapshot and passes 3/3.",
+            "docs/task-096-token-stream-snapshots.md and decisions/0039-task-096-token-stream-snapshots.md define the exact Task 96 contract. compiler/stage0/arc0/snapshots.py emits canonical arc-token-stream-v1 JSON containing source identity, token metadata, character/UTF-8 spans, and line/column positions; tests/test_task_96_token_snapshots.py compares every checked-in fixture with its golden snapshot and passes 3/3. Commit e4eb397f80e85ca432ed44784131a4f7207dcba8 and the public Dev-Akie/Arc remote-clone gate independently reproduce 137/137 checks, a clean clone/tree, 465 remote tests with two expected skips, and zero failures.",
             "This verifies deterministic lexer token-stream snapshots only. It does not claim the complete lexical corpus, fuzzing, tokens CLI, parser/IR snapshots, native-output, permanent-Python, evaluator/compiler, or self-hosting completion.",
         )
     else:

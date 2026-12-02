@@ -35,7 +35,7 @@ class Task96TokenSnapshotTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         record = RECORD.read_text(encoding="utf-8")
         self.assertIn(TASK_DEFINITION, record)
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn("golden", record.lower())
         self.assertIn("deterministic", record.lower())
 

@@ -1871,15 +1871,19 @@ decoded values, character/UTF-8 byte spans, and line/column positions. Two
 `tests/test_task_96_token_snapshots.py` discovers all pairs and checks
 byte-for-byte determinism.
 
-Task 96 remains `implemented_not_verified`. The focused suite passes 3/3; the
+Task 96 is now `verified`. The focused suite passes 3/3; the
 source-mapping/lexical compatibility slice passes 82/82; the snapshot/board
 checks pass 8/8; the board regenerates 64 phases and 860 task cards;
 documentation links pass `checked=199 local_links=53 errors=0`; toolchain
 validation is valid with native status honestly `blocked`; compileall and
 `git diff --check` pass. The complete contributor-gated suite passes 465 tests
 in 121.662 seconds with one environment-owned skip, and the roadmap audit
-passes 4/4 in 44.102 seconds. The synchronized commit/push and independent
-public remote-clone parity remain pending. Task 97 must not start;
+passes 4/4 in 44.102 seconds. Synchronized implementation/evidence commit
+`e4eb397f80e85ca432ed44784131a4f7207dcba8` is pushed, and its public
+remote-clone gate reports `all_checks_passed=true`, 137/137 checks, a clean
+clone/tree, 465 remote tests in 64.339 seconds with two expected skips, Task
+96 focused 3/3, and zero failures. Task 97 must not start until the final
+synchronized record commit is independently reproduced;
 its exact definition is “Implement tests for keywords, identifiers, case
 sensitivity, numbers, strings, comments, operators, and semicolons.”
 

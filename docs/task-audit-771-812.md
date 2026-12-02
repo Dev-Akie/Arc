@@ -1191,7 +1191,7 @@ self-hosting remains incomplete.
 ## Cross-range context during Global Task 96 implementation
 
 Global Task 96 is outside this Part XL task range and remains
-`implemented_not_verified` in the Tasks 1–770 audit against its exact
+`verified` in the Tasks 1–770 audit against its exact
 authoritative definition at `Arc.md:8060`: “Implement token-stream snapshots
 for golden tests.” The implementation is the deterministic
 `arc-token-stream-v1` serializer in `compiler/stage0/arc0/snapshots.py`, two
@@ -1203,8 +1203,11 @@ pass `checked=199 local_links=53 errors=0`, toolchain validation is valid with
 native status `blocked`, and compileall/diff checks pass. The complete
 contributor-gated suite passes 465 tests in 121.662 seconds with one
 environment-owned skip, and roadmap audit passes 4/4 in 44.102 seconds.
-Commit/push and public remote-clone parity remain pending; Task 97 is not
-eligible.
+Commit `e4eb397f80e85ca432ed44784131a4f7207dcba8` is pushed; its public
+remote-clone gate reports `all_checks_passed=true`, 137/137 checks, a clean
+clone/tree, 465 remote tests in 64.339 seconds with two expected skips, Task
+96 focused 3/3, and zero failures. Task 97 remains outside this range and is
+not eligible until the final synchronized record commit is reproduced.
 
 This cross-range evidence preserves Task 777's `implemented_not_verified`
 status, Task 791's `implemented_not_verified` status, Task 792's

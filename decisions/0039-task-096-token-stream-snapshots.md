@@ -2,9 +2,10 @@
 
 # ADR 0039: Global Task 96 token-stream snapshots
 
-Status: implemented_not_verified
+Status: verified
 
-Decision status: Accepted; Global Task 96 is implemented but not yet verified.
+Decision status: Accepted and verified; Global Task 96's implementation and
+independent public-clone evidence pass.
 
 Authority: Global Task 96 at `Arc.md:8060`:
 
@@ -44,6 +45,9 @@ the source-mapping/lexical compatibility slice passes 82/82, the snapshot and
 board checks pass 8/8, the complete contributor-gated suite passes 465 tests
 in 121.662 seconds with one environment-owned skip, the roadmap audit passes
 4/4 in 44.102 seconds, and documentation links pass
-`checked=199 local_links=53 errors=0`. Commit/push and independent public
-remote-clone reproduction remain pending; the decision therefore remains
-`implemented_not_verified`.
+`checked=199 local_links=53 errors=0`. Implementation/evidence commit
+`e4eb397f80e85ca432ed44784131a4f7207dcba8` is pushed to `Dev-Akie/Arc`; its
+independent public remote-clone gate reports `all_checks_passed=true`,
+137/137 checks, a clean clone/tree, 465 remote tests in 64.339 seconds with
+two expected skips, and Task 96 focused 3/3. The decision is therefore
+`verified` for the snapshot boundary only.

@@ -2,7 +2,7 @@
 
 # Global Task 96 — token-stream snapshots for golden tests
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -71,13 +71,24 @@ reference evaluator remains separate from compiler/native compilation.
 
 ## Verification status
 
-The record remains `implemented_not_verified` until the focused snapshot suite,
-compatibility and complete repository suites, generated audit and project
-board, documentation/toolchain/manifest/compileall/diff gates, synchronized
-records, commit/push, and independent public remote-clone reproduction all
-pass. The focused suite is currently 3/3, the compatibility slice is 82/82,
-the complete suite is 465 tests in 121.662 seconds with one skip, the roadmap
+The complete Task 96 verification cycle has passed. The focused suite is 3/3,
+the compatibility slice is 82/82, the complete local contributor-gated suite
+is 465 tests in 121.662 seconds with one environment-owned skip, the roadmap
 audit is 4/4 in 44.102 seconds, the board/snapshot checks are 8/8,
 documentation is `checked=199 local_links=53 errors=0`, and the toolchain is
-valid with native status `blocked`. Task 97 must not start before this record
-is promoted to `Status: verified`.
+valid with native status `blocked`. Implementation/evidence commit
+`e4eb397f80e85ca432ed44784131a4f7207dcba8` was pushed to `Dev-Akie/Arc`; the
+independent public remote-clone gate at that revision reported
+`all_checks_passed=true`, a clean clone and tree, 137/137 checks, the remote
+suite of 465 tests in 64.339 seconds with two expected skips, Task 96 focused
+3/3, and zero failures. Task 97 must not start before the final verified-state
+records are independently reproduced.
+
+## Verified-state evidence
+
+The task is promoted to `Status: verified` because the implementation exists,
+the required tests and repository gates pass, the commit is pushed, and the
+public remote clone reproduces the same result. This status still applies only
+to deterministic lexer token-stream snapshots; it does not claim the complete
+lexical corpus, fuzzing, tokens CLI, parser/IR snapshots, native output,
+permanent Python, evaluator/compiler equivalence, or Arc self-hosting.
