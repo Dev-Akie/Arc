@@ -1962,7 +1962,7 @@ native/self-hosting objective. Task 56 remains `deferred`; Task 777 and Task
 
 ## Current authoritative sequence during Global Task 94 implementation
 
-Global Task 94 is currently `implemented_not_verified` against its exact
+Global Task 94 is `verified` against its exact
 authoritative definition at `Arc.md:8058`: “Implement all arithmetic,
 comparison, logical, bitwise, shift, assignment, and compound-assignment
 tokens selected for 0.1.” The Stage 0 lexer emits every selected symbolic
@@ -1976,8 +1976,12 @@ with one environment-owned skip. The Task 73 freeze review accepts the
 updated lexical-policy digest; generated audit/board, roadmap audit, toolchain
 lock, documentation links (`checked=195 local_links=53 errors=0`), compileall,
 and `git diff --check` pass. Synchronized status promotion, public push, and
-independent public remote-clone evidence remain pending. Task 95 must not
-start.
+independent public remote-clone evidence is complete. The synchronized
+implementation/evidence commit and public push are
+`cbd44a1b0d423d7e554e44d14c7850640c985e39`; its independent public clone
+reports `all_checks_passed=true` with 135/135 checks, a clean clone/tree, 457
+tests in 56.845 seconds with two expected skips, `checked=195 local_links=53
+errors=0`, and zero failures. Task 95 is the next globally eligible task.
 
 This record preserves Task 93's `verified` status, the temporary Python Stage
 0 boundary, the separation of the reference evaluator from compiler/native

@@ -1305,8 +1305,8 @@ Arc self-hosting remains incomplete.
 
 ## Cross-range context during Global Task 94 implementation
 
-Global Task 94 is outside this Part XL task range and is currently
-`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8058`:
+Global Task 94 is outside this Part XL task range and is `verified` in the
+Tasks 1–770 audit against `Arc.md:8058`:
 “Implement all arithmetic, comparison, logical, bitwise, shift, assignment,
 and compound-assignment tokens selected for 0.1.” The Stage 0 lexer now emits
 the selected symbolic operator spellings—including `<<` and `>>` as exact
@@ -1320,8 +1320,13 @@ environment-owned skip. The Task 73 freeze review accepts the updated
 lexical-policy digest; generated audit/board, roadmap audit, toolchain lock,
 documentation links (`checked=195 local_links=53 errors=0`), compileall, and
 `git diff --check` pass. Synchronized status promotion, public push, and
-independent public remote-clone evidence remain pending, so Task 95 must not
-start.
+independent public remote-clone evidence is complete. The synchronized
+implementation/evidence commit and public push are
+`cbd44a1b0d423d7e554e44d14c7850640c985e39`; the independent public clone at
+that revision reports `all_checks_passed=true`, 135/135 checks, a clean
+clone/tree, 457 tests in 56.845 seconds with two expected skips,
+`checked=195 local_links=53 errors=0`, and zero failures. Task 95 is the next
+globally eligible task.
 
 This cross-range note preserves Task 93's `verified` status, Task 777's
 `implemented_not_verified` status, Task 791's `implemented_not_verified`

@@ -2,7 +2,7 @@
 
 # Global Task 94 — Arc 0.1 operator tokens
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -63,12 +63,11 @@ reference evaluator remains separate from compiler/native compilation.
 
 ## Verification status
 
-The record remains `implemented_not_verified` until the focused and operator
-compatibility suites, complete repository suite, generated audit, project
-board, documentation/toolchain/manifest/compileall gates, synchronized project
+Task 94 is `Status: verified`. The focused and operator compatibility suites,
+complete repository suite, generated audit, project board,
+documentation/toolchain/manifest/compileall gates, synchronized project
 records, clean commit/push, and independent public remote-clone reproduction
-all pass. Task 95 must not start before this record is promoted to
-`Status: verified`.
+all passed. Task 95 is the next globally eligible task.
 
 ## Current pre-promotion evidence
 
@@ -90,6 +89,13 @@ all pass. Task 95 must not start before this record is promoted to
 - Documentation links: `checked=195 local_links=53 errors=0`.
 - `compileall` and `git diff --check`: passed.
 
-The synchronized-record commit, public push, and independent public
-remote-clone reproduction are still pending. No Task 94 verification claim is
-made until those remaining gates pass.
+- Implementation/evidence commit:
+  `cbd44a1b0d423d7e554e44d14c7850640c985e39`.
+- Independent public clone at that revision: `all_checks_passed=true`,
+  `135/135` checks, `clone_mode=remote_git_clone`, `clean_git_clone=true`,
+  `clean_tree_after_checks=true`.
+- Public-clone complete suite: `457` tests in `56.845s`, `OK`, with two
+  expected skips; Task 94 focused contract: `5/5`.
+- Public-clone documentation links: `checked=195 local_links=53 errors=0`.
+- GitHub accepted the push while reporting the configured pull-request bypass
+  and expected `stage0` status check; no hosted CI success is claimed.

@@ -2,9 +2,10 @@
 
 # ADR 0037: Global Task 94 operator tokens
 
-Status: implemented_not_verified
+Status: verified
 
-Decision status: Accepted; Global Task 94 is implemented but not yet verified.
+Decision status: Accepted and verified; Global Task 94 is complete within its
+selected operator-token boundary.
 
 Authority: Global Task 94 at `Arc.md:8058`:
 
@@ -46,5 +47,10 @@ was rerun. The generated audit contains 770 records, the project board contains
 64 phases and 860 task cards, roadmap audit passes 4/4 in 40.556 seconds,
 documentation links pass `checked=195 local_links=53 errors=0`, and
 toolchain/compileall/diff gates pass with native status honestly blocked.
-Synchronized status, commit/push, and public remote-clone verification remain
-pending.
+The synchronized implementation/evidence commit and public push are
+`cbd44a1b0d423d7e554e44d14c7850640c985e39`. An independent public clone at
+that revision reports `all_checks_passed=true` with 135/135 checks, a clean
+clone/tree, 457 tests in 56.845 seconds with two expected skips,
+`checked=195 local_links=53 errors=0`, and zero failures. GitHub reported only
+the configured pull-request bypass and expected `stage0` check; hosted CI
+success is not claimed. Task 95 is the next globally eligible task.

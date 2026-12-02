@@ -34,7 +34,7 @@ class Task94OperatorTokenTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         record = RECORD.read_text(encoding="utf-8")
         self.assertIn(TASK_DEFINITION, record)
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn("shift", record.lower())
         self.assertIn("compound-assignment", record.lower())
 

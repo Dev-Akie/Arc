@@ -657,7 +657,7 @@ Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 - Source: `Arc.md:8057`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 94: `implemented_not_verified`
+### Task 94: `verified`
 
 - Definition: Implement all arithmetic, comparison, logical, bitwise, shift, assignment, and compound-assignment tokens selected for 0.1.
 - Source: `Arc.md:8058`

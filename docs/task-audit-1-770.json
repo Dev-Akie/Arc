@@ -761,9 +761,9 @@
       "task": 94,
       "definition": "Implement all arithmetic, comparison, logical, bitwise, shift, assignment, and compound-assignment tokens selected for 0.1.",
       "spec_source": "Arc.md:8058",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/lexer.py, compiler/stage0/arc0/operator_policy.py, spec/operator-policy.md, spec/lexical-rules.md, docs/task-094-operator-tokens.md, decisions/0037-task-094-operator-tokens.md, and tests/test_task_94_operator_tokens.py provide the selected Arc 0.1 operator-token implementation and focused contract.",
-      "limitation": "The complete Task 94 operator-token focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-094-operator-tokens.md and decisions/0037-task-094-operator-tokens.md define the exact Task 94 contract. compiler/stage0/arc0/lexer.py emits every selected Arc 0.1 arithmetic, comparison, equality, logical, bitwise, shift, assignment, and compound-assignment spelling as one exact token; `and` and `or` remain case-sensitive keyword aliases; tests/test_task_94_operator_tokens.py passes 5/5.",
+      "limitation": "This verifies selected operator tokenization only. It does not claim complete operator typing, evaluation, precedence, parser, native-output, permanent-Python, evaluator/compiler, or self-hosting completion."
     },
     {
       "task": 95,
