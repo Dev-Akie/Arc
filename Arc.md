@@ -14887,16 +14887,16 @@ self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and
 Task 791 remain `implemented_not_verified`; Task 792 remains
 `partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
 
-## Current authoritative sequence during Global Task 95 implementation
+## Current authoritative sequence after Global Task 95
 
-Global Task 95 is `implemented_not_verified` against its exact authoritative
-definition at `Arc.md:8059`: “Implement token spans and a lossless or
-sufficiently precise source mapping for every token.” The Stage 0 lexer now
-attaches immutable `SourceSpan` values to every emitted token, including
-documentation comments, identifiers, keywords, numbers, strings, characters,
-operators, punctuation, and zero-width EOF. Each span preserves source
-identity, character and UTF-8 byte boundaries, lexeme slicing, and
-line/column positions; the zero-width EOF end-column defect was corrected.
+Global Task 95 is `verified` against its exact authoritative definition at
+`Arc.md:8059`: “Implement token spans and a lossless or sufficiently precise
+source mapping for every token.” The Stage 0 lexer attaches immutable
+`SourceSpan` values to every emitted token, including documentation comments,
+identifiers, keywords, numbers, strings, characters, operators, punctuation,
+and zero-width EOF. Each span preserves source identity, character and UTF-8
+byte boundaries, lexeme slicing, and line/column positions; the zero-width EOF
+end-column defect was corrected.
 
 The test-first focused contract `tests.test_task_95_token_spans` passes 5/5;
 the source-mapping compatibility slice passes 48/48 in 1.862 seconds; the
@@ -14905,10 +14905,11 @@ expected environment-owned skip; the generated audit writes 770 records; the
 project board regenerates 64 phases and 860 task cards and its focused checks
 pass 10/10; documentation links pass `checked=197 local_links=53 errors=0`;
 toolchain validation is valid with native status `blocked`; compileall and
-`git diff --check` pass. Task 95 remains `implemented_not_verified` until
-the synchronized records are committed and pushed and a clean public remote
-clone independently reproduces the exact final revision. Task 96 must not
-start.
+`git diff --check` pass. Public revision
+`0fb50edfea15e5bee8b5df56d0c12a3638ff2a4c` independently reproduces with
+136/136 checks, a clean clone/tree, 462 tests in 57.671 seconds with two
+expected skips, documentation links `checked=197 local_links=53 errors=0`, and
+zero failures. Task 96 is now the next globally eligible task.
 
 This record preserves the temporary Python Stage 0 boundary, keeps the
 reference evaluator separate from compiler/native compilation, and does not

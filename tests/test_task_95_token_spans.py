@@ -30,7 +30,7 @@ class Task95TokenSpanTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         record = RECORD.read_text(encoding="utf-8")
         self.assertIn(TASK_DEFINITION, record)
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn("lossless", record.lower())
         self.assertIn("byte", record.lower())
 

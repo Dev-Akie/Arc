@@ -2,7 +2,7 @@
 
 # Global Task 95 — token spans and source mapping
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -69,7 +69,13 @@ Python 3.13.17 bootstrap lock with native status `blocked`; compileall and
 `git diff --check` pass. The initial full-suite attempt exposed only an audit
 assertion wording mismatch, which was corrected before the passing rerun.
 
-The record remains `implemented_not_verified` until these results are captured
-in synchronized roadmap records, committed and pushed, and independently
-reproduced from a clean public remote clone at the exact final revision. Task
-96 must not start before this record is promoted to `Status: verified`.
+The implementation/evidence revision `0fb50edfea15e5bee8b5df56d0c12a3638ff2a4c`
+was pushed to the authorized public remote. The independent public clone gate
+reports `all_checks_passed=true`, `remote_git_clone`, branch `main`, a clean
+clone/tree, 136 passing checks, 462 tests in 57.671 seconds with two expected
+skips, Task 95 focused tests 5/5, documentation links
+`checked=197 local_links=53 errors=0`, valid Stage 0/toolchain checks with
+native status `blocked`, and zero failures. Task 95 is therefore `verified`.
+
+This verification covers token spans/source mapping only. Task 96 remains the
+next global task and must not be started in this Task 95 promotion.

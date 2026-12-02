@@ -2,9 +2,9 @@
 
 # ADR 0038: Global Task 95 token spans and source mapping
 
-Status: implemented_not_verified
+Status: verified
 
-Decision status: Accepted; Global Task 95 is implemented but not yet verified.
+Decision status: Accepted; Global Task 95 is verified.
 
 Authority: Global Task 95 at `Arc.md:8059`:
 
@@ -44,5 +44,11 @@ native status `blocked`, and compileall plus `git diff --check` pass. A first
 full-suite run caught only a generated-audit wording assertion; the wording
 was corrected and the complete suite was rerun successfully.
 
-Synchronized status, commit/push, and public remote-clone verification remain
-pending.
+The implementation/evidence revision
+`0fb50edfea15e5bee8b5df56d0c12a3638ff2a4c` is the public remote revision.
+Its independent remote-clone gate reports `all_checks_passed=true`, 136
+passing checks, a clean clone/tree, 462 tests in 57.671 seconds with two
+expected skips, and documentation links `checked=197 local_links=53 errors=0`.
+Task 95 is verified. Python remains temporary Stage 0, the reference
+evaluator remains separate from compiler/native compilation, native output is
+not claimed, and Arc self-hosting remains incomplete.

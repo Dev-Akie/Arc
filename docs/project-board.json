@@ -718,7 +718,7 @@
         {
           "id": 95,
           "definition": "Implement token spans and a lossless or sufficiently precise source mapping for every token.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8059
         },

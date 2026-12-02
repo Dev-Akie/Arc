@@ -663,7 +663,7 @@ Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 - Source: `Arc.md:8058`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 95: `implemented_not_verified`
+### Task 95: `verified`
 
 - Definition: Implement token spans and a lossless or sufficiently precise source mapping for every token.
 - Source: `Arc.md:8059`

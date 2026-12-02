@@ -3439,7 +3439,7 @@ def classify(
             95,
             95,
             "verified",
-            "docs/task-095-token-spans.md and decisions/0038-task-095-token-spans.md define the exact Task 95 contract. compiler/stage0/arc0/source.py, compiler/stage0/arc0/tokens.py, and compiler/stage0/arc0/lexer.py attach character, line/column, UTF-8 byte, source-identity, and lexeme spans to every emitted token including exact zero-width EOF; tests/test_task_95_token_spans.py passes 5/5.",
+            "docs/task-095-token-spans.md and decisions/0038-task-095-token-spans.md define the exact Task 95 contract. compiler/stage0/arc0/source.py, compiler/stage0/arc0/tokens.py, and compiler/stage0/arc0/lexer.py attach character, line/column, UTF-8 byte, source-identity, and lexeme spans to every emitted token including exact zero-width EOF; tests/test_task_95_token_spans.py passes 5/5. Public revision 0fb50edfea15e5bee8b5df56d0c12a3638ff2a4c independently reproduces with 136/136 checks, a clean clone/tree, 462 tests with two expected skips, and documentation links checked=197 local_links=53 errors=0.",
             "This verifies token spans and source mapping only. It does not claim token-stream golden snapshots, full lexical corpus/fuzzing, parser, native-output, permanent-Python, evaluator/compiler, or self-hosting completion.",
         )
     else:
