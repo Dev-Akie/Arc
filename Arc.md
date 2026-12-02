@@ -14725,12 +14725,14 @@ regenerating 64 phases and 860 tasks; documentation links pass
 gates pass with native status honestly `blocked`. The generated individual
 audit now classifies Task 97 as `verified` and Task 98
 as `partially_implemented`; Task 98's negative corpus has not started. The
-implementation commit `06fb1bcacf07f84e62f268c696f22715529ecae4` is pushed,
-and the independent public remote-clone gate reports
+implementation commit `06fb1bcacf07f84e62f268c696f22715529ecae4` and
+verified-state commit `1b8ddc5e2293c4fecbaf0f90592646b4e00b376c` are pushed.
+The final independent public remote-clone gate reports
 `all_checks_passed=true`, `check_count=138`, clean clone/tree, 474 remote
-tests in 58.197 seconds with two expected skips, Task 97 focused 9/9, and
-zero failures. Task 98 is now the next globally eligible task but must remain
-separate until started under the authoritative sequence.
+tests in 58.665 seconds with two expected skips, Task 97 focused 9/9, a
+passing generated 770-record audit, and zero failures. Task 98 is now the next
+globally eligible task but must remain separate until started under the
+authoritative sequence.
 
 This appendix preserves Python as the temporary Stage 0 bootstrap, keeps the
 reference evaluator separate from compiler/native compilation, and does not
