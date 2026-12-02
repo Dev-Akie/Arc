@@ -1898,8 +1898,9 @@ Documentation links pass `checked=187 local_links=53 errors=0`. The independent
 public clone at `ab968799c2be608928542b4143dc2bace643fc80` passes 131/131
 checks with a clean clone/tree, 435 tests in 55.749 seconds with two expected
 skips, documentation links `checked=187 local_links=53 errors=0`, and zero
-failures. This synchronized status promotion is being committed now; Task 91
-must not start until the promotion commit is independently re-checked.
+failures. The final synchronized-record promotion commit is
+`498627ffa960993fed07cf71175495f5974d2fc0`; Task 91 is the next global task
+and has not started.
 
 This record preserves the temporary Python Stage 0 boundary, the separation of
 the reference evaluator from compiler/native compilation, and the incomplete

@@ -58,8 +58,11 @@ The focused suite passes 5/5. The lexical compatibility slice
 Documentation links pass `checked=187 local_links=53 errors=0`; the Stage 0
 manifest remains `bootstrap_compiler` with `native_output=false`; toolchain
 validation remains valid with native status `blocked`; compileall,
-generated-audit, project-board, and `git diff --check` pass. Public
-remote-clone reproduction and synchronized status promotion remain pending.
+generated-audit, project-board, and `git diff --check` pass. The final public
+remote-clone reproduction at verified-state commit
+`498627ffa960993fed07cf71175495f5974d2fc0` passes 131/131 checks with a clean
+clone/tree, 435 tests in 55.501 seconds with two expected skips,
+`documentation_links: checked=187 local_links=53 errors=0`, and zero failures.
 
 ## Verification boundary
 
@@ -73,9 +76,9 @@ reference evaluator remains separate from compiler/native compilation.
 The record is `verified`. The focused suite, lexical compatibility slice,
 complete suite, generated audit, documentation checks, clean-clone
 reproduction, and synchronized project records all pass. The pre-promotion
-commit `ab968799c2be608928542b4143dc2bace643fc80` was independently cloned
-from the public remote and passed 131/131 checks with a clean clone/tree,
-435 tests in 55.749 seconds with two expected environment skips,
-`documentation_links: checked=187 local_links=53 errors=0`, and zero failed
-checks. The final synchronized-record promotion is the next commit; Task 91
-remains blocked until that promotion is pushed and re-checked.
+commit `ab968799c2be608928542b4143dc2bace643fc80` passed 131/131 checks from a
+clean public clone, and the final synchronized-record promotion commit
+`498627ffa960993fed07cf71175495f5974d2fc0` independently passes 131/131
+checks from a clean public clone/tree, 435 tests in 55.501 seconds with two
+expected skips, `documentation_links: checked=187 local_links=53 errors=0`,
+and zero failed checks. Task 91 is the next global task and has not started.

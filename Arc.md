@@ -14814,15 +14814,15 @@ seconds with one environment-owned skip. Documentation links pass
 `checked=187 local_links=53 errors=0`. The independent public clone at
 `ab968799c2be608928542b4143dc2bace643fc80` passes 131/131 checks with a clean
 clone/tree, 435 tests in 55.749 seconds with two expected skips, documentation
-links `checked=187 local_links=53 errors=0`, and zero failures. This
-synchronized status promotion is being committed now; Task 91 must not start
-until the promotion commit is independently re-checked.
+links `checked=187 local_links=53 errors=0`, and zero failures. The final
+synchronized-record promotion commit is
+`498627ffa960993fed07cf71175495f5974d2fc0`; Task 91 is the next global task
+and has not started.
 The lexical compatibility slice passes 60/60 in 0.362 seconds, and the
 complete local suite passes 435 tests in 112.568 seconds with one
 environment-owned skip. Documentation links pass
-`checked=187 local_links=53 errors=0`; the synchronized-record promotion is
-this update and the promotion commit will be re-checked from a fresh public
-clone.
+`checked=187 local_links=53 errors=0`; the final promotion commit and fresh
+public-clone gate are recorded above.
 
 This appendix does not change the official task definition or imply that
 Python is Arc's permanent compiler. The reference evaluator remains separate
