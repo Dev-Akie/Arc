@@ -30,7 +30,7 @@ class Task93PunctuationTests(unittest.TestCase):
         self.assertTrue(LEXICAL_RULES.is_file())
         record = RECORD.read_text(encoding="utf-8")
         self.assertIn(TASK_DEFINITION, record)
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn("grouping", record.lower())
 
     def test_every_frozen_punctuation_spelling_is_emitted_as_itself(self):

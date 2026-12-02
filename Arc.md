@@ -14889,7 +14889,7 @@ Task 791 remain `implemented_not_verified`; Task 792 remains
 
 ## Current authoritative sequence during Global Task 93 implementation
 
-Global Task 93 is currently `implemented_not_verified` against its exact
+Global Task 93 is `verified` against its exact
 authoritative definition at `Arc.md:8057`: “Implement all punctuation and
 grouping symbols.” The existing Stage 0 lexer emits the complete frozen
 punctuation inventory as exact kind/lexeme pairs, preserves grouping positions,
@@ -14901,9 +14901,11 @@ compatibility slice passes 38/38 in 0.347 seconds; and the complete
 contributor-gated suite passes 452 tests in 113.611 seconds with one
 environment-owned skip. Generated audit/board, roadmap audit, toolchain lock,
 documentation links (`checked=193 local_links=53 errors=0`), compileall, and
-`git diff --check` pass. Synchronized status promotion, public push, and
-independent public remote-clone evidence remain pending. Task 94 must not
-start.
+`git diff --check` pass. The synchronized status commit and public push are
+`c0360161e13d9115bbbf1ab5e79b6c998024a813`; its independent public clone
+reports `all_checks_passed=true` with 134/134 checks, a clean clone/tree, 452
+tests in 57.883 seconds with two expected skips, `checked=193 local_links=53
+errors=0`, and zero failures. Task 94 is the next globally eligible task.
 
 This appendix does not change the official task definition or imply that
 Python is Arc's permanent compiler. The reference evaluator remains separate

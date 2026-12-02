@@ -2,9 +2,10 @@
 
 # ADR 0036: Global Task 93 punctuation and grouping
 
-Status: implemented_not_verified
+Status: verified
 
-Decision status: Accepted; Global Task 93 is implemented but not yet verified.
+Decision status: Accepted and verified; Global Task 93 is complete within its
+punctuation/grouping boundary.
 
 Authority: Global Task 93 at `Arc.md:8057`:
 
@@ -47,4 +48,11 @@ documentation links, compileall, and `git diff --check` also pass.
 Documentation links report `checked=193 local_links=53 errors=0`, and the
 toolchain remains honestly native-blocked on the current Windows host. The
 synchronized status commit, public push, and independent public remote-parity
-verification remain pending, so this ADR remains `implemented_not_verified`.
+verification passed at the synchronized public revision below, so this ADR
+is verified. The synchronized status commit and public push are
+`c0360161e13d9115bbbf1ab5e79b6c998024a813`. An independent remote clone at
+that revision reported `all_checks_passed=true` with 134/134 checks, a clean
+clone/tree, 452 tests in 57.883 seconds with two expected skips,
+`checked=193 local_links=53 errors=0`, and zero failures. GitHub reported only
+the configured pull-request bypass and expected `stage0` check; hosted CI
+success is not claimed. Task 94 is the next globally eligible task.

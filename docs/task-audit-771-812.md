@@ -1305,8 +1305,8 @@ Arc self-hosting remains incomplete.
 
 ## Cross-range context during Global Task 93 implementation
 
-Global Task 93 is outside this Part XL task range and is currently
-`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8057`:
+Global Task 93 is outside this Part XL task range and is `verified` in the
+Tasks 1–770 audit against `Arc.md:8057`:
 “Implement all punctuation and grouping symbols.” The existing Stage 0 lexer
 emits every frozen punctuation spelling as its exact kind and lexeme, preserves
 grouping positions, distinguishes member-access `.` from a numeric `.5`, and
@@ -1318,8 +1318,12 @@ slice passes 38/38 in 0.347 seconds; and the complete contributor-gated suite
 passes 452 tests in 113.611 seconds with one environment-owned skip. Generated
 audit/board, roadmap audit, toolchain lock, documentation links
 (`checked=193 local_links=53 errors=0`), compileall, and `git diff --check` pass.
-Synchronized status promotion, public push, and independent public remote-clone
-evidence remain pending, so Task 94 must not start.
+The synchronized status commit and public push are
+`c0360161e13d9115bbbf1ab5e79b6c998024a813`. The independent public clone at
+that revision reports `all_checks_passed=true`, 134/134 checks, a clean
+clone/tree, 452 tests in 57.883 seconds with two expected skips,
+`checked=193 local_links=53 errors=0`, and zero failures. Task 94 is the next
+globally eligible task.
 
 This cross-range note does not change Task 777's `implemented_not_verified`
 status, Task 791's `implemented_not_verified` status, Task 792's

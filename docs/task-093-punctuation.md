@@ -2,7 +2,7 @@
 
 # Global Task 93 — punctuation and grouping symbols
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -58,12 +58,11 @@ separate from compiler/native compilation.
 
 ## Verification status
 
-The record remains `implemented_not_verified` until the focused and lexical
+Task 93 is `Status: verified`. The focused and lexical
 compatibility suites, complete repository suite, generated audit, project
 board, documentation/toolchain/manifest/compileall gates, synchronized project
 records, clean commit/push, and independent public remote-clone reproduction
-all pass. Task 94 must not start before this record is promoted to
-`Status: verified`.
+all passed. Task 94 is the next globally eligible task.
 
 ## Current pre-promotion evidence
 
@@ -81,6 +80,13 @@ all pass. Task 94 must not start before this record is promoted to
 - Documentation links: `checked=193 local_links=53 errors=0`.
 - `compileall` and `git diff --check`: passed.
 
-The synchronized-record commit, public push, and independent public
-remote-clone reproduction are still pending. No Task 93 verification claim is
-made until those remaining gates pass.
+- Pre-promotion implementation/evidence commit:
+  `c0360161e13d9115bbbf1ab5e79b6c998024a813`.
+- Independent public clone at that revision: `all_checks_passed=true`,
+  `134/134` checks, `clone_mode=remote_git_clone`, `clean_git_clone=true`,
+  `clean_tree_after_checks=true`.
+- Public-clone complete suite: `452` tests in `57.883s`, `OK`, with two
+  expected skips; Task 93 focused contract: `5/5`.
+- Public-clone documentation links: `checked=193 local_links=53 errors=0`.
+- GitHub accepted the push while reporting the configured pull-request bypass
+  and expected `stage0` status check; no hosted CI success is claimed.

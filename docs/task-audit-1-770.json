@@ -753,9 +753,9 @@
       "task": 93,
       "definition": "Implement all punctuation and grouping symbols.",
       "spec_source": "Arc.md:8057",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/lexer.py, spec/lexical-rules.md, docs/task-093-punctuation.md, decisions/0036-task-093-punctuation.md, and tests/test_task_93_punctuation.py provide the Task 93 punctuation implementation and focused contract.",
-      "limitation": "The complete Task 93 punctuation focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-093-punctuation.md and decisions/0036-task-093-punctuation.md define the exact Task 93 contract. compiler/stage0/arc0/lexer.py emits every frozen punctuation/grouping spelling as its exact kind and lexeme while preserving source positions and keeping literal/comment seams separate; tests/test_task_93_punctuation.py passes 5/5 and tests/test_task_87_token_enum.py preserves the token-inventory boundary.",
+      "limitation": "This verifies punctuation and grouping scanning only. It does not claim operator, parser, native-output, permanent-Python, evaluator/compiler, or self-hosting completion."
     },
     {
       "task": 94,
