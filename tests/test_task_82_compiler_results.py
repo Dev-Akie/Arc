@@ -27,7 +27,7 @@ class Task82CompilerResultTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         self.assertTrue(ADR.is_file())
         record = " ".join(RECORD.read_text(encoding="utf-8").split())
-        self.assertIn("Status: implemented_not_verified", record)
+        self.assertIn("Status: verified", record)
         self.assertIn(TASK_DEFINITION, record)
 
     def test_compile_result_is_a_structured_result_with_typed_errors(self):

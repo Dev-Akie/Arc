@@ -1187,3 +1187,20 @@ status, Task 792's `partially_implemented` status, or Task 812's
 `completed_out_of_sequence` status. Python remains temporary Stage 0, the
 reference evaluator remains separate, native output is not claimed, and Arc
 self-hosting remains incomplete.
+
+## Cross-range context after Global Task 82
+
+Global Task 82 is verified in the Tasks 1–770 audit against `Arc.md:8037`.
+Its Stage 0 result/error implementation is in
+`compiler/stage0/arc0/pipeline.py` and `compiler/stage0/arc0/diagnostics.py`;
+the dedicated record, ADR, and acceptance gate are
+`docs/task-082-compiler-results.md`,
+`decisions/0025-task-082-compiler-results.md`, and
+`tests/test_task_82_compiler_results.py`. The implementation commit is
+`b77f95b8059d63cc037a54f55ca3b3a6f02603bb`; the complete suite passed 398
+tests, and the public clean clone at that revision passed all recorded checks
+with a clean clone and clean post-check tree. This Part XL audit does not
+change Task 777's `implemented_not_verified` status, Task 791's
+`implemented_not_verified` status, Task 792's `partially_implemented` status,
+or Task 812's `completed_out_of_sequence` status. Task 83 is now the next
+global task and has not started.

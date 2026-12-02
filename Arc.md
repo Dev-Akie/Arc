@@ -14676,6 +14676,31 @@ made. Task 56 remains explicitly deferred; Task 777 and Task 791 retain their
 existing `implemented_not_verified` classifications, and Task 812 remains
 `completed_out_of_sequence`.
 
+## Current authoritative sequence after Global Task 82
+
+Global Task 82 is `verified` against the exact authoritative definition at
+`Arc.md:8037`: “Implement internal compiler result/error types; avoid
+uncontrolled process termination for ordinary source errors.” Implementation
+commit `b77f95b8059d63cc037a54f55ca3b3a6f02603bb` added structured
+`CompilerResult[T]`, `CompileResult`, and `CompilerError` values, together with
+the dedicated record, ADR, focused acceptance tests, CI gate, and synchronized
+audit evidence. The focused gate passed 4/4; the compatibility slice passed
+24/24; the complete suite passed 398 tests in 582.680 seconds; the roadmap/
+board gate passed 9/9; documentation links passed
+`checked=171 local_links=53 errors=0`; toolchain validation passed with native
+status `blocked`; and the public clean clone passed all recorded checks with a
+clean clone and clean post-check tree.
+
+Task 83 is now the next globally eligible task. Its exact authoritative
+definition at `Arc.md:8038` is: “Implement a compiler configuration object for
+edition, target, optimization mode, output path, and diagnostics format.” This
+appendix does not change the official task definition or imply that Python is
+Arc's permanent compiler. The reference evaluator remains separate from
+compiler/native compilation, native output is not claimed, and Arc self-hosting
+remains incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
+`implemented_not_verified`; Task 792 remains `partially_implemented`; and
+Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 72 implementation
 
 Global Task 72 is `implemented_not_verified` against its exact authoritative
@@ -15110,6 +15135,31 @@ Task 812 remains `completed_out_of_sequence`. Python remains temporary Stage
 0, the reference evaluator remains separate, native output is not claimed,
 and Arc self-hosting remains incomplete.
 
+## Current authoritative sequence after Global Task 82
+
+Global Task 82 is `verified` against the exact authoritative definition at
+`Arc.md:8037`: “Implement internal compiler result/error types; avoid
+uncontrolled process termination for ordinary source errors.” Implementation
+commit `b77f95b8059d63cc037a54f55ca3b3a6f02603bb` added structured
+`CompilerResult[T]`, `CompileResult`, and `CompilerError` values, together with
+the dedicated record, ADR, focused acceptance tests, CI gate, and synchronized
+audit evidence. The focused gate passed 4/4; the compatibility slice passed
+24/24; the final complete suite passed 398 tests in 400.948 seconds; the
+roadmap/board gate passed 9/9; documentation links passed
+`checked=171 local_links=53 errors=0`; toolchain validation passed with native
+status `blocked`; and the public clean clone passed all recorded checks with a
+clean clone and clean post-check tree.
+
+Task 83 is now the next globally eligible task. Its exact authoritative
+definition at `Arc.md:8038` is: “Implement a compiler configuration object for
+edition, target, optimization mode, output path, and diagnostics format.” This
+appendix does not change the official task definition or imply that Python is
+Arc's permanent compiler. The reference evaluator remains separate from
+compiler/native compilation, native output is not claimed, and Arc self-hosting
+remains incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
+`implemented_not_verified`; Task 792 remains `partially_implemented`; and
+Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 82 implementation
 
 Global Task 82 is `implemented_not_verified` against the exact authoritative
@@ -15133,3 +15183,28 @@ Arc-written self-hosting objective remains incomplete. Task 56 remains
 `deferred`; Task 777 and Task 791 remain `implemented_not_verified`; Task 792
 remains `partially_implemented`; and Task 812 remains
 `completed_out_of_sequence`.
+
+## Current authoritative sequence after Global Task 82
+
+Global Task 82 is `verified` against the exact authoritative definition at
+`Arc.md:8037`: “Implement internal compiler result/error types; avoid
+uncontrolled process termination for ordinary source errors.” Implementation
+commit `b77f95b8059d63cc037a54f55ca3b3a6f02603bb` added structured
+`CompilerResult[T]`, `CompileResult`, and `CompilerError` values, together with
+the dedicated record, ADR, focused acceptance tests, CI gate, and synchronized
+audit evidence. The focused gate passed 4/4; the compatibility slice passed
+24/24; the final complete suite passed 398 tests in 400.948 seconds; the
+roadmap/board gate passed 9/9; documentation links passed
+`checked=171 local_links=53 errors=0`; toolchain validation passed with native
+status `blocked`; and the public clean clone passed all recorded checks with a
+clean clone and clean post-check tree.
+
+Task 83 is now the next globally eligible task. Its exact authoritative
+definition at `Arc.md:8038` is: “Implement a compiler configuration object for
+edition, target, optimization mode, output path, and diagnostics format.” This
+appendix does not change the official task definition or imply that Python is
+Arc's permanent compiler. The reference evaluator remains separate from
+compiler/native compilation, native output is not claimed, and Arc self-hosting
+remains incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
+`implemented_not_verified`; Task 792 remains `partially_implemented`; and
+Task 812 remains `completed_out_of_sequence`.

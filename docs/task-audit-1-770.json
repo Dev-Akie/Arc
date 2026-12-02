@@ -665,9 +665,9 @@
       "task": 82,
       "definition": "Implement internal compiler result/error types; avoid uncontrolled process termination for ordinary source errors.",
       "spec_source": "Arc.md:8037",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/pipeline.py now provides CompilerResult/CompileResult values and compiler/stage0/arc0/diagnostics.py provides CompilerError; docs/task-082-compiler-results.md, decisions/0025-task-082-compiler-results.md, and tests/test_task_82_compiler_results.py provide the dedicated record, ADR, and acceptance gate.",
-      "limitation": "Task 82's complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete; Task 83 is not being started out of sequence."
+      "status": "verified",
+      "evidence": "docs/task-082-compiler-results.md and decisions/0025-task-082-compiler-results.md define the result/error contract. compiler/stage0/arc0/pipeline.py provides CompilerResult and CompileResult values; compiler/stage0/arc0/diagnostics.py provides CompilerError; tests/test_task_82_compiler_results.py verifies structured failures, success values, controlled library behavior, and CLI status mapping.",
+      "limitation": "This verifies the Stage 0 compiler result/error boundary only. Task 83 configuration remains separate; Python remains temporary, native output is not claimed, the reference evaluator remains separate, and Arc self-hosting remains incomplete."
     },
     {
       "task": 83,

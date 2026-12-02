@@ -2,7 +2,7 @@
 
 # Global Task 82 — compiler result and error contracts
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -33,3 +33,26 @@ does not claim Arc self-hosting.
 complete suite, normal generated audit, roadmap-audit suite, documentation
 links, project-board validation, toolchain validation, clean public-clone
 reproduction, and `git diff --check` must also pass.
+
+## Verification evidence
+
+- Implementation commit: `b77f95b8059d63cc037a54f55ca3b3a6f02603bb`
+  (`feat: implement task 82 compiler results`), pushed to
+  `https://github.com/Dev-Akie/Arc.git` on `main`.
+- Focused Task 82 acceptance suite: 4/4 passed.
+- Compiler/runtime compatibility slice: 24/24 passed.
+- Roadmap and project-board gate: 9/9 passed; the generated audit contains
+  770 individual records and the board contains 64 phases and 860 tasks.
+- Documentation links: `checked=171 local_links=53 errors=0`.
+- Toolchain lock: `lock_valid=true`, bootstrap Python `3.13.17`, pinned host
+  tools; native status remains honestly `blocked` on this Windows host because
+  no verified x86-64 Linux/ELF assembler-linker path is available.
+- Python byte-compilation and `git diff --check` passed.
+- Complete local suite: 398 tests in 400.948 seconds, `OK`.
+- Public clean-clone reproduction at the pushed implementation revision
+  `b77f95b8059d63cc037a54f55ca3b3a6f02603bb`: `all_checks_passed=true`,
+  `clean_git_clone=true`, and `clean_tree_after_checks=true`.
+
+Task 82 verifies the Stage 0 compiler result/error boundary only. Python
+remains temporary, the reference evaluator remains separate, native output is
+not claimed, and Arc self-hosting remains incomplete.

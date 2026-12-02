@@ -262,7 +262,7 @@ tests prove only that subset.
 | 79 | `verified` | `compiler/stage0/arc0/source.py` reads bytes, validates strict UTF-8, preserves source identity, and reports clear ARC002/ARC003/ARC004 errors; the dedicated record, ADR, and `tests/test_task_79_source_file_loading.py` cover the requirement. The focused gate passes 5/5 and the complete suite passes 385 tests. |
 | 80 | `verified` | `docs/task-080-source-mapping.md` and ADR 0023 define source identity and mapping. `compiler/stage0/arc0/source.py` provides character/byte line maps, exact UTF-8 boundary conversion, line/column lookup, and `SourceSpan` byte endpoints while retaining character-index slicing; `tests/test_task_80_source_mapping.py` passes 5/5. The complete suite passes 390 tests and the public clean clone passes all recorded checks. |
 | 81 | `verified` | `docs/task-081-diagnostics.md` and ADR 0024 define the diagnostic contract. `compiler/stage0/arc0/diagnostics.py` provides explicit categories, severities, ARCnnn code-range metadata, and stable text/JSON formatting; `tests/test_task_81_diagnostics.py` passes 4/4, the complete suite passes 394 tests, and the final public clone passes all recorded checks. |
-| 82 | `implemented_not_verified` | `compiler/stage0/arc0/pipeline.py` now provides `CompilerResult`/`CompileResult` values and `compiler/stage0/arc0/diagnostics.py` provides `CompilerError`; `docs/task-082-compiler-results.md`, `decisions/0025-task-082-compiler-results.md`, and `tests/test_task_82_compiler_results.py` provide the dedicated record, ADR, and acceptance gate. The complete verification cycle remains pending. |
+| 82 | `verified` | `docs/task-082-compiler-results.md` and ADR 0025 define the result/error contract. `compiler/stage0/arc0/pipeline.py` provides `CompilerResult`/`CompileResult`, `compiler/stage0/arc0/diagnostics.py` provides `CompilerError`, and `tests/test_task_82_compiler_results.py` passes 4/4. The compatibility slice passes 24/24, the complete suite passes 398 tests, the roadmap/board gate passes 9/9, and the public clean clone passes all recorded checks. |
 | 83 | `not_started` | No complete configuration/target object is implemented. |
 | 84 | `partially_implemented` | JSON diagnostics are available, but structured build logging and full configuration reporting are absent. |
 | 85 | `implemented` / `verified` | The baseline test suite passed for the implemented subset. |
@@ -1743,6 +1743,30 @@ Task 792 remains `partially_implemented`; and Task 812 remains
 evaluator remains separate, native output is not claimed, and Arc self-hosting
 remains incomplete.
 
+## Current authoritative sequence after Global Task 82
+
+Global Task 82 is `verified` against the exact `Arc.md:8037` definition:
+“Implement internal compiler result/error types; avoid uncontrolled process
+termination for ordinary source errors.” Implementation commit
+`b77f95b8059d63cc037a54f55ca3b3a6f02603bb` added `CompilerResult[T]`,
+`CompileResult`, and `CompilerError`, together with the dedicated record,
+ADR, test-first gate, CI gate, and synchronized audit evidence. The focused
+Task 82 suite passed 4/4; the compatibility slice passed 24/24; the complete
+suite passed 398 tests in 582.680 seconds; the roadmap/board gate passed 9/9;
+documentation links passed `checked=171 local_links=53 errors=0`; toolchain
+validation passed with native status `blocked`; and the public clean clone at
+the implementation revision reported `all_checks_passed=true` with clean clone
+and clean post-check tree. Task 83 is now the next globally eligible task;
+its exact definition at `Arc.md:8038` is: “Implement a compiler configuration
+object for edition, target, optimization mode, output path, and diagnostics
+format.”
+
+Task 56 remains `deferred`; Task 777 and Task 791 remain
+`implemented_not_verified`; Task 792 remains `partially_implemented`; and
+Task 812 remains `completed_out_of_sequence`. Python remains temporary Stage 0,
+the reference evaluator remains separate, native output is not claimed, and
+Arc self-hosting remains incomplete.
+
 ## Current authoritative sequence during Global Task 82 implementation
 
 Global Task 82 is `implemented_not_verified` against the exact `Arc.md:8037`
@@ -1791,3 +1815,27 @@ remains `partially_implemented`; and Task 812 remains
 `completed_out_of_sequence`. Python remains temporary Stage 0, the reference
 evaluator remains separate, native output is not claimed, and Arc self-hosting
 remains incomplete.
+
+## Current authoritative sequence after Global Task 82
+
+Global Task 82 is `verified` against the exact `Arc.md:8037` definition:
+“Implement internal compiler result/error types; avoid uncontrolled process
+termination for ordinary source errors.” Implementation commit
+`b77f95b8059d63cc037a54f55ca3b3a6f02603bb` added `CompilerResult[T]`,
+`CompileResult`, and `CompilerError`, together with the dedicated record, ADR,
+test-first gate, CI gate, and synchronized audit evidence. The focused Task 82
+suite passed 4/4; the compatibility slice passed 24/24; the final complete
+suite passed 398 tests in 400.948 seconds; the roadmap/board gate passed 9/9;
+documentation links passed `checked=171 local_links=53 errors=0`; toolchain
+validation passed with native status `blocked`; and the public clean clone at
+the implementation revision passed all recorded checks with a clean clone and
+clean post-check tree. Task 83 is now the next globally eligible task; its
+exact definition at `Arc.md:8038` is: “Implement a compiler configuration
+object for edition, target, optimization mode, output path, and diagnostics
+format.”
+
+Task 56 remains `deferred`; Task 777 and Task 791 remain
+`implemented_not_verified`; Task 792 remains `partially_implemented`; and
+Task 812 remains `completed_out_of_sequence`. Python remains temporary Stage 0,
+the reference evaluator remains separate, native output is not claimed, and
+Arc self-hosting remains incomplete.

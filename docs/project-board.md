@@ -581,7 +581,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8036`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 82: `implemented_not_verified`
+### Task 82: `verified`
 
 - Definition: Implement internal compiler result/error types; avoid uncontrolled process termination for ordinary source errors.
 - Source: `Arc.md:8037`

@@ -616,7 +616,7 @@
         {
           "id": 82,
           "definition": "Implement internal compiler result/error types; avoid uncontrolled process termination for ordinary source errors.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8037
         },

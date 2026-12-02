@@ -2,7 +2,7 @@
 
 # ADR 0025: Global Task 82 compiler result and error types
 
-Status: Accepted; implementation complete, verification pending for Global Task 82
+Status: Accepted; Global Task 82 verified
 
 Authority: Global Task 82 at `Arc.md:8037`:
 
@@ -30,3 +30,17 @@ The implementation boundary is `compiler/stage0/arc0/pipeline.py` and
 `compiler/stage0/arc0/diagnostics.py`. Dedicated acceptance coverage is
 `tests/test_task_82_compiler_results.py`. The previous Task 59/66 runtime
 policy remains authoritative and is not silently replaced by this task.
+
+## Verification
+
+Implementation commit `b77f95b8059d63cc037a54f55ca3b3a6f02603bb` was pushed to
+`https://github.com/Dev-Akie/Arc.git`. The focused Task 82 suite passed 4/4;
+the compatibility slice passed 24/24; the roadmap/board gate passed 9/9; the
+complete suite passed 398 tests in 400.948 seconds with `OK`; documentation
+links passed `checked=171 local_links=53 errors=0`; toolchain validation passed
+with native status `blocked`; and `git diff --check` passed. The public
+clean-clone reproduction at that revision reported
+`all_checks_passed=true`, `clean_git_clone=true`, and
+`clean_tree_after_checks=true`. These checks verify the temporary Python Stage
+0 boundary only and do not claim native compilation, evaluator/native merger,
+or Arc self-hosting.

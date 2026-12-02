@@ -565,7 +565,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-081-diagnostics.md", records[80]["evidence"])
         self.assertIn("tests/test_task_81_diagnostics.py", records[80]["evidence"])
         self.assertIn("Task 82", records[80]["limitation"])
-        self.assertEqual(records[81]["status"], "implemented_not_verified")
+        self.assertEqual(records[81]["status"], "verified")
         self.assertIn("compiler/stage0/arc0/pipeline.py", records[81]["evidence"])
         self.assertEqual(
             records[81]["definition"],
@@ -573,7 +573,7 @@ class RoadmapAuditTests(unittest.TestCase):
         )
         self.assertIn("docs/task-082-compiler-results.md", records[81]["evidence"])
         self.assertIn("tests/test_task_82_compiler_results.py", records[81]["evidence"])
-        self.assertIn("complete repository", records[81]["limitation"])
+        self.assertIn("Stage 0 compiler result/error boundary", records[81]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
