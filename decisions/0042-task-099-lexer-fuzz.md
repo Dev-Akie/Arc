@@ -44,14 +44,13 @@ with zero failures; documentation links pass checked=205 local_links=53
 errors=0; the toolchain lock is valid with native status blocked; and
 compileall plus git diff --check pass. Implementation commit
 91af14637c9622e114bcdac05c78c4f7d7b93a0d and local-evidence commit
-087cb1224dd0fefb254b6d938015cb7a59648893 are pushed. The independent public
-remote-clone gate at 087cb12 reports all_checks_passed=true, a clean
-clone/tree, 140 checks, 483 tests in 59.128s with two expected skips, Task 99
-focused 4/4, a passing 770-record audit, and documentation
-checked=205 local_links=53 errors=0. The final verified-state evidence commit
-and its public reproduction are the last closure step; Task 100 token
-inspection remains previously verified and Task 101 fixture determinism remains
-separate.
+087cb1224dd0fefb254b6d938015cb7a59648893 are pushed. Verified-state commit
+b41347870b4bb096dc2cd52c0f490436b80f6d85 is also pushed; its independent
+public remote-clone gate reports all_checks_passed=true, a clean clone/tree,
+140 checks, 483 tests in 59.151s with two expected skips, Task 99 focused 4/4,
+a passing 770-record audit, and documentation checked=205 local_links=53
+errors=0. Task 100 token inspection remains previously verified and Task 101
+fixture determinism is the next globally incomplete task.
 
 ## Boundary
 

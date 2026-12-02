@@ -14904,15 +14904,15 @@ token/diagnostic character and UTF-8 span bounds. The complete local discovery
 suite passes 483 tests in 512.215s with zero failures; documentation links pass
 checked=205 local_links=53 errors=0; toolchain validation is valid with native
 status honestly blocked; and compileall plus git diff --check pass.
-Implementation commit `91af14637c9622e114bcdac05c78c4f7d7b93a0d` and local-
-evidence commit `087cb1224dd0fefb254b6d938015cb7a59648893` are pushed. The
-independent public remote-clone gate at 087cb12 reports all_checks_passed=true,
-140 checks, a clean clone/tree, 483 remote tests in 59.128s with two expected
+Implementation commit `91af14637c9622e114bcdac05c78c4f7d7b93a0d`, local-
+evidence commit `087cb1224dd0fefb254b6d938015cb7a59648893`, and verified-state
+commit `b41347870b4bb096dc2cd52c0f490436b80f6d85` are pushed. The independent
+public remote-clone gate at the verified state reports all_checks_passed=true,
+140 checks, a clean clone/tree, 483 remote tests in 59.151s with two expected
 skips, Task 99 focused 4/4, a passing generated 770-record audit, and
-documentation checked=205 local_links=53 errors=0. A final verified-state
-evidence commit and public reproduction remain before the handoff. Task 100
-is previously verified; Task 101 full fixture-corpus determinism is the next
-globally incomplete task after Task 99 closes.
+documentation checked=205 local_links=53 errors=0. Task 100 is previously
+verified; Task 101 full fixture-corpus determinism is the next globally
+incomplete task.
 
 This appendix preserves Python as the temporary Stage 0 bootstrap, keeps the
 reference evaluator separate from compiler/native compilation, and does not

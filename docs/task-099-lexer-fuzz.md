@@ -38,7 +38,7 @@ campaign fail; no crash is swallowed as a pass.
 ## Test-first evidence
 
 The initial focused run intentionally ran 4 tests and failed because the Task
-99 record, manifest, and runner were absent. The implementation is now present,
+99 record, manifest, and runner were absent. The implementation is now present.
 The focused green contract passes 4/4; the complete local discovery suite
 passes 483 tests in 512.215s with zero failures;
 documentation links pass `checked=205 local_links=53 errors=0`; the toolchain
@@ -52,14 +52,13 @@ and 128 Unicode scalar), observes zero exceptions or invariant failures, and
 requires exactly one EOF token plus character/UTF-8 bounds for every token and
 diagnostic span. Implementation commit `91af14637c9622e114bcdac05c78c4f7d7b93a0d`
 and local-evidence commit `087cb1224dd0fefb254b6d938015cb7a59648893` are
-pushed. The independent public remote-clone gate at `087cb12` reports
-`all_checks_passed=true`, a clean clone/tree, 140 checks, the complete remote
-suite `483 tests in 59.128s` with two expected skips, Task 99 focused `4/4`, a
-passing generated 770-record audit, and documentation
-`checked=205 local_links=53 errors=0`.
-
-The final verified-state evidence commit and its public reproduction are
-required before the task handoff is closed.
+pushed. Verified-state commit
+`b41347870b4bb096dc2cd52c0f490436b80f6d85` is also pushed; its independent
+public remote-clone gate reports `all_checks_passed=true`, a clean clone/tree,
+140 checks, the complete remote suite `483 tests in 59.151s` with two expected
+skips, Task 99 focused `4/4`, a passing generated 770-record audit, and
+documentation `checked=205 local_links=53 errors=0`. Task 99 is closed; Task
+100 is previously verified and Task 101 is the next globally incomplete task.
 
 ## Boundary
 
