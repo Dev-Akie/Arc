@@ -1,0 +1,34 @@
+{
+  "schema": "arc-task-099-lexer-fuzz-v1",
+  "task": 99,
+  "definition": "Add fuzz tests for arbitrary byte and Unicode input; lexer must never panic or read outside bounds.",
+  "required_input_classes": [
+    "arbitrary_bytes",
+    "unicode_scalars"
+  ],
+  "seeds": {
+    "bytes": 99099,
+    "unicode": 99101
+  },
+  "bounds": {
+    "byte_case_count": 128,
+    "unicode_case_count": 128,
+    "max_source_length": 256
+  },
+  "validation": {
+    "span_units": [
+      "characters",
+      "utf8_bytes"
+    ],
+    "failure_policy": "any_exception_is_failure",
+    "eof_policy": "exactly_one_eof_token",
+    "unicode_policy": "generate_scalar_values_only",
+    "invalid_utf8_policy": "decode_with_replacement_before_lexer_boundary"
+  },
+  "scope": [
+    "bounded deterministic campaign",
+    "public SourceFile-Lexer-DiagnosticBag seam",
+    "token and diagnostic source-span bounds",
+    "temporary Python Stage 0 lexer only"
+  ]
+}

@@ -801,9 +801,9 @@
       "task": 99,
       "definition": "Add fuzz tests for arbitrary byte and Unicode input; lexer must never panic or read outside bounds.",
       "spec_source": "Arc.md:8063",
-      "status": "not_started",
-      "evidence": "No arbitrary-byte/Unicode lexer fuzz harness exists.",
-      "limitation": ""
+      "status": "implemented_not_verified",
+      "evidence": "docs/task-099-lexer-fuzz.md, docs/task-099-lexer-fuzz.json, tests/fuzz/lexer_fuzz.py, tests/fuzz/__init__.py, and tests/test_task_99_lexer_fuzz.py provide the bounded arbitrary-byte/Unicode lexer-fuzz harness. The focused contract passes 4/4 and checks token/diagnostic source-span bounds, EOF uniqueness, and exception-free execution.",
+      "limitation": "The complete Task 99 fuzz focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 100,

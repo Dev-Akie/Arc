@@ -1858,6 +1858,28 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
 
+## Current authoritative sequence during Global Task 99 implementation
+
+Global Task 99 is the earliest globally incomplete task and is the active
+sequential target against its exact `Arc.md:8063` definition: “Add fuzz tests
+for arbitrary byte and Unicode input; lexer must never panic or read outside
+bounds.” Its authority record, ADR 0042, manifest, bounded runner, and focused
+contract are present.
+
+Task 99 is `implemented_not_verified`: the intentional test-first red run
+failed 4/4 because the artifacts were absent, and the green focused contract
+now passes 4/4 over 128 byte and 128 Unicode cases. The runner reports zero
+exceptions, exactly one EOF per case, monotonic source spans, and character/
+UTF-8 bounds for every token and diagnostic span. Complete-suite,
+generated-audit, synchronized-record, commit/push, and public remote-parity
+verification remain pending. Task 100 and Task 101 remain separate.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed. Task 56 remains deferred; Task 777 and Task 791
+remain implemented_not_verified; Task 792 remains partially_implemented; and
+Task 812 remains completed_out_of_sequence.
+
 ## Current authoritative sequence during Global Task 97 implementation
 
 Global Task 97 is the earliest globally incomplete task and is the active

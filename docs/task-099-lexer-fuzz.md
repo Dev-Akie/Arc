@@ -1,0 +1,52 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+# Global Task 99 — bounded lexer fuzz tests
+
+Status: implemented_not_verified
+
+## Exact authoritative definition
+
+Arc.md:8063 defines Global Task 99 as:
+
+> Add fuzz tests for arbitrary byte and Unicode input; lexer must never panic or read outside bounds.
+
+## Test seam and scope
+
+The public seam under test is `SourceFile` → `Lexer` → `DiagnosticBag`. The
+campaign does not reach into lexer private methods. Arbitrary bytes are decoded
+with UTF-8 replacement at the text boundary so every byte sequence becomes a
+valid Python string before the lexer is called; Unicode cases are generated
+from Unicode scalar values and therefore never manufacture invalid surrogates.
+The source loader's strict UTF-8 file policy remains separately covered by its
+own tests.
+
+`tests/fuzz/lexer_fuzz.py` runs a bounded deterministic campaign described by
+`docs/task-099-lexer-fuzz.json`: 128 byte cases and 128 Unicode cases, each no
+longer than 256 source characters. The campaign includes explicit empty,
+control-byte, invalid-UTF-8, comment, literal, delimiter, newline, and
+multibyte anchors before seeded pseudo-random cases.
+
+## Required safety invariants
+
+Every case must complete without a host exception. The runner requires exactly
+one EOF token, a final EOF token, monotonically advancing token spans, and
+character/UTF-8 byte bounds for every token and diagnostic span. It also checks
+that every span's source identity and lexeme round-trip through `SourceFile`.
+Any exception or invariant violation is recorded as a failure and makes the
+campaign fail; no crash is swallowed as a pass.
+
+## Test-first evidence
+
+The initial focused run intentionally ran 4 tests and failed because the Task
+99 record, manifest, and runner were absent. The implementation is now present,
+but the task remains `implemented_not_verified` until the focused contract,
+compatibility/full suite, generated audit, synchronized commit/push, and public
+remote-clone gate pass.
+
+## Boundary
+
+This is bounded fuzz testing of the temporary Python Stage 0 lexer only. It is
+not native compilation, does not make Python permanent, and does not describe
+interpretation as native compilation. The reference evaluator remains separate
+from compiler/native compilation. Task 100 token inspection and Task 101 full
+fixture-corpus determinism remain separate roadmap tasks.

@@ -14887,6 +14887,30 @@ remains incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and
 Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 99 implementation
+
+Global Task 99 is now the earliest globally incomplete task and is the active
+sequential target against its exact authoritative definition at `Arc.md:8063`:
+“Add fuzz tests for arbitrary byte and Unicode input; lexer must never panic or
+read outside bounds.” The repository contains the Task 99 authority record and
+ADR 0042, the bounded manifest, the public-seam fuzz runner under
+`tests/fuzz/lexer_fuzz.py`, and `tests/test_task_99_lexer_fuzz.py`.
+
+Task 99 is `implemented_not_verified`. The test-first red run intentionally
+failed 4/4 because the record, manifest, and runner were absent; the green
+focused contract now passes 4/4. It runs 128 arbitrary-byte and 128 Unicode
+scalar cases with fixed seeds, records zero failures, requires exactly one EOF,
+and checks token/diagnostic character and UTF-8 span bounds. The complete
+suite, generated-audit promotion, synchronized commit/push, and final public
+remote-clone gate remain pending. Task 100 token inspection and Task 101 full
+fixture-corpus determinism remain separate roadmap tasks.
+
+This appendix preserves Python as the temporary Stage 0 bootstrap, keeps the
+reference evaluator separate from compiler/native compilation, and does not
+claim native output or Arc self-hosting. Task 56 remains deferred; Task 777
+and Task 791 remain implemented_not_verified; Task 792 remains
+partially_implemented; and Task 812 remains completed_out_of_sequence.
+
 ## Current authoritative sequence during Global Task 89 implementation
 
 Global Task 89 is now `verified` against the exact

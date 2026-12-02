@@ -694,6 +694,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(records[97]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-098-lexical-negative-tests.md", records[97]["evidence"])
         self.assertIn("negative", records[97]["limitation"])
+        self.assertEqual(
+            records[98]["definition"],
+            "Add fuzz tests for arbitrary byte and Unicode input; lexer must never panic or read outside bounds.",
+        )
+        self.assertIn(records[98]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-099-lexer-fuzz.md", records[98]["evidence"])
+        self.assertIn("fuzz", records[98]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

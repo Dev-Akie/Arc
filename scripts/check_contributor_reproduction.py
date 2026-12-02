@@ -214,6 +214,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
             "negative lexical corpus",
             [sys.executable, "-m", "unittest", "tests.test_task_98_lexical_negative", "-q"],
         ),
+        (
+            "lexer fuzz corpus",
+            [sys.executable, "-m", "unittest", "tests.test_task_99_lexer_fuzz", "-q"],
+        ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
     )
     for name, command in commands:
