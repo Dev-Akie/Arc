@@ -1214,6 +1214,30 @@ status. Python remains temporary Stage 0, the reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and
 Arc self-hosting remains incomplete.
 
+## Cross-range context during Global Task 90 implementation
+
+Global Task 90 is outside this Part XL task range and is currently
+`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8054`:
+“Implement identifiers and case-sensitive keyword recognition.” The Stage 0
+lexer consumes ASCII identifiers and emits `KEYWORD` only for exact,
+case-sensitive spellings in the centralized reserved/contextual inventories;
+other valid spellings are `IDENT`. The dedicated record, ADR, focused test,
+audit-generator gate, CI gate, contributor-gate command, and roadmap assertion
+are present, and `tests/test_task_90_identifiers_keywords.py` passes 5/5. The
+complete suite, synchronized record promotion, commit/push, and public
+remote-clone evidence remain pending, so Task 91 must not start.
+The lexical compatibility slice passes 60/60 in 0.362 seconds, and the
+complete local suite passes 435 tests in 112.568 seconds with one
+environment-owned skip. Documentation links pass `checked=187 local_links=53
+errors=0`; the synchronized and public-clone checks remain pending.
+
+This cross-range note does not change Task 777's `implemented_not_verified`
+status, Task 791's `implemented_not_verified` status, Task 792's
+`partially_implemented` status, or Task 812's `completed_out_of_sequence`
+status. Python remains temporary Stage 0, the reference evaluator remains
+separate from compiler/native compilation, native output is not claimed, and
+Arc self-hosting remains incomplete.
+
 ## Cross-range context during Global Task 88 implementation
 
 Global Task 88 is outside this Part XL task range and is `verified` in the

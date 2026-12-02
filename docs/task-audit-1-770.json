@@ -730,8 +730,8 @@
       "definition": "Implement identifiers and case-sensitive keyword recognition.",
       "spec_source": "Arc.md:8054",
       "status": "implemented_not_verified",
-      "evidence": "lexer.py/tokens.py implement the tested identifier and keyword subset.",
-      "limitation": "The complete token inventory and lexical conformance corpus are incomplete."
+      "evidence": "compiler/stage0/arc0/lexer.py, spec/identifier-policy.md, docs/task-090-identifiers-keywords.md, decisions/0033-task-090-identifiers-keywords.md, and tests/test_task_90_identifiers_keywords.py provide the Task 90 identifier/keyword implementation and focused contract.",
+      "limitation": "The complete Task 90 identifier/keyword focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 91,

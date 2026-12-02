@@ -1882,6 +1882,29 @@ native/self-hosting objective. Task 56 remains `deferred`; Task 777 and Task
 791 remain `implemented_not_verified`; Task 792 remains
 `partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 90 implementation
+
+Global Task 90 is currently `implemented_not_verified` against its exact
+authoritative definition at `Arc.md:8054`: “Implement identifiers and
+case-sensitive keyword recognition.” The Stage 0 lexer consumes ASCII
+identifiers and emits `KEYWORD` only for exact, case-sensitive spellings in
+the centralized reserved/contextual inventories; other valid spellings are
+`IDENT`. The dedicated record, ADR, focused suite, audit-generator gate, CI
+gate, contributor-gate command, and roadmap assertion are present;
+`tests/test_task_90_identifiers_keywords.py` passes 5/5. The complete suite,
+public remote-clone reproduction, and final promotion remain pending. Task 91
+must not start. The lexical compatibility slice passes 60/60 in 0.362 seconds,
+and the complete local suite passes 435 tests in 112.568 seconds with one
+environment-owned skip. Documentation links pass
+`checked=187 local_links=53 errors=0`; synchronized and public-clone checks
+remain pending.
+
+This record preserves the temporary Python Stage 0 boundary, the separation of
+the reference evaluator from compiler/native compilation, and the incomplete
+native/self-hosting objective. Task 56 remains `deferred`; Task 777 and Task
+791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 88 implementation
 
 Global Task 88 is `verified` against its exact authoritative

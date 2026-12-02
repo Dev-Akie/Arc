@@ -14799,6 +14799,31 @@ self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and Task
 791 remain `implemented_not_verified`; Task 792 remains `partially_implemented`;
 and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 90 implementation
+
+Global Task 90 is currently `implemented_not_verified` against the exact
+authoritative definition at `Arc.md:8054`: “Implement identifiers and
+case-sensitive keyword recognition.” The Stage 0 lexer consumes ASCII
+identifiers and emits `KEYWORD` only for exact, case-sensitive spellings in
+the centralized reserved/contextual inventories; other valid spellings are
+`IDENT`. The dedicated record, ADR, focused suite, audit-generator gate, CI
+gate, contributor-gate command, and roadmap assertion are present; the focused
+Task 90 suite passes 5/5. The complete suite, synchronized status promotion,
+commit/push, and public remote-clone evidence remain pending. Task 91 must not
+start.
+The lexical compatibility slice passes 60/60 in 0.362 seconds, and the
+complete local suite passes 435 tests in 112.568 seconds with one
+environment-owned skip. Documentation links pass
+`checked=187 local_links=53 errors=0`; synchronized and public-clone checks
+remain pending.
+
+This appendix does not change the official task definition or imply that
+Python is Arc's permanent compiler. The reference evaluator remains separate
+from compiler/native compilation, native output is not claimed, and Arc
+self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and Task
+791 remain `implemented_not_verified`; Task 792 remains `partially_implemented`;
+and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 88 implementation
 
 Global Task 88 is `verified` against its exact authoritative

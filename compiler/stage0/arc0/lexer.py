@@ -235,6 +235,8 @@ class Lexer:
         self._advance_char(2)
 
     def _scan_identifier(self, start: int, line: int, column: int) -> None:
+        """Consume one ASCII identifier and classify exact keywords."""
+
         while self.index < len(self.text) and IDENT_CONT_RE.fullmatch(self.text[self.index]):
             self._advance_char()
         lexeme = self.text[start:self.index]
