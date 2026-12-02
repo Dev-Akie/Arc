@@ -15094,11 +15094,12 @@ compatibility gate passed 27/27; the complete local suite passed 394 tests in
 with native status `blocked`; and `git diff --check` passed.
 
 The final public clean-clone reproduction at
-`602bd138ceec2da3e6c0a3a89198340a003594f0` reported
+`52dc4edf1544094a184d9ce96927fa95f46d1b66` reported
 `all_checks_passed=true`, `126/126` checks, `clean_git_clone=true`,
 `clean_tree_after_checks=true`, 394 tests with two expected skips, a passing
 770-record audit, and documentation links `checked=169 local_links=53
-errors=0`.
+errors=0`. The preceding audit assertion correction was committed as
+`602bd138ceec2da3e6c0a3a89198340a003594f0`.
 
 Task 82 is the next globally eligible task. Its exact authoritative
 definition at `Arc.md:8037` is: “Implement internal compiler result/error

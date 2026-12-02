@@ -1757,10 +1757,11 @@ roadmap/board gate passed 9/9; documentation links passed
 with native status `blocked`; and `git diff --check` passed.
 
 The clean public-clone reproduction at
-`602bd138ceec2da3e6c0a3a89198340a003594f0` reported
+`52dc4edf1544094a184d9ce96927fa95f46d1b66` reported
 `all_checks_passed=true`, `126/126` checks, clean clone/tree, 394 tests with
 two expected skips, a passing 770-record audit, and documentation links
-`checked=169 local_links=53 errors=0`.
+`checked=169 local_links=53 errors=0`. The preceding assertion correction
+commit was `602bd138ceec2da3e6c0a3a89198340a003594f0`.
 
 Task 82 is now the next globally eligible task. Its exact definition at
 `Arc.md:8037` is: “Implement internal compiler result/error types; avoid
