@@ -1221,6 +1221,33 @@ status. Python remains temporary Stage 0, the reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and
 Arc self-hosting remains incomplete.
 
+## Cross-range context during Global Task 97 implementation
+
+Global Task 97 is outside the numeric 771–812 range but is the current
+authoritative sequential target because Tasks 1–96 are verified. Its exact
+definition remains in `Arc.md:8061`: “Implement tests for keywords,
+identifiers, case sensitivity, numbers, strings, comments, operators, and
+semicolons.” The positive lexical-test implementation adds
+`docs/task-097-lexical-positive-tests.md` and its manifest, ADR 0040, seven
+checked-in fixtures under `tests/golden/lexical_positive/`, and the
+manifest-driven contract `tests/test_task_97_lexical_positive.py`.
+
+Task 97 is currently `implemented_not_verified`: its focused contract passes
+9/9; the lexical/compiler compatibility slice passes 80/80; the
+contributor-gated complete suite passes 474 tests in 140.441 seconds with one
+expected skip; the roadmap audit passes 4/4; board checks pass 14/14 after
+regenerating 64 phases and 860 tasks; documentation links pass
+`checked=201 local_links=53 errors=0`; and toolchain, compileall, and diff
+gates pass with native status honestly `blocked`. Synchronized commit/push
+and independent public remote-clone verification remain pending. Task 98 remains
+`partially_implemented` and must not start until Task 97 is verified. This
+cross-range update does not change Task 777's `implemented_not_verified`
+status, Task 791's `implemented_not_verified` status, Task 792's
+`partially_implemented` status, or Task 812's `completed_out_of_sequence`
+status. Python remains only the temporary Stage 0 bootstrap, the reference
+evaluator remains separate from compiler/native compilation, native output is
+not claimed, and Arc self-hosting remains incomplete.
+
 ## Cross-range context during Global Task 89 implementation
 
 Global Task 89 is outside this Part XL task range and is `verified` in the

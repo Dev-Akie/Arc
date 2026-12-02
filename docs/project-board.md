@@ -669,13 +669,13 @@ Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 - Source: `Arc.md:8059`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 96: `implemented_not_verified`
+### Task 96: `verified`
 
 - Definition: Implement token-stream snapshots for golden tests.
 - Source: `Arc.md:8060`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 97: `partially_implemented`
+### Task 97: `implemented_not_verified`
 
 - Definition: Implement tests for keywords, identifiers, case sensitivity, numbers, strings, comments, operators, and semicolons.
 - Source: `Arc.md:8061`

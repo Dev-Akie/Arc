@@ -680,6 +680,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(records[95]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-096-token-stream-snapshots.md", records[95]["evidence"])
         self.assertIn("snapshot", records[95]["limitation"])
+        self.assertEqual(
+            records[96]["definition"],
+            "Implement tests for keywords, identifiers, case sensitivity, numbers, strings, comments, operators, and semicolons.",
+        )
+        self.assertIn(records[96]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-097-lexical-positive-tests.md", records[96]["evidence"])
+        self.assertIn("lexical", records[96]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

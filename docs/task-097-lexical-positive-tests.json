@@ -1,0 +1,52 @@
+{
+  "schema": "arc-task-097-lexical-positive-v1",
+  "task": 97,
+  "definition": "Implement tests for keywords, identifiers, case sensitivity, numbers, strings, comments, operators, and semicolons.",
+  "required_categories": [
+    "keywords",
+    "identifiers",
+    "case_sensitivity",
+    "numbers",
+    "strings",
+    "comments",
+    "operators",
+    "semicolons"
+  ],
+  "cases": [
+    {
+      "name": "keywords",
+      "path": "tests/golden/lexical_positive/keywords.Arc",
+      "categories": ["keywords"]
+    },
+    {
+      "name": "identifiers",
+      "path": "tests/golden/lexical_positive/identifiers.Arc",
+      "categories": ["identifiers", "case_sensitivity"]
+    },
+    {
+      "name": "numbers",
+      "path": "tests/golden/lexical_positive/numbers.Arc",
+      "categories": ["numbers"]
+    },
+    {
+      "name": "strings",
+      "path": "tests/golden/lexical_positive/strings.Arc",
+      "categories": ["strings"]
+    },
+    {
+      "name": "comments",
+      "path": "tests/golden/lexical_positive/comments.Arc",
+      "categories": ["comments"]
+    },
+    {
+      "name": "operators",
+      "path": "tests/golden/lexical_positive/operators.Arc",
+      "categories": ["operators"]
+    },
+    {
+      "name": "semicolons",
+      "path": "tests/golden/lexical_positive/semicolons.Arc",
+      "categories": ["semicolons"]
+    }
+  ]
+}

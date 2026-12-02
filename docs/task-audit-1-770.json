@@ -785,17 +785,17 @@
       "task": 97,
       "definition": "Implement tests for keywords, identifiers, case sensitivity, numbers, strings, comments, operators, and semicolons.",
       "spec_source": "Arc.md:8061",
-      "status": "partially_implemented",
-      "evidence": "Focused lexer positive/negative tests and invalid fixtures exist.",
-      "limitation": "The required complete lexical corpus is absent."
+      "status": "implemented_not_verified",
+      "evidence": "docs/task-097-lexical-positive-tests.md, docs/task-097-lexical-positive-tests.json, decisions/0040-task-097-lexical-positive-tests.md, tests/golden/lexical_positive/, and tests/test_task_97_lexical_positive.py provide the positive lexical corpus and focused contract.",
+      "limitation": "The complete Task 97 positive lexical-corpus focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 98,
       "definition": "Implement negative tests for malformed characters, literals, comments, and invalid escape sequences.",
       "spec_source": "Arc.md:8062",
       "status": "partially_implemented",
-      "evidence": "Focused lexer positive/negative tests and invalid fixtures exist.",
-      "limitation": "The required complete lexical corpus is absent."
+      "evidence": "Focused lexer negative tests and invalid fixtures exist.",
+      "limitation": "The complete malformed-character, malformed-literal, malformed-comment, and invalid-escape corpus required by Task 98 is absent."
     },
     {
       "task": 99,

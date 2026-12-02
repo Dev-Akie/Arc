@@ -1858,6 +1858,37 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
 
+## Current authoritative sequence during Global Task 97 implementation
+
+Global Task 97 is the earliest globally incomplete task and is the active
+sequential target against its exact authoritative definition at `Arc.md:8061`:
+“Implement tests for keywords, identifiers, case sensitivity, numbers, strings,
+comments, operators, and semicolons.” The repository now contains the
+manifest `docs/task-097-lexical-positive-tests.json`, seven checked-in positive
+`.Arc` fixtures under `tests/golden/lexical_positive/`, the authority record
+and ADR 0040, and the manifest-driven contract in
+`tests/test_task_97_lexical_positive.py`.
+
+Task 97 is `implemented_not_verified`. The focused suite passes 9/9 and
+requires every frozen keyword, case-sensitive identifier distinction, approved
+numeric base/float/exponent/suffix form, decoded normal/raw/interpolated
+strings and characters, ordinary/documentation comments, every selected Arc
+0.1 operator, and separated/adjacent semicolons. The lexical/compiler
+compatibility slice passes 80/80; the contributor-gated complete suite passes
+474 tests in 140.441 seconds with one expected skip; the roadmap audit passes
+4/4; board checks pass 14/14 after regenerating 64 phases and 860 tasks; docs
+links pass `checked=201 local_links=53 errors=0`; and toolchain, compileall,
+and diff gates pass with native status honestly `blocked`. The generated audit
+contains 770 individual records with Task 98 still `partially_implemented`;
+synchronized commit/push and independent public remote-clone verification
+remain pending. Task 98 must not start.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed. Task 56 remains `deferred`; Task 777 and Task
+791 remain `implemented_not_verified`; Task 792 remains `partially_implemented`;
+and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 96 implementation
 
 Global Task 96 is the earliest globally incomplete task and is being handled
