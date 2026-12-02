@@ -15992,12 +15992,13 @@ skips. Documentation links pass `checked=209 local_links=53 errors=0`; Stage 0
 reports `native_output=false`; toolchain validation is valid with native status
 honestly `blocked`; compileall and `git diff --check` pass.
 
-The evidence commit is
-`8a136c2cd8ae8eed952706424d4f789f501fd7c6`, pushed to the authorized public
-remote. Its independent public clean-clone gate reports
+The implementation/evidence commit is
+`8a136c2cd8ae8eed952706424d4f789f501fd7c6`; verified-state commit
+`c05c887bf79133c8922b625fd7274e7d000fd69c` is also pushed to the authorized
+public remote. Its independent public clean-clone gate reports
 `all_checks_passed=true`, `check_count=142`, `clean_git_clone=true`,
 `clean_tree_after_checks=true`, and no hidden local files; the remote complete
-suite passes 491 tests in 60.878 seconds with two expected skips, the Task 102
+suite passes 491 tests in 60.884 seconds with two expected skips, the Task 102
 focused contract passes 4/4, the generated audit emits 770 records, and
 documentation links pass `checked=209 local_links=53 errors=0`. Task 103 has
 not started and owns source-span storage and parent/child ownership rules.
