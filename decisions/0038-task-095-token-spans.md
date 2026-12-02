@@ -45,10 +45,11 @@ full-suite run caught only a generated-audit wording assertion; the wording
 was corrected and the complete suite was rerun successfully.
 
 The implementation/evidence revision
-`0fb50edfea15e5bee8b5df56d0c12a3638ff2a4c` is the public remote revision.
-Its independent remote-clone gate reports `all_checks_passed=true`, 136
-passing checks, a clean clone/tree, 462 tests in 57.671 seconds with two
-expected skips, and documentation links `checked=197 local_links=53 errors=0`.
-Task 95 is verified. Python remains temporary Stage 0, the reference
+`0fb50edfea15e5bee8b5df56d0c12a3638ff2a4c` and verified-state revision
+`db7fc7d789f6672bc3e87102b9f188ea5f982ab9` are public remote revisions. The
+independent remote-clone gate at the verified-state revision reports
+`all_checks_passed=true`, 136 passing checks, a clean clone/tree, 462 tests in
+56.838 seconds with two expected skips, and documentation links
+`checked=197 local_links=53 errors=0`. Task 95 is verified. Python remains temporary Stage 0, the reference
 evaluator remains separate from compiler/native compilation, native output is
 not claimed, and Arc self-hosting remains incomplete.

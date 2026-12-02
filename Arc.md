@@ -14905,9 +14905,9 @@ expected environment-owned skip; the generated audit writes 770 records; the
 project board regenerates 64 phases and 860 task cards and its focused checks
 pass 10/10; documentation links pass `checked=197 local_links=53 errors=0`;
 toolchain validation is valid with native status `blocked`; compileall and
-`git diff --check` pass. Public revision
-`0fb50edfea15e5bee8b5df56d0c12a3638ff2a4c` independently reproduces with
-136/136 checks, a clean clone/tree, 462 tests in 57.671 seconds with two
+`git diff --check` pass. Verified-state revision
+`db7fc7d789f6672bc3e87102b9f188ea5f982ab9` independently reproduces with
+136/136 checks, a clean clone/tree, 462 tests in 56.838 seconds with two
 expected skips, documentation links `checked=197 local_links=53 errors=0`, and
 zero failures. Task 96 is now the next globally eligible task.
 

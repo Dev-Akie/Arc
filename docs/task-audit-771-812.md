@@ -1316,9 +1316,9 @@ the contributor-gated complete suite passes 462 tests in 115.995 seconds with
 one expected skip; the generated audit and 64-phase/860-card board gates
 pass; documentation links pass `checked=197 local_links=53 errors=0`;
 toolchain validation is valid with native status `blocked`; compileall and
-`git diff --check` pass. Public revision
-`0fb50edfea15e5bee8b5df56d0c12a3638ff2a4c` independently reproduces with
-136/136 checks, a clean clone/tree, 462 tests in 57.671 seconds with two
+`git diff --check` pass. Verified-state revision
+`db7fc7d789f6672bc3e87102b9f188ea5f982ab9` independently reproduces with
+136/136 checks, a clean clone/tree, 462 tests in 56.838 seconds with two
 expected skips, and zero failures. Task 96 is the next globally eligible task.
 
 This cross-range evidence preserves Task 777's `implemented_not_verified`

@@ -70,12 +70,14 @@ Python 3.13.17 bootstrap lock with native status `blocked`; compileall and
 assertion wording mismatch, which was corrected before the passing rerun.
 
 The implementation/evidence revision `0fb50edfea15e5bee8b5df56d0c12a3638ff2a4c`
-was pushed to the authorized public remote. The independent public clone gate
-reports `all_checks_passed=true`, `remote_git_clone`, branch `main`, a clean
-clone/tree, 136 passing checks, 462 tests in 57.671 seconds with two expected
-skips, Task 95 focused tests 5/5, documentation links
-`checked=197 local_links=53 errors=0`, valid Stage 0/toolchain checks with
-native status `blocked`, and zero failures. Task 95 is therefore `verified`.
+and verified-state revision `db7fc7d789f6672bc3e87102b9f188ea5f982ab9` were
+pushed to the authorized public remote. The independent public clone gate at
+the verified-state revision reports `all_checks_passed=true`,
+`remote_git_clone`, branch `main`, a clean clone/tree, 136 passing checks, 462
+tests in 56.838 seconds with two expected skips, Task 95 focused tests 5/5,
+documentation links `checked=197 local_links=53 errors=0`, valid Stage
+0/toolchain checks with native status `blocked`, and zero failures. Task 95 is
+therefore `verified`.
 
 This verification covers token spans/source mapping only. Task 96 remains the
 next global task and must not be started in this Task 95 promotion.
