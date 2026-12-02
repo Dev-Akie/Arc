@@ -72,11 +72,12 @@ toolchain validation reports `lock_valid=true` with native status
 `5dd27a94f941bd893867fa3dfdec22a422e661b1`, and verified-state commit
 `242e426704dcaa842f6eb4986e1912f29b8219ee` were pushed to `main`.
 Project-board synchronization commit
-`5946cab9653385d9afd30044fb93bcecb169a168` is the current remote revision.
-A fresh public remote clone at that revision passed
+`5946cab9653385d9afd30044fb93bcecb169a168` synchronized the project board.
+Evidence-sync commit `98a3e760f3445adbb9766bac9311362121963fd4` is the
+current remote revision. A fresh public remote clone at that revision passed
 `all_checks_passed=true`, `clone_mode=remote_git_clone`, clean clone/tree, and
 128/128 checks including the dedicated Task 87 contract. Its complete suite
-passed 421 tests in 55.562 seconds with two expected skips; its generated
+passed 421 tests in 57.794 seconds with two expected skips; its generated
 audit emitted 770 records; and documentation links passed
 `checked=181 local_links=53 errors=0`.
 

@@ -1196,11 +1196,12 @@ Tasks 1–770 audit against `Arc.md:8051`: “Define the complete token enum fro
 `compiler/stage0/arc0/tokens.py`; `tests/test_task_87_token_enum.py` passes
 5/5; the complete suite passes 421 tests; verified-state commit
 `242e426704dcaa842f6eb4986e1912f29b8219ee` and board-sync revision
-`5946cab9653385d9afd30044fb93bcecb169a168` were pushed; and the public
-remote reproduction at `5946cab9653385d9afd30044fb93bcecb169a168` passed
-128/128 checks with a clean clone/tree, 421 tests in 55.562 seconds with two
-expected skips, a 770-record audit, and documentation links `checked=181
-local_links=53 errors=0`. Task 88 is now the next globally eligible task.
+`5946cab9653385d9afd30044fb93bcecb169a168` were pushed. Evidence-sync
+revision `98a3e760f3445adbb9766bac9311362121963fd4` is the current remote
+revision; its public remote reproduction passed 128/128 checks with a clean
+clone/tree, 421 tests in 57.794 seconds with two expected skips, a 770-record
+audit, and documentation links `checked=181 local_links=53 errors=0`. Task 88
+is now the next globally eligible task.
 This cross-range
 note does not change Task 777's `implemented_not_verified` status, Task 791's
 `implemented_not_verified` status, Task 792's `partially_implemented`
