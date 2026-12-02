@@ -14702,6 +14702,31 @@ incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and
 Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 101 implementation
+
+Global Task 101 is the earliest globally incomplete task after the already
+verified Task 100, against its exact authoritative definition at `Arc.md:8065`:
+“Verify that tokenizing the entire valid and invalid fixture corpus is
+deterministic.” The Task 101 manifest, record, ADR 0043, runner, focused tests,
+contributor-gate entry, and CI entry are now present.
+
+Task 101 is currently `implemented_not_verified`. The test-first red run failed
+4/4 while its record was absent; the focused green contract passes 4/4. The
+runner covers all 100 valid fixtures under `fixtures/valid/` and all 105 files
+under `fixtures/invalid/`, including five legacy invalid fixtures. It performs
+two independent canonical lexer passes over 205 files, observes 4,575 tokens
+and 30 diagnostics, and currently reports zero mismatches, source-load
+failures, or EOF/span invariant failures. The complete local suite passes 487
+tests in 517.475 seconds; the generated 770-record audit, documentation,
+toolchain, compileall, and diff gates pass. The synchronized commit/push and
+independent public-clone verification remain pending.
+
+This sequence update does not change Task 100's `verified` status or the
+historical Task 777, Task 791, Task 792, and Task 812 classifications. Python
+remains only the temporary Stage 0 bootstrap; the reference evaluator remains
+separate from compiler/native compilation; native output and Arc self-hosting
+are not claimed. Task 102 must not start until Task 101 is fully verified.
+
 ## Current authoritative sequence during Global Task 97 implementation
 
 Global Task 97 is the earliest globally incomplete task and is the active

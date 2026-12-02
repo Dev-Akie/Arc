@@ -1,0 +1,31 @@
+{
+  "schema": "arc-task-101-tokenization-determinism-v1",
+  "task": 101,
+  "definition": "Verify that tokenizing the entire valid and invalid fixture corpus is deterministic.",
+  "corpus": {
+    "roots": {
+      "valid": "fixtures/valid",
+      "invalid": "fixtures/invalid"
+    },
+    "counts": {
+      "valid": 100,
+      "invalid": 105,
+      "total": 205
+    },
+    "includes_legacy_invalid_fixtures": true
+  },
+  "validation": {
+    "runs_per_fixture": 2,
+    "ordering": "relative-posix-path-ascending",
+    "source_loading": "canonical Arc UTF-8/LF source policy",
+    "token_stream_schema": "arc-token-stream-v1",
+    "diagnostic_serialization": "DiagnosticBag.as_json()",
+    "comparison": "byte-for-byte canonical token and diagnostic streams",
+    "digest_algorithm": "SHA-256"
+  },
+  "expected": {
+    "combined_sha256": "209972436a931740ea2399975f2e74c9cf8801a5f09f7de45d18640c94ae7ecc",
+    "token_stream_sha256": "6649d31131756c5116ae48a2c4c6a3aff5fb0320fe62572fd0a083feead8b9e3",
+    "diagnostic_stream_sha256": "8a3413c2ee70a242b472c646c3b63eff83f2fb49f17bf23adef8f2ffc195d760"
+  }
+}

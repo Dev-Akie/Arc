@@ -1858,6 +1858,24 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
 
+## Current authoritative sequence during Global Task 101 implementation
+
+Task 100 is already `verified`. Global Task 101 is the earliest globally
+incomplete task against the exact definition in `Arc.md:8065`: “Verify that
+tokenizing the entire valid and invalid fixture corpus is deterministic.”
+
+Task 101 is currently `implemented_not_verified`. Its manifest, decision record,
+runner, focused tests, contributor gate, and CI gate are present. The focused
+contract passes 4/4 and covers all 100 valid plus 105 invalid fixtures with two
+canonical lexer passes: 205 files, 4,575 tokens, 30 diagnostics, zero stream
+mismatches, zero source-load failures, and zero EOF/span invariant failures.
+The complete local suite passes 487 tests in 517.475 seconds; the generated
+770-record audit, documentation, toolchain, compileall, and diff gates pass.
+The synchronized evidence commit/push and independent public-clone gate remain
+pending. Task 102 must not start until Task 101 is verified. Python remains
+temporary Stage 0, the reference evaluator remains separate, native output is
+not claimed, and Arc self-hosting remains unfinished.
+
 ## Current authoritative sequence during Global Task 99 implementation
 
 Global Task 99 is the earliest globally incomplete task and is the active

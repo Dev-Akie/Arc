@@ -817,9 +817,9 @@
       "task": 101,
       "definition": "Verify that tokenizing the entire valid and invalid fixture corpus is deterministic.",
       "spec_source": "Arc.md:8065",
-      "status": "not_started",
-      "evidence": "The entire valid/invalid fixture tokenization determinism gate is not implemented.",
-      "limitation": ""
+      "status": "implemented_not_verified",
+      "evidence": "scripts/check_fixture_tokenization_determinism.py, docs/task-101-tokenization-determinism.json, docs/task-101-tokenization-determinism.md, and tests/test_task_101_tokenization_determinism.py provide the complete valid/invalid fixture-corpus determinism harness. The focused contract passes 4/4 and covers all 100 valid plus 105 invalid fixtures with two canonical lexer passes.",
+      "limitation": "The complete Task 101 focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 102,

@@ -218,6 +218,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
             "lexer fuzz corpus",
             [sys.executable, "-m", "unittest", "tests.test_task_99_lexer_fuzz", "-q"],
         ),
+        (
+            "fixture tokenization determinism",
+            [sys.executable, "-m", "unittest", "tests.test_task_101_tokenization_determinism", "-q"],
+        ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
     )
     for name, command in commands:

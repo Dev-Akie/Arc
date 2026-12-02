@@ -701,6 +701,19 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(records[98]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-099-lexer-fuzz.md", records[98]["evidence"])
         self.assertIn("fuzz", records[98]["limitation"])
+        self.assertEqual(
+            records[99]["definition"],
+            "Add a `tokens` CLI view that displays token kind, lexeme, and source span.",
+        )
+        self.assertEqual(records[99]["status"], "verified")
+        self.assertIn("tokens CLI", records[99]["evidence"])
+        self.assertEqual(
+            records[100]["definition"],
+            "Verify that tokenizing the entire valid and invalid fixture corpus is deterministic.",
+        )
+        self.assertIn(records[100]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-101-tokenization-determinism.md", records[100]["evidence"])
+        self.assertIn("verification", records[100]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

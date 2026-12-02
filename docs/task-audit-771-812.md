@@ -1188,6 +1188,30 @@ status, Task 792's `partially_implemented` status, or Task 812's
 reference evaluator remains separate, native output is not claimed, and Arc
 self-hosting remains incomplete.
 
+## Cross-range context during Global Task 101 implementation
+
+Global Task 101 is outside this Part XL task range but is now the active global
+task after the verified Task 100. Its exact definition remains the
+authoritative `Arc.md:8065` text: “Verify that tokenizing the entire valid and
+invalid fixture corpus is deterministic.” Task 101 is currently
+`implemented_not_verified`; this cross-range note does not promote it.
+
+The Task 101 manifest, record, ADR 0043, runner, focused tests, contributor
+gate, and CI gate are present. The focused contract passes 4/4 and the runner
+checks 100 valid plus 105 invalid fixtures in two canonical lexer passes,
+observing 205 files, 4,575 tokens, and 30 diagnostics with zero mismatches,
+source-load failures, or EOF/span invariant failures. The complete local suite
+passes 487 tests in 517.475 seconds; generated audit, documentation, toolchain,
+compileall, and diff gates pass. Synchronized evidence commit/push and public
+remote-parity checks remain pending. Task 102 must not start until Task 101 is
+verified.
+
+This does not change Task 777's `implemented_not_verified`, Task 791's
+`implemented_not_verified`, Task 792's `partially_implemented`, or Task 812's
+`completed_out_of_sequence` status. Python remains temporary Stage 0, the
+reference evaluator remains separate from compiler/native compilation, native
+output is not claimed, and Arc self-hosting remains incomplete.
+
 ## Cross-range context during Global Task 99 implementation
 
 Global Task 99 is outside the numeric 771–812 range but is now the current

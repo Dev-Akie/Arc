@@ -286,7 +286,7 @@ tests prove only that subset.
 | 98 | `verified` | `docs/task-098-lexical-negative-tests.md`, `docs/task-098-lexical-negative-tests.json`, ADR 0041, `tests/golden/lexical_negative/`, and `tests/test_task_98_lexical_negative.py` provide 17 isolated fixtures across malformed characters, malformed literals, malformed comments, and invalid escape sequences. The focused suite passes 5/5 and validates manifest-exact diagnostic sequences, lexical categories, source starts, and EOF behavior; the lexical/compiler compatibility slice passes 85/85; the contributor-gated complete suite passes 479 tests in 135.656 seconds with one expected skip; roadmap/board checks pass 14/14 after regenerating 64 phases and 860 tasks; documentation links pass `checked=203 local_links=53 errors=0`; toolchain, compileall, and diff gates pass with native status honestly `blocked`. Implementation commit `bea050c07c9e8e11745f7f73c5e0a3ab28870474` and verified-state commit `4f6730c7a1a0ce27aeb377f0b1bc27924a1680ca` are pushed. The final independent public remote-clone gate reports `all_checks_passed=true`, `check_count=139`, clean clone/tree, 479 remote tests in 60.478 seconds with two expected skips, Task 98 focused 5/5, a passing generated 770-record audit, and zero failures. Task 99 is next and remains separate. |
 | 99 | `verified` | `docs/task-099-lexer-fuzz.md`, `docs/task-099-lexer-fuzz.json`, `decisions/0042-task-099-lexer-fuzz.md`, `tests/fuzz/lexer_fuzz.py`, `tests/fuzz/__init__.py`, and `tests/test_task_99_lexer_fuzz.py` provide a bounded deterministic arbitrary-byte/Unicode lexer-fuzz harness. The focused contract passes 4/4 over 128 byte and 128 Unicode cases, with zero failures, exactly one EOF token per case, and token/diagnostic character and UTF-8 span bounds. The complete local discovery suite passes 483 tests in 512.215s with zero failures; documentation links pass `checked=205 local_links=53 errors=0`; toolchain, compileall, and diff gates pass with native status honestly blocked. Implementation commit `91af14637c9622e114bcdac05c78c4f7d7b93a0d`, local-evidence commit `087cb1224dd0fefb254b6d938015cb7a59648893`, and verified-state commit `b41347870b4bb096dc2cd52c0f490436b80f6d85` are pushed. The independent public remote-clone gate at the verified state reports `all_checks_passed=true`, 140 checks, clean clone/tree, 483 tests in 59.151 seconds with two expected skips, Task 99 focused 4/4, a passing generated 770-record audit, and documentation `checked=205 local_links=53 errors=0`. Task 100 is previously verified; Task 101 is next. |
 | 100 | `verified` | The tokens CLI displays token kind, lexeme, and source span and is covered by tests. |
-| 101 | `not_started` | The entire valid/invalid fixture tokenization determinism gate is not implemented. |
+| 101 | `implemented_not_verified` | `scripts/check_fixture_tokenization_determinism.py`, `docs/task-101-tokenization-determinism.json`, `docs/task-101-tokenization-determinism.md`, and `tests/test_task_101_tokenization_determinism.py` provide the complete lexer determinism harness for all 100 valid and 105 invalid fixtures. The focused contract passes 4/4; the two-pass runner reports 205 fixtures, 4,575 tokens, 30 diagnostics, no mismatches, no source-load failures, and no EOF/span invariant failures. The complete contributor-gated suite, synchronized records, final commit, push, and independent public remote-parity evidence remain pending. |
 | 102–121 | `partially_implemented` | `parser.py` and `ast.py` cover the documented subset including core control-flow syntax; full grammar coverage, source-preserving AST rules, golden tests, and adversarial recovery are absent. |
 | 122–132 | `partially_implemented` | Diagnostics and formatter code/tests exist, including formatter checks; color modes, complete diagnostic corpus, and all specified formatter guarantees are not evidenced. |
 | 133–147 | `partially_implemented` | Name resolution, scopes, unknown-name checks, return/break/continue/switch checks exist in `semantics.py`; full definite-initialization and property-based coverage is missing. |
@@ -1780,6 +1780,29 @@ Task 56 remains `deferred`; Task 777 and Task 791 remain
 Task 812 remains `completed_out_of_sequence`. Python remains temporary Stage 0,
 the reference evaluator remains separate, native output is not claimed, and
 Arc self-hosting remains incomplete.
+
+## Current authoritative sequence during Global Task 101 implementation
+
+Task 101 is the first incomplete task after verified Task 100. Its exact
+definition remains the authoritative `Arc.md:8065` text: “Verify that
+tokenizing the entire valid and invalid fixture corpus is deterministic.” The
+individual audit row above is `implemented_not_verified`, not `verified`.
+
+Evidence now includes `scripts/check_fixture_tokenization_determinism.py`,
+`docs/task-101-tokenization-determinism.json`,
+`docs/task-101-tokenization-determinism.md`, ADR 0043, and
+`tests/test_task_101_tokenization_determinism.py`. The focused contract passes
+4/4 and checks 205 fixtures (100 valid and 105 invalid), 4,575 tokens, and 30
+diagnostics across two canonical runs with zero mismatches, source-load
+failures, or EOF/span invariant failures. The complete local suite passes 487
+tests in 517.475 seconds; the generated audit, documentation, toolchain,
+compileall, and diff gates pass. The evidence commit/push and public
+remote-clone cycle are still pending, so Task 102 has not started.
+
+Python remains temporary Stage 0; the reference evaluator remains separate
+from compiler/native compilation; native output and Arc self-hosting are not
+claimed. The out-of-sequence statuses for Tasks 777, 791, 792, and 812 remain
+unchanged.
 
 ## Current authoritative sequence during Global Task 85 implementation
 
