@@ -1936,7 +1936,7 @@ native/self-hosting objective. Task 56 remains `deferred`; Task 777 and Task
 
 ## Current authoritative sequence during Global Task 92 implementation
 
-Global Task 92 is currently `implemented_not_verified` against its exact
+Global Task 92 is now `verified` against its exact
 authoritative definition at `Arc.md:8056`: “Implement string literals, escape
 sequences, invalid escape diagnostics, and unterminated-string diagnostics.”
 The existing Stage 0 lexer implements the Task 36-frozen normal/raw strings,
@@ -1948,8 +1948,12 @@ and roadmap assertion are present; `tests.test_task_92_string_literals` passes
 complete local suite passes 447 tests in 113.083 seconds with one
 environment-owned skip. Documentation links pass `checked=191 local_links=53
 errors=0`; audit/board/toolchain/manifest/compileall, roadmap, and diff gates
-pass. The synchronized status promotion, commit/push, and public remote-clone
-evidence remain pending. Task 93 must not start.
+pass. The pre-promotion public clone at
+`3ffbaf5bcbfd57803da4a749f3ec41da7ae9fde2` passes 133/133 checks with a clean
+clone/tree, 447 tests in 56.072 seconds with two expected skips, and
+documentation links `checked=191 local_links=53 errors=0`. The synchronized
+promotion is this update and will be independently re-checked before Task 93
+starts.
 
 This record preserves the temporary Python Stage 0 boundary, the separation of
 the reference evaluator from compiler/native compilation, and the incomplete

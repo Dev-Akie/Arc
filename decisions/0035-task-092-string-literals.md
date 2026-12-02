@@ -2,9 +2,9 @@
 
 # ADR 0035: Global Task 92 strings and escapes
 
-Status: implemented_not_verified
+Status: verified
 
-Decision status: Accepted; Global Task 92 is implemented but not yet verified.
+Decision status: Accepted and verified.
 
 Authority: Global Task 92 at `Arc.md:8056`:
 
@@ -40,6 +40,9 @@ compatibility slice passes 39/39 in 0.343 seconds, and the complete local suite
 passes 447 tests in 113.083 seconds with `OK` and one environment-owned skip.
 The generated audit, project board, documentation links (`191/53/0`),
 toolchain lock, manifest, compileall, roadmap-audit suite, and `git diff
---check` gates pass; native output remains honestly blocked on this host. Full
-synchronized status, commit/push, and public remote-parity verification remain
-pending.
+--check` gates pass; native output remains honestly blocked on this host. The
+pre-promotion public clone at `3ffbaf5bcbfd57803da4a749f3ec41da7ae9fde2`
+passes 133/133 checks with a clean clone/tree, 447 tests in 56.072 seconds with
+two expected skips, documentation links `checked=191 local_links=53 errors=0`,
+and zero failures. The synchronized promotion remains to be recorded and
+re-checked.

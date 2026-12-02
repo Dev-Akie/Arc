@@ -1277,8 +1277,8 @@ Arc self-hosting remains incomplete.
 
 ## Cross-range context during Global Task 92 implementation
 
-Global Task 92 is outside this Part XL task range and is currently
-`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8056`:
+Global Task 92 is outside this Part XL task range and is now
+`verified` in the Tasks 1–770 audit against `Arc.md:8056`:
 “Implement string literals, escape sequences, invalid escape diagnostics, and
 unterminated-string diagnostics.” The existing Stage 0 lexer implements the
 Task 36-frozen normal/raw string forms, simple and Unicode scalar escapes,
@@ -1289,9 +1289,12 @@ are present; `tests/test_task_92_string_literals.py` passes 6/6, the string
 compatibility slice passes 39/39 in 0.343 seconds, and the complete local suite
 passes 447 tests in 113.083 seconds with one environment-owned skip.
 Documentation links pass `checked=191 local_links=53 errors=0`; audit/board/
-toolchain/manifest/compileall/roadmap/diff gates pass. Synchronized-record,
-commit/push, and public remote-clone evidence remain pending, so Task 93 must
-not start.
+toolchain/manifest/compileall/roadmap/diff gates pass. The pre-promotion
+public clone at `3ffbaf5bcbfd57803da4a749f3ec41da7ae9fde2` passes 133/133
+checks with a clean clone/tree, 447 tests in 56.072 seconds with two expected
+skips, documentation links `checked=191 local_links=53 errors=0`, and zero
+failures. The synchronized promotion is this update and will be independently
+re-checked before Task 93 starts.
 
 This cross-range note does not change Task 777's `implemented_not_verified`
 status, Task 791's `implemented_not_verified` status, Task 792's

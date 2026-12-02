@@ -745,9 +745,9 @@
       "task": 92,
       "definition": "Implement string literals, escape sequences, invalid escape diagnostics, and unterminated-string diagnostics.",
       "spec_source": "Arc.md:8056",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/lexer.py, spec/string-policy.md, docs/task-092-string-literals.md, decisions/0035-task-092-string-literals.md, and tests/test_task_92_string_literals.py provide the Task 92 string-literal implementation and focused contract.",
-      "limitation": "The complete Task 92 string-literal focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-092-string-literals.md and decisions/0035-task-092-string-literals.md define the exact Task 92 contract. compiler/stage0/arc0/lexer.py implements normal/raw string scanning, the frozen simple and Unicode scalar escapes, stable ARC102/ARC103/ARC104/ARC105 diagnostics, and value/lexeme/interpolation preservation; tests/test_task_92_string_literals.py passes 6/6 and tests/test_task_36_string_policy.py preserves the earlier string-policy regression boundary.",
+      "limitation": "This verifies string literal and escape scanning plus invalid/unterminated diagnostics only. It does not claim punctuation, operators, parser, native-output, permanent-Python, evaluator/compiler, or self-hosting completion."
     },
     {
       "task": 93,

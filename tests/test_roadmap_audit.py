@@ -649,7 +649,7 @@ class RoadmapAuditTests(unittest.TestCase):
             records[91]["definition"],
             "Implement string literals, escape sequences, invalid escape diagnostics, and unterminated-string diagnostics.",
         )
-        self.assertIn(records[91]["status"], {"implemented_not_verified", "verified"})
+        self.assertEqual(records[91]["status"], "verified")
         self.assertIn("task-092-string-literals.md", records[91]["evidence"])
         self.assertIn("string", records[91]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
