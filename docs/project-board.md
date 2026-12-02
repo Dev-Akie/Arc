@@ -615,7 +615,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 
 Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 
-### Task 87: `implemented_not_verified`
+### Task 87: `verified`
 
 - Definition: Define the complete token enum from `Arc.ebnf`.
 - Source: `Arc.md:8051`
