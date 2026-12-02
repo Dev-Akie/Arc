@@ -567,6 +567,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Task 82", records[80]["limitation"])
         self.assertEqual(records[81]["status"], "implemented_not_verified")
         self.assertIn("compiler/stage0/arc0/pipeline.py", records[81]["evidence"])
+        self.assertEqual(
+            records[81]["definition"],
+            "Implement internal compiler result/error types; avoid uncontrolled process termination for ordinary source errors.",
+        )
+        self.assertIn("docs/task-082-compiler-results.md", records[81]["evidence"])
+        self.assertIn("tests/test_task_82_compiler_results.py", records[81]["evidence"])
+        self.assertIn("complete repository", records[81]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

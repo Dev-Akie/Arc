@@ -124,6 +124,7 @@ TASK_78_RECORD = ROOT / "docs" / "task-078-cli-arguments.md"
 TASK_79_RECORD = ROOT / "docs" / "task-079-source-file-loading.md"
 TASK_80_RECORD = ROOT / "docs" / "task-080-source-mapping.md"
 TASK_81_RECORD = ROOT / "docs" / "task-081-diagnostics.md"
+TASK_82_RECORD = ROOT / "docs" / "task-082-compiler-results.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -1842,6 +1843,35 @@ def task_81_record_is_verified() -> bool:
     return any(line.strip() == "Status: verified" for line in text.splitlines())
 
 
+def verify_task_82_focused_tests() -> None:
+    """Require the public compiler-result/error acceptance tests."""
+    if not TASK_82_RECORD.is_file():
+        raise RuntimeError(f"missing Task 82 compiler-result record: {TASK_82_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_82_compiler_results", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 82 cannot be promoted until its compiler-result tests pass\n"
+            + details
+        )
+
+
+def task_82_record_is_verified() -> bool:
+    """Require the Task 82 compiler-result record to be promoted explicitly."""
+    try:
+        text = TASK_82_RECORD.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return any(line.strip() == "Status: verified" for line in text.splitlines())
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -1976,6 +2006,7 @@ def classify(
     task_79_verified: bool,
     task_80_verified: bool,
     task_81_verified: bool,
+    task_82_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -2764,14 +2795,24 @@ def classify(
             "compiler/stage0/arc0/diagnostics.py has the existing diagnostic seam and the Task 81 implementation now adds explicit category/severity/code metadata and stable formatting; docs/task-081-diagnostics.md, decisions/0024-task-081-diagnostics.md, and tests/test_task_81_diagnostics.py provide the dedicated record, ADR, and acceptance gate.",
             "Task 81's complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete; Task 82 is not being started out of sequence.",
         )
-    apply_range(
-        records,
-        82,
-        82,
-        "implemented_not_verified",
-        "compiler/stage0/arc0/pipeline.py, diagnostics.py, and CLI paths provide preliminary CompileResult, RuntimeFailure, and controlled source-error handling.",
-        "The dedicated Task 82 compiler-result/error record, focused acceptance gate, and complete verification cycle are not yet complete; Task 82 must not be used to justify skipping Task 81.",
-    )
+    if task_82_verified:
+        apply_range(
+            records,
+            82,
+            82,
+            "verified",
+            "docs/task-082-compiler-results.md and decisions/0025-task-082-compiler-results.md define the result/error contract. compiler/stage0/arc0/pipeline.py provides CompilerResult and CompileResult values; compiler/stage0/arc0/diagnostics.py provides CompilerError; tests/test_task_82_compiler_results.py verifies structured failures, success values, controlled library behavior, and CLI status mapping.",
+            "This verifies the Stage 0 compiler result/error boundary only. Task 83 configuration remains separate; Python remains temporary, native output is not claimed, the reference evaluator remains separate, and Arc self-hosting remains incomplete.",
+        )
+    else:
+        apply_range(
+            records,
+            82,
+            82,
+            "implemented_not_verified",
+            "compiler/stage0/arc0/pipeline.py now provides CompilerResult/CompileResult values and compiler/stage0/arc0/diagnostics.py provides CompilerError; docs/task-082-compiler-results.md, decisions/0025-task-082-compiler-results.md, and tests/test_task_82_compiler_results.py provide the dedicated record, ADR, and acceptance gate.",
+            "Task 82's complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete; Task 83 is not being started out of sequence.",
+        )
     apply_range(records, 83, 84, "partially_implemented", "config.py/version JSON reporting and machine-readable diagnostics exist.", "There is no complete compiler configuration object or deterministic build-log contract.")
     apply_range(records, 85, 85, "verified", "The final unittest suite includes CLI, source, diagnostics, and formatter coverage.")
     apply_range(records, 86, 86, "implemented_not_verified", "scripts/check_reproducible_stage0.py verifies a clean-copy bootstrap test run.", "It does not build a native Stage 0 executable from a clean external clone.")
@@ -2915,8 +2956,9 @@ def main() -> int:
     verify_task_79_focused_tests()
     verify_task_80_focused_tests()
     verify_task_81_focused_tests()
+    verify_task_82_focused_tests()
     verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified())
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

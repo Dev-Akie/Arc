@@ -15109,3 +15109,27 @@ Task 56 remains `deferred`; Task 777 and Task 791 remain
 Task 812 remains `completed_out_of_sequence`. Python remains temporary Stage
 0, the reference evaluator remains separate, native output is not claimed,
 and Arc self-hosting remains incomplete.
+
+## Current authoritative sequence during Global Task 82 implementation
+
+Global Task 82 is `implemented_not_verified` against the exact authoritative
+definition at `Arc.md:8037`: “Implement internal compiler result/error types;
+avoid uncontrolled process termination for ordinary source errors.” The
+temporary Stage 0 implementation adds structured `CompilerResult[T]` and
+`CompileResult` values in `compiler/stage0/arc0/pipeline.py` and
+`CompilerError` values in `compiler/stage0/arc0/diagnostics.py`. Ordinary
+source errors remain library values; the CLI alone maps them to a host-process
+exit status. The dedicated task record, ADR, focused acceptance tests,
+generator gate, and CI gate are present, and the focused gate passes 4/4.
+The complete suite, clean-clone, synchronized-record, and remote-parity
+verification cycle remains pending. Task 83 has not started; its exact
+definition at `Arc.md:8038` is: “Implement a compiler configuration object
+for edition, target, optimization mode, output path, and diagnostics format.”
+
+This appendix does not modify the official roadmap definition or imply that
+Python is Arc's permanent compiler. The reference evaluator remains separate
+from compiler/native compilation, native output is not claimed, and the
+Arc-written self-hosting objective remains incomplete. Task 56 remains
+`deferred`; Task 777 and Task 791 remain `implemented_not_verified`; Task 792
+remains `partially_implemented`; and Task 812 remains
+`completed_out_of_sequence`.

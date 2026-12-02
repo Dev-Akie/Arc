@@ -1166,3 +1166,24 @@ The final public clone at
 `52dc4edf1544094a184d9ce96927fa95f46d1b66` passed all 126 recorded checks
 with a clean clone/tree and 394 tests with two expected skips. This Part XL
 evidence does not change Task 791 or Task 812 classifications.
+
+## Cross-range context during Global Task 82 implementation
+
+Global Task 82 is a Tasks 1–770 task and is currently
+`implemented_not_verified` against `Arc.md:8037`: “Implement internal
+compiler result/error types; avoid uncontrolled process termination for
+ordinary source errors.” Its Stage 0 result/error implementation is in
+`compiler/stage0/arc0/pipeline.py` and `compiler/stage0/arc0/diagnostics.py`;
+the dedicated record, ADR, focused tests, audit-generator gate, and CI gate
+are `docs/task-082-compiler-results.md`,
+`decisions/0025-task-082-compiler-results.md`, and
+`tests/test_task_82_compiler_results.py`. The focused gate passes 4/4, but
+the complete verification cycle and remote-parity evidence are pending, so
+Task 83 must not start.
+
+This cross-range note does not change Task 777's
+`implemented_not_verified` status, Task 791's `implemented_not_verified`
+status, Task 792's `partially_implemented` status, or Task 812's
+`completed_out_of_sequence` status. Python remains temporary Stage 0, the
+reference evaluator remains separate, native output is not claimed, and Arc
+self-hosting remains incomplete.

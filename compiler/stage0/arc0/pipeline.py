@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Generic, Iterable, TypeVar
 
 from .ast import Program
-from .diagnostics import DiagnosticBag, RuntimeFailure
+from .diagnostics import CompilerError, DiagnosticBag, DiagnosticSeverity, RuntimeFailure
 from .evaluator import EvaluationResult, Evaluator
 from .lexer import Lexer
 from .parser import Parser
@@ -14,16 +15,50 @@ from .source import SourceFile
 from .tokens import Token
 
 
+T = TypeVar("T")
+
+
+class CompilerResult(Generic[T]):
+    """A library-level compiler outcome that never exits the host process."""
+
+    def __init__(self, value: T | None, errors: Iterable[CompilerError] = ()) -> None:
+        self.value = value
+        self.errors = tuple(errors)
+
+    @property
+    def ok(self) -> bool:
+        return not self.errors
+
+    @property
+    def error(self) -> CompilerError | None:
+        return self.errors[0] if self.errors else None
+
+    @classmethod
+    def success(cls, value: T) -> "CompilerResult[T]":
+        return cls(value)
+
+    @classmethod
+    def failure(cls, error: CompilerError | Iterable[CompilerError]) -> "CompilerResult[T]":
+        errors = (error,) if isinstance(error, CompilerError) else tuple(error)
+        if not errors:
+            raise ValueError("a failed compiler result requires at least one error")
+        return cls(None, errors)
+
+
 @dataclass
-class CompileResult:
+class CompileResult(CompilerResult[Program]):
     source: SourceFile
     tokens: list[Token]
     program: Program
     diagnostics: DiagnosticBag
 
-    @property
-    def ok(self) -> bool:
-        return not self.diagnostics.has_errors
+    def __post_init__(self) -> None:
+        errors = tuple(
+            CompilerError.from_diagnostic(item)
+            for item in self.diagnostics.items
+            if item.severity == DiagnosticSeverity.ERROR
+        )
+        CompilerResult.__init__(self, self.program if not errors else None, errors)
 
 
 def compile_source(text: str, path: str = "<memory>") -> CompileResult:

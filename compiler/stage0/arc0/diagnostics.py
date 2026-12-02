@@ -133,6 +133,49 @@ class Diagnostic:
         return item
 
 
+@dataclass(frozen=True)
+class CompilerError:
+    """Structured internal compiler failure without host-process termination."""
+
+    diagnostic: Diagnostic
+    phase: str
+
+    def __post_init__(self) -> None:
+        phase = str(self.phase).strip().lower()
+        if not phase:
+            raise ValueError("compiler error phase must not be empty")
+        object.__setattr__(self, "phase", phase)
+
+    @classmethod
+    def from_diagnostic(cls, diagnostic: Diagnostic) -> "CompilerError":
+        return cls(diagnostic, diagnostic.category.value)
+
+    @property
+    def code(self) -> str:
+        return self.diagnostic.code
+
+    @property
+    def category(self) -> DiagnosticCategory:
+        return self.diagnostic.category
+
+    @property
+    def severity(self) -> DiagnosticSeverity:
+        return self.diagnostic.severity
+
+    @property
+    def message(self) -> str:
+        return self.diagnostic.message
+
+    @property
+    def span(self) -> SourceSpan | None:
+        return self.diagnostic.span
+
+    def to_dict(self) -> dict:
+        item = self.diagnostic.to_dict()
+        item["phase"] = self.phase
+        return item
+
+
 class DiagnosticBag:
     def __init__(self) -> None:
         self.items: list[Diagnostic] = []
