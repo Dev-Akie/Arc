@@ -32,15 +32,17 @@ The implementation boundary is `compiler/stage0/arc0/config.py` and
 ## Verification
 
 Implementation commit `6bd9215bffd2365c0ad2fadb19ceca2c933bb62a` was pushed to
-`https://github.com/Dev-Akie/Arc.git`. The focused Task 83 suite passed 5/5;
+`https://github.com/Dev-Akie/Arc.git`, followed by verified-state commit
+`a36a4fb2896daaa71330039c796880da74170e72`. The focused Task 83 suite passed 5/5;
 the compatibility slice passed 16/16; the roadmap/board gate passed 18/18
-combined tests; the complete suite passed 403 tests in 508.886 seconds with
+combined tests; the complete suite passed 403 tests in 366.489 seconds with
 `OK`; documentation links passed `checked=173 local_links=53 errors=0`;
 toolchain validation passed with native status `blocked`; and `git diff --check`
-passed. The public remote clean-clone reproduction at that revision reported
-`all_checks_passed=true`, 126/126 checks, no failures,
-`clean_git_clone=true`, `clean_tree_after_checks=true`, 403 tests in 46.166
-seconds with two expected skips, a 770-record generated audit, and
+passed. The final public remote clean-clone reproduction at
+`a36a4fb2896daaa71330039c796880da74170e72` reported `all_checks_passed=true`,
+126/126 checks, no failures, `clean_git_clone=true`,
+`clean_tree_after_checks=true`, 403 tests in 40.804 seconds with two expected
+skips, a 770-record generated audit, and
 documentation links `checked=173 local_links=53 errors=0`. These checks verify
 the temporary Python Stage 0 boundary only and do not claim native compilation,
 evaluator/native merger, or Arc self-hosting.

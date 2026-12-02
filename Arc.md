@@ -14685,11 +14685,12 @@ commit `6bd9215bffd2365c0ad2fadb19ceca2c933bb62a` added immutable
 `CompilerConfig` values and shared CLI options, together with the dedicated
 record, ADR, focused acceptance tests, CI gate, and synchronized audit
 evidence. The focused gate passed 5/5; the compatibility slice passed 16/16;
-the complete suite passed 403 tests in 508.886 seconds; the roadmap/board gate
+the complete suite passed 403 tests in 366.489 seconds; the roadmap/board gate
 passed; documentation links passed `checked=173 local_links=53 errors=0`;
-toolchain validation passed with native status `blocked`; and the public remote
-clean clone passed 126/126 checks with no failures, a clean clone, and a clean
-post-check tree.
+toolchain validation passed with native status `blocked`; and the final public
+remote clean clone at verified revision
+`a36a4fb2896daaa71330039c796880da74170e72` passed 126/126 checks with no
+failures, a clean clone, and a clean post-check tree.
 
 Task 84 is now the next globally eligible task. Its exact authoritative
 definition at `Arc.md:8039` is: “Implement deterministic build logs and

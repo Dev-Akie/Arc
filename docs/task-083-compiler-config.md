@@ -38,6 +38,8 @@ reproduction, and `git diff --check` must also pass.
 - Implementation commit: `6bd9215bffd2365c0ad2fadb19ceca2c933bb62a`
   (`feat: implement task 83 compiler config`), pushed to
   `https://github.com/Dev-Akie/Arc.git` on `main`.
+- Verified-state commit: `a36a4fb2896daaa71330039c796880da74170e72`
+  (`docs: verify task 83 compiler config`), pushed to `main`.
 - Focused Task 83 acceptance suite: 5/5 passed.
 - Existing CLI/toolchain/Task 82 compatibility slice: 16/16 passed.
 - Roadmap and project-board gate: 18/18 combined tests passed; the generated
@@ -48,14 +50,14 @@ reproduction, and `git diff --check` must also pass.
   tools; native status remains honestly `blocked` on this Windows host because
   no verified x86-64 Linux/ELF assembler-linker path is available.
 - Python byte-compilation and `git diff --check` passed.
-- Complete local suite: 403 tests in 508.886 seconds, `OK`.
-- Public remote clean-clone reproduction at the pushed implementation revision
-  `6bd9215bffd2365c0ad2fadb19ceca2c933bb62a`: `all_checks_passed=true`,
-  126/126 checks, no failures, `clean_git_clone=true`, and
-  `clean_tree_after_checks=true`; its complete-suite check passed 403 tests in
-  46.166 seconds with two expected skips, its generated-audit check emitted
-  770 records, and its documentation-link check passed
-  `checked=173 local_links=53 errors=0`.
+- Complete local suite: 403 tests in 366.489 seconds, `OK`.
+- Final public remote clean-clone reproduction at verified revision
+  `a36a4fb2896daaa71330039c796880da74170e72`: `clone_mode=remote_git_clone`,
+  `all_checks_passed=true`, 126/126 checks, no failures,
+  `clean_git_clone=true`, and `clean_tree_after_checks=true`; its
+  complete-suite check passed 403 tests in 40.804 seconds with two expected
+  skips, its generated-audit check emitted 770 records, and its
+  documentation-link check passed `checked=173 local_links=53 errors=0`.
 
 Task 83 verifies the Stage 0 configuration boundary only. Python remains
 temporary, the reference evaluator remains separate, native output is not

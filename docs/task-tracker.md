@@ -1867,10 +1867,11 @@ mode, output path, and diagnostics format.” Implementation commit
 boundary, shared CLI options, dedicated record, ADR, focused tests, CI gate,
 and synchronized audit evidence. The focused gate passed 5/5; the
 compatibility slice passed 16/16; the complete suite passed 403 tests in
-508.886 seconds; the roadmap/board gate passed; documentation links passed
+366.489 seconds; the roadmap/board gate passed; documentation links passed
 `checked=173 local_links=53 errors=0`; toolchain validation passed with native
-status `blocked`; and the public remote clean clone passed 126/126 checks with
-no failures, a clean clone, and a clean post-check tree.
+status `blocked`; and the final public remote clean clone at verified revision
+`a36a4fb2896daaa71330039c796880da74170e72` passed 126/126 checks with no
+failures, a clean clone, and a clean post-check tree.
 
 Task 84 is now the next globally eligible task. Its exact definition at
 `Arc.md:8039` is: “Implement deterministic build logs and machine-readable
