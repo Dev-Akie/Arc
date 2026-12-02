@@ -611,9 +611,9 @@ class RoadmapAuditTests(unittest.TestCase):
             records[86]["definition"],
             "Define the complete token enum from `Arc.ebnf`.",
         )
-        self.assertEqual(records[86]["status"], "implemented_not_verified")
+        self.assertEqual(records[86]["status"], "verified")
         self.assertIn("tokens.py", records[86]["evidence"])
-        self.assertIn("Task 87", records[86]["limitation"])
+        self.assertIn("token-vocabulary boundary", records[86]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

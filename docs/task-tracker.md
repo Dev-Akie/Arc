@@ -1860,7 +1860,7 @@ incomplete.
 
 ## Current authoritative sequence during Global Task 87 implementation
 
-Global Task 87 is `implemented_not_verified` against its exact authoritative
+Global Task 87 is `verified` against its exact authoritative
 definition at `Arc.md:8051`: “Define the complete token enum from
 `Arc.ebnf`.” `compiler/stage0/arc0/tokens.py` now provides the
 string-compatible `TokenKind` enum, explicit grammar spellings, keyword/type/
@@ -1872,9 +1872,15 @@ the board remains 64 phases and 860 tasks; documentation links pass
 `checked=181 local_links=53 errors=0`; the Stage 0 manifest remains
 `status=bootstrap_compiler` with `native_output=false`; toolchain validation
 remains valid with native status `blocked`; compileall and
-`git diff --check` pass. The implementation is not yet promoted or pushed;
-Task 87 remains `implemented_not_verified` until the synchronized commit,
-public remote clone, and final evidence cycle pass. Do not start Task 88.
+`git diff --check` pass. Implementation commit
+`14a9499a339a83ba5c57ae9ba4b72d1a36006f4e`, contributor-gate commit
+`e9b7749359ccb7e676fd51b121e352ee30f61353`, and gate-marker correction
+`5dd27a94f941bd893867fa3dfdec22a422e661b1` were pushed to `main`. A
+fresh public remote clone at `5dd27a94f941bd893867fa3dfdec22a422e661b1`
+passed 128/128 checks with a clean clone/tree, 421 tests in 54.790 seconds
+with two expected skips, a passing 770-record audit, and documentation links
+`checked=181 local_links=53 errors=0`. Task 87 is verified only for the
+token-vocabulary boundary; Task 88 is now the next globally eligible task.
 
 Python remains only the temporary Stage 0 bootstrap; the reference evaluator
 remains separate from compiler/native compilation; native output is not

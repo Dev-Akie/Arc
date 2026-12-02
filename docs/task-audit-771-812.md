@@ -1188,6 +1188,23 @@ status, Task 792's `partially_implemented` status, or Task 812's
 reference evaluator remains separate, native output is not claimed, and Arc
 self-hosting remains incomplete.
 
+## Cross-range context after Global Task 87
+
+Global Task 87 is outside this Part XL task range and is `verified` in the
+Tasks 1–770 audit against `Arc.md:8051`: “Define the complete token enum from
+`Arc.ebnf`.” The string-compatible `TokenKind` vocabulary is implemented in
+`compiler/stage0/arc0/tokens.py`; `tests/test_task_87_token_enum.py` passes
+5/5; the complete suite passes 421 tests; and the public remote reproduction
+at `5dd27a94f941bd893867fa3dfdec22a422e661b1` passed 128/128 checks with a
+clean clone/tree, 421 tests in 54.790 seconds with two expected skips, a
+770-record audit, and documentation links `checked=181 local_links=53
+errors=0`. Task 88 is now the next globally eligible task. This cross-range
+note does not change Task 777's `implemented_not_verified` status, Task 791's
+`implemented_not_verified` status, Task 792's `partially_implemented`
+status, or Task 812's `completed_out_of_sequence` status. Python remains
+temporary Stage 0, the reference evaluator remains separate, native output is
+not claimed, and Arc self-hosting remains incomplete.
+
 ## Cross-range context during Global Task 86 implementation
 
 Global Task 86 is outside this Part XL task range and is `verified` in the

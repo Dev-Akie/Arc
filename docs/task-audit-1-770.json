@@ -705,9 +705,9 @@
       "task": 87,
       "definition": "Define the complete token enum from `Arc.ebnf`.",
       "spec_source": "Arc.md:8051",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/tokens.py and tests/test_task_87_token_enum.py provide the Task 87 token-enum implementation and focused contract.",
-      "limitation": "The complete Task 87 focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-087-token-enum.md and decisions/0030-task-087-token-enum.md define the exact Task 87 contract. compiler/stage0/arc0/tokens.py provides the string-compatible TokenKind enum, explicit grammar spellings, keyword/type/operator/punctuation inventories, spelling lookup, and legacy-kind normalization; tests/test_task_87_token_enum.py passes 5/5.",
+      "limitation": "This verifies the token-vocabulary boundary only. It does not claim that every later lexical feature is already scanned, native output exists, Python is permanent, the reference evaluator is a compiler, or Arc is self-hosting."
     },
     {
       "task": 88,

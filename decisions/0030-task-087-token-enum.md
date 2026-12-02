@@ -2,7 +2,7 @@
 
 # ADR 0030: Global Task 87 complete token enum
 
-Status: Proposed; Global Task 87 implemented_not_verified
+Status: Accepted; Global Task 87 verified
 
 Authority: Global Task 87 at `Arc.md:8051`:
 
@@ -38,5 +38,13 @@ tests in 464.630 seconds. The generated audit emits 770 records,
 documentation links pass `checked=181 local_links=53 errors=0`, the Stage 0
 manifest remains `native_output=false`, toolchain validation remains valid
 with native status `blocked`, and compileall plus `git diff --check` pass.
-Complete-suite, synchronized-commit, push, and public remote-parity evidence
-are not yet complete, so the decision remains implemented_not_verified.
+Implementation commit `14a9499a339a83ba5c57ae9ba4b72d1a36006f4e`,
+contributor-gate commit `e9b7749359ccb7e676fd51b121e352ee30f61353`, and
+gate-marker correction `5dd27a94f941bd893867fa3dfdec22a422e661b1` were
+pushed to `main`. The fresh public remote clone at
+`5dd27a94f941bd893867fa3dfdec22a422e661b1` passed 128/128 checks with a
+clean clone/tree, 421 tests in 54.790 seconds with two expected skips, a
+770-record audit, and documentation links
+`checked=181 local_links=53 errors=0`. Task 87 is verified only for the
+token-vocabulary boundary; native output, permanent Python, evaluator/native
+equivalence, and Arc self-hosting remain unclaimed.
