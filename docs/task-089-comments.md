@@ -2,7 +2,7 @@
 
 # Global Task 89 — single-line and block comments
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -63,8 +63,13 @@ The focused suite passes 5/5. The lexical compatibility slice
 `tests.test_task_89_comments`, `tests.test_compiler`, and `tests.test_ir`)
 passes 47/47 in 0.355 seconds. The complete local suite passes 430 tests in
 111.966 seconds with `OK` and one environment-owned skip. The generated
-770-record audit and project board generation pass; public remote-clone
-reproduction and final status promotion remain pending.
+770-record audit and project board generation pass. The independent public
+remote-clone gate at implementation revision
+`495220e13e1405332b17b64168735c76f567c83a` reports
+`all_checks_passed=true`, `remote_git_clone`, clean clone/tree, a complete
+suite of 430 tests in 55.567 seconds with two expected skips, and zero failed
+checks. Task 89 is now promoted to verified; a documentation-only
+finalization commit will record the final evidence hash after this promotion.
 
 ## Verification boundary
 
@@ -75,7 +80,9 @@ reference evaluator remains separate from compiler/native compilation.
 
 ## Verification status
 
-The record remains `implemented_not_verified` until the focused suite,
-compatibility slice, complete suite, generated audit, documentation checks,
-clean-clone reproduction, and synchronized project records all pass. Task 90
-must not start before this record is promoted to `Status: verified`.
+Task 89 is verified for ordinary single-line/block comment scanning and
+unterminated-comment diagnostics only. Task 90 must not start until the
+verified-state promotion and final evidence synchronization are committed and
+pushed. The public gate used the implementation revision above; it does not
+claim hosted CI success because GitHub reported the expected direct-push rule
+and `stage0` status-check bypass.

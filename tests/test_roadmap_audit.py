@@ -626,7 +626,7 @@ class RoadmapAuditTests(unittest.TestCase):
             records[88]["definition"],
             "Implement single-line comments and block comments, including unterminated-comment diagnostics.",
         )
-        self.assertIn(records[88]["status"], {"implemented_not_verified", "verified"})
+        self.assertEqual(records[88]["status"], "verified")
         self.assertIn("task-089-comments.md", records[88]["evidence"])
         self.assertIn("lexer.py", records[88]["evidence"])
         self.assertIn("comment", records[88]["limitation"])

@@ -676,7 +676,7 @@
         {
           "id": 89,
           "definition": "Implement single-line comments and block comments, including unterminated-comment diagnostics.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8053
         },

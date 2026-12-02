@@ -721,9 +721,9 @@
       "task": 89,
       "definition": "Implement single-line comments and block comments, including unterminated-comment diagnostics.",
       "spec_source": "Arc.md:8053",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/lexer.py, spec/comment-policy.md, docs/task-089-comments.md, decisions/0032-task-089-comments.md, and tests/test_task_89_comments.py provide the Task 89 comment-scanning implementation and focused contract.",
-      "limitation": "The complete Task 89 comment-scanning focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-089-comments.md and decisions/0032-task-089-comments.md define the exact Task 89 contract. compiler/stage0/arc0/lexer.py implements ordinary // comments through LF/EOF and non-nesting /* ... */ comments through the first */; unterminated blocks report ARC101 at the opening delimiter; tests/test_task_89_comments.py passes 5/5.",
+      "limitation": "This verifies single-line and block-comment scanning plus unterminated-comment diagnostics only. It does not claim documentation generation, later lexical categories, native output, permanent Python, evaluator/compiler equivalence, or Arc self-hosting."
     },
     {
       "task": 90,

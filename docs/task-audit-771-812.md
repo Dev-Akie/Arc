@@ -1190,19 +1190,21 @@ self-hosting remains incomplete.
 
 ## Cross-range context during Global Task 89 implementation
 
-Global Task 89 is outside this Part XL task range and is currently
-`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8053`:
+Global Task 89 is outside this Part XL task range and is `verified` in the
+Tasks 1–770 audit against `Arc.md:8053`:
 “Implement single-line comments and block comments, including
 unterminated-comment diagnostics.” The existing Stage 0 lexer implements
 ordinary `//` comments through LF/EOF and non-nesting `/* ... */` comments
 through the first `*/`; an unterminated block reports `ARC101` at its opening
 delimiter. The dedicated record, ADR, focused test, audit-generator gate, CI
 gate, contributor-gate command, and roadmap assertion are present, and
-`tests/test_task_89_comments.py` passes 5/5. The complete suite, synchronized
-record promotion, commit/push, and public remote-clone evidence remain
-pending, so Task 90 must not start. The lexical compatibility slice passes
-47/47 in 0.355 seconds, and the complete local suite passes 430 tests in
-111.966 seconds with one environment-owned skip.
+`tests/test_task_89_comments.py` passes 5/5. The lexical compatibility slice
+passes 47/47 in 0.355 seconds, and the complete local suite passes 430 tests
+in 111.966 seconds with one environment-owned skip. The independent public
+remote clone at implementation revision
+`495220e13e1405332b17b64168735c76f567c83a` passes all checks with a clean
+clone/tree, 430 tests in 55.567 seconds with two expected skips, and zero
+failures. Task 90 is the next global task and has not started.
 
 This cross-range note does not change Task 777's `implemented_not_verified`
 status, Task 791's `implemented_not_verified` status, Task 792's

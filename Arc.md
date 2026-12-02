@@ -14776,18 +14776,20 @@ Task 812 remains `completed_out_of_sequence`.
 
 ## Current authoritative sequence during Global Task 89 implementation
 
-Global Task 89 is currently `implemented_not_verified` against the exact
+Global Task 89 is now `verified` against the exact
 authoritative definition at `Arc.md:8053`: “Implement single-line comments and
 block comments, including unterminated-comment diagnostics.” The existing
 Stage 0 lexer implements ordinary `//` comments through LF/EOF and non-nesting
 `/* ... */` comments through the first `*/`; an unterminated block reports
 `ARC101` at its opening delimiter. The dedicated record, ADR, focused suite,
 audit-generator gate, CI gate, contributor-gate command, and roadmap assertion
-are present; the focused Task 89 suite passes 5/5. The complete suite,
-synchronized status promotion, commit/push, and public remote-clone evidence
-remain pending. The lexical compatibility slice passes 47/47 in 0.355 seconds,
-and the complete local suite passes 430 tests in 111.966 seconds with one
-environment-owned skip. Task 90 must not start.
+are present; the focused Task 89 suite passes 5/5. The lexical compatibility
+slice passes 47/47 in 0.355 seconds, and the complete local suite passes 430
+tests in 111.966 seconds with one environment-owned skip. The independent
+public remote clone at implementation revision
+`495220e13e1405332b17b64168735c76f567c83a` passes all checks with a clean
+clone/tree, 430 tests in 55.567 seconds with two expected skips, and zero
+failures. Task 90 is now the next global task and has not started.
 
 This appendix does not change the official task definition or imply that
 Python is Arc's permanent compiler. The reference evaluator remains separate
