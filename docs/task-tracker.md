@@ -1882,8 +1882,12 @@ passes 4/4 in 44.102 seconds. Synchronized implementation/evidence commit
 `e4eb397f80e85ca432ed44784131a4f7207dcba8` is pushed, and its public
 remote-clone gate reports `all_checks_passed=true`, 137/137 checks, a clean
 clone/tree, 465 remote tests in 64.339 seconds with two expected skips, Task
-96 focused 3/3, and zero failures. Task 97 must not start until the final
-synchronized record commit is independently reproduced;
+96 focused 3/3, and zero failures. Verified-state commit
+`a0d4a953822d8d5bba24d04222dc806def436441` also reproduces with
+`all_checks_passed=true`, 137/137 checks, a clean clone/tree, 465 remote tests
+in 63.017 seconds with two expected skips, documentation `199/53/0`, native
+status `blocked`, and zero failures. Task 97 must not start until the final
+evidence commit is independently reproduced;
 its exact definition is “Implement tests for keywords, identifiers, case
 sensitivity, numbers, strings, comments, operators, and semicolons.”
 

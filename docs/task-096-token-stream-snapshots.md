@@ -77,12 +77,15 @@ is 465 tests in 121.662 seconds with one environment-owned skip, the roadmap
 audit is 4/4 in 44.102 seconds, the board/snapshot checks are 8/8,
 documentation is `checked=199 local_links=53 errors=0`, and the toolchain is
 valid with native status `blocked`. Implementation/evidence commit
-`e4eb397f80e85ca432ed44784131a4f7207dcba8` was pushed to `Dev-Akie/Arc`; the
-independent public remote-clone gate at that revision reported
+`e4eb397f80e85ca432ed44784131a4f7207dcba8` was pushed to `Dev-Akie/Arc` and
+the verified-state documentation commit
+`a0d4a953822d8d5bba24d04222dc806def436441` was independently reproduced from
+the public clone. That final promotion gate reported
 `all_checks_passed=true`, a clean clone and tree, 137/137 checks, the remote
-suite of 465 tests in 64.339 seconds with two expected skips, Task 96 focused
-3/3, and zero failures. Task 97 must not start before the final verified-state
-records are independently reproduced.
+suite of 465 tests in 63.017 seconds with two expected skips, Task 96 focused
+3/3, documentation `checked=199 local_links=53 errors=0`, native status
+`blocked`, and zero failures. Task 97 must not start before the final evidence
+commit is independently reproduced.
 
 ## Verified-state evidence
 
