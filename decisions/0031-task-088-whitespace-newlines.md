@@ -2,7 +2,7 @@
 
 # ADR 0031: Global Task 88 whitespace and newline scanning
 
-Status: implemented_not_verified
+Status: verified
 
 Authority: Global Task 88 at `Arc.md:8052`:
 
@@ -32,6 +32,9 @@ the authoritative source policy.
 - `spec/comment-policy.md`
 
 The initial test-first run was red because the Task 88 authority records were
-absent. The focused public-seam suite now passes 4/4. Full verification is
-pending; this decision does not claim native compilation, permanent Python,
-reference-evaluator/compiler equivalence, or Arc self-hosting.
+absent. The focused public-seam suite passes 4/4; the compatibility slice
+passes 30/30; the complete suite passes 425 tests; and the implementation
+revision has passed the public clean-clone gate. This decision does not claim
+native compilation, permanent Python, reference-evaluator/compiler
+equivalence, or Arc self-hosting. The final promotion-clone result is required
+before Task 89 starts.

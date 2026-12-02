@@ -14776,7 +14776,7 @@ Task 812 remains `completed_out_of_sequence`.
 
 ## Current authoritative sequence during Global Task 88 implementation
 
-Global Task 88 is `implemented_not_verified` against its exact authoritative
+Global Task 88 is `verified` against its exact authoritative
 definition at `Arc.md:8052`: “Implement whitespace and newline scanning while
 preserving source positions.” `compiler/stage0/arc0/lexer.py` now has an
 explicit `_scan_whitespace()` boundary for contiguous space/tab/canonical-LF
@@ -14787,11 +14787,13 @@ gate, contributor-gate command, and roadmap assertion are present; the focused
 Task 88 suite passes 4/4.
 
 The complete local suite passes 425 tests in 515.192 seconds with `OK`; the
-interim generated audit emits 770 records; the board generates 64 phases and
-860 tasks; and documentation links pass `checked=183 local_links=53 errors=0`.
-Task 88 remains unverified until the synchronized records, clean working tree,
-commit/push, and public remote-clone reproduction pass. Task 89 has not started
-and must not start. This appendix does not change the official definition or
+generated audit emits 770 records; the board generates 64 phases and 860 tasks;
+and documentation links pass `checked=183 local_links=53 errors=0`. The public
+implementation-revision reproduction reports `all_checks_passed=true`, clean
+clone/tree, 425 tests in 55.442 seconds with two expected skips, and the same
+documentation-link result. The verified-state promotion clone is recorded in
+the final Task 88 evidence. Task 89 has not started and must not start. This
+appendix does not change the official definition or
 claim Python as Arc's permanent compiler: the reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and
 Arc self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and

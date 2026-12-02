@@ -618,10 +618,10 @@ class RoadmapAuditTests(unittest.TestCase):
             records[87]["definition"],
             "Implement whitespace and newline scanning while preserving source positions.",
         )
-        self.assertEqual(records[87]["status"], "implemented_not_verified")
+        self.assertEqual(records[87]["status"], "verified")
         self.assertIn("task-088-whitespace-newlines.md", records[87]["evidence"])
         self.assertIn("lexer.py", records[87]["evidence"])
-        self.assertIn("complete Task 88", records[87]["limitation"])
+        self.assertIn("source-position preservation", records[87]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

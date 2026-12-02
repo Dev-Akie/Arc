@@ -621,7 +621,7 @@ Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 - Source: `Arc.md:8051`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 88: `implemented_not_verified`
+### Task 88: `verified`
 
 - Definition: Implement whitespace and newline scanning while preserving source positions.
 - Source: `Arc.md:8052`

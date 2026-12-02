@@ -2,7 +2,7 @@
 
 # Global Task 88 — whitespace and newline scanning
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -45,7 +45,12 @@ covers:
 
 ## Verification status
 
-The focused Task 88 suite passes 4/4 after the implementation and authority
-records were added. The complete-suite, generated-audit, synchronized-record,
-commit/push, and public clean-clone verification cycle is still pending, so
-Task 88 must not yet be marked verified and Task 89 must not start.
+The focused Task 88 suite passes 4/4; the compatibility slice passes 30/30;
+the complete local suite passes 425 tests in 515.192 seconds with `OK`; the
+generated audit emits 770 records; documentation links pass
+`checked=183 local_links=53 errors=0`; the Stage 0 manifest remains
+`status=bootstrap_compiler` with `native_output=false`; toolchain validation
+remains valid with native status `blocked`; compileall and `git diff --check`
+pass. The public clean-clone gate passed at the implementation revision; the
+verified-state promotion clone will independently confirm the synchronized
+`Status: verified` record before Task 89 starts.

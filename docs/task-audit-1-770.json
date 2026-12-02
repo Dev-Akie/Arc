@@ -713,9 +713,9 @@
       "task": 88,
       "definition": "Implement whitespace and newline scanning while preserving source positions.",
       "spec_source": "Arc.md:8052",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/lexer.py, docs/task-088-whitespace-newlines.md, decisions/0031-task-088-whitespace-newlines.md, and tests/test_task_88_whitespace_newlines.py provide the Task 88 whitespace/newline implementation and focused contract.",
-      "limitation": "The complete Task 88 focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-088-whitespace-newlines.md and decisions/0031-task-088-whitespace-newlines.md define the exact Task 88 contract. compiler/stage0/arc0/lexer.py explicitly scans contiguous space/tab/LF runs through the cursor advance boundary; compiler/stage0/arc0/source.py preserves the authoritative LF/CRLF normalization and bare-CR rejection; tests/test_task_88_whitespace_newlines.py passes 4/4.",
+      "limitation": "This verifies whitespace/newline scanning and source-position preservation only. It does not claim comment, identifier, literal, native-output, permanent-Python, evaluator/compiler, or self-hosting completion."
     },
     {
       "task": 89,

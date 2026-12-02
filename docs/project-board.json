@@ -669,7 +669,7 @@
         {
           "id": 88,
           "definition": "Implement whitespace and newline scanning while preserving source positions.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8052
         },

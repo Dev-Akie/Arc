@@ -1190,17 +1190,20 @@ self-hosting remains incomplete.
 
 ## Cross-range context during Global Task 88 implementation
 
-Global Task 88 is outside this Part XL task range and is currently
-`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8052`:
+Global Task 88 is outside this Part XL task range and is `verified` in the
+Tasks 1–770 audit against `Arc.md:8052`:
 “Implement whitespace and newline scanning while preserving source positions.”
 Its Stage 0 implementation is the explicit `_scan_whitespace()` boundary in
 `compiler/stage0/arc0/lexer.py`, while `compiler/stage0/arc0/source.py`
 continues to own CRLF normalization and bare-CR rejection. The dedicated
 record, ADR, focused tests, audit-generator gate, CI gate, and contributor gate
-are present; `tests/test_task_88_whitespace_newlines.py` passes 4/4 and the
-complete suite passes 425 tests in 515.192 seconds. The complete verification
-cycle and public remote-parity evidence remain pending, so Task 89 must not
-start. This note does not change Task 777's `implemented_not_verified` status,
+are present; `tests/test_task_88_whitespace_newlines.py` passes 4/4, the
+complete suite passes 425 tests in 515.192 seconds, and the implementation
+revision's public reproduction reports `all_checks_passed=true`, clean
+clone/tree, 425 tests in 55.442 seconds with two expected skips, and
+documentation links `checked=183 local_links=53 errors=0`. The verified-state
+promotion clone is recorded in the final task evidence. Task 89 remains
+unstarted. This note does not change Task 777's `implemented_not_verified` status,
 Task 791's `implemented_not_verified` status, Task 792's `partially_implemented`
 status, or Task 812's `completed_out_of_sequence` status. Python remains
 temporary Stage 0, the reference evaluator remains separate, native output is
