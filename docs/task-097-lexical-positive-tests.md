@@ -2,7 +2,7 @@
 
 # Global Task 97 — positive lexical tests
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -73,14 +73,20 @@ reference evaluator remains separate from compiler/native compilation.
   working-copy LF-to-CRLF warnings.
 - Contributor-gated complete suite: `474` tests passed in `140.441s`, with
   one expected environment-owned skip and zero failures.
+- Final promotion-state local rerun: `474` tests passed in `115.687s`, with
+  one expected environment-owned skip and zero failures.
+- The public `Dev-Akie/Arc` remote-clone gate at implementation commit
+  `06fb1bcacf07f84e62f268c696f22715529ecae4` reports
+  `all_checks_passed=true`, `check_count=138`,
+  `clone_mode=remote_git_clone`, `clean_git_clone=true`,
+  `clean_tree_after_checks=true`, the complete remote suite `474` tests in
+  `58.197s` with two expected skips, Task 97 focused `9/9`, and
+  documentation `checked=201 local_links=53 errors=0`.
 
 ## Verification status
 
-The record remains `implemented_not_verified` until the focused positive
-corpus suite, compatibility and complete repository suites, generated audit
-and project board, documentation/toolchain/manifest/compileall/diff gates,
-synchronized records, commit/push, and independent public remote-clone
-reproduction all pass. The local gates above pass, but the implementation
-commit, synchronized promotion record, push, and independent public
-remote-clone reproduction are still pending. Task 98 must remain a separate
-later task until Task 97 is promoted to `Status: verified`.
+Task 97 is `verified`: the focused positive corpus, compatibility and complete
+repository suites, generated audit and project board, documentation/toolchain/
+manifest/compileall/diff gates, implementation commit/push, and independent
+public remote-clone reproduction all pass. This verification is limited to
+positive lexical coverage; Task 98 must remain a separate later task.

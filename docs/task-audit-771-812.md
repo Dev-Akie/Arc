@@ -1232,15 +1232,18 @@ semicolons.” The positive lexical-test implementation adds
 checked-in fixtures under `tests/golden/lexical_positive/`, and the
 manifest-driven contract `tests/test_task_97_lexical_positive.py`.
 
-Task 97 is currently `implemented_not_verified`: its focused contract passes
+Task 97 is now `verified`: its focused contract passes
 9/9; the lexical/compiler compatibility slice passes 80/80; the
 contributor-gated complete suite passes 474 tests in 140.441 seconds with one
 expected skip; the roadmap audit passes 4/4; board checks pass 14/14 after
 regenerating 64 phases and 860 tasks; documentation links pass
 `checked=201 local_links=53 errors=0`; and toolchain, compileall, and diff
-gates pass with native status honestly `blocked`. Synchronized commit/push
-and independent public remote-clone verification remain pending. Task 98 remains
-`partially_implemented` and must not start until Task 97 is verified. This
+gates pass with native status honestly `blocked`. Implementation commit
+`06fb1bcacf07f84e62f268c696f22715529ecae4` is pushed, and the independent
+public remote-clone gate reports `all_checks_passed=true`, `check_count=138`,
+clean clone/tree, and 474 remote tests in 58.197 seconds with two expected
+skips. Task 98 remains `partially_implemented` and is now the next global task;
+it has not started. This
 cross-range update does not change Task 777's `implemented_not_verified`
 status, Task 791's `implemented_not_verified` status, Task 792's
 `partially_implemented` status, or Task 812's `completed_out_of_sequence`

@@ -3537,8 +3537,8 @@ def classify(
             97,
             97,
             "verified",
-            "docs/task-097-lexical-positive-tests.md, docs/task-097-lexical-positive-tests.json, decisions/0040-task-097-lexical-positive-tests.md, tests/golden/lexical_positive/, and tests/test_task_97_lexical_positive.py define the exact positive lexical corpus. The focused suite passes 9/9 and covers every frozen keyword, case-sensitive identifiers, numeric values/base/suffixes, strings/chars, comments, every selected operator, and semicolons.",
-            "This verifies positive lexer/source-boundary coverage only. It does not claim Task 98 negative tests, Task 99 fuzzing, Task 100 tokens CLI, Task 101 full corpus determinism, parser, native-output, permanent-Python, evaluator/compiler, or self-hosting completion.",
+            "docs/task-097-lexical-positive-tests.md, docs/task-097-lexical-positive-tests.json, decisions/0040-task-097-lexical-positive-tests.md, tests/golden/lexical_positive/, and tests/test_task_97_lexical_positive.py define the exact positive lexical corpus. The focused suite passes 9/9; the lexical/compiler compatibility slice passes 80/80; the contributor-gated suite passes 474 tests with one expected skip; the roadmap audit passes 4/4; board checks pass 14/14; documentation links pass checked=201 local_links=53 errors=0; and implementation commit 06fb1bcacf07f84e62f268c696f22715529ecae4 is pushed. The independent public remote-clone gate reports all_checks_passed=true, check_count=138, clean clone/tree, and 474 remote tests in 58.197s with two expected skips.",
+            "This verifies positive lexical lexer/source-boundary coverage only. It does not claim Task 98 negative tests, Task 99 fuzzing, Task 100 tokens CLI, Task 101 full corpus determinism, parser, native-output, permanent-Python, evaluator/compiler, or self-hosting completion.",
         )
     else:
         apply_range(

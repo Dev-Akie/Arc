@@ -1869,7 +1869,7 @@ manifest `docs/task-097-lexical-positive-tests.json`, seven checked-in positive
 and ADR 0040, and the manifest-driven contract in
 `tests/test_task_97_lexical_positive.py`.
 
-Task 97 is `implemented_not_verified`. The focused suite passes 9/9 and
+Task 97 is `verified`. The focused suite passes 9/9 and
 requires every frozen keyword, case-sensitive identifier distinction, approved
 numeric base/float/exponent/suffix form, decoded normal/raw/interpolated
 strings and characters, ordinary/documentation comments, every selected Arc
@@ -1879,9 +1879,12 @@ compatibility slice passes 80/80; the contributor-gated complete suite passes
 4/4; board checks pass 14/14 after regenerating 64 phases and 860 tasks; docs
 links pass `checked=201 local_links=53 errors=0`; and toolchain, compileall,
 and diff gates pass with native status honestly `blocked`. The generated audit
-contains 770 individual records with Task 98 still `partially_implemented`;
-synchronized commit/push and independent public remote-clone verification
-remain pending. Task 98 must not start.
+contains 770 individual records with Task 97 verified and Task 98 still `partially_implemented`;
+Implementation commit `06fb1bcacf07f84e62f268c696f22715529ecae4` is pushed;
+the independent public remote-clone gate reports `all_checks_passed=true`,
+`check_count=138`, clean clone/tree, 474 remote tests in 58.197 seconds with
+two expected skips, and zero failures. Task 98 is now the next globally
+eligible task and has not started.
 
 Python remains only the temporary Stage 0 bootstrap; the reference evaluator
 remains separate from compiler/native compilation; native output and Arc

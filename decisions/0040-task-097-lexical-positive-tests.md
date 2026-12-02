@@ -2,10 +2,10 @@
 
 # ADR 0040: Global Task 97 positive lexical corpus
 
-Status: implemented_not_verified
+Status: verified
 
-Decision status: Accepted for the Task 97 verification cycle; not yet
-verified.
+Decision status: Accepted and verified for the Task 97 positive lexical
+corpus.
 
 Authority: Global Task 97 at `Arc.md:8061`:
 
@@ -48,5 +48,14 @@ checks passed 14/14, documentation links passed `checked=201 local_links=53
 errors=0`, the toolchain lock was valid with native status `blocked`,
 compileall and `git diff --check` passed, and the contributor-gated complete
 suite passed 474 tests in 140.441 seconds with one expected skip. The
+final promotion-state local rerun also passed 474 tests in 115.687 seconds
+with one expected skip and zero failures. The
 synchronized commit/push and independent public remote-clone reproduction
-remain pending, so the decision status remains implemented_not_verified.
+are complete. Implementation commit and push:
+`06fb1bcacf07f84e62f268c696f22715529ecae4`. The independent public
+`Dev-Akie/Arc` remote-clone gate reports `all_checks_passed=true`,
+`check_count=138`, `clean_git_clone=true`, `clean_tree_after_checks=true`,
+`474` remote tests in `58.197s` with two expected skips, Task 97 focused
+`9/9`, and documentation `checked=201 local_links=53 errors=0`. Task 97 is
+verified; Task 98 negative-input coverage remains explicitly separate and
+incomplete.

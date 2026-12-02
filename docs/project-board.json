@@ -732,7 +732,7 @@
         {
           "id": 97,
           "definition": "Implement tests for keywords, identifiers, case sensitivity, numbers, strings, comments, operators, and semicolons.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8061
         },
