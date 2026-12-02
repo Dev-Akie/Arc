@@ -51,6 +51,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "generate_task_audit.py",
             "check_reproducible_stage0.py",
             "check_clean_checkout_stage0.py",
+            "test_task_87_token_enum.py",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)
