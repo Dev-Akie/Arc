@@ -40,8 +40,9 @@ and ADR were absent. The coordinate expectation was corrected before the
 implementation gate. The focused suite passes 5/5; the lexical compatibility
 slice passes 47/47 in 0.355 seconds; and the complete local suite passes 430
 tests in 111.966 seconds with `OK` and one environment-owned skip. The public
-remote-clone gate at implementation revision
-`495220e13e1405332b17b64168735c76f567c83a` passed with
-`all_checks_passed=true`, a clean clone/tree, 430 tests in 55.567 seconds with
-two expected skips, and zero failed checks. The documentation-only finalization
-hash is recorded after the verified-state promotion.
+remote-clone gate at verified-state revision
+`4cb255daf75fc025914d623f938935885235ac89` passed with
+`all_checks_passed=true`, 130/130 checks, a clean clone/tree, 430 tests in
+55.456 seconds with two expected skips, documentation links
+`checked=185 local_links=53 errors=0`, and zero failed checks. The
+documentation-only finalization commit records the synchronized evidence.

@@ -14786,10 +14786,11 @@ audit-generator gate, CI gate, contributor-gate command, and roadmap assertion
 are present; the focused Task 89 suite passes 5/5. The lexical compatibility
 slice passes 47/47 in 0.355 seconds, and the complete local suite passes 430
 tests in 111.966 seconds with one environment-owned skip. The independent
-public remote clone at implementation revision
-`495220e13e1405332b17b64168735c76f567c83a` passes all checks with a clean
-clone/tree, 430 tests in 55.567 seconds with two expected skips, and zero
-failures. Task 90 is now the next global task and has not started.
+public remote clone at verified-state revision
+`4cb255daf75fc025914d623f938935885235ac89` passes 130/130 checks with a
+clean clone/tree, 430 tests in 55.456 seconds with two expected skips,
+documentation links `checked=185 local_links=53 errors=0`, and zero failures.
+Task 90 is now the next global task and has not started.
 
 This appendix does not change the official task definition or imply that
 Python is Arc's permanent compiler. The reference evaluator remains separate
