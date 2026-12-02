@@ -2,7 +2,7 @@
 
 # Global Task 85 — front-end unit-test coverage
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -47,6 +47,20 @@ clean public-clone reproduction, and `git diff --check` must also pass.
 ## Verification evidence
 
 The initial test-first run failed because the dedicated Task 85 record and ADR
-did not yet exist. Implementation and final verification evidence will be
-recorded after the synchronized local and public-clone cycle. Until then this
-task remains `implemented_not_verified`.
+did not yet exist. Implementation commit
+`9e43d25d0f61158ee5e013629900c4797c3b93af` (`feat: add task 85 frontend
+tests`) was pushed to `https://github.com/Dev-Akie/Arc.git` on `main`.
+The dedicated suite passed 6/6; the Task 78–81 plus Task 85 regression slice
+passed 25/25; the final complete suite passed 414 tests in 387.725
+seconds with `OK`; documentation links passed `checked=177 local_links=53
+errors=0`; the board generated 64 phases and 860 tasks; toolchain validation
+passed with `lock_valid=true`, bootstrap Python `3.13.17`, and native status
+`blocked`; compileall and `git diff --check` passed. The pre-promotion public
+remote clone at the implementation revision independently reported
+`clone_mode=remote_git_clone`, `all_checks_passed=true`, 126/126 checks, no
+failures, a clean clone/tree, 414 tests in 44.178 seconds with two expected
+skips, a 770-record generated audit, and documentation links
+`checked=177 local_links=53 errors=0`.
+
+The verified-state and final evidence-sync commit hashes will be appended after
+the synchronized public clone cycle.

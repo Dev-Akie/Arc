@@ -14774,6 +14774,35 @@ remains incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and
 Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence after Global Task 85
+
+Global Task 85 is `verified` against the exact authoritative definition at
+`Arc.md:8040`: “Add unit tests for command-line parsing, file loading, source
+mapping, and diagnostic formatting.” Implementation commit
+`9e43d25d0f61158ee5e013629900c4797c3b93af` added the dedicated public-seam
+suite and its task record/ADR. The focused suite passes 6/6; the Task 78–81
+compatibility slice plus Task 85 passes 25/25; the roadmap/audit gate passes
+10/10; the complete suite passes 414 tests in 387.725 seconds; documentation
+links pass `checked=177 local_links=53 errors=0`; the board generates 64
+phases and 860 tasks; toolchain validation is valid with bootstrap Python
+`3.13.17` and native status `blocked`; compileall and `git diff --check`
+pass. The implementation-commit public clone independently passes 126/126
+checks with a clean clone/tree, 414 tests in 44.178 seconds with two expected
+skips, a 770-record audit, and documentation links
+`checked=177 local_links=53 errors=0`.
+
+The final verified-state and evidence-sync commit hashes are recorded in the
+Task 85 record and project memory after the synchronized public-clone cycle.
+Task 86 is the next globally eligible task. Its exact definition at
+`Arc.md:8041` is: “Add a clean-checkout build test for the Stage 0
+executable.” Do not begin Task 87. This appendix does not change any official
+task definition or imply that Python is Arc’s permanent compiler. The
+reference evaluator remains separate from compiler/native compilation, native
+output is not claimed, and Arc self-hosting remains incomplete. Task 56
+remains `deferred`; Task 777 and Task 791 remain `implemented_not_verified`;
+Task 792 remains `partially_implemented`; and Task 812 remains
+`completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 84 implementation
 
 Global Task 84 is `implemented_not_verified` against the exact authoritative

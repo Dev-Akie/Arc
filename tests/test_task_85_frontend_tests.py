@@ -37,7 +37,7 @@ class Task85FrontendTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         self.assertTrue(ADR.is_file())
         record = " ".join(RECORD.read_text(encoding="utf-8").split())
-        self.assertRegex(record, r"Status: (implemented_not_verified|verified)")
+        self.assertIn("Status: verified", record)
         self.assertIn(TASK_DEFINITION, record)
 
     def test_command_line_unit_matrix_covers_public_argument_seams(self):

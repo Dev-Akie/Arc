@@ -599,7 +599,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8039`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 85: `implemented_not_verified`
+### Task 85: `verified`
 
 - Definition: Add unit tests for command-line parsing, file loading, source mapping, and diagnostic formatting.
 - Source: `Arc.md:8040`

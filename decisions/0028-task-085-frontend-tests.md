@@ -2,7 +2,7 @@
 
 # ADR 0028: Global Task 85 front-end unit-test seams
 
-Status: Accepted for implementation; Global Task 85 implemented but not yet verified
+Status: Accepted; Global Task 85 verified
 
 Authority: Global Task 85 at `Arc.md:8040`:
 
@@ -38,5 +38,10 @@ claimed, and Arc self-hosting remains a future requirement.
 - `tests/test_task_80_source_mapping.py`
 - `tests/test_task_81_diagnostics.py`
 
-Complete verification and commit evidence will be appended after the focused,
-full-suite, audit, toolchain, and public-clone gates pass.
+Implementation commit `9e43d25d0f61158ee5e013629900c4797c3b93af` was pushed to
+`main`. The dedicated suite passed 6/6; the Task 78–81 regression slice plus
+Task 85 passed 25/25; the final complete suite passed 414 tests in
+387.725 seconds; docs passed `checked=177 local_links=53 errors=0`; and the
+public implementation clone passed all 126 checks with a clean clone/tree and
+414 tests. The verified-state and final evidence-sync commit hashes will be
+appended after the final verified-state public clone.

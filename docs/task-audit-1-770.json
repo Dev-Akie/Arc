@@ -689,9 +689,9 @@
       "task": 85,
       "definition": "Add unit tests for command-line parsing, file loading, source mapping, and diagnostic formatting.",
       "spec_source": "Arc.md:8040",
-      "status": "implemented_not_verified",
-      "evidence": "docs/task-085-frontend-tests.md, decisions/0028-task-085-frontend-tests.md, and tests/test_task_85_frontend_tests.py provide a dedicated cross-seam unit-test implementation for CLI parsing, file loading, source mapping, and diagnostic formatting.",
-      "limitation": "This is the Stage 0 front-end test boundary; the complete Task 85 focused, repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-085-frontend-tests.md and decisions/0028-task-085-frontend-tests.md define the required public-seam coverage. tests/test_task_85_frontend_tests.py passes 6/6 and exercises command-line parsing, UTF-8 file loading/errors, character/byte source mapping, and stable text-independent diagnostic formatting; the earlier Task 78–81 focused suites remain covered separately.",
+      "limitation": "This verifies the Stage 0 front-end test boundary only. It does not claim native compilation, a permanent Python implementation, evaluator/compiler equivalence, or Arc self-hosting."
     },
     {
       "task": 86,
