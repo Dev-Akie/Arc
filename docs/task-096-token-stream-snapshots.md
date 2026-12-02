@@ -84,8 +84,9 @@ the public clone. That final promotion gate reported
 `all_checks_passed=true`, a clean clone and tree, 137/137 checks, the remote
 suite of 465 tests in 63.017 seconds with two expected skips, Task 96 focused
 3/3, documentation `checked=199 local_links=53 errors=0`, native status
-`blocked`, and zero failures. Task 97 must not start before the final evidence
-commit is independently reproduced.
+`blocked`, and zero failures. Final evidence commit
+`b1d592a0cce9112989752c70ccfd86e6b293c880` is pushed and independently
+reproduced by that gate. Task 97 is now the next globally eligible task.
 
 ## Verified-state evidence
 

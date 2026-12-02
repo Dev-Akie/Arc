@@ -51,5 +51,6 @@ verified-state commit `a0d4a953822d8d5bba24d04222dc806def436441` independently
 reproduces with `all_checks_passed=true`, 137/137 checks, a clean clone/tree,
 465 remote tests in 63.017 seconds with two expected skips, and Task 96
 focused 3/3. The decision is therefore `verified` for the snapshot boundary
-only; the final documentation evidence commit is recorded in the project
-memory after its final public gate.
+only. Final documentation evidence commit
+`b1d592a0cce9112989752c70ccfd86e6b293c880` is pushed and independently
+reproduced; Task 97 is now the next globally eligible task.

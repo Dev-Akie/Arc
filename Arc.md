@@ -14734,8 +14734,9 @@ in 63.017 seconds with two expected skips, documentation `199/53/0`, native
 status `blocked`, and zero failures. Task 97’s exact definition is
 “Implement
 tests for keywords, identifiers, case sensitivity, numbers, strings, comments,
-operators, and semicolons.” Task 97 must not start until the final evidence
-commit is independently reproduced.
+operators, and semicolons.” Final evidence commit
+`b1d592a0cce9112989752c70ccfd86e6b293c880` is independently reproduced by
+the public gate. Task 97 is now the next globally eligible task.
 
 This appendix preserves Python as the temporary Stage 0 bootstrap, keeps the
 reference evaluator separate from compiler/native compilation, and does not

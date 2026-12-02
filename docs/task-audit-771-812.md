@@ -1211,7 +1211,8 @@ clone/tree, 465 remote tests in 64.339 seconds with two expected skips, Task
 `all_checks_passed=true`, 137/137 checks, a clean clone/tree, 465 remote tests
 in 63.017 seconds with two expected skips, documentation `199/53/0`, native
 status `blocked`, and zero failures. Task 97 remains outside this range and is
-not eligible until the final evidence commit is reproduced.
+now the next globally eligible task after final evidence commit
+`b1d592a0cce9112989752c70ccfd86e6b293c880` was independently reproduced.
 
 This cross-range evidence preserves Task 777's `implemented_not_verified`
 status, Task 791's `implemented_not_verified` status, Task 792's

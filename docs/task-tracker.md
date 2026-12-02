@@ -1886,8 +1886,9 @@ clone/tree, 465 remote tests in 64.339 seconds with two expected skips, Task
 `a0d4a953822d8d5bba24d04222dc806def436441` also reproduces with
 `all_checks_passed=true`, 137/137 checks, a clean clone/tree, 465 remote tests
 in 63.017 seconds with two expected skips, documentation `199/53/0`, native
-status `blocked`, and zero failures. Task 97 must not start until the final
-evidence commit is independently reproduced;
+status `blocked`, and zero failures. Final evidence commit
+`b1d592a0cce9112989752c70ccfd86e6b293c880` is independently reproduced by
+the public gate. Task 97 is now the next globally eligible task;
 its exact definition is “Implement tests for keywords, identifiers, case
 sensitivity, numbers, strings, comments, operators, and semicolons.”
 
