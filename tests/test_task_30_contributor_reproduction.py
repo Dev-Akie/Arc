@@ -50,6 +50,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "validate_toolchain_lock.py",
             "generate_task_audit.py",
             "check_reproducible_stage0.py",
+            "check_clean_checkout_stage0.py",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

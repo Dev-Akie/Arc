@@ -698,8 +698,8 @@
       "definition": "Add a clean-checkout build test for the Stage 0 executable.",
       "spec_source": "Arc.md:8041",
       "status": "implemented_not_verified",
-      "evidence": "scripts/check_reproducible_stage0.py verifies a clean-copy bootstrap test run.",
-      "limitation": "It does not build a native Stage 0 executable from a clean external clone."
+      "evidence": "scripts/check_clean_checkout_stage0.py, tests/test_task_86_clean_checkout.py, docs/task-086-clean-checkout-build.md, and decisions/0029-task-086-clean-checkout-build.md implement the dedicated clean-checkout Stage 0 build-test boundary.",
+      "limitation": "The focused acceptance gate exists at the temporary Stage 0 clean-checkout boundary, but the complete Task 86 suite, synchronized records, commit, push, and public remote-clone evidence are incomplete."
     },
     {
       "task": 87,

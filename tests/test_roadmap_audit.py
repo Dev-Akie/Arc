@@ -599,6 +599,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-085-frontend-tests.md", records[84]["evidence"])
         self.assertIn("tests/test_task_85_frontend_tests.py", records[84]["evidence"])
         self.assertIn("Stage 0 front-end test boundary", records[84]["limitation"])
+        self.assertEqual(
+            records[85]["definition"],
+            "Add a clean-checkout build test for the Stage 0 executable.",
+        )
+        self.assertIn(records[85]["status"], ("implemented_not_verified", "verified"))
+        self.assertIn("docs/task-086-clean-checkout-build.md", records[85]["evidence"])
+        self.assertIn("scripts/check_clean_checkout_stage0.py", records[85]["evidence"])
+        self.assertIn("Stage 0", records[85]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

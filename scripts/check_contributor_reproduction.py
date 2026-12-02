@@ -162,6 +162,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         ("bootstrap toolchain validation", [sys.executable, "scripts/validate_toolchain_lock.py"]),
         ("complete test suite", [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"]),
         ("existing clean-build reproducibility", [sys.executable, "scripts/check_reproducible_stage0.py"]),
+        (
+            "clean-checkout Stage 0 executable",
+            [sys.executable, "scripts/check_clean_checkout_stage0.py", "--source", "."],
+        ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
     )
     for name, command in commands:
