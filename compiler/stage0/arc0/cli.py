@@ -9,6 +9,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from .ast import ast_to_data
+from .buildlog import BuildLog
 from .config import (
     DEFAULT_DIAGNOSTICS_FORMAT,
     DEFAULT_EDITION,
@@ -104,22 +105,66 @@ def read_source(path_text: str | None, diagnostics: DiagnosticBag):
         return None
 
 
-def print_diagnostics(diagnostics: DiagnosticBag, as_json: bool) -> None:
+def print_diagnostics(
+    diagnostics: DiagnosticBag,
+    as_json: bool,
+    *,
+    editor_json: bool = False,
+    command: str = "check",
+    source: str | None = None,
+    configuration: CompilerConfig | None = None,
+) -> None:
     if not diagnostics.items:
         return
     if as_json:
-        print(diagnostics.as_json())
+        if editor_json:
+            print(
+                diagnostics.as_editor_json(
+                    command=command,
+                    source=source,
+                    configuration=configuration,
+                )
+            )
+        else:
+            print(diagnostics.as_json())
     else:
         for diagnostic in diagnostics.items:
             print(format_diagnostic(diagnostic), file=sys.stderr)
 
 
-def print_runtime_failure(failure: RuntimeFailure, as_json: bool) -> None:
+def print_runtime_failure(
+    failure: RuntimeFailure,
+    as_json: bool,
+    *,
+    editor_json: bool = False,
+    command: str = "run",
+    source: str | None = None,
+    configuration: CompilerConfig | None = None,
+) -> None:
     diagnostic = Diagnostic(failure.code, "error", failure.message, failure.span)
     if as_json:
-        print(json.dumps([diagnostic.to_dict()], indent=2, sort_keys=True), file=sys.stderr)
+        if editor_json:
+            bag = DiagnosticBag()
+            bag.items.append(diagnostic)
+            print(
+                bag.as_editor_json(
+                    command=command,
+                    source=source,
+                    configuration=configuration,
+                ),
+                file=sys.stderr,
+            )
+        else:
+            print(json.dumps([diagnostic.to_dict()], indent=2, sort_keys=True), file=sys.stderr)
     else:
         print(format_diagnostic(diagnostic), file=sys.stderr)
+
+
+def print_build_log(log: BuildLog, *, as_json: bool) -> None:
+    if as_json:
+        print(log.as_json())
+    else:
+        print(log.as_text(), file=sys.stderr)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -129,9 +174,11 @@ def main(argv: list[str] | None = None) -> int:
     except CompilerConfigError as error:
         print(f"arc-seed: invalid compiler configuration: {error}", file=sys.stderr)
         return 2
-    if getattr(args, "json_output", False) and config.diagnostics_format != "json":
+    legacy_json = bool(getattr(args, "json_output", False))
+    if legacy_json and config.diagnostics_format != "json":
         config = replace(config, diagnostics_format="json")
-    as_json = config.diagnostics_format == "json" or getattr(args, "json_output", False)
+    as_json = config.diagnostics_format == "json" or legacy_json
+    editor_json = config.diagnostics_format == "json" and not legacy_json
     if args.command == "version":
         report = build_report(VERSION, config)
         if as_json:
@@ -155,11 +202,25 @@ def main(argv: list[str] | None = None) -> int:
         diagnostics = DiagnosticBag()
         text = read_source(args.source, diagnostics)
         if text is None:
-            print_diagnostics(diagnostics, as_json)
+            print_diagnostics(
+                diagnostics,
+                as_json,
+                editor_json=editor_json,
+                command=args.command,
+                source=args.source,
+                configuration=config,
+            )
             return 2
         formatted, result = format_source(text, args.source)
         if formatted is None:
-            print_diagnostics(result, as_json)
+            print_diagnostics(
+                result,
+                as_json,
+                editor_json=editor_json,
+                command=args.command,
+                source=args.source,
+                configuration=config,
+            )
             return 1
         if args.check:
             if formatted != text:
@@ -171,13 +232,61 @@ def main(argv: list[str] | None = None) -> int:
         print(f"formatted {args.source}")
         return 0
 
+    if args.command == "build":
+        build_log = BuildLog(args.command, args.source, config)
+        diagnostics = DiagnosticBag()
+        text = read_source(args.source, diagnostics)
+        if text is None:
+            build_log.record("source.load", "failed", diagnostic_count=len(diagnostics.items))
+            build_log.add_diagnostics(diagnostics.items)
+            build_log.finish("failed", exit_code=2)
+            if editor_json:
+                print_build_log(build_log, as_json=True)
+            else:
+                print_build_log(build_log, as_json=False)
+                print_diagnostics(diagnostics, as_json=False)
+            return 2
+
+        build_log.record("source.load", "succeeded", encoding="utf-8")
+        result = compile_source(text, args.source)
+        if not result.ok:
+            build_log.record("compile", "failed", diagnostic_count=len(result.diagnostics.items))
+            build_log.add_diagnostics(result.diagnostics.items)
+            build_log.finish("failed", exit_code=1)
+            if editor_json:
+                print_build_log(build_log, as_json=True)
+            else:
+                print_build_log(build_log, as_json=False)
+                print_diagnostics(result.diagnostics, as_json=False)
+            return 1
+
+        build_log.record("compile", "succeeded", diagnostic_count=0)
+        build_log.record("native.backend", "unavailable", reason="stage0")
+        build_log.add_diagnostics(
+            [Diagnostic("ARC517", "error", "native backend is not implemented in Stage 0")]
+        )
+        build_log.finish("failed", exit_code=2)
+        if editor_json:
+            print_build_log(build_log, as_json=True)
+        else:
+            print_build_log(build_log, as_json=False)
+            print(
+                "arc-seed: native backend is not implemented in Stage 0; use `run` for the reference evaluator",
+                file=sys.stderr,
+            )
+        return 2
+
     diagnostics = DiagnosticBag()
     text = read_source(args.source, diagnostics)
     if text is None:
-        print_diagnostics(diagnostics, as_json)
-        return 2
-    if args.command == "build":
-        print("arc-seed: native backend is not implemented in Stage 0; use `run` for the reference evaluator", file=sys.stderr)
+        print_diagnostics(
+            diagnostics,
+            as_json,
+            editor_json=editor_json,
+            command=args.command,
+            source=args.source,
+            configuration=config,
+        )
         return 2
     result = compile_source(text, args.source)
     if args.command == "ir":
@@ -190,12 +299,26 @@ def main(argv: list[str] | None = None) -> int:
         except LoweringError as failure:
             diagnostics = DiagnosticBag()
             diagnostics.add(failure.code, failure.message, failure.span)
-            print_diagnostics(diagnostics, as_json)
+            print_diagnostics(
+                diagnostics,
+                as_json,
+                editor_json=editor_json,
+                command=args.command,
+                source=args.source,
+                configuration=config,
+            )
             return 1
         except IRVerificationError as failure:
             diagnostics = DiagnosticBag()
             diagnostics.add("ARC516", str(failure))
-            print_diagnostics(diagnostics, as_json)
+            print_diagnostics(
+                diagnostics,
+                as_json,
+                editor_json=editor_json,
+                command=args.command,
+                source=args.source,
+                configuration=config,
+            )
             return 1
         print(module.render(), end="")
         print("verified arc-ir-v1")
@@ -203,25 +326,63 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "tokens":
         for token in result.tokens:
             print(token.describe())
-        print_diagnostics(result.diagnostics, as_json)
+        print_diagnostics(
+            result.diagnostics,
+            as_json,
+            editor_json=editor_json,
+            command=args.command,
+            source=args.source,
+            configuration=config,
+        )
         return 1 if result.diagnostics.has_errors else 0
     if args.command == "ast":
         print(json.dumps(ast_to_data(result.program), indent=2, sort_keys=True))
-        print_diagnostics(result.diagnostics, as_json)
+        print_diagnostics(
+            result.diagnostics,
+            as_json,
+            editor_json=editor_json,
+            command=args.command,
+            source=args.source,
+            configuration=config,
+        )
         return 1 if result.diagnostics.has_errors else 0
     if args.command == "check":
-        print_diagnostics(result.diagnostics, as_json)
+        if editor_json:
+            print(
+                result.diagnostics.as_editor_json(
+                    command=args.command,
+                    source=args.source,
+                    configuration=config,
+                )
+            )
+        else:
+            print_diagnostics(result.diagnostics, as_json)
         if result.ok:
-            print(f"ok {args.source}")
+            if not editor_json:
+                print(f"ok {args.source}")
             return 0
         return 1
     if args.command == "run":
         if not result.ok:
-            print_diagnostics(result.diagnostics, as_json)
+            print_diagnostics(
+                result.diagnostics,
+                as_json,
+                editor_json=editor_json,
+                command=args.command,
+                source=args.source,
+                configuration=config,
+            )
             return 1
         evaluator_result, execution, failure = run_source(text, args.source, output=sys.stdout)
         if failure is not None:
-            print_runtime_failure(failure, as_json)
+            print_runtime_failure(
+                failure,
+                as_json,
+                editor_json=editor_json,
+                command=args.command,
+                source=args.source,
+                configuration=config,
+            )
             return 1
         assert execution is not None
         return execution.exit_code

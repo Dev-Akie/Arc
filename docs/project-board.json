@@ -630,7 +630,7 @@
         {
           "id": 84,
           "definition": "Implement deterministic build logs and machine-readable diagnostic output for editor integration.",
-          "status": "partially_implemented",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8039
         },

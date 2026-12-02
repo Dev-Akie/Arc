@@ -264,7 +264,7 @@ tests prove only that subset.
 | 81 | `verified` | `docs/task-081-diagnostics.md` and ADR 0024 define the diagnostic contract. `compiler/stage0/arc0/diagnostics.py` provides explicit categories, severities, ARCnnn code-range metadata, and stable text/JSON formatting; `tests/test_task_81_diagnostics.py` passes 4/4, the complete suite passes 394 tests, and the final public clone passes all recorded checks. |
 | 82 | `verified` | `docs/task-082-compiler-results.md` and ADR 0025 define the result/error contract. `compiler/stage0/arc0/pipeline.py` provides `CompilerResult`/`CompileResult`, `compiler/stage0/arc0/diagnostics.py` provides `CompilerError`, and `tests/test_task_82_compiler_results.py` passes 4/4. The compatibility slice passes 24/24, the complete suite passes 398 tests, the roadmap/board gate passes 9/9, and the public clean clone passes all recorded checks. |
 | 83 | `verified` | `docs/task-083-compiler-config.md` and ADR 0026 define the configuration contract. `compiler/stage0/arc0/config.py` provides immutable `CompilerConfig` values for edition, target, optimization mode, output path, and diagnostics format; `compiler/stage0/arc0/cli.py` accepts the shared options before or after commands; and `tests/test_task_83_compiler_config.py` passes 5/5. The compatibility slice passes 16/16, the complete suite passes 403 tests, the roadmap/board gate passes, and the public remote clone passes all recorded checks. |
-| 84 | `partially_implemented` | JSON diagnostics are available, but structured build logging and full configuration reporting are absent. |
+| 84 | `implemented_not_verified` | `docs/task-084-build-logs.md`, `decisions/0027-task-084-build-logs.md`, `compiler/stage0/arc0/buildlog.py`, `compiler/stage0/arc0/diagnostics.py`, `compiler/stage0/arc0/cli.py`, and `tests/test_task_84_build_logs.py` provide the deterministic build-log and editor-diagnostic implementation boundary; complete verification remains pending. |
 | 85 | `implemented` / `verified` | The baseline test suite passed for the implemented subset. |
 | 86 | `partially_implemented` | Local clean runs were recorded; no clean-checkout CI gate exists. |
 
@@ -1766,6 +1766,26 @@ Task 56 remains `deferred`; Task 777 and Task 791 remain
 Task 812 remains `completed_out_of_sequence`. Python remains temporary Stage 0,
 the reference evaluator remains separate, native output is not claimed, and
 Arc self-hosting remains incomplete.
+
+## Current authoritative sequence during Global Task 84 implementation
+
+Global Task 84 is `implemented_not_verified` against the exact `Arc.md:8039`
+definition: “Implement deterministic build logs and machine-readable
+diagnostic output for editor integration.” The temporary Stage 0 implementation
+adds `BuildEvent`/`BuildLog` in `compiler/stage0/arc0/buildlog.py`, the
+`arc-editor-diagnostics-v1` envelope in
+`compiler/stage0/arc0/diagnostics.py`, and explicit structured `build`/check
+CLI output in `compiler/stage0/arc0/cli.py`. The focused feature slice passes
+4/4 and the compatibility slice passes 34/34, but the complete suite,
+generated-audit promotion, synchronized-record, and public remote-parity
+verification remain pending. Task 85 must not start.
+
+The implementation remains a reporting boundary for the temporary Python
+Stage 0 bootstrap. The reference evaluator remains separate from
+compiler/native compilation, the native backend remains unavailable, and Arc
+self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and
+Task 791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
 
 ## Current authoritative sequence after Global Task 83
 

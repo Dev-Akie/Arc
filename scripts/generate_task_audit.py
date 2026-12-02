@@ -126,6 +126,7 @@ TASK_80_RECORD = ROOT / "docs" / "task-080-source-mapping.md"
 TASK_81_RECORD = ROOT / "docs" / "task-081-diagnostics.md"
 TASK_82_RECORD = ROOT / "docs" / "task-082-compiler-results.md"
 TASK_83_RECORD = ROOT / "docs" / "task-083-compiler-config.md"
+TASK_84_RECORD = ROOT / "docs" / "task-084-build-logs.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -1902,6 +1903,35 @@ def task_83_record_is_verified() -> bool:
     return any(line.strip() == "Status: verified" for line in text.splitlines())
 
 
+def verify_task_84_focused_tests() -> None:
+    """Require the public deterministic-build-log acceptance tests."""
+    if not TASK_84_RECORD.is_file():
+        raise RuntimeError(f"missing Task 84 build-log record: {TASK_84_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_84_build_logs", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 84 cannot be promoted until its deterministic-build-log tests pass\n"
+            + details
+        )
+
+
+def task_84_record_is_verified() -> bool:
+    """Require the Task 84 record to be promoted explicitly."""
+    try:
+        text = TASK_84_RECORD.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return any(line.strip() == "Status: verified" for line in text.splitlines())
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -2038,6 +2068,7 @@ def classify(
     task_81_verified: bool,
     task_82_verified: bool,
     task_83_verified: bool,
+    task_84_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -2862,7 +2893,24 @@ def classify(
             "compiler/stage0/arc0/config.py now provides immutable CompilerConfig values and compiler/stage0/arc0/cli.py accepts the shared configuration options; docs/task-083-compiler-config.md, decisions/0026-task-083-compiler-config.md, and tests/test_task_83_compiler_config.py provide the dedicated record, ADR, and acceptance gate.",
             "Task 83's complete repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete; Task 84 is not being started out of sequence.",
         )
-    apply_range(records, 84, 84, "partially_implemented", "JSON diagnostics are available, but structured build logging and full configuration reporting are absent.", "There is no complete deterministic build-log contract.")
+    if task_84_verified:
+        apply_range(
+            records,
+            84,
+            84,
+            "verified",
+            "docs/task-084-build-logs.md and decisions/0027-task-084-build-logs.md define the deterministic build-log and editor-diagnostic contracts. compiler/stage0/arc0/buildlog.py provides timestamp-free ordered BuildEvent/BuildLog values; compiler/stage0/arc0/diagnostics.py provides the arc-editor-diagnostics-v1 envelope; compiler/stage0/arc0/cli.py emits structured build output for explicit --diagnostics-format json while preserving legacy --json; and tests/test_task_84_build_logs.py verifies deterministic serialization, configuration reporting, editor output, CLI behavior, and compatibility.",
+            "This verifies the temporary Python Stage 0 reporting boundary only. The native backend remains unavailable, the reference evaluator remains separate, Python remains temporary, and Arc self-hosting remains incomplete.",
+        )
+    else:
+        apply_range(
+            records,
+            84,
+            84,
+            "implemented_not_verified",
+            "compiler/stage0/arc0/buildlog.py, compiler/stage0/arc0/diagnostics.py, compiler/stage0/arc0/cli.py, docs/task-084-build-logs.md, decisions/0027-task-084-build-logs.md, and tests/test_task_84_build_logs.py provide the deterministic build-log and editor-diagnostic implementation boundary.",
+            "This is the Stage 0 reporting boundary; the complete Task 84 focused, repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete.",
+        )
     apply_range(records, 85, 85, "verified", "The final unittest suite includes CLI, source, diagnostics, and formatter coverage.")
     apply_range(records, 86, 86, "implemented_not_verified", "scripts/check_reproducible_stage0.py verifies a clean-copy bootstrap test run.", "It does not build a native Stage 0 executable from a clean external clone.")
 
@@ -3007,8 +3055,8 @@ def main() -> int:
     verify_task_81_focused_tests()
     verify_task_82_focused_tests()
     verify_task_83_focused_tests()
-    verify_task_30_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified())
+    verify_task_84_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",
@@ -3027,6 +3075,10 @@ def main() -> int:
     }
     OUTPUT.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUTPUT} with {len(records)} individual task records")
+    # Task 30 clones the repository and reruns this generator. Write the
+    # classified audit before that clean-tree gate so the clone compares the
+    # current generated artifact rather than the previous task's snapshot.
+    verify_task_30_focused_tests()
     return 0
 
 

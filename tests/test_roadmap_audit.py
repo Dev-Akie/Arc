@@ -582,6 +582,15 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-083-compiler-config.md", records[82]["evidence"])
         self.assertIn("tests/test_task_83_compiler_config.py", records[82]["evidence"])
         self.assertIn("Stage 0 configuration boundary", records[82]["limitation"])
+        self.assertEqual(
+            records[83]["definition"],
+            "Implement deterministic build logs and machine-readable diagnostic output for editor integration.",
+        )
+        self.assertIn(records[83]["status"], ("implemented_not_verified", "verified"))
+        self.assertIn("docs/task-084-build-logs.md", records[83]["evidence"])
+        self.assertIn("compiler/stage0/arc0/buildlog.py", records[83]["evidence"])
+        self.assertIn("tests/test_task_84_build_logs.py", records[83]["evidence"])
+        self.assertIn("Stage 0 reporting boundary", records[83]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

@@ -681,9 +681,9 @@
       "task": 84,
       "definition": "Implement deterministic build logs and machine-readable diagnostic output for editor integration.",
       "spec_source": "Arc.md:8039",
-      "status": "partially_implemented",
-      "evidence": "JSON diagnostics are available, but structured build logging and full configuration reporting are absent.",
-      "limitation": "There is no complete deterministic build-log contract."
+      "status": "implemented_not_verified",
+      "evidence": "compiler/stage0/arc0/buildlog.py, compiler/stage0/arc0/diagnostics.py, compiler/stage0/arc0/cli.py, docs/task-084-build-logs.md, decisions/0027-task-084-build-logs.md, and tests/test_task_84_build_logs.py provide the deterministic build-log and editor-diagnostic implementation boundary.",
+      "limitation": "This is the Stage 0 reporting boundary; the complete Task 84 focused, repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete."
     },
     {
       "task": 85,

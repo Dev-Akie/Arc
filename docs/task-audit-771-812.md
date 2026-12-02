@@ -1188,6 +1188,27 @@ status, Task 792's `partially_implemented` status, or Task 812's
 reference evaluator remains separate, native output is not claimed, and Arc
 self-hosting remains incomplete.
 
+## Cross-range context during Global Task 84 implementation
+
+Global Task 84 is outside this Part XL task range and is currently
+`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8039`:
+“Implement deterministic build logs and machine-readable diagnostic output for
+editor integration.” Its implementation is in
+`compiler/stage0/arc0/buildlog.py`, `compiler/stage0/arc0/diagnostics.py`, and
+`compiler/stage0/arc0/cli.py`; its dedicated record, ADR, focused tests, audit
+generator gate, and CI gate are
+`docs/task-084-build-logs.md`, `decisions/0027-task-084-build-logs.md`, and
+`tests/test_task_84_build_logs.py`. The focused feature slice passes 4/4 and
+the compatibility slice passes 34/34, but the complete verification and
+public remote-parity cycle remain pending, so Task 85 must not start.
+
+This cross-range note does not change Task 777's `implemented_not_verified`
+status, Task 791's `implemented_not_verified` status, Task 792's
+`partially_implemented` status, or Task 812's `completed_out_of_sequence`
+status. Python remains temporary Stage 0, the reference evaluator remains
+separate, native output is not claimed, and Arc self-hosting remains
+incomplete.
+
 ## Cross-range context after Global Task 83
 
 Global Task 83 is verified in the Tasks 1–770 audit against `Arc.md:8038`.

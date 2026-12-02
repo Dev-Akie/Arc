@@ -10,6 +10,9 @@ from enum import Enum
 from .source import SourceSpan
 
 
+EDITOR_DIAGNOSTICS_SCHEMA = "arc-editor-diagnostics-v1"
+
+
 class DiagnosticCategory(str, Enum):
     """Stable top-level classification for an Arc diagnostic."""
 
@@ -201,6 +204,52 @@ class DiagnosticBag:
     def as_json(self) -> str:
         return json.dumps(
             [item.to_dict() for item in self.items],
+            ensure_ascii=False,
+            indent=2,
+            sort_keys=True,
+        )
+
+    def as_editor_dict(
+        self,
+        *,
+        command: str,
+        source: str | None = None,
+        configuration: object | None = None,
+        status: str | None = None,
+    ) -> dict[str, object]:
+        """Return a stable envelope intended for editor and language tooling."""
+
+        if configuration is None:
+            configuration_data = None
+        elif hasattr(configuration, "to_dict"):
+            configuration_data = configuration.to_dict()
+        else:
+            configuration_data = dict(configuration)  # type: ignore[arg-type]
+        return {
+            "schema": EDITOR_DIAGNOSTICS_SCHEMA,
+            "tool": "arc-seed",
+            "command": str(command),
+            "source": None if source is None else str(source),
+            "configuration": configuration_data,
+            "status": status or ("error" if self.has_errors else "ok"),
+            "diagnostics": [item.to_dict() for item in self.items],
+        }
+
+    def as_editor_json(
+        self,
+        *,
+        command: str,
+        source: str | None = None,
+        configuration: object | None = None,
+        status: str | None = None,
+    ) -> str:
+        return json.dumps(
+            self.as_editor_dict(
+                command=command,
+                source=source,
+                configuration=configuration,
+                status=status,
+            ),
             ensure_ascii=False,
             indent=2,
             sort_keys=True,
