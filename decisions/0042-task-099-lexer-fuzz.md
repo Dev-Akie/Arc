@@ -2,9 +2,9 @@
 
 # ADR 0042: Global Task 99 bounded lexer fuzzing
 
-Status: implemented_not_verified
+Status: verified
 
-Decision status: Accepted locally; final verification is pending.
+Decision status: Accepted and verified for the bounded lexer-fuzz contract.
 
 Authority: Global Task 99 at Arc.md:8063:
 
@@ -42,9 +42,16 @@ passed 4/4 and exercised 256 cases, observing zero failures, 3,352 tokens,
 invariants. The complete local discovery suite passes 483 tests in 512.215s
 with zero failures; documentation links pass checked=205 local_links=53
 errors=0; the toolchain lock is valid with native status blocked; and
-compileall plus git diff --check pass. The generated audit, synchronized
-records, and public remote-clone evidence remain pending; Task 100 token
-inspection and Task 101 fixture determinism remain separate.
+compileall plus git diff --check pass. Implementation commit
+91af14637c9622e114bcdac05c78c4f7d7b93a0d and local-evidence commit
+087cb1224dd0fefb254b6d938015cb7a59648893 are pushed. The independent public
+remote-clone gate at 087cb12 reports all_checks_passed=true, a clean
+clone/tree, 140 checks, 483 tests in 59.128s with two expected skips, Task 99
+focused 4/4, a passing 770-record audit, and documentation
+checked=205 local_links=53 errors=0. The final verified-state evidence commit
+and its public reproduction are the last closure step; Task 100 token
+inspection remains previously verified and Task 101 fixture determinism remains
+separate.
 
 ## Boundary
 

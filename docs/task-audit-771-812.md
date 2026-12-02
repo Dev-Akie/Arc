@@ -1196,17 +1196,23 @@ authoritative sequential target. Its exact definition remains in Arc.md:8063:
 read outside bounds.” The Task 99 authority record, ADR 0042, manifest,
 standard-library-only bounded runner, and focused test are present.
 
-Task 99 is `implemented_not_verified`: its focused contract passes 4/4 over
-128 arbitrary-byte and 128 Unicode scalar cases, with zero failures, exactly
-one EOF token per case, and character/UTF-8 token and diagnostic span bounds.
-The complete local discovery suite passes 483 tests in 512.215s with zero
-failures; documentation links pass checked=205 local_links=53 errors=0; the
-toolchain is valid with native status honestly blocked; and compileall plus
-git diff --check pass. The complete public verification cycle and remote-parity
-evidence remain pending. This cross-range update does not change Task 777's
+Task 99 is verified: its focused contract passes 4/4 over 128 arbitrary-byte
+and 128 Unicode scalar cases, with zero failures, exactly one EOF token per
+case, and character/UTF-8 token and diagnostic span bounds. The complete local
+discovery suite passes 483 tests in 512.215s with zero failures; documentation
+links pass checked=205 local_links=53 errors=0; the toolchain is valid with
+native status honestly blocked; and compileall plus git diff --check pass.
+Implementation commit 91af14637c9622e114bcdac05c78c4f7d7b93a0d and local-
+evidence commit 087cb1224dd0fefb254b6d938015cb7a59648893 are pushed. The
+independent public remote-clone gate at 087cb12 reports all_checks_passed=true,
+140 checks, a clean clone/tree, and 483 remote tests in 59.128 seconds with
+two expected skips. A final verified-state evidence commit and public
+reproduction remain before the handoff. This cross-range update does not change
+Task 777's
 `implemented_not_verified` status, Task 791's `implemented_not_verified`
 status, Task 792's `partially_implemented` status, or Task 812's
-`completed_out_of_sequence` status. Python remains temporary Stage 0, the
+`completed_out_of_sequence` status. Task 100 is previously verified and Task
+101 is the next globally incomplete task. Python remains temporary Stage 0, the
 reference evaluator remains separate from compiler/native compilation,
 native output is not claimed, and Arc self-hosting remains incomplete.
 

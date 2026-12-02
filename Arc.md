@@ -14896,17 +14896,23 @@ read outside bounds.” The repository contains the Task 99 authority record and
 ADR 0042, the bounded manifest, the public-seam fuzz runner under
 `tests/fuzz/lexer_fuzz.py`, and `tests/test_task_99_lexer_fuzz.py`.
 
-Task 99 is `implemented_not_verified`. The test-first red run intentionally
-failed 4/4 because the record, manifest, and runner were absent; the green
-focused contract now passes 4/4. It runs 128 arbitrary-byte and 128 Unicode
-scalar cases with fixed seeds, records zero failures, requires exactly one EOF,
-and checks token/diagnostic character and UTF-8 span bounds. The complete local
-discovery suite passes 483 tests in 512.215s with zero failures; documentation
-links pass checked=205 local_links=53 errors=0; toolchain validation is valid
-with native status honestly blocked; and compileall plus git diff --check pass.
-The generated-audit promotion, synchronized commit/push, and final public
-remote-clone gate remain pending. Task 100 token inspection and Task 101 full
-fixture-corpus determinism remain separate roadmap tasks.
+Task 99 is verified. The test-first red run intentionally failed 4/4 because
+the record, manifest, and runner were absent; the green focused contract then
+passed 4/4. It runs 128 arbitrary-byte and 128 Unicode scalar cases with fixed
+seeds, records zero failures, requires exactly one EOF, and checks
+token/diagnostic character and UTF-8 span bounds. The complete local discovery
+suite passes 483 tests in 512.215s with zero failures; documentation links pass
+checked=205 local_links=53 errors=0; toolchain validation is valid with native
+status honestly blocked; and compileall plus git diff --check pass.
+Implementation commit `91af14637c9622e114bcdac05c78c4f7d7b93a0d` and local-
+evidence commit `087cb1224dd0fefb254b6d938015cb7a59648893` are pushed. The
+independent public remote-clone gate at 087cb12 reports all_checks_passed=true,
+140 checks, a clean clone/tree, 483 remote tests in 59.128s with two expected
+skips, Task 99 focused 4/4, a passing generated 770-record audit, and
+documentation checked=205 local_links=53 errors=0. A final verified-state
+evidence commit and public reproduction remain before the handoff. Task 100
+is previously verified; Task 101 full fixture-corpus determinism is the next
+globally incomplete task after Task 99 closes.
 
 This appendix preserves Python as the temporary Stage 0 bootstrap, keeps the
 reference evaluator separate from compiler/native compilation, and does not

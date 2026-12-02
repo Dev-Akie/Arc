@@ -1866,17 +1866,22 @@ for arbitrary byte and Unicode input; lexer must never panic or read outside
 bounds.” Its authority record, ADR 0042, manifest, bounded runner, and focused
 contract are present.
 
-Task 99 is `implemented_not_verified`: the intentional test-first red run
-failed 4/4 because the artifacts were absent, and the green focused contract
-now passes 4/4 over 128 byte and 128 Unicode cases. The runner reports zero
-exceptions, exactly one EOF per case, monotonic source spans, and character/
-UTF-8 bounds for every token and diagnostic span. The complete local discovery
-suite passes 483 tests in 512.215s with zero failures; documentation links pass
-checked=205 local_links=53 errors=0; toolchain validation is valid with native
-status honestly blocked; and compileall plus git diff --check pass.
-Complete-suite public reproduction, generated-audit promotion,
-synchronized-record, commit/push, and public remote-parity verification remain
-pending. Task 100 and Task 101 remain separate.
+Task 99 is `verified`: the intentional test-first red run failed 4/4 because
+the artifacts were absent, and the green focused contract now passes 4/4 over
+128 byte and 128 Unicode cases. The runner reports zero exceptions, exactly
+one EOF per case, monotonic source spans, and character/UTF-8 bounds for every
+token and diagnostic span. The complete local discovery suite passes 483 tests
+in 512.215s with zero failures; documentation links pass checked=205
+local_links=53 errors=0; toolchain validation is valid with native status
+honestly blocked; and compileall plus git diff --check pass. Implementation
+commit `91af14637c9622e114bcdac05c78c4f7d7b93a0d` and local-evidence commit
+`087cb1224dd0fefb254b6d938015cb7a59648893` are pushed. The independent public
+remote-clone gate at 087cb12 reports all_checks_passed=true, 140 checks, a
+clean clone/tree, 483 remote tests in 59.128s with two expected skips, Task 99
+focused 4/4, a passing generated 770-record audit, and documentation
+checked=205 local_links=53 errors=0. A final verified-state evidence commit and
+public reproduction remain before the handoff. Task 100 is previously
+verified; Task 101 is the next globally incomplete task.
 
 Python remains only the temporary Stage 0 bootstrap; the reference evaluator
 remains separate from compiler/native compilation; native output and Arc

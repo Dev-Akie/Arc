@@ -2,7 +2,7 @@
 
 # Global Task 99 — bounded lexer fuzz tests
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -39,13 +39,27 @@ campaign fail; no crash is swallowed as a pass.
 
 The initial focused run intentionally ran 4 tests and failed because the Task
 99 record, manifest, and runner were absent. The implementation is now present,
-but the task remains `implemented_not_verified` until the focused contract,
-compatibility/full suite, generated audit, synchronized commit/push, and public
-remote-clone gate pass. The focused green contract passes 4/4; the complete
-local discovery suite passes 483 tests in 512.215s with zero failures;
+The focused green contract passes 4/4; the complete local discovery suite
+passes 483 tests in 512.215s with zero failures;
 documentation links pass `checked=205 local_links=53 errors=0`; the toolchain
 lock is valid with native status honestly blocked; and compileall plus
 `git diff --check` pass.
+
+## Verification status
+
+Task 99 is verified. The bounded campaign covers 256 cases (128 arbitrary-byte
+and 128 Unicode scalar), observes zero exceptions or invariant failures, and
+requires exactly one EOF token plus character/UTF-8 bounds for every token and
+diagnostic span. Implementation commit `91af14637c9622e114bcdac05c78c4f7d7b93a0d`
+and local-evidence commit `087cb1224dd0fefb254b6d938015cb7a59648893` are
+pushed. The independent public remote-clone gate at `087cb12` reports
+`all_checks_passed=true`, a clean clone/tree, 140 checks, the complete remote
+suite `483 tests in 59.128s` with two expected skips, Task 99 focused `4/4`, a
+passing generated 770-record audit, and documentation
+`checked=205 local_links=53 errors=0`.
+
+The final verified-state evidence commit and its public reproduction are
+required before the task handoff is closed.
 
 ## Boundary
 
