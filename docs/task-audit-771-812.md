@@ -1276,6 +1276,17 @@ or Task 812's `completed_out_of_sequence` status. Python remains temporary
 Stage 0, the reference evaluator remains separate, native output is not
 claimed, and Arc self-hosting remains incomplete.
 
+## Cross-range final evidence for Global Task 85
+
+Global Task 85 is `verified` in the Tasks 1–770 audit. Evidence-sync commit
+`c3cb9b489c15e7d177628320e123553c177836d9` was independently reproduced from
+the public remote with 126/126 checks, clean clone/tree, 414 tests in 44.194
+seconds with two expected skips, a passing 770-record audit, and
+documentation links `checked=177 local_links=53 errors=0`. Task 86 is the next
+global task; Task 777 and Task 791 remain `implemented_not_verified`, Task 792
+remains `partially_implemented`, and Task 812 remains
+`completed_out_of_sequence`.
+
 ## Cross-range context after Global Task 83
 
 Global Task 83 is verified in the Tasks 1–770 audit against `Arc.md:8038`.

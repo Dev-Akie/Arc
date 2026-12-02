@@ -49,5 +49,10 @@ tests`) was pushed to `main`; a fresh public remote clone at that exact
 revision passed 126/126 checks, remained clean before and after checks, ran
 414 tests in 44.522 seconds with two expected skips, emitted the 770-record
 audit, and passed documentation links with `checked=177 local_links=53
-errors=0`. The final evidence-sync commit hash will be appended after its own
-fresh public-clone reproduction.
+errors=0`. Evidence-sync commit
+`c3cb9b489c15e7d177628320e123553c177836d9` (`docs: record task 85 clone
+evidence`) was pushed to `main`; a fresh public remote clone at that exact
+revision passed 126/126 checks, remained clean before and after checks, ran
+414 tests in 44.194 seconds with two expected skips, emitted the 770-record
+audit, and passed documentation links with `checked=177 local_links=53
+errors=0`. Task 85 is fully verified and Task 86 is next.
