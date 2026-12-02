@@ -44,11 +44,14 @@ gate-marker correction `5dd27a94f941bd893867fa3dfdec22a422e661b1`, and
 verified-state commit `242e426704dcaa842f6eb4986e1912f29b8219ee` were
 pushed to `main`. Project-board synchronization commit
 `5946cab9653385d9afd30044fb93bcecb169a168` synchronized the project board.
-Evidence-sync commit `98a3e760f3445adbb9766bac9311362121963fd4` is the
-current remote revision. The fresh public remote clone at that revision passed
+The final public reproduction used evidence-sync revision
+`98a3e760f3445adbb9766bac9311362121963fd4`. The fresh public remote clone at
+that revision passed
 128/128 checks with a clean clone/tree, 421 tests in 57.794 seconds with two
 expected skips, a
 770-record audit, and documentation links
-`checked=181 local_links=53 errors=0`. Task 87 is verified only for the
+`checked=181 local_links=53 errors=0`. Documentation-only evidence
+synchronization was then committed as
+`469884a63e59c3969a1b726afbff864506aab762`. Task 87 is verified only for the
 token-vocabulary boundary; native output, permanent Python, evaluator/native
 equivalence, and Arc self-hosting remain unclaimed.
