@@ -42,7 +42,7 @@ class Task84BuildLogTests(unittest.TestCase):
         self.assertTrue(RECORD.is_file())
         self.assertTrue(ADR.is_file())
         record = " ".join(RECORD.read_text(encoding="utf-8").split())
-        self.assertRegex(record, r"Status: (implemented_not_verified|verified)")
+        self.assertIn("Status: verified", record)
         self.assertIn(TASK_DEFINITION, record)
 
     def test_build_log_is_stable_and_contains_configuration_and_ordered_events(self):

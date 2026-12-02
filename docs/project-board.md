@@ -593,7 +593,7 @@ Source: Part XXXI, `Arc.md:8025`. Task cards 74–86; 13 cards.
 - Source: `Arc.md:8038`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 84: `implemented_not_verified`
+### Task 84: `verified`
 
 - Definition: Implement deterministic build logs and machine-readable diagnostic output for editor integration.
 - Source: `Arc.md:8039`

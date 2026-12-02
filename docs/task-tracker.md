@@ -1877,6 +1877,28 @@ self-hosting remain incomplete. Task 56 remains `deferred`; Task 777 and Task
 791 remain `implemented_not_verified`; Task 792 remains `partially_implemented`;
 and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence after Global Task 84 implementation
+
+Global Task 84 is `verified` against the exact definition at `Arc.md:8039`:
+“Implement deterministic build logs and machine-readable diagnostic output for
+editor integration.” Implementation commit
+`bc347460e63a102959602816a1e31b4dd71782fd` added the versioned deterministic
+build-log and editor-diagnostic contracts, CLI integration, focused tests, ADR,
+audit gate, and CI gate. The focused gate passed 5/5; the compatibility slice
+passed 34/34; the final verified-state complete suite passed 408 tests in
+391.260 seconds; docs
+passed `checked=175 local_links=53 errors=0`; the board generated 64 phases and
+860 tasks; toolchain validation was valid with native status `blocked`; and the
+public implementation-commit clone passed 126/126 checks cleanly. Task 85 is
+the next globally eligible task; its verified-state evidence must be completed
+before implementation begins.
+
+Python remains only the temporary Stage 0 bootstrap, the reference evaluator
+remains separate from compiler/native compilation, native output is not
+claimed, and Arc self-hosting remains incomplete. Task 56 remains `deferred`;
+Task 777 and Task 791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence after Global Task 83
 
 Global Task 83 is `verified` against its exact `Arc.md:8038` definition:

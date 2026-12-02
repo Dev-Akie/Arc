@@ -2,7 +2,7 @@
 
 # Global Task 84 — deterministic build logs and editor diagnostics
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -63,6 +63,28 @@ clean public-clone reproduction, and `git diff --check` must also pass.
 
 ## Verification evidence
 
-Implementation and final verification evidence will be recorded here after the
-complete local and public clean-clone cycle. Until then this task remains
-`implemented_not_verified`.
+- Implementation commit:
+  `bc347460e63a102959602816a1e31b4dd71782fd` (`feat: implement task 84 build
+  logs`), pushed to `https://github.com/Dev-Akie/Arc.git` on `main`.
+- Focused Task 84 acceptance suite passed 5/5; the CLI/source-loader/
+  error-reporting/diagnostic/compiler-result/configuration compatibility slice
+  passed 34/34.
+- Final verified-state complete local suite passed 408 tests in 391.260
+  seconds with `OK`.
+- Documentation links passed `checked=175 local_links=53 errors=0`.
+- Project-board generation passed with 64 phases and 860 task cards.
+- Toolchain validation passed with `lock_valid=true`, bootstrap Python
+  `3.13.17`, and native status honestly `blocked` on the Windows host.
+- `python -m compileall -q compiler scripts tests` and `git diff --check`
+  passed.
+- The pre-promotion public remote clean-clone reproduction at
+  `bc347460e63a102959602816a1e31b4dd71782fd` independently reported
+  `clone_mode=remote_git_clone`, `all_checks_passed=true`, 126/126 checks, no
+  failures, `clean_git_clone=true`, and `clean_tree_after_checks=true`; its
+  complete suite passed 408 tests in 42.190 seconds with two expected skips,
+  its generated audit emitted 770 records, and its documentation links passed
+  `checked=175 local_links=53 errors=0`.
+
+The verified-state and final evidence-sync commit hashes will be appended after
+the synchronized records are committed and the verified-state public clone is
+repeated.

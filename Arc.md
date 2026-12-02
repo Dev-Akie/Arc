@@ -14702,6 +14702,30 @@ incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and
 Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence after Global Task 84 implementation
+
+Global Task 84 is `verified` against the exact authoritative definition at
+`Arc.md:8039`: “Implement deterministic build logs and machine-readable
+diagnostic output for editor integration.” Implementation commit
+`bc347460e63a102959602816a1e31b4dd71782fd` provides the deterministic
+`arc-build-log-v1` contract, the `arc-editor-diagnostics-v1` envelope, full
+configuration reporting, structured CLI build/check output, dedicated record
+and ADR, audit/CI gates, and focused tests. The focused gate passed 5/5; the
+compatibility slice passed 34/34; the final verified-state complete suite
+passed 408 tests in 391.260 seconds; documentation links passed
+`checked=175 local_links=53
+errors=0`; toolchain validation reported native status `blocked`; and the
+public implementation-commit clone passed 126/126 checks with a clean
+clone/tree. Task 85 is the next globally eligible task and must not start
+until the final verified-state records and public clone are synchronized.
+
+This remains the temporary Python Stage 0 reporting boundary. The reference
+evaluator remains separate from compiler/native compilation, native output is
+not claimed, and Arc self-hosting remains incomplete. Task 56 remains
+`deferred`; Task 777 and Task 791 remain `implemented_not_verified`; Task 792
+remains `partially_implemented`; and Task 812 remains
+`completed_out_of_sequence`.
+
 ## Current authoritative sequence after Global Task 82
 
 Global Task 82 is `verified` against the exact authoritative definition at

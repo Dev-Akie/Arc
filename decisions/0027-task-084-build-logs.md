@@ -2,7 +2,7 @@
 
 # ADR 0027: Global Task 84 deterministic build logs
 
-Status: Accepted for implementation; Global Task 84 implemented but not yet verified
+Status: Accepted; Global Task 84 verified
 
 Authority: Global Task 84 at `Arc.md:8039`:
 
@@ -50,5 +50,13 @@ output.
 - `compiler/stage0/arc0/cli.py`
 - `tests/test_task_84_build_logs.py`
 
-Complete verification and commit evidence will be appended when the focused,
-full-suite, audit, documentation, toolchain, and public-clone gates pass.
+The implementation commit is
+`bc347460e63a102959602816a1e31b4dd71782fd`. The focused Task 84 suite passed
+5/5, the compatibility slice passed 34/34, and the complete local suite passed
+408 tests in 391.260 seconds with `OK`. Documentation links passed
+`checked=175 local_links=53 errors=0`; the board generated 64 phases and 860
+tasks; toolchain validation was valid with native status `blocked`; compileall
+and `git diff --check` passed. A public remote clone at that implementation
+revision passed all 126 checks, including 408 tests and a clean clone/tree.
+The verified-state and final evidence-sync commit hashes will be appended to
+the record after the synchronized public verification cycle.

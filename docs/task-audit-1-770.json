@@ -681,9 +681,9 @@
       "task": 84,
       "definition": "Implement deterministic build logs and machine-readable diagnostic output for editor integration.",
       "spec_source": "Arc.md:8039",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/buildlog.py, compiler/stage0/arc0/diagnostics.py, compiler/stage0/arc0/cli.py, docs/task-084-build-logs.md, decisions/0027-task-084-build-logs.md, and tests/test_task_84_build_logs.py provide the deterministic build-log and editor-diagnostic implementation boundary.",
-      "limitation": "This is the Stage 0 reporting boundary; the complete Task 84 focused, repository, clean-clone, synchronized-record, and remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "docs/task-084-build-logs.md and decisions/0027-task-084-build-logs.md define the deterministic build-log and editor-diagnostic contracts. compiler/stage0/arc0/buildlog.py provides timestamp-free ordered BuildEvent/BuildLog values; compiler/stage0/arc0/diagnostics.py provides the arc-editor-diagnostics-v1 envelope; compiler/stage0/arc0/cli.py emits structured build output for explicit --diagnostics-format json while preserving legacy --json; and tests/test_task_84_build_logs.py verifies deterministic serialization, configuration reporting, editor output, CLI behavior, and compatibility.",
+      "limitation": "This verifies the temporary Python Stage 0 reporting boundary only. The native backend remains unavailable, the reference evaluator remains separate, Python remains temporary, and Arc self-hosting remains incomplete."
     },
     {
       "task": 85,
