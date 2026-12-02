@@ -47,4 +47,8 @@ Dev-Akie/Arc remote-clone gate reports all_checks_passed=true, check_count=139,
 clean clone/tree, 479 remote tests in 66.001s with two expected skips, Task 98
 focused 5/5, a passing 770-record audit, and documentation
 checked=203 local_links=53 errors=0. Task 98 is verified; Task 99 fuzzing and
-Task 101 determinism remain separate and incomplete.
+Task 101 determinism remain separate and incomplete. Verified-state commit
+4f6730c7a1a0ce27aeb377f0b1bc27924a1680ca is pushed, and its final public gate
+reports all_checks_passed=true, check_count=139, clean clone/tree, 479 remote
+tests in 60.478s with two expected skips, Task 98 focused 5/5, a passing
+770-record audit, and documentation checked=203 local_links=53 errors=0.
