@@ -1197,9 +1197,10 @@ the dedicated record, ADR, and acceptance gate are
 `docs/task-082-compiler-results.md`,
 `decisions/0025-task-082-compiler-results.md`, and
 `tests/test_task_82_compiler_results.py`. The implementation commit is
-`b77f95b8059d63cc037a54f55ca3b3a6f02603bb`; the complete suite passed 398
-tests, and the public clean clone at that revision passed all recorded checks
-with a clean clone and clean post-check tree. This Part XL audit does not
+`b77f95b8059d63cc037a54f55ca3b3a6f02603bb`; the final verified-state commit
+is `9fb28e2e90c1661740b3c1901446f6ae460470a5`. The complete suite passed 398
+tests, and the final public remote clean clone at that revision passed 126/126
+checks with no failures, a clean clone, and a clean post-check tree. This Part XL audit does not
 change Task 777's `implemented_not_verified` status, Task 791's
 `implemented_not_verified` status, Task 792's `partially_implemented` status,
 or Task 812's `completed_out_of_sequence` status. Task 83 is now the next

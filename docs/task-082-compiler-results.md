@@ -49,9 +49,14 @@ reproduction, and `git diff --check` must also pass.
   no verified x86-64 Linux/ELF assembler-linker path is available.
 - Python byte-compilation and `git diff --check` passed.
 - Complete local suite: 398 tests in 400.948 seconds, `OK`.
-- Public clean-clone reproduction at the pushed implementation revision
-  `b77f95b8059d63cc037a54f55ca3b3a6f02603bb`: `all_checks_passed=true`,
-  `clean_git_clone=true`, and `clean_tree_after_checks=true`.
+- Final public clean-clone reproduction at verified revision
+  `9fb28e2e90c1661740b3c1901446f6ae460470a5` reported
+  `clone_mode=remote_git_clone`, `all_checks_passed=true`, 126/126 checks,
+  no failed checks, `clean_git_clone=true`, and
+  `clean_tree_after_checks=true`. Its complete-suite check passed 398 tests in
+  45.328 seconds with two expected skips; its generated-audit check emitted
+  770 records; and its documentation-link check passed
+  `checked=171 local_links=53 errors=0`.
 
 Task 82 verifies the Stage 0 compiler result/error boundary only. Python
 remains temporary, the reference evaluator remains separate, native output is

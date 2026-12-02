@@ -1844,8 +1844,9 @@ audit evidence. The focused gate passed 4/4; the compatibility slice passed
 24/24; the complete suite passed 398 tests in 582.680 seconds; the roadmap/
 board gate passed 9/9; documentation links passed
 `checked=171 local_links=53 errors=0`; toolchain validation passed with native
-status `blocked`; and the public clean clone passed all recorded checks with a
-clean clone and clean post-check tree.
+status `blocked`; and the final public remote clean clone at verified revision
+`9fb28e2e90c1661740b3c1901446f6ae460470a5` passed 126/126 checks with no
+failures, a clean clone, and a clean post-check tree.
 
 Task 83 is now the next globally eligible task. Its exact definition at
 `Arc.md:8038` is: “Implement a compiler configuration object for edition,
