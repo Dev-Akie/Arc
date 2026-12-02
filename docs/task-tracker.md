@@ -1908,6 +1908,29 @@ native/self-hosting objective. Task 56 remains `deferred`; Task 777 and Task
 791 remain `implemented_not_verified`; Task 792 remains
 `partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 91 implementation
+
+Global Task 91 is currently `implemented_not_verified` against its exact
+authoritative definition at `Arc.md:8055`: “Implement numeric literals:
+decimal integers, other approved bases, floating-point numbers, exponents,
+and suffixes.” The existing Stage 0 lexer implements the Task 37-frozen
+numeric boundary and preserves value, base, suffix, lexeme, and source-span
+metadata. The dedicated record, ADR, focused suite, audit-generator gate, CI
+gate, contributor-gate command, and roadmap assertion are present;
+`tests/test_task_91_numeric_literals.py` passes 6/6 and the Task 37 numeric
+policy suite passes 8/8; the numeric compatibility slice passes 41/41 in
+0.341 seconds; and the complete local suite passes 441 tests in 113.720
+seconds with one environment-owned skip. Documentation links pass
+`checked=189 local_links=53 errors=0`; audit/board/toolchain/manifest/compileall,
+roadmap, and diff gates pass. The synchronized status promotion, commit/push,
+and public remote-clone evidence remain pending. Task 92 must not start.
+
+This record preserves the temporary Python Stage 0 boundary, the separation of
+the reference evaluator from compiler/native compilation, and the incomplete
+native/self-hosting objective. Task 56 remains `deferred`; Task 777 and Task
+791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 88 implementation
 
 Global Task 88 is `verified` against its exact authoritative

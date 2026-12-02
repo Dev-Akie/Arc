@@ -182,6 +182,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
             "identifier and keyword contract",
             [sys.executable, "-m", "unittest", "tests.test_task_90_identifiers_keywords", "-q"],
         ),
+        (
+            "numeric literal contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_91_numeric_literals", "-q"],
+        ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
     )
     for name, command in commands:

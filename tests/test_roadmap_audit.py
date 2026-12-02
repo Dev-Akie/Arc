@@ -638,6 +638,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("task-090-identifiers-keywords.md", records[89]["evidence"])
         self.assertIn("lexer.py", records[89]["evidence"])
         self.assertIn("identifier", records[89]["limitation"])
+        self.assertEqual(
+            records[90]["definition"],
+            "Implement numeric literals: decimal integers, other approved bases, floating-point numbers, exponents, and suffixes.",
+        )
+        self.assertIn(records[90]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-091-numeric-literals.md", records[90]["evidence"])
+        self.assertIn("numeric", records[90]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

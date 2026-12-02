@@ -690,7 +690,7 @@
         {
           "id": 91,
           "definition": "Implement numeric literals: decimal integers, other approved bases, floating-point numbers, exponents, and suffixes.",
-          "status": "partially_implemented",
+          "status": "implemented_not_verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8055
         },

@@ -1246,6 +1246,32 @@ status. Python remains temporary Stage 0, the reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and
 Arc self-hosting remains incomplete.
 
+## Cross-range context during Global Task 91 implementation
+
+Global Task 91 is outside this Part XL task range and is currently
+`implemented_not_verified` in the Tasks 1–770 audit against `Arc.md:8055`:
+“Implement numeric literals: decimal integers, other approved bases,
+floating-point numbers, exponents, and suffixes.” The existing Stage 0 lexer
+implements the Task 37-frozen decimal, binary, octal, hexadecimal, decimal
+floating-point, exponent, separator, and suffix forms, preserving decoded
+value, base, suffix, lexeme, and source span while rejecting malformed complete
+candidates with the stable `ARC109`/`ARC110` boundary. The dedicated record,
+ADR, focused test, audit-generator gate, CI gate, contributor-gate command,
+and roadmap assertion are present; `tests/test_task_91_numeric_literals.py`
+passes 6/6, the numeric compatibility slice passes 41/41 in 0.341 seconds,
+and the complete local suite passes 441 tests in 113.720 seconds with one
+environment-owned skip. Documentation links pass `checked=189 local_links=53
+errors=0`; audit/board/toolchain/manifest/compileall/roadmap/diff gates pass.
+Synchronized-record, commit/push, and public remote-clone evidence remain
+pending, so Task 92 must not start.
+
+This cross-range note does not change Task 777's `implemented_not_verified`
+status, Task 791's `implemented_not_verified` status, Task 792's
+`partially_implemented` status, or Task 812's `completed_out_of_sequence`
+status. Python remains temporary Stage 0, the reference evaluator remains
+separate from compiler/native compilation, native output is not claimed, and
+Arc self-hosting remains incomplete.
+
 ## Cross-range context during Global Task 88 implementation
 
 Global Task 88 is outside this Part XL task range and is `verified` in the
