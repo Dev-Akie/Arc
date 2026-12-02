@@ -58,5 +58,10 @@ The implementation commit is
 tasks; toolchain validation was valid with native status `blocked`; compileall
 and `git diff --check` passed. A public remote clone at that implementation
 revision passed all 126 checks, including 408 tests and a clean clone/tree.
-The verified-state and final evidence-sync commit hashes will be appended to
-the record after the synchronized public verification cycle.
+The verified-state commit is
+`2f3ebe2c1eda3df43ba1d8ed758ac171d0cba971` (`docs: verify task 84 build logs`).
+The final public clone at that revision passed all 126 checks with no failures,
+including 408 tests in 42.721 seconds with two expected skips, a clean
+clone/tree, a 770-record audit, and documentation links
+`checked=175 local_links=53 errors=0`. A final evidence-sync commit will record
+the same result after this evidence text is pushed.

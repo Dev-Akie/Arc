@@ -1843,9 +1843,13 @@ focused gate passed 5/5; the compatibility slice passed 34/34; the complete
 final verified-state suite passed 408 tests in 391.260 seconds; documentation links passed
 `checked=175 local_links=53 errors=0`; toolchain validation reported native
 status `blocked`; and the public implementation-commit clone passed 126/126
-checks with a clean clone and clean post-check tree. Task 85 is the next
-globally eligible task and must not start until the verified-state records and
-their final public clone are synchronized.
+checks with a clean clone and clean post-check tree. Verified-state commit
+`2f3ebe2c1eda3df43ba1d8ed758ac171d0cba971` was then independently reproduced
+from the public remote with 126/126 checks, 408 tests in 42.721 seconds with
+two expected skips, a clean clone/tree, a 770-record audit, and documentation
+links `checked=175 local_links=53 errors=0`. Task 85 is the next globally
+eligible task; the final evidence-sync must preserve this status before it
+starts.
 
 Python remains only the temporary Stage 0 bootstrap. The reference evaluator
 remains separate from compiler/native compilation, native output is not

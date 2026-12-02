@@ -1218,7 +1218,9 @@ implementation is in `compiler/stage0/arc0/buildlog.py`,
 `compiler/stage0/arc0/diagnostics.py`, and `compiler/stage0/arc0/cli.py`; the
 focused gate passed 5/5, the compatibility slice passed 34/34, the complete
 suite passed 408 tests, and the public implementation-commit clone passed
-126/126 checks with a clean clone/tree. This cross-range evidence does not
+126/126 checks with a clean clone/tree. Verified-state commit
+`2f3ebe2c1eda3df43ba1d8ed758ac171d0cba971` was independently reproduced from
+the public remote with 126/126 checks and a clean clone/tree. This cross-range evidence does not
 change Task 777's `implemented_not_verified` status, Task 791's
 `implemented_not_verified` status, Task 792's `partially_implemented` status,
 or Task 812's `completed_out_of_sequence` status. Task 85 is next globally.

@@ -84,7 +84,17 @@ clean public-clone reproduction, and `git diff --check` must also pass.
   complete suite passed 408 tests in 42.190 seconds with two expected skips,
   its generated audit emitted 770 records, and its documentation links passed
   `checked=175 local_links=53 errors=0`.
+- Verified-state commit:
+  `2f3ebe2c1eda3df43ba1d8ed758ac171d0cba971` (`docs: verify task 84 build
+  logs`), pushed to `main`.
+- The final public remote clean-clone reproduction at the verified-state
+  revision `2f3ebe2c1eda3df43ba1d8ed758ac171d0cba971` independently reported
+  `clone_mode=remote_git_clone`, `all_checks_passed=true`, 126/126 checks, no
+  failures, `clean_git_clone=true`, and `clean_tree_after_checks=true`; its
+  complete suite passed 408 tests in 42.721 seconds with two expected skips,
+  its generated audit emitted 770 records, and its documentation links passed
+  `checked=175 local_links=53 errors=0`.
 
-The verified-state and final evidence-sync commit hashes will be appended after
-the synchronized records are committed and the verified-state public clone is
-repeated.
+The final evidence-sync commit will append the same result after these records
+are committed and the public clone is repeated once more against the complete
+evidence snapshot.

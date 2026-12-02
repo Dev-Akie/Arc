@@ -1889,8 +1889,11 @@ passed 34/34; the final verified-state complete suite passed 408 tests in
 391.260 seconds; docs
 passed `checked=175 local_links=53 errors=0`; the board generated 64 phases and
 860 tasks; toolchain validation was valid with native status `blocked`; and the
-public implementation-commit clone passed 126/126 checks cleanly. Task 85 is
-the next globally eligible task; its verified-state evidence must be completed
+public implementation-commit clone passed 126/126 checks cleanly. Verified-state
+commit `2f3ebe2c1eda3df43ba1d8ed758ac171d0cba971` was independently reproduced
+from the public remote with 126/126 checks, 408 tests in 42.721 seconds, a
+clean clone/tree, a 770-record audit, and docs `checked=175 local_links=53
+errors=0`. Task 85 is next globally; the final evidence-sync must be pushed
 before implementation begins.
 
 Python remains only the temporary Stage 0 bootstrap, the reference evaluator
