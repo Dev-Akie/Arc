@@ -94,8 +94,11 @@ Task 100 was already verified; Task 102 is now the next global task. No Task
 
 ## Verified evidence
 
-Implementation and verification revision: `ca68449d7918f2198437722988cf5e5bf8f84396`.
+Implementation commit: `ca68449d7918f2198437722988cf5e5bf8f84396`.
+Verified-state commit: `3eca909606a4cacae0a66ffe1dc3077e72ed68d5`.
 The public gate independently cloned `https://github.com/Dev-Akie/Arc.git` at
-that revision and passed all 141 recorded checks. The local promotion commit
-that records this verified status is the commit containing this record and the
-synchronized audit updates.
+the implementation revision and passed all 141 recorded checks. The same
+verified-state revision was then independently cloned and passed all 141
+checks; its final remote complete suite passed 487 tests in 60.831 seconds
+with two expected skips, Task 101 focused 4/4, generated audit 770 records,
+and documentation `checked=207 local_links=53 errors=0`.

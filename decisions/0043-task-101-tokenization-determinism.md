@@ -60,4 +60,6 @@ The complete test suite, contributor reproduction gate, generated 770-record
 audit, documentation and toolchain checks, `git diff --check`, clean working
 tree, pushed commit, and independent public remote-clone reproduction all
 passed. This ADR and Task 101 are therefore `verified`. Task 102 is the next
-global task and is not included here.
+global task and is not included here. The verified-state commit is
+`3eca909606a4cacae0a66ffe1dc3077e72ed68d5`; the final independent public gate
+at that revision passed all 141 checks.
