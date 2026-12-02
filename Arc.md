@@ -14788,11 +14788,13 @@ Task 88 suite passes 4/4.
 
 The complete local suite passes 425 tests in 515.192 seconds with `OK`; the
 generated audit emits 770 records; the board generates 64 phases and 860 tasks;
-and documentation links pass `checked=183 local_links=53 errors=0`. The public
-implementation-revision reproduction reports `all_checks_passed=true`, clean
-clone/tree, 425 tests in 55.442 seconds with two expected skips, and the same
-documentation-link result. The verified-state promotion clone is recorded in
-the final Task 88 evidence. Task 89 has not started and must not start. This
+and documentation links pass `checked=183 local_links=53 errors=0`. Implementation
+commit `db03bd22f4a93a3cff938646f2b19347fc4d15eb` and verified-state commit
+`0a14dfe059cab5483b20f29bf19901a0b37bb2b7` are pushed. The final public clone
+at the verified-state revision reports `all_checks_passed=true`, 129/129
+checks, clean clone/tree, 425 tests in 56.613 seconds with two expected skips,
+a passing 770-record audit, and documentation links
+`checked=183 local_links=53 errors=0`. Task 89 has not started and must not start. This
 appendix does not change the official definition or
 claim Python as Arc's permanent compiler: the reference evaluator remains
 separate from compiler/native compilation, native output is not claimed, and

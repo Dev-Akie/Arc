@@ -52,5 +52,14 @@ generated audit emits 770 records; documentation links pass
 `status=bootstrap_compiler` with `native_output=false`; toolchain validation
 remains valid with native status `blocked`; compileall and `git diff --check`
 pass. The public clean-clone gate passed at the implementation revision; the
-verified-state promotion clone will independently confirm the synchronized
-`Status: verified` record before Task 89 starts.
+verified-state promotion commit is
+`0a14dfe059cab5483b20f29bf19901a0b37bb2b7`.
+
+The final public reproduction at that exact revision reported
+`all_checks_passed=true`, `clone_mode=remote_git_clone`,
+`clean_git_clone=true`, `clean_tree_after_checks=true`, and 129/129 checks
+with zero failures. Its complete suite passed 425 tests in 56.613 seconds
+with two expected skips; its generated audit emitted 770 records; and its
+documentation links passed `checked=183 local_links=53 errors=0`. Task 88 is
+verified for the whitespace/newline and source-position boundary only; Task 89
+has not started.

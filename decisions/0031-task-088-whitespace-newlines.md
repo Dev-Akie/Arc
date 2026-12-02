@@ -36,5 +36,8 @@ absent. The focused public-seam suite passes 4/4; the compatibility slice
 passes 30/30; the complete suite passes 425 tests; and the implementation
 revision has passed the public clean-clone gate. This decision does not claim
 native compilation, permanent Python, reference-evaluator/compiler
-equivalence, or Arc self-hosting. The final promotion-clone result is required
-before Task 89 starts.
+equivalence, or Arc self-hosting. The verified-state commit is
+`0a14dfe059cab5483b20f29bf19901a0b37bb2b7`; its public clone passed 129/129
+checks with a clean clone/tree, 425 tests in 56.613 seconds with two expected
+skips, a 770-record audit, and documentation links
+`checked=183 local_links=53 errors=0`. Task 89 has not started.

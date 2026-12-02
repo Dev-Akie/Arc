@@ -1199,11 +1199,12 @@ continues to own CRLF normalization and bare-CR rejection. The dedicated
 record, ADR, focused tests, audit-generator gate, CI gate, and contributor gate
 are present; `tests/test_task_88_whitespace_newlines.py` passes 4/4, the
 complete suite passes 425 tests in 515.192 seconds, and the implementation
-revision's public reproduction reports `all_checks_passed=true`, clean
-clone/tree, 425 tests in 55.442 seconds with two expected skips, and
-documentation links `checked=183 local_links=53 errors=0`. The verified-state
-promotion clone is recorded in the final task evidence. Task 89 remains
-unstarted. This note does not change Task 777's `implemented_not_verified` status,
+commit `db03bd22f4a93a3cff938646f2b19347fc4d15eb` is promoted by verified-state
+commit `0a14dfe059cab5483b20f29bf19901a0b37bb2b7`. The final public clone at
+that verified-state revision reports `all_checks_passed=true`, 129/129 checks,
+clean clone/tree, 425 tests in 56.613 seconds with two expected skips, a
+770-record audit, and documentation links `checked=183 local_links=53 errors=0`.
+Task 89 remains unstarted. This note does not change Task 777's `implemented_not_verified` status,
 Task 791's `implemented_not_verified` status, Task 792's `partially_implemented`
 status, or Task 812's `completed_out_of_sequence` status. Python remains
 temporary Stage 0, the reference evaluator remains separate, native output is
