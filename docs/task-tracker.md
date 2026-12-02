@@ -1858,6 +1858,30 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
 
+## Current authoritative sequence during Global Task 87 implementation
+
+Global Task 87 is `implemented_not_verified` against its exact authoritative
+definition at `Arc.md:8051`: “Define the complete token enum from
+`Arc.ebnf`.” `compiler/stage0/arc0/tokens.py` now provides the
+string-compatible `TokenKind` enum, explicit grammar spellings, keyword/type/
+operator/punctuation inventories, spelling lookup, and legacy-kind
+normalization. `tests/test_task_87_token_enum.py` passes 5/5; the existing
+lexer/parser/CLI compatibility slice passes 63/63; the complete local suite
+passes 421 tests in 464.630 seconds; the generated audit emits 770 records;
+the board remains 64 phases and 860 tasks; documentation links pass
+`checked=181 local_links=53 errors=0`; the Stage 0 manifest remains
+`status=bootstrap_compiler` with `native_output=false`; toolchain validation
+remains valid with native status `blocked`; compileall and
+`git diff --check` pass. The implementation is not yet promoted or pushed;
+Task 87 remains `implemented_not_verified` until the synchronized commit,
+public remote clone, and final evidence cycle pass. Do not start Task 88.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output is not
+claimed; and Arc self-hosting remains incomplete. Task 56 remains `deferred`;
+Task 777 and Task 791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 86 implementation
 
 Global Task 86 is `verified` against its exact authoritative

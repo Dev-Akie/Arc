@@ -706,8 +706,8 @@
       "definition": "Define the complete token enum from `Arc.ebnf`.",
       "spec_source": "Arc.md:8051",
       "status": "implemented_not_verified",
-      "evidence": "lexer.py/tokens.py implement the tested token, whitespace, comment, identifier, and keyword subset.",
-      "limitation": "The complete token inventory and lexical conformance corpus are incomplete."
+      "evidence": "compiler/stage0/arc0/tokens.py and tests/test_task_87_token_enum.py provide the Task 87 token-enum implementation and focused contract.",
+      "limitation": "The complete Task 87 focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 88,

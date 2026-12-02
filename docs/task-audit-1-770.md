@@ -272,7 +272,8 @@ tests prove only that subset.
 
 | Tasks | Status | Evidence and limitation |
 |---:|---|---|
-| 87–101 | `partially_implemented` | `lexer.py` and lexer tests cover the core subset, but the complete literal, Unicode, malformed-input, fuzz, and golden corpus is absent. |
+| 87 | `implemented_not_verified` | `docs/task-087-token-enum.md`, ADR 0030, and `compiler/stage0/arc0/tokens.py` define the string-compatible `TokenKind` vocabulary from `spec/Arc.ebnf`; `tests/test_task_87_token_enum.py` passes 5/5, the compatibility slice passes 63/63, and the complete local suite passes 421 tests. Public remote-parity and synchronized verification remain pending. |
+| 88–101 | `partially_implemented` | `lexer.py` and lexer tests cover the core subset, but the complete whitespace/comment/identifier/literal/operator, source-span, golden, fuzz, and corpus verification required by Tasks 88–101 is incomplete. |
 | 102–121 | `partially_implemented` | `parser.py` and `ast.py` cover the documented subset including core control-flow syntax; full grammar coverage, source-preserving AST rules, golden tests, and adversarial recovery are absent. |
 | 122–132 | `partially_implemented` | Diagnostics and formatter code/tests exist, including formatter checks; color modes, complete diagnostic corpus, and all specified formatter guarantees are not evidenced. |
 | 133–147 | `partially_implemented` | Name resolution, scopes, unknown-name checks, return/break/continue/switch checks exist in `semantics.py`; full definite-initialization and property-based coverage is missing. |

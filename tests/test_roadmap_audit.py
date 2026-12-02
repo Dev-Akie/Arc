@@ -607,6 +607,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-086-clean-checkout-build.md", records[85]["evidence"])
         self.assertIn("scripts/check_clean_checkout_stage0.py", records[85]["evidence"])
         self.assertIn("Stage 0", records[85]["limitation"])
+        self.assertEqual(
+            records[86]["definition"],
+            "Define the complete token enum from `Arc.ebnf`.",
+        )
+        self.assertEqual(records[86]["status"], "implemented_not_verified")
+        self.assertIn("tokens.py", records[86]["evidence"])
+        self.assertIn("Task 87", records[86]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
