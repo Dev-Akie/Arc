@@ -3644,7 +3644,7 @@ def classify(
             99,
             99,
             "implemented_not_verified",
-            "docs/task-099-lexer-fuzz.md, docs/task-099-lexer-fuzz.json, tests/fuzz/lexer_fuzz.py, tests/fuzz/__init__.py, and tests/test_task_99_lexer_fuzz.py provide the bounded arbitrary-byte/Unicode lexer-fuzz harness. The focused contract passes 4/4 and checks token/diagnostic source-span bounds, EOF uniqueness, and exception-free execution.",
+            "docs/task-099-lexer-fuzz.md, docs/task-099-lexer-fuzz.json, decisions/0042-task-099-lexer-fuzz.md, tests/fuzz/lexer_fuzz.py, tests/fuzz/__init__.py, and tests/test_task_99_lexer_fuzz.py provide the bounded arbitrary-byte/Unicode lexer-fuzz harness. The focused contract passes 4/4 and checks token/diagnostic source-span bounds, EOF uniqueness, and exception-free execution; the complete local discovery suite passes 483 tests in 512.215s with zero failures; documentation links pass checked=205 local_links=53 errors=0; and toolchain, compileall, and diff gates pass with native status honestly blocked.",
             "The complete Task 99 fuzz focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete.",
         )
     apply_range(records, 100, 100, "verified", "The tokens CLI displays token kind, lexeme, and source span and is covered by tests.")

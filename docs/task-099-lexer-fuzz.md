@@ -41,7 +41,11 @@ The initial focused run intentionally ran 4 tests and failed because the Task
 99 record, manifest, and runner were absent. The implementation is now present,
 but the task remains `implemented_not_verified` until the focused contract,
 compatibility/full suite, generated audit, synchronized commit/push, and public
-remote-clone gate pass.
+remote-clone gate pass. The focused green contract passes 4/4; the complete
+local discovery suite passes 483 tests in 512.215s with zero failures;
+documentation links pass `checked=205 local_links=53 errors=0`; the toolchain
+lock is valid with native status honestly blocked; and compileall plus
+`git diff --check` pass.
 
 ## Boundary
 

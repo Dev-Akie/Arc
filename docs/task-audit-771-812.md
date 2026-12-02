@@ -1199,8 +1199,11 @@ standard-library-only bounded runner, and focused test are present.
 Task 99 is `implemented_not_verified`: its focused contract passes 4/4 over
 128 arbitrary-byte and 128 Unicode scalar cases, with zero failures, exactly
 one EOF token per case, and character/UTF-8 token and diagnostic span bounds.
-The complete verification cycle and public remote-parity evidence remain
-pending. This cross-range update does not change Task 777's
+The complete local discovery suite passes 483 tests in 512.215s with zero
+failures; documentation links pass checked=205 local_links=53 errors=0; the
+toolchain is valid with native status honestly blocked; and compileall plus
+git diff --check pass. The complete public verification cycle and remote-parity
+evidence remain pending. This cross-range update does not change Task 777's
 `implemented_not_verified` status, Task 791's `implemented_not_verified`
 status, Task 792's `partially_implemented` status, or Task 812's
 `completed_out_of_sequence` status. Python remains temporary Stage 0, the

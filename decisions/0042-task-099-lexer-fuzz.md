@@ -39,9 +39,12 @@ The test-first red run intentionally failed 4/4 because the Task 99 record,
 manifest, and runner were absent. The implementation-focused green run then
 passed 4/4 and exercised 256 cases, observing zero failures, 3,352 tokens,
 21,227 diagnostics, and true character/UTF-8/diagnostic-boundary and EOF
-invariants. The complete suite, generated audit, synchronized records, and
-public remote-clone evidence remain pending; Task 100 token inspection and
-Task 101 fixture determinism remain separate.
+invariants. The complete local discovery suite passes 483 tests in 512.215s
+with zero failures; documentation links pass checked=205 local_links=53
+errors=0; the toolchain lock is valid with native status blocked; and
+compileall plus git diff --check pass. The generated audit, synchronized
+records, and public remote-clone evidence remain pending; Task 100 token
+inspection and Task 101 fixture determinism remain separate.
 
 ## Boundary
 

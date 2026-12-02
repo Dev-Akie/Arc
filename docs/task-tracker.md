@@ -1870,9 +1870,13 @@ Task 99 is `implemented_not_verified`: the intentional test-first red run
 failed 4/4 because the artifacts were absent, and the green focused contract
 now passes 4/4 over 128 byte and 128 Unicode cases. The runner reports zero
 exceptions, exactly one EOF per case, monotonic source spans, and character/
-UTF-8 bounds for every token and diagnostic span. Complete-suite,
-generated-audit, synchronized-record, commit/push, and public remote-parity
-verification remain pending. Task 100 and Task 101 remain separate.
+UTF-8 bounds for every token and diagnostic span. The complete local discovery
+suite passes 483 tests in 512.215s with zero failures; documentation links pass
+checked=205 local_links=53 errors=0; toolchain validation is valid with native
+status honestly blocked; and compileall plus git diff --check pass.
+Complete-suite public reproduction, generated-audit promotion,
+synchronized-record, commit/push, and public remote-parity verification remain
+pending. Task 100 and Task 101 remain separate.
 
 Python remains only the temporary Stage 0 bootstrap; the reference evaluator
 remains separate from compiler/native compilation; native output and Arc
