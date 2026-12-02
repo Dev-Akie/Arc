@@ -52,13 +52,17 @@ and 860 tasks; toolchain validation passes with `lock_valid=true`, bootstrap
 Python `3.13.17`, and native status `blocked`; compileall and
 `git diff --check` pass. Implementation commit
 `ea250be60f58298929a099c8e583fd318cf873c4` (`feat: add task 86 clean
-checkout build test`) was pushed to `main`. A fresh public remote clone at
-that revision passed the contributor gate with `all_checks_passed=true`,
-`clone_mode=remote_git_clone`, `clean_git_clone=true`,
-`clean_tree_after_checks=true`, and 127 checks including the dedicated
-`clean-checkout Stage 0 executable` check. Its complete suite passed 416 tests
-in 54.234 seconds with two expected skips; its generated audit emitted 770
-records; and documentation links passed `checked=179 local_links=53 errors=0`.
+checkout build test`) and verified-state commit
+`4978b1df9dc93266d454c5b6aff6602dea32ddc4`
+(`docs: verify task 86 clean checkout build`) were pushed to `main`. A fresh
+public remote clone at the verified-state revision passed the contributor gate
+with `all_checks_passed=true`, `clone_mode=remote_git_clone`,
+`revision=4978b1df9dc93266d454c5b6aff6602dea32ddc4`,
+`clean_git_clone=true`, `clean_tree_after_checks=true`, and 127/127 checks,
+including the dedicated `clean-checkout Stage 0 executable` check. Its
+complete suite passed 416 tests in 54.122 seconds with two expected skips; its
+generated audit emitted 770 records; and documentation links passed
+`checked=179 local_links=53 errors=0`.
 
 Task 86 is verified for the temporary Python Stage 0 clean-checkout
 entry-point/build boundary only; native output, permanent Python,

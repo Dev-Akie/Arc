@@ -1871,12 +1871,15 @@ passes 6/6; the complete suite passes 416 tests in 455.687 seconds;
 documentation links pass `checked=179 local_links=53 errors=0`; the board
 generates 64 phases and 860 tasks; toolchain validation is valid with native
 status `blocked`; compileall and `git diff --check` pass. Implementation
-commit `ea250be60f58298929a099c8e583fd318cf873c4` was pushed to `main`; a
-fresh public remote clone independently passed 127 checks, including the
-clean-checkout Stage 0 executable gate, with 416 tests in 54.234 seconds and
-two expected skips, a passing 770-record audit, documentation links
-`checked=179 local_links=53 errors=0`, and clean clone/tree. Task 86 is
-verified; Task 87 must not start. Task 56 remains `deferred`; Task 777 and Task 791 remain
+commit `ea250be60f58298929a099c8e583fd318cf873c4` and verified-state commit
+`4978b1df9dc93266d454c5b6aff6602dea32ddc4` were pushed to `main`; a fresh
+public remote clone at revision
+`4978b1df9dc93266d454c5b6aff6602dea32ddc4` independently passed 127/127
+checks, including the clean-checkout Stage 0 executable gate, with 416 tests
+in 54.122 seconds and two expected skips, a passing 770-record audit,
+documentation links `checked=179 local_links=53 errors=0`, and clean
+clone/tree. Task 86 is verified; Task 87 is now the next globally eligible
+task. Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and
 Task 812 remains `completed_out_of_sequence`. Python remains only the
 temporary Stage 0 bootstrap, the reference evaluator remains separate from
