@@ -1894,6 +1894,32 @@ self-hosting are not claimed. Task 56 remains `deferred`; Task 777 and Task
 791 remain `implemented_not_verified`; Task 792 remains `partially_implemented`;
 and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 98 implementation
+
+Global Task 98 is now the earliest globally incomplete task and is the active
+sequential target against its exact authoritative definition at Arc.md:8062:
+“Implement negative tests for malformed characters, literals, comments, and
+invalid escape sequences.” Its authority record, ADR 0041, manifest, 17
+isolated fixtures, and manifest-driven focused test are present.
+
+Task 98 is implemented_not_verified. The focused contract passes 5/5 and
+validates the four required categories, exact diagnostic sequences, lexical
+categories, source starts, and EOF behavior. The lexical/compiler
+compatibility slice passes 85/85; the contributor-gated complete suite passes
+479 tests in 135.656 seconds with one expected skip; roadmap and board checks
+pass 14/14 after regenerating 64 phases and 860 tasks; documentation links
+pass checked=203 local_links=53 errors=0; and toolchain, compileall, and diff
+gates pass with native status honestly blocked. The generated audit contains
+770 individual records with Task 98 implemented_not_verified and Task 99
+not_started. Synchronized commit/push and public remote-clone verification
+remain pending. Task 99 must not start.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed. Task 56 remains deferred; Task 777 and Task
+791 remain implemented_not_verified; Task 792 remains partially_implemented;
+and Task 812 remains completed_out_of_sequence.
+
 ## Current authoritative sequence during Global Task 96 implementation
 
 Global Task 96 is the earliest globally incomplete task and is being handled

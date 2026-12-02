@@ -14740,6 +14740,35 @@ claim native output or Arc self-hosting. Task 56 remains `deferred`; Task 777
 and Task 791 remain `implemented_not_verified`; Task 792 remains
 `partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 98 implementation
+
+Global Task 98 is now the earliest globally incomplete task and is the active
+sequential target against its exact authoritative definition at Arc.md:8062:
+“Implement negative tests for malformed characters, literals, comments, and
+invalid escape sequences.” The repository contains the Task 98 authority
+record and ADR 0041, the manifest
+docs/task-098-lexical-negative-tests.json, 17 isolated fixtures under
+tests/golden/lexical_negative/, and the manifest-driven contract
+tests/test_task_98_lexical_negative.py.
+
+Task 98 is implemented_not_verified. Its focused suite passes 5/5 and checks
+the four required categories, manifest-exact diagnostic sequences, lexical
+diagnostic categories, source starts, and exactly one EOF token. The lexical/
+compiler compatibility slice passes 85/85; the contributor-gated complete
+suite passes 479 tests in 135.656 seconds with one expected skip; roadmap and
+board checks pass 14/14 after regenerating 64 phases and 860 tasks;
+documentation links pass checked=203 local_links=53 errors=0; and toolchain,
+compileall, and diff gates pass with native status honestly blocked. The
+generated 770-record audit classifies Task 98 as implemented_not_verified and
+Task 99 as not_started. Synchronized commit/push and independent public
+remote-clone verification remain pending, so Task 99 must not start.
+
+This appendix preserves Python as the temporary Stage 0 bootstrap, keeps the
+reference evaluator separate from compiler/native compilation, and does not
+claim native output or Arc self-hosting. Task 56 remains deferred; Task 777
+and Task 791 remain implemented_not_verified; Task 792 remains
+partially_implemented; and Task 812 remains completed_out_of_sequence.
+
 ## Current authoritative sequence during Global Task 96 implementation
 
 Global Task 96 is the earliest globally incomplete task and is being handled

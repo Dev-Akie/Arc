@@ -1,0 +1,180 @@
+{
+  "schema": "arc-task-098-lexical-negative-v1",
+  "task": 98,
+  "definition": "Implement negative tests for malformed characters, literals, comments, and invalid escape sequences.",
+  "scope": "lexer negative tests and source spans",
+  "required_categories": [
+    "malformed_characters",
+    "malformed_literals",
+    "malformed_comments",
+    "invalid_escape_sequences"
+  ],
+  "count": 17,
+  "validation": {
+    "diagnostic_category": "lexical",
+    "diagnostic_count": "manifest_exact",
+    "eof_tokens": "exactly_one"
+  },
+  "cases": [
+    {
+      "category": "malformed_characters",
+      "path": "tests/golden/lexical_negative/malformed_char_at.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "message_contains": "unexpected character",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "malformed_characters",
+      "path": "tests/golden/lexical_negative/malformed_char_hash.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "message_contains": "unexpected character",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "malformed_characters",
+      "path": "tests/golden/lexical_negative/malformed_char_non_ascii.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "message_contains": "unexpected character",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "malformed_characters",
+      "path": "tests/golden/lexical_negative/malformed_char_backslash.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "message_contains": "unexpected character",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "malformed_literals",
+      "path": "tests/golden/lexical_negative/malformed_literal_binary.Arc",
+      "diagnostic": {
+        "code": "ARC109",
+        "message_contains": "invalid numeric literal",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "malformed_literals",
+      "path": "tests/golden/lexical_negative/malformed_literal_suffix.Arc",
+      "diagnostic": {
+        "code": "ARC110",
+        "message_contains": "unknown or incompatible numeric literal suffix",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "malformed_literals",
+      "path": "tests/golden/lexical_negative/malformed_literal_unterminated_string.Arc",
+      "diagnostics": [
+        {
+          "code": "ARC102",
+          "message_contains": "newline is not allowed",
+          "start": {"line": 1, "column": 1}
+        },
+        {
+          "code": "ARC105",
+          "message_contains": "unterminated string literal",
+          "start": {"line": 1, "column": 1}
+        }
+      ]
+    },
+    {
+      "category": "malformed_literals",
+      "path": "tests/golden/lexical_negative/malformed_literal_char_length.Arc",
+      "diagnostic": {
+        "code": "ARC107",
+        "message_contains": "exactly one Unicode scalar",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "malformed_literals",
+      "path": "tests/golden/lexical_negative/malformed_literal_empty_interpolation.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "message_contains": "interpolation expression cannot be empty",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "malformed_comments",
+      "path": "tests/golden/lexical_negative/malformed_comment_eof.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "message_contains": "unterminated block comment",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "malformed_comments",
+      "path": "tests/golden/lexical_negative/malformed_comment_documentation.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "message_contains": "unterminated block comment",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "invalid_escape_sequences",
+      "path": "tests/golden/lexical_negative/invalid_escape_unknown_string.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "message_contains": "invalid escape sequence",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "invalid_escape_sequences",
+      "path": "tests/golden/lexical_negative/invalid_escape_unknown_char.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "message_contains": "invalid escape sequence",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "invalid_escape_sequences",
+      "path": "tests/golden/lexical_negative/invalid_escape_empty_unicode.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "message_contains": "invalid Unicode escape",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "invalid_escape_sequences",
+      "path": "tests/golden/lexical_negative/invalid_escape_surrogate_unicode.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "message_contains": "invalid Unicode scalar value",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "invalid_escape_sequences",
+      "path": "tests/golden/lexical_negative/invalid_escape_range_unicode.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "message_contains": "invalid Unicode scalar value",
+        "start": {"line": 1, "column": 1}
+      }
+    },
+    {
+      "category": "invalid_escape_sequences",
+      "path": "tests/golden/lexical_negative/invalid_escape_bad_hex.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "message_contains": "invalid Unicode escape",
+        "start": {"line": 1, "column": 1}
+      }
+    }
+  ]
+}

@@ -62,6 +62,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "tests.test_task_95_token_spans",
             "tests.test_task_96_token_snapshots",
             "tests.test_task_97_lexical_positive",
+            "tests.test_task_98_lexical_negative",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

@@ -687,6 +687,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(records[96]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-097-lexical-positive-tests.md", records[96]["evidence"])
         self.assertIn("lexical", records[96]["limitation"])
+        self.assertEqual(
+            records[97]["definition"],
+            "Implement negative tests for malformed characters, literals, comments, and invalid escape sequences.",
+        )
+        self.assertIn(records[97]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-098-lexical-negative-tests.md", records[97]["evidence"])
+        self.assertIn("negative", records[97]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

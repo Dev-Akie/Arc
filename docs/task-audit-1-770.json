@@ -793,9 +793,9 @@
       "task": 98,
       "definition": "Implement negative tests for malformed characters, literals, comments, and invalid escape sequences.",
       "spec_source": "Arc.md:8062",
-      "status": "partially_implemented",
-      "evidence": "Focused lexer negative tests and invalid fixtures exist.",
-      "limitation": "The complete malformed-character, malformed-literal, malformed-comment, and invalid-escape corpus required by Task 98 is absent."
+      "status": "implemented_not_verified",
+      "evidence": "docs/task-098-lexical-negative-tests.md, docs/task-098-lexical-negative-tests.json, decisions/0041-task-098-lexical-negative-tests.md, tests/golden/lexical_negative/, and tests/test_task_98_lexical_negative.py provide the four-category negative lexical corpus and focused contract. The focused suite passes 5/5; the lexical/compiler compatibility slice passes 85/85; the contributor-gated complete suite passes 479 tests with one expected skip; roadmap/board checks pass 14/14; documentation links pass checked=203 local_links=53 errors=0; toolchain, compileall, and diff gates pass with native status honestly blocked.",
+      "limitation": "The complete Task 98 negative lexical focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 99,
