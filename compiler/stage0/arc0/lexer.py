@@ -205,6 +205,8 @@ class Lexer:
         )
 
     def _skip_line_comment(self) -> None:
+        """Discard an ordinary ``//`` comment through LF or end of source."""
+
         while self.index < len(self.text) and self.text[self.index] != "\n":
             self._advance_char()
 
@@ -221,6 +223,8 @@ class Lexer:
         self.tokens.append(Token("DOC_COMMENT", self.text[start:self.index], span, content))
 
     def _skip_block_comment(self) -> None:
+        """Discard a non-nesting ``/* ... */`` comment or report ARC101."""
+
         start, line, column = self.index, self.line, self.column
         self._advance_char(2)
         while self.index < len(self.text) and not self.text.startswith("*/", self.index):

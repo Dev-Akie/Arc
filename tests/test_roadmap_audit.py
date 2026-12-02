@@ -622,6 +622,14 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("task-088-whitespace-newlines.md", records[87]["evidence"])
         self.assertIn("lexer.py", records[87]["evidence"])
         self.assertIn("source-position preservation", records[87]["limitation"])
+        self.assertEqual(
+            records[88]["definition"],
+            "Implement single-line comments and block comments, including unterminated-comment diagnostics.",
+        )
+        self.assertIn(records[88]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-089-comments.md", records[88]["evidence"])
+        self.assertIn("lexer.py", records[88]["evidence"])
+        self.assertIn("comment", records[88]["limitation"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

@@ -53,6 +53,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "check_clean_checkout_stage0.py",
             "tests.test_task_87_token_enum",
             "tests.test_task_88_whitespace_newlines",
+            "tests.test_task_89_comments",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

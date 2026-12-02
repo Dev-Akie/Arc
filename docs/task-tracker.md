@@ -1858,6 +1858,27 @@ bootstrap, the reference evaluator remains separate from compiler/native
 compilation, native output is not claimed, and Arc self-hosting remains
 incomplete.
 
+## Current authoritative sequence during Global Task 89 implementation
+
+Global Task 89 is currently `implemented_not_verified` against its exact
+authoritative definition at `Arc.md:8053`: “Implement single-line comments and
+block comments, including unterminated-comment diagnostics.” The existing
+Stage 0 lexer implements ordinary `//` comments through LF/EOF and non-nesting
+`/* ... */` comments through the first `*/`; an unterminated block reports
+`ARC101` at its opening delimiter. The dedicated record, ADR, focused suite,
+audit-generator gate, CI gate, contributor-gate command, and roadmap assertion
+are present; `tests/test_task_89_comments.py` passes 5/5. The complete suite,
+public remote-clone reproduction, and final promotion remain pending. The
+lexical compatibility slice passes 47/47 in 0.355 seconds, and the complete
+local suite passes 430 tests in 111.966 seconds with one environment-owned
+skip. Task 90 must not start.
+
+This record preserves the temporary Python Stage 0 boundary, the separation of
+the reference evaluator from compiler/native compilation, and the incomplete
+native/self-hosting objective. Task 56 remains `deferred`; Task 777 and Task
+791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 88 implementation
 
 Global Task 88 is `verified` against its exact authoritative

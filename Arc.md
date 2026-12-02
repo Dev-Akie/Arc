@@ -14774,6 +14774,28 @@ remains incomplete. Task 56 remains `deferred`; Task 777 and Task 791 remain
 `implemented_not_verified`; Task 792 remains `partially_implemented`; and
 Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative sequence during Global Task 89 implementation
+
+Global Task 89 is currently `implemented_not_verified` against the exact
+authoritative definition at `Arc.md:8053`: “Implement single-line comments and
+block comments, including unterminated-comment diagnostics.” The existing
+Stage 0 lexer implements ordinary `//` comments through LF/EOF and non-nesting
+`/* ... */` comments through the first `*/`; an unterminated block reports
+`ARC101` at its opening delimiter. The dedicated record, ADR, focused suite,
+audit-generator gate, CI gate, contributor-gate command, and roadmap assertion
+are present; the focused Task 89 suite passes 5/5. The complete suite,
+synchronized status promotion, commit/push, and public remote-clone evidence
+remain pending. The lexical compatibility slice passes 47/47 in 0.355 seconds,
+and the complete local suite passes 430 tests in 111.966 seconds with one
+environment-owned skip. Task 90 must not start.
+
+This appendix does not change the official task definition or imply that
+Python is Arc's permanent compiler. The reference evaluator remains separate
+from compiler/native compilation, native output is not claimed, and Arc
+self-hosting remains incomplete. Task 56 remains `deferred`; Task 777 and Task
+791 remain `implemented_not_verified`; Task 792 remains `partially_implemented`;
+and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 88 implementation
 
 Global Task 88 is `verified` against its exact authoritative

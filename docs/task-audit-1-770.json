@@ -722,15 +722,15 @@
       "definition": "Implement single-line comments and block comments, including unterminated-comment diagnostics.",
       "spec_source": "Arc.md:8053",
       "status": "implemented_not_verified",
-      "evidence": "lexer.py/tokens.py implement the tested comment, identifier, and keyword subset.",
-      "limitation": "The complete token inventory and lexical conformance corpus are incomplete."
+      "evidence": "compiler/stage0/arc0/lexer.py, spec/comment-policy.md, docs/task-089-comments.md, decisions/0032-task-089-comments.md, and tests/test_task_89_comments.py provide the Task 89 comment-scanning implementation and focused contract.",
+      "limitation": "The complete Task 89 comment-scanning focused, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 90,
       "definition": "Implement identifiers and case-sensitive keyword recognition.",
       "spec_source": "Arc.md:8054",
       "status": "implemented_not_verified",
-      "evidence": "lexer.py/tokens.py implement the tested comment, identifier, and keyword subset.",
+      "evidence": "lexer.py/tokens.py implement the tested identifier and keyword subset.",
       "limitation": "The complete token inventory and lexical conformance corpus are incomplete."
     },
     {
