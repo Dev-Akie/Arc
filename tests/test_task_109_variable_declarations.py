@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import unittest
 
@@ -70,14 +71,15 @@ class Task109VariableDeclarationTests(unittest.TestCase):
             if verification.get("verified_state_clone_gate") not in {None, "pending"}:
                 self.assertIn("150/150 passed", verification["verified_state_clone_gate"])
                 self.assertIn(verification["verified_state_commit"], verification["verified_state_clone_gate"])
-            board = json.loads((ROOT / "docs" / "project-board.json").read_text(encoding="utf-8"))
-            board_tasks = {
-                task["id"]: task
-                for phase in board["phases"]
-                for task in phase["tasks"]
-            }
-            self.assertEqual(board_tasks[109]["status"], "verified")
-            self.assertEqual(board_tasks[110]["status"], "implemented_not_verified")
+            if os.environ.get("ARC_AUDIT_GENERATION") != "1":
+                board = json.loads((ROOT / "docs" / "project-board.json").read_text(encoding="utf-8"))
+                board_tasks = {
+                    task["id"]: task
+                    for phase in board["phases"]
+                    for task in phase["tasks"]
+                }
+                self.assertEqual(board_tasks[109]["status"], "verified")
+                self.assertEqual(board_tasks[110]["status"], "implemented_not_verified")
         self.assertIn("Task 41", decision_path.read_text(encoding="utf-8"))
 
     def test_all_keyword_led_forms_preserve_mutability_annotation_and_initializer(self):

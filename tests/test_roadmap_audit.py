@@ -772,7 +772,7 @@ class RoadmapAuditTests(unittest.TestCase):
         task109_manifest = json.loads((ROOT / "docs" / "task-109-variable-declarations.json").read_text(encoding="utf-8"))
         self.assertEqual(task109["definition"], "Implement variable and constant declarations.")
         self.assertEqual(task109["status"], task109_manifest["status"])
-        self.assertIn(task109["status"], {"implemented_not_verified", "verified"})
+        self.assertEqual(task109["status"], "verified")
         self.assertIn("docs/task-109-variable-declarations.md", task109["evidence"])
         self.assertIn("Parser.parse_variable_declaration", task109["evidence"])
         self.assertEqual(records[-1]["task"], 770)

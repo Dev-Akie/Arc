@@ -1958,6 +1958,10 @@ Task 108 is outside this audit's 771–812 range. It was the earliest incomplete
 
 Task 108 is outside this audit's 771–812 range and is now verified in the global audit. Task 109 is next. This update does not change Tasks 777/791 (`implemented_not_verified`), Task 792 (`partially_implemented`), or Task 812 (`completed_out_of_sequence`).
 
-## Cross-range Task 109 status — implemented_not_verified (2026-12-03)
+## Historical cross-range Task 109 pre-gate status — implemented_not_verified (2026-12-03)
 
 Task 109 is outside this audit's 771–812 range. It remains `implemented_not_verified` pending the synchronized verified-state gate. Its focused contract passes 7/7, Task 41/108 regressions pass 19/19, roadmap audit tests pass 4/4, and the guarded complete suite passes 548 tests with two nested clone gates skipped. Independent clone of implementation/evidence commit `f671311997c774d7576eae3edd183a135ccbba50` passes 150/150 with a clean clone/tree and zero hidden files. Task 56 remains the globally earliest incomplete task (`deferred`) under its exact `Arc.md:7999` deferral clause; Tasks 57–108 are verified, so Task 109 is the earliest active, prerequisite-satisfied task. This does not change Tasks 777/791 (`implemented_not_verified`), Task 792 (`partially_implemented`), or Task 812 (`completed_out_of_sequence`).
+
+## Current cross-range status — Task 109 verified (2026-12-03)
+
+Task 109 is outside this audit's 771–812 range and is verified in the global audit. The implementation/evidence and synchronized-record public-clone gates each passed 150/150 with clean clone/tree and zero hidden files. Task 56 remains globally earliest incomplete (`deferred`) by the exact `Arc.md:7999` clause; Tasks 57–109 are verified, so Task 110 is next active. This does not change Tasks 777/791 (`implemented_not_verified`), Task 792 (`partially_implemented`), or Task 812 (`completed_out_of_sequence`). The final verified-state clone check remains pending.

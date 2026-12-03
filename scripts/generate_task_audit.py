@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -2640,9 +2641,12 @@ def verify_task_109_focused_tests() -> None:
     if not TASK_109_RECORD.is_file():
         raise RuntimeError(f"missing Task 109 variable-declaration record: {TASK_109_RECORD}")
 
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
     result = subprocess.run(
         [sys.executable, "-m", "unittest", "tests.test_task_109_variable_declarations", "-q"],
         cwd=ROOT,
+        env=environment,
         text=True,
         capture_output=True,
         check=False,
@@ -4101,7 +4105,7 @@ def classify(
             109,
             109,
             "verified",
-            "compiler/stage0/arc0/parser.py parses inferred var/const declarations with optional type annotations and type-first initialized mutable declarations into VarDecl AST nodes. docs/task-109-variable-declarations.md, docs/task-109-variable-declarations.json, decisions/0051-task-109-variable-declarations.md, and tests/test_task_109_variable_declarations.py verify all grammar forms, global/local placement, initializer expressions, annotations, mutability flags, spans, serialization, and malformed declarations against spec/Arc.ebnf. Task 41 binding semantics remain separate. Independent public clones passed 150/150 at implementation_evidence_commit and evidence_sync_commit; this verifies syntax/AST only, not native compilation.",
+            "compiler/stage0/arc0/parser.py::Parser.parse_variable_declaration, Parser.parse_declaration, and Parser.parse_statement plus ast.py::VarDecl parse inferred var/const declarations with optional annotations and type-first initialized mutable declarations into VarDecl AST nodes. docs/task-109-variable-declarations.md, docs/task-109-variable-declarations.json, decisions/0051-task-109-variable-declarations.md, and tests/test_task_109_variable_declarations.py verify all grammar forms, global/local placement, initializer expressions, mutability flags, spans, serialization, and malformed declarations against spec/Arc.ebnf. Task 41 binding semantics remain separate. Independent public clones passed 150/150 at implementation_evidence_commit and evidence_sync_commit; this verifies syntax/AST only, not native compilation.",
             "Task 109 evidence is limited to parser syntax and VarDecl AST construction; Task 41 semantics and later runtime/native tasks remain separate.",
         )
     else:

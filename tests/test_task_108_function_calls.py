@@ -74,7 +74,7 @@ class Task108FunctionCallTests(unittest.TestCase):
                 for task in phase["tasks"]
             }
             self.assertEqual(board_tasks[108]["status"], "verified")
-            self.assertEqual(board_tasks[109]["status"], "implemented_not_verified")
+            self.assertEqual(board_tasks[109]["status"], "verified")
         self.assertIn("Task 55", decision_path.read_text(encoding="utf-8"))
 
     def test_empty_argument_list_builds_a_zero_argument_call(self):

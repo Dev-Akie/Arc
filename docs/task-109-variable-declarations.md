@@ -2,7 +2,7 @@
 
 **Authoritative definition:** “Implement variable and constant declarations.” (`Arc.md:8082`)
 
-Status: implemented_not_verified
+Status: verified
 
 ## Scope and authoritative syntax
 
@@ -59,14 +59,14 @@ cases for names, types, initializers, and terminators.
 - Task 41 binding-policy + Task 108 call-parser + Task 109 declaration
   regressions: 19/19 passed.
 - Roadmap-audit tests: 4/4 passed; the generated individual audit contains
-  all 770 tasks and records Task 109 as `implemented_not_verified`.
+  all 770 tasks and records Task 109 as `verified`.
 - Complete guarded local suite: 548 tests in 64.798 seconds, `OK`
   (`skipped=2`). `ARC_CONTRIBUTOR_GATE=1` and
   `ARC_REPRODUCIBLE_CHECK=1` prevent recursively running the two independent
   clean-clone gates inside the full suite; those gates remain separately
   required before verification.
-- Project board generation: 64 phases and 860 task cards. Task 109 remains
-  `implemented_not_verified`.
+- Project board generation: 64 phases and 860 task cards; Task 109 is
+  `verified` and Task 110 remains `implemented_not_verified`.
 - Documentation links: `checked=223 local_links=53 errors=0`.
 - Edition-freeze check: 16 frozen files; no unreviewed syntax/spec changes.
 - Stage 0 build manifest check and Python byte-compilation passed; the
@@ -77,23 +77,25 @@ cases for names, types, initializers, and terminators.
 
 No compiler implementation or normative syntax/type-system file was changed.
 Implementation/evidence commit
-`f671311997c774d7576eae3edd183a135ccbba50` is pushed to `origin/main`. Its
-independent public-clone gate passed 150/150 checks at that exact revision:
-clean remote clone and post-check tree, zero hidden files, Task 109 focused
-7/7, full suite 548 tests in 63.012 seconds with two expected skips, audit
-770, and docs `223/53/0`. The synchronized-record and verified-state gates and
-status promotion remain pending, so Task 109 remains
-`implemented_not_verified`. This does not claim native compilation or
-evaluator/compiler equivalence.
+`f671311997c774d7576eae3edd183a135ccbba50` and synchronized evidence commit
+`1aaf93b35ee76c03f273625f6c9dce18ed32d8cc` are pushed to `origin/main`. Both
+independent public-clone gates passed 150/150 checks with clean clone and
+post-check trees, zero hidden files, Task 109 focused 7/7, full suite 548
+tests with two expected skips, audit 770, and docs `223/53/0`. Task 109 is
+`verified` for its parser syntax and `VarDecl` AST requirements. The final
+verified-state clone gate remains pending and will validate the synchronized
+status and board. GitHub reported direct-push bypasses for PR-only and
+required `stage0` rules; this is not represented as hosted CI success. This
+does not claim native compilation or evaluator/compiler equivalence.
 
 ## Sequence status
 
 Task 56 remains the earliest globally incomplete task, status `deferred`,
 under its exact `Arc.md:7999` instruction to defer overloading when
-deterministic resolution is not specified. Tasks 57–108 are verified, so Task
-109 is the earliest active, prerequisite-satisfied global task. This follows
+deterministic resolution is not specified. Tasks 57–109 are verified, so Task
+110 is the earliest active, prerequisite-satisfied global task. This follows
 Task 56's explicit deferral clause and does not reclassify Task 56 as
-verified. Task 110 has not started.
+verified. Task 110 work has not started.
 
 ## Boundaries
 

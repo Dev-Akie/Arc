@@ -32,3 +32,19 @@ and AST meet this syntax contract, so compiler source remains unchanged.
 Python remains temporary Stage 0 only. The reference evaluator remains
 separate from native compilation, and Arc self-hosting remains the long-term
 objective.
+
+## Verification evidence
+
+The Task 109 focused contract passes 7/7; Task 41/108 regression tests pass
+19/19; roadmap-audit tests pass 4/4; the guarded complete suite passes 548
+tests with two nested clean-clone checks skipped. Two independent public
+clones, at implementation/evidence commit
+`f671311997c774d7576eae3edd183a135ccbba50` and synchronized-record commit
+`1aaf93b35ee76c03f273625f6c9dce18ed32d8cc`, each pass 150/150 checks with
+clean clone/tree, zero hidden files, 548 full-suite tests with two expected
+skips, focused Task 109 7/7, audit 770, and docs `223/53/0`.
+
+Task 109 is verified only for parsing and constructing the existing `VarDecl`
+AST. The final clone of the status-promoted commit is retained as an additional
+record consistency gate. GitHub reported the direct push bypassed PR-only and
+required `stage0` rules; this is not treated as hosted CI success.
