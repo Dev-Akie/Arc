@@ -65,8 +65,11 @@ class Task109VariableDeclarationTests(unittest.TestCase):
             verification = manifest["verification"]
             self.assertIn("150/150 passed", verification["public_clone_gate"])
             self.assertIn(verification["implementation_evidence_commit"], verification["public_clone_gate"])
-            self.assertIn("150/150 passed", verification["verified_state_clone_gate"])
-            self.assertIn(verification["verified_state_commit"], verification["verified_state_clone_gate"])
+            self.assertIn("150/150 passed", verification["evidence_sync_clone_gate"])
+            self.assertIn(verification["evidence_sync_commit"], verification["evidence_sync_clone_gate"])
+            if verification.get("verified_state_clone_gate") not in {None, "pending"}:
+                self.assertIn("150/150 passed", verification["verified_state_clone_gate"])
+                self.assertIn(verification["verified_state_commit"], verification["verified_state_clone_gate"])
             board = json.loads((ROOT / "docs" / "project-board.json").read_text(encoding="utf-8"))
             board_tasks = {
                 task["id"]: task

@@ -41,8 +41,13 @@
     "toolchain_lock": "lock_valid=true; native status blocked on Windows host",
     "compileall": "passed",
     "git_diff_check": "passed",
-    "public_clone_gate": "pending",
-    "commit": "pending"
+    "implementation_evidence_commit": "f671311997c774d7576eae3edd183a135ccbba50",
+    "public_clone_gate": "150/150 passed at f671311997c774d7576eae3edd183a135ccbba50; remote clean clone/tree; hidden_files=0; Task 109 focused 7/7; full suite 548 in 63.012s, OK (skipped=2); audit=770; docs=223/53/0",
+    "evidence_sync_commit": "pending",
+    "evidence_sync_clone_gate": "pending",
+    "verified_state_commit": "pending",
+    "verified_state_clone_gate": "pending",
+    "commit": "f671311997c774d7576eae3edd183a135ccbba50"
   },
   "boundaries": {
     "python_role": "temporary Stage 0 bootstrap only",

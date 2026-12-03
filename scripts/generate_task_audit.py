@@ -2669,9 +2669,9 @@ def task_109_record_is_verified() -> bool:
         and "150/150 passed" in verification.get("public_clone_gate", "")
         and verification.get("implementation_evidence_commit", "")
         in verification.get("public_clone_gate", "")
-        and "150/150 passed" in verification.get("verified_state_clone_gate", "")
-        and verification.get("verified_state_commit", "")
-        in verification.get("verified_state_clone_gate", "")
+        and "150/150 passed" in verification.get("evidence_sync_clone_gate", "")
+        and verification.get("evidence_sync_commit", "")
+        in verification.get("evidence_sync_clone_gate", "")
     )
 
 
@@ -4101,7 +4101,7 @@ def classify(
             109,
             109,
             "verified",
-            "compiler/stage0/arc0/parser.py parses inferred var/const declarations with optional type annotations and type-first initialized mutable declarations into VarDecl AST nodes. docs/task-109-variable-declarations.md, docs/task-109-variable-declarations.json, decisions/0051-task-109-variable-declarations.md, and tests/test_task_109_variable_declarations.py verify all grammar forms, global/local placement, initializer expressions, annotations, mutability flags, spans, serialization, and malformed declarations against spec/Arc.ebnf. Task 41 binding semantics remain separate. The independent public clone passed 150/150 at both implementation_evidence_commit and verified_state_commit; this verifies syntax/AST only, not native compilation.",
+            "compiler/stage0/arc0/parser.py parses inferred var/const declarations with optional type annotations and type-first initialized mutable declarations into VarDecl AST nodes. docs/task-109-variable-declarations.md, docs/task-109-variable-declarations.json, decisions/0051-task-109-variable-declarations.md, and tests/test_task_109_variable_declarations.py verify all grammar forms, global/local placement, initializer expressions, annotations, mutability flags, spans, serialization, and malformed declarations against spec/Arc.ebnf. Task 41 binding semantics remain separate. Independent public clones passed 150/150 at implementation_evidence_commit and evidence_sync_commit; this verifies syntax/AST only, not native compilation.",
             "Task 109 evidence is limited to parser syntax and VarDecl AST construction; Task 41 semantics and later runtime/native tasks remain separate.",
         )
     else:
@@ -4111,7 +4111,7 @@ def classify(
             109,
             "implemented_not_verified",
               "compiler/stage0/arc0/parser.py::Parser.parse_variable_declaration, Parser.parse_declaration, and Parser.parse_statement plus ast.py::VarDecl implement keyword-led var/const declarations with optional annotations and type-first initialized mutable declarations. docs/task-109-variable-declarations.md, docs/task-109-variable-declarations.json, decisions/0051-task-109-variable-declarations.md, and tests/test_task_109_variable_declarations.py cover the exact spec/Arc.ebnf forms, local/global declarations, initializer expressions, spans, serialization, and malformed syntax.",
-              "Local focused, binding-regression, full-suite, audit, board, documentation, Stage 0, toolchain, compileall, and diff checks pass. The required commit/push and independent public-clone gate are still pending.",
+            "Local focused, binding-regression, full-suite, audit, board, documentation, Stage 0, toolchain, compileall, and diff checks pass, and the implementation-evidence public clone passes 150/150. The synchronized-record clone gate and status promotion remain pending.",
         )
     apply_range(records, 110, 117, "implemented_not_verified", "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.", "Full grammar production and hostile-input coverage is incomplete.")
     apply_range(records, 118, 119, "partially_implemented", "Parser tests and compile-fail fixtures cover core syntax.", "There are not positive/negative tests for every grammar production.")

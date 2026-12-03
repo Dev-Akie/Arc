@@ -76,10 +76,15 @@ cases for names, types, initializers, and terminators.
 - `git diff --check` passed.
 
 No compiler implementation or normative syntax/type-system file was changed.
-The local verification is complete, but commit/push and the independent
-public-clone gate are pending. Task 109 remains
-`implemented_not_verified` until those gates pass. This does not claim native
-compilation or evaluator/compiler equivalence.
+Implementation/evidence commit
+`f671311997c774d7576eae3edd183a135ccbba50` is pushed to `origin/main`. Its
+independent public-clone gate passed 150/150 checks at that exact revision:
+clean remote clone and post-check tree, zero hidden files, Task 109 focused
+7/7, full suite 548 tests in 63.012 seconds with two expected skips, audit
+770, and docs `223/53/0`. The synchronized-record and verified-state gates and
+status promotion remain pending, so Task 109 remains
+`implemented_not_verified`. This does not claim native compilation or
+evaluator/compiler equivalence.
 
 ## Sequence status
 
