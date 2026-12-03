@@ -1940,6 +1940,11 @@ tests in 61.410 seconds with two expected skips.
 
 Task 107 (`Arc.md:8080`, “Implement assignments and compound assignments”) is the current earliest incomplete global task, outside this audit's range. Its existing parser/AST support is under task-specific verification; the new focused contract passes 10/10. It remains `implemented_not_verified` while full-suite, generated-audit, commit/push, and public-clone checks are pending. This progress does not change Tasks 777, 791, 792, or 812 classifications.
 
-## Cross-range Task 107 local verification update
+## Historical cross-range Task 107 pre-gate snapshot — 2026-12-03
 
 Task 107 remains `implemented_not_verified` outside this Part XL audit range. Its focused contract passes 10/10, related regressions pass 30/30, Task 73 freeze plus Task 107 passes 15/15, and the complete local suite passes 533 tests in 536.019 seconds, `OK`. The generated audit retains the incomplete status; Task 108 has not started. This does not change Task 777, Task 791, Task 792, or Task 812.
+
+
+## Current cross-range status — Task 107 verified (2026-12-03)
+
+Task 107 is outside this audit's numeric range and is now verified in the global audit. Its focused suite passes 10/10, regressions pass 30/30 and 15/15, the complete local suite passes 533 tests, and its independent public-clone gate passed 147/147 at `2438086d571e3c007d85179c98c1c8c2a6de4429`. Task 108 is next. This update does not change Tasks 777/791 (`implemented_not_verified`), Task 792 (`partially_implemented`), or Task 812 (`completed_out_of_sequence`).

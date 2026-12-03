@@ -739,7 +739,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8079`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 107: `implemented_not_verified`
+### Task 107: `verified`
 
 - Definition: Implement assignments and compound assignments.
 - Source: `Arc.md:8080`

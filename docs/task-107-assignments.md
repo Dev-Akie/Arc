@@ -2,7 +2,7 @@
 
 **Authoritative definition:** “Implement assignments and compound assignments.” (`Arc.md:8080`)
 
-Status: implemented_not_verified
+Status: verified
 
 ## Scope
 
@@ -29,9 +29,10 @@ The member-target parser case proves only syntax/AST construction. Task 49's sem
 - Focused Task 107 contract: 10 tests pass.
 - Task 107 plus Task 49, Task 69, Task 106, and the Task 30 gate-contract regressions: 30/30 pass. Task 73 edition-freeze plus Task 107 focused tests: 15/15 pass.
 - Complete local suite: 533 tests pass in 536.019 seconds, `OK`.
-- Generated audit: 770 individual task records; Task 107 remains `implemented_not_verified` until the remote gate and final record promotion. The project board contains 64 phases/860 tasks and lists Task 107 as the earliest incomplete task.
+- Generated audit: 770 individual task records. The independent public clone of evidence commit `2438086d571e3c007d85179c98c1c8c2a6de4429` passed 147/147 checks with a clean clone/post-check tree, zero hidden files, 533 tests in 62.949 seconds with two expected skips, Task 107 focused 10/10, and docs links `219/53/0`.
+- The project board contains 64 phases/860 tasks; after Task 107 promotion, Task 108 is the next global task.
 - Documentation links: `checked=219 local_links=53 errors=0`. The Stage 0 manifest reports Python 3.13.17 and `native_output=false`; toolchain lock validation passes with the native x86-64/Linux ELF path still blocked. Compileall and `git diff --check` pass.
-- The Task 30 local clean-clone contributor gate passed as part of the full suite. The committed public-remote clone gate, commit, and push remain pending.
+- The Task 30 local clean-clone contributor gate passed as part of the full suite. The independent gate above verifies the committed Task 107 implementation and its synchronized evidence.
 - No compiler source change was needed: the parser/AST implementation already exists in the preserved source history and is now covered by this task-specific contract.
 
 ## Boundaries

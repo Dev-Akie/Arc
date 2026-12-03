@@ -865,9 +865,9 @@
       "task": 107,
       "definition": "Implement assignments and compound assignments.",
       "spec_source": "Arc.md:8080",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_assignment and compiler/stage0/arc0/ast.py::Assign already implement ordinary and compound assignment syntax. docs/task-107-assignments.md, docs/task-107-assignments.json, decisions/0049-task-107-assignments.md, and tests/test_task_107_assignments.py define and exercise the six operators, all 36 ordered operator pairs for right association, precedence, assignment targets, invalid-target rejection, spans, AST serialization, and the Task 49 semantic boundary.",
-      "limitation": "The complete Task 107 focused/full-suite, generated-audit, synchronized-record, commit/push, and independent public-clone verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_assignment constructs Assign AST nodes for the exact six Arc 0.1 operators in compiler/stage0/arc0/operator_policy.py, parses right-associatively below binary expressions, and rejects non-lvalue syntax with ARC254. compiler/stage0/arc0/ast.py preserves target/operator/value/source span. docs/task-107-assignments.md, docs/task-107-assignments.json, decisions/0049-task-107-assignments.md, and tests/test_task_107_assignments.py cover all operators, all 36 ordered operator pairs, precedence, name/index/member syntax targets, invalid targets, expression statements, spans, and AST serialization. Task 49 remains the semantic authority for mutability and unsupported member mutation. The independent public clone of evidence commit 2438086d571e3c007d85179c98c1c8c2a6de4429 passed 147/147 checks with a clean clone/tree, zero hidden files, 533 tests in 62.949 seconds with two expected skips, Task 107 focused 10/10, audit 770, and docs 219/53/0. This verifies parser/AST syntax only; it is not native compilation, does not make Python permanent, and does not establish Arc self-hosting.",
+      "limitation": "This verifies assignment parser/AST behavior only; semantic and native execution claims remain limited to their separate roadmap tasks."
     },
     {
       "task": 108,

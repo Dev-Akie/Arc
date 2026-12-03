@@ -755,6 +755,7 @@ class RoadmapAuditTests(unittest.TestCase):
         task107 = records[106]
         task107_manifest = json.loads((ROOT / "docs" / "task-107-assignments.json").read_text(encoding="utf-8"))
         self.assertEqual(task107["definition"], "Implement assignments and compound assignments.")
+        self.assertEqual(task107["status"], "verified")
         self.assertEqual(task107["status"], task107_manifest["status"])
         self.assertIn("docs/task-107-assignments.md", task107["evidence"])
         self.assertIn("36 ordered operator pairs", task107["evidence"])
