@@ -757,7 +757,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8082`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 110: `implemented_not_verified`
+### Task 110: `verified`
 
 - Definition: Implement function declarations, parameters, and return annotations.
 - Source: `Arc.md:8083`

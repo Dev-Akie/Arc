@@ -2,7 +2,7 @@
   "schema": "arc-task-110-function-declarations-v1",
   "task": 110,
   "definition": "Implement function declarations, parameters, and return annotations.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "grammar_source": "spec/Arc.ebnf:20-24 and Type production",
   "type_policy": "Global Task 42; spec/type-annotation-policy.md",
   "function_policy": "Global Task 55; spec/function-policy.md",
@@ -39,9 +39,9 @@
     "focused": "7 passed",
     "related_regressions": "45 passed (Tasks 42, 55, 102, 103, 108, 109, 110)",
     "roadmap_audit": "4 passed in 249.994 seconds; Task 30 clean-copy contributor reproduction included",
-    "full_suite": "555 tests in 62.077 seconds; OK (skipped=2; nested clone gates guarded)",
-    "generated_audit": "770 individual tasks; Task 110 implemented_not_verified",
-    "project_board": "64 phases; 860 tasks; Task 109 verified; Tasks 110 and 111 implemented_not_verified",
+    "full_suite": "555 tests in 541.648 seconds; OK (no skips); public clone suite: 555 tests in 63.136 seconds; OK (skipped=2)",
+    "generated_audit": "770 individual tasks; Task 110 verified",
+    "project_board": "64 phases; 860 tasks; Task 109 and Task 110 verified; Task 111 implemented_not_verified",
     "documentation_links": "checked=225 local_links=53 errors=0",
     "stage0_build_check": "passed; bootstrap_compiler; native_output=false",
     "toolchain_lock": "lock_valid=true; native status blocked on Windows host",
@@ -49,9 +49,9 @@
     "git_diff_check": "passed",
     "implementation_commit": "56b525d14f939fdd605126e1f5ccc5768e63929e",
     "public_clone_gate": "remote_git_clone revision=56b525d14f939fdd605126e1f5ccc5768e63929e; clean_git_clone=true; all_checks_passed=true; clean_tree_after_checks=true; full suite 555 tests OK (skipped=2)",
-    "evidence_sync_clone_gate": "pending",
+    "evidence_sync_clone_gate": "remote_git_clone revision=69f81a640f6c2ab798c38f93e55b1c595124401c; clean_git_clone=true; all_checks_passed=true; clean_tree_after_checks=true; checks=151 failures=0; full suite 555 tests OK (skipped=2)",
     "verified_state_clone_gate": "pending",
-    "evidence_sync_commit": "pending"
+    "evidence_sync_commit": "69f81a640f6c2ab798c38f93e55b1c595124401c"
   },
   "boundaries": {
     "python_role": "temporary Stage 0 bootstrap only",

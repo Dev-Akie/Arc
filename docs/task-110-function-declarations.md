@@ -2,7 +2,7 @@
 
 **Authoritative definition:** “Implement function declarations, parameters, and return annotations.” (`Arc.md:8083`)
 
-Status: `implemented_not_verified`
+Status: `verified`
 
 ## Normative syntax
 
@@ -66,7 +66,7 @@ rules.
 | Complete declaration/source spans | `Parser.parse_declaration`, `parse_type`; Task 110 span assertions | focused test passes |
 | Malformed declaration diagnostics | Task 110 negative matrix | focused test passes |
 | Complete suite, generated audit/board | contributor/roadmap reproduction and recorded full-suite checks | passed |
-| Independent public-clone evidence | implementation commit `56b525d14f939fdd605126e1f5ccc5768e63929e` | first public gate passed; synchronized-record gate pending |
+| Independent public-clone evidence | implementation commit `56b525d14f939fdd605126e1f5ccc5768e63929e`; evidence-sync commit `69f81a640f6c2ab798c38f93e55b1c595124401c` | both gates passed; final verified-state clone confirmation pending |
 
 ## Verification results
 
@@ -74,20 +74,24 @@ rules.
 - Task 42/55 and Task 102/103/108/109/110 regressions: 45/45 passed.
 - Roadmap audit: 4/4 passed; its Task 30 clean-copy contributor-reproduction
   check completed successfully. The generated audit contains 770 individual
-  records and keeps Task 110 `implemented_not_verified`.
-- Project board: 64 phases and 860 tasks; Task 109 is `verified`, Task 110 is
-  `implemented_not_verified`, and Task 111 remains `implemented_not_verified`.
+  records and classifies Task 110 `verified`.
+- Project board: 64 phases and 860 tasks; Tasks 109 and 110 are `verified`,
+  and Task 111 remains `implemented_not_verified`.
 - Complete guarded suite: 555 tests in 62.077 seconds, `OK (skipped=2)`.
+- Complete direct suite after recording both public gates: 555 tests in
+  541.648 seconds, `OK` with no skips. The evidence-sync public clone also
+  passed 555 tests in 63.136 seconds with two expected nested-gate skips.
 - Documentation links: `checked=225 local_links=53 errors=0`. Stage 0 build
   check passed with `native_output=false`; the toolchain lock is valid while
   native Linux/ELF remains blocked on the Windows host. `compileall` and
   `git diff --check` passed.
 - Implementation/evidence commit `56b525d14f939fdd605126e1f5ccc5768e63929e`
-  is pushed to public `main`; its independent public clone reports
-  `clean_git_clone=true`, `all_checks_passed=true`,
-  `clean_tree_after_checks=true`, and 555 tests passed with two expected
-  skips. The synchronized-record clone gate and verified-state promotion
-  remain pending, so Task 110 stays `implemented_not_verified`.
+  and evidence-sync commit `69f81a640f6c2ab798c38f93e55b1c595124401c` both
+  passed independent public clones with clean clone/tree and all checks
+  passing. The second gate ran 151 checks with zero failures; its full suite
+  passed 555 tests with two expected skips. Task 110 is recorded `verified`
+  after both gates and the complete suite passed; the final public clone of
+  the verified-state commit remains pending as a final synchronization check.
 
 ## Sequence and project boundaries
 

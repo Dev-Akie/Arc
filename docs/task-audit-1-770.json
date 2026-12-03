@@ -889,9 +889,9 @@
       "task": 110,
       "definition": "Implement function declarations, parameters, and return annotations.",
       "spec_source": "Arc.md:8083",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_declaration, Parser.parse_function_after_header, and Parser.parse_type implement type-first function declarations, explicit return/parameter TypeRefs, optional visibility, ordered parameters, block bodies, and the required semicolon. docs/task-110-function-declarations.md, docs/task-110-function-declarations.json, decisions/0052-task-110-function-declarations.md, and tests/test_task_110_function_declarations.py define and exercise the exact spec/Arc.ebnf contract and source spans.",
-      "limitation": "Task-specific tests and the implementation-commit public clone pass; the synchronized-record clone and verified-state promotion remain pending."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_declaration, Parser.parse_function_after_header, and Parser.parse_type construct FunctionDecl, Parameter, and TypeRef AST nodes for the exact spec/Arc.ebnf function-declaration grammar. docs/task-110-function-declarations.md, docs/task-110-function-declarations.json, decisions/0052-task-110-function-declarations.md, and tests/test_task_110_function_declarations.py document and verify every builtin type in return/parameter positions, all visibility/default forms, empty and ordered parameters, full declaration/array-type spans, AST serialization, and malformed headers/delimiters. Task 42/55 semantic policies remain separate. Two independent public-clone gates passed at the implementation and synchronized-evidence commits; this verifies parser/AST syntax only, not native compilation.",
+      "limitation": "Task 110 evidence is limited to function declaration parsing and AST construction; semantic function policy and native execution remain separate."
     },
     {
       "task": 111,

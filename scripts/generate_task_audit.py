@@ -4174,7 +4174,7 @@ def classify(
             110,
             110,
             "verified",
-            "compiler/stage0/arc0/parser.py::Parser.parse_declaration, Parser.parse_function_after_header, and Parser.parse_type construct FunctionDecl, Parameter, and TypeRef AST nodes for the exact spec/Arc.ebnf function-declaration grammar. Task 110 tests cover every builtin type in return/parameter positions, all visibility/default forms, empty and ordered parameters, full declaration/array-type spans, AST serialization, and malformed headers/delimiters. Task 42/55 semantic policies remain separate. Two independent public-clone gates passed at the implementation and synchronized-evidence commits; this verifies parser/AST syntax only, not native compilation.",
+            "compiler/stage0/arc0/parser.py::Parser.parse_declaration, Parser.parse_function_after_header, and Parser.parse_type construct FunctionDecl, Parameter, and TypeRef AST nodes for the exact spec/Arc.ebnf function-declaration grammar. docs/task-110-function-declarations.md, docs/task-110-function-declarations.json, decisions/0052-task-110-function-declarations.md, and tests/test_task_110_function_declarations.py document and verify every builtin type in return/parameter positions, all visibility/default forms, empty and ordered parameters, full declaration/array-type spans, AST serialization, and malformed headers/delimiters. Task 42/55 semantic policies remain separate. Two independent public-clone gates passed at the implementation and synchronized-evidence commits; this verifies parser/AST syntax only, not native compilation.",
             "Task 110 evidence is limited to function declaration parsing and AST construction; semantic function policy and native execution remain separate.",
         )
     else:
@@ -4184,7 +4184,7 @@ def classify(
             110,
             "implemented_not_verified",
             "compiler/stage0/arc0/parser.py::Parser.parse_declaration, Parser.parse_function_after_header, and Parser.parse_type implement type-first function declarations, explicit return/parameter TypeRefs, optional visibility, ordered parameters, block bodies, and the required semicolon. docs/task-110-function-declarations.md, docs/task-110-function-declarations.json, decisions/0052-task-110-function-declarations.md, and tests/test_task_110_function_declarations.py define and exercise the exact spec/Arc.ebnf contract and source spans.",
-            "Task-specific tests and the implementation-commit public clone pass; the synchronized-record clone and verified-state promotion remain pending.",
+            "Task-specific tests and both required public clones pass; verified-state promotion and generated audit/board agreement remain pending.",
         )
     apply_range(records, 111, 117, "implemented_not_verified", "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.", "Each task still needs its exact individual requirements and complete task-specific verification.")
     apply_range(records, 118, 119, "partially_implemented", "Parser tests and compile-fail fixtures cover core syntax.", "There are not positive/negative tests for every grammar production.")
