@@ -14972,6 +14972,34 @@ self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791
 remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
 and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative update during Global Task 103 implementation
+
+Global Task 103 is the earliest globally incomplete task. Its exact
+authoritative definition at `Arc.md:8076` is:
+
+> Define AST source-span storage and parent/child ownership rules.
+
+The implementation is currently `implemented_not_verified`. The Stage 0 AST
+dataclasses in `compiler/stage0/arc0/ast.py` now expose the explicit
+`AST_NODE_TYPES` inventory, `ast_children` structural traversal, and
+`validate_ast` source-span/ownership validation. The parser now gives a
+multi-declaration `Program` a span from its first through last declaration.
+`docs/task-103-ast-spans-and-ownership.md`, its JSON manifest, ADR 0045, and
+`tests/test_task_103_ast_spans_and_ownership.py` are the evidence artifacts.
+
+Test-first evidence is retained: the initial focused run failed at import time
+because `validate_ast` was absent; the next run executed five tests and failed
+only because the Task 103 record was absent. After the record and manifest were
+added, the focused contract passes 7/7. The complete suite, generated-audit
+promotion, synchronized records, commit/push, and independent public-clone
+verification remain pending, so Task 104 must not start yet.
+
+Python remains only the temporary Stage 0 bootstrap, the reference evaluator
+remains separate from compiler/native compilation, and no native-output or
+self-hosting claim is made. Task 56 remains `deferred`, Tasks 777 and 791
+remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
+and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative sequence during Global Task 102 implementation
 
 Global Task 101 remains `verified` at final evidence commit

@@ -746,7 +746,7 @@
         {
           "id": 99,
           "definition": "Add fuzz tests for arbitrary byte and Unicode input; lexer must never panic or read outside bounds.",
-          "status": "not_started",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8063
         },
@@ -760,7 +760,7 @@
         {
           "id": 101,
           "definition": "Verify that tokenizing the entire valid and invalid fixture corpus is deterministic.",
-          "status": "not_started",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8065
         }
@@ -778,7 +778,7 @@
         {
           "id": 102,
           "definition": "Define AST node types for compilation units, declarations, functions, types, blocks, statements, and expressions.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8075
         },

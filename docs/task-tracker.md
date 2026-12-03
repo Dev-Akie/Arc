@@ -2636,4 +2636,26 @@ toolchain validation is valid with native status `blocked`; compileall and
 `c05c887bf79133c8922b625fd7274e7d000fd69c` independently passes all 142 public
 checks with a clean clone/tree, no hidden files, a remote 491-test suite in
 60.884 seconds with two expected skips, and Task 102 focused 4/4. Task 103
-has not started.
+has now started and is `implemented_not_verified`.
+
+## Current authoritative sequence during Global Task 103 implementation
+
+Task 103 is the earliest globally incomplete task. Its exact definition at
+`Arc.md:8076` is: “Define AST source-span storage and parent/child ownership
+rules.” The implementation is in
+`compiler/stage0/arc0/ast.py` and `compiler/stage0/arc0/parser.py`, with
+evidence in `docs/task-103-ast-spans-and-ownership.md`, its JSON manifest,
+ADR 0045, and `tests/test_task_103_ast_spans_and_ownership.py`.
+
+The focused test-first contract passes 7/7 after its intentional red runs
+(missing implementation, then missing record). It checks every AST node's
+`span` field, structural child traversal without parent pointers, complete
+compilation-unit spans, same-source identity, containment, unique ownership,
+and missing-span rejection. Complete-suite, generated-audit promotion,
+commit/push, and public-clone evidence remain pending. Task 104 must not start.
+
+Python remains temporary Stage 0, the reference evaluator remains separate
+from compiler/native compilation, native output and Arc self-hosting are not
+claimed, Task 56 remains `deferred`, Tasks 777 and 791 remain
+`implemented_not_verified`, Task 792 remains `partially_implemented`, and
+Task 812 remains `completed_out_of_sequence`.

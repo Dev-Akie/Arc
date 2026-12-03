@@ -1,0 +1,54 @@
+{
+  "schema": "arc-task-103-ast-spans-and-ownership-v1",
+  "task": 103,
+  "definition": "Define AST source-span storage and parent/child ownership rules.",
+  "status": "implemented_not_verified",
+  "source": "compiler/stage0/arc0/ast.py",
+  "parser_source": "compiler/stage0/arc0/parser.py",
+  "source_span_rules": [
+    "Every AST dataclass declares span: SourceSpan | None.",
+    "Parsed nodes carry an immutable SourceSpan for one SourceFile identity.",
+    "Span offsets are half-open character ranges and must remain within source text.",
+    "Every child span uses the same SourceFile identity as its parent.",
+    "Every child span is contained by its parent span.",
+    "Program spans cover all top-level declarations, or EOF for an empty program."
+  ],
+  "ownership_rules": [
+    "AST ownership is a rooted tree represented by dataclass child fields.",
+    "Lists, tuples, and dictionary values are traversed as child containers.",
+    "AST nodes do not store parent pointers.",
+    "A child node identity may not be shared by multiple parents.",
+    "Missing source spans and foreign-source children are rejected."
+  ],
+  "serialization_boundary": "ast_to_data intentionally omits span metadata; Task 103 governs storage and ownership, not serialized AST shape.",
+  "verification": {
+    "focused_test": "tests/test_task_103_ast_spans_and_ownership.py",
+    "positive_cases": [
+      "Every AST_NODE_TYPES dataclass declares a span field.",
+      "A parsed multi-declaration program has a complete source span and validates as a rooted tree.",
+      "ast_children exposes immediate owned nodes without parent pointers."
+    ],
+    "negative_cases": [
+      "Foreign SourceFile identity",
+      "Shared child identity",
+      "Child span outside parent containment",
+      "Missing child span"
+    ],
+    "focused_result": "7/7 passed",
+    "roadmap_audit": "3/3 passed",
+    "contributor_reproduction": "4/4 passed",
+    "local_suite": "498 tests in 582.167 seconds with OK",
+    "documentation": "checked=211 local_links=53 errors=0",
+    "stage0": "status=bootstrap_compiler; native_output=false",
+    "toolchain": "lock_valid=true; native status=blocked",
+    "compileall": "passed",
+    "project_board": "64 phases and 860 tasks",
+    "diff_check": "passed; repository LF/CRLF warnings only",
+    "public_gate": "pending commit/push and independent remote-clone verification"
+  },
+  "boundaries": [
+    "Python is temporary Stage 0 only.",
+    "The reference evaluator remains separate from compiler/native compilation.",
+    "Native output, Arc self-hosting, and Task 104 are not claimed."
+  ]
+}

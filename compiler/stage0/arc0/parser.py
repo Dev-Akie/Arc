@@ -81,7 +81,10 @@ class Parser:
                 # caller, but a compilation unit has no matching block here.
                 if self.index == before and not self.at_end():
                     self.advance()
-        span = declarations[0].span if declarations else self.peek().span
+        if declarations:
+            span = self.span_from(declarations[0].span, declarations[-1].span)
+        else:
+            span = self.peek().span
         return Program(declarations, span)
 
     def parse_declaration(self) -> object:

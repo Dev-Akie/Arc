@@ -213,6 +213,37 @@ class Conversion:
     span: SourceSpan | None = None
 
 
+AST_NODE_TYPES: tuple[type, ...] = (
+    TypeRef,
+    Program,
+    Parameter,
+    FunctionDecl,
+    Block,
+    VarDecl,
+    ExprStmt,
+    ReturnStmt,
+    IfStmt,
+    SwitchOption,
+    SwitchStmt,
+    RepeatRangeStmt,
+    RepeatEachStmt,
+    WhileStmt,
+    DoWhileStmt,
+    BreakStmt,
+    ContinueStmt,
+    Literal,
+    Name,
+    ArrayLiteral,
+    Unary,
+    Binary,
+    Assign,
+    Call,
+    Index,
+    Member,
+    Conversion,
+)
+
+
 def ast_to_data(value: Any) -> Any:
     if is_dataclass(value):
         result: dict[str, Any] = {"node": type(value).__name__}
@@ -228,3 +259,74 @@ def ast_to_data(value: Any) -> Any:
     if isinstance(value, dict):
         return {key: ast_to_data(child) for key, child in value.items()}
     return value
+
+
+def ast_children(value: Any) -> tuple[Any, ...]:
+    """Return the immediate AST children owned by ``value``.
+
+    AST nodes do not store parent pointers.  Ownership is represented by the
+    dataclass fields that contain child nodes, including nested lists, tuples,
+    and dictionaries.  Source-span metadata and documentation text are node
+    metadata, not owned AST children.
+    """
+
+    if not is_dataclass(value) or not hasattr(value, "span"):
+        return ()
+    children: list[Any] = []
+
+    def collect(candidate: Any) -> None:
+        if is_dataclass(candidate) and hasattr(candidate, "span"):
+            children.append(candidate)
+        elif isinstance(candidate, (list, tuple)):
+            for item in candidate:
+                collect(item)
+        elif isinstance(candidate, dict):
+            for item in candidate.values():
+                collect(item)
+
+    for key, child in value.__dict__.items():
+        if key in {"span", "documentation"}:
+            continue
+        collect(child)
+    return tuple(children)
+
+
+def validate_ast(root: Any) -> None:
+    """Validate parsed-AST span identity, containment, and ownership rules.
+
+    A parsed AST is a rooted tree: every child is owned by exactly one parent,
+    child spans use the same immutable ``SourceFile`` identity as their parent,
+    and each child span is contained by its parent's span.  Parent pointers are
+    deliberately not stored, so this validation remains a separate structural
+    check and cannot introduce cycles into the AST representation.
+    """
+
+    seen: set[int] = set()
+
+    def visit(node: Any, parent: Any | None) -> None:
+        if not is_dataclass(node) or not hasattr(node, "span"):
+            raise ValueError(f"AST child is not a source-spanned node: {type(node).__name__}")
+        span = getattr(node, "span")
+        if span is None:
+            raise ValueError(f"missing source span on {type(node).__name__}")
+        if not isinstance(span, SourceSpan):
+            raise ValueError(f"invalid source span on {type(node).__name__}")
+        if span.start < 0 or span.end < span.start or span.end > len(span.source.text):
+            raise ValueError(f"invalid source span range on {type(node).__name__}")
+        if id(node) in seen:
+            raise ValueError("AST child is owned by more than one parent")
+        seen.add(id(node))
+
+        if parent is not None:
+            parent_span = getattr(parent, "span")
+            if parent_span is None:
+                raise ValueError(f"missing source span on {type(parent).__name__}")
+            if span.source is not parent_span.source:
+                raise ValueError("AST parent and child spans must use the same source")
+            if not (parent_span.start <= span.start <= span.end <= parent_span.end):
+                raise ValueError("AST child span must be contained by its parent span")
+
+        for child in ast_children(node):
+            visit(child, node)
+
+    visit(root, None)

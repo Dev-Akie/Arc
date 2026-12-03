@@ -687,7 +687,7 @@ Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 - Source: `Arc.md:8062`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 99: `not_started`
+### Task 99: `verified`
 
 - Definition: Add fuzz tests for arbitrary byte and Unicode input; lexer must never panic or read outside bounds.
 - Source: `Arc.md:8063`
@@ -699,7 +699,7 @@ Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 - Source: `Arc.md:8064`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 101: `not_started`
+### Task 101: `verified`
 
 - Definition: Verify that tokenizing the entire valid and invalid fixture corpus is deterministic.
 - Source: `Arc.md:8065`
@@ -709,7 +709,7 @@ Source: Part XXXI, `Arc.md:8047`. Task cards 87–101; 15 cards.
 
 Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 
-### Task 102: `implemented_not_verified`
+### Task 102: `verified`
 
 - Definition: Define AST node types for compilation units, declarations, functions, types, blocks, statements, and expressions.
 - Source: `Arc.md:8075`

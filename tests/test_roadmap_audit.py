@@ -721,6 +721,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(records[101]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-102-ast-node-types.md", records[101]["evidence"])
         self.assertIn("ast.py", records[101]["evidence"])
+        self.assertEqual(
+            records[102]["definition"],
+            "Define AST source-span storage and parent/child ownership rules.",
+        )
+        self.assertIn(records[102]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-103-ast-spans-and-ownership.md", records[102]["evidence"])
+        self.assertIn("ast.py", records[102]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

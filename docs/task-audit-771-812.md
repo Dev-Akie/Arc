@@ -1833,7 +1833,22 @@ audit emits 770 records; documentation links pass
 `checked=209 local_links=53 errors=0`; and pushed revision
 `c05c887bf79133c8922b625fd7274e7d000fd69c` independently passes all 142 public
 checks with a clean clone/tree, no hidden files, a remote 491-test suite in
-60.884 seconds with two expected skips, and Task 102 focused 4/4. Task 103 has
-not started. This cross-range note preserves Task 777, Task 791, Task 792, and
-Task 812's existing classifications and does not make the Python bootstrap
-permanent or claim native/self-hosted output.
+60.884 seconds with two expected skips, and Task 102 focused 4/4. Task 103 is
+now `implemented_not_verified` in the global Tasks 1–770 audit and remains
+outside this Part XL range. This cross-range note preserves Task 777, Task
+791, Task 792, and Task 812's existing classifications and does not make the
+Python bootstrap permanent or claim native/self-hosted output.
+
+## Cross-range context during Global Task 103 implementation
+
+Global Task 103 is outside this Part XL task range. Its exact authoritative
+definition is `Arc.md:8076`: “Define AST source-span storage and parent/child
+ownership rules.”
+
+The implementation is currently `implemented_not_verified` in the individual
+Tasks 1–770 audit. `compiler/stage0/arc0/ast.py` supplies `AST_NODE_TYPES`,
+`ast_children`, and `validate_ast`; `parser.py` supplies the complete
+compilation-unit span; the Task 103 record, manifest, ADR 0045, and focused
+contract are present. The focused contract passes 7/7, but full-suite,
+synchronized-record, commit/push, and public-clone verification remain
+pending. This does not change Task 777, Task 791, Task 792, or Task 812.
