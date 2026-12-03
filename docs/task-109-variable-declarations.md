@@ -65,6 +65,9 @@ cases for names, types, initializers, and terminators.
   `ARC_REPRODUCIBLE_CHECK=1` prevent recursively running the two independent
   clean-clone gates inside the full suite; those gates remain separately
   required before verification.
+- After recording the promoted-state public clone result, the Task 109 focused
+  contract passed 7/7 again and the guarded full suite passed 548 tests in
+  61.872 seconds (`OK`, two nested gates skipped).
 - Project board generation: 64 phases and 860 task cards; Task 109 is
   `verified` and Task 110 remains `implemented_not_verified`.
 - Documentation links: `checked=223 local_links=53 errors=0`.
@@ -82,11 +85,15 @@ Implementation/evidence commit
 independent public-clone gates passed 150/150 checks with clean clone and
 post-check trees, zero hidden files, Task 109 focused 7/7, full suite 548
 tests with two expected skips, audit 770, and docs `223/53/0`. Task 109 is
-`verified` for its parser syntax and `VarDecl` AST requirements. The final
-verified-state clone gate remains pending and will validate the synchronized
-status and board. GitHub reported direct-push bypasses for PR-only and
-required `stage0` rules; this is not represented as hosted CI success. This
-does not claim native compilation or evaluator/compiler equivalence.
+`verified` for its parser syntax and `VarDecl` AST requirements. The public
+remote clone of promotion commit `d20b723b15e159e357a3634be1bfe9e07ef50c5e`
+passed with `clean_git_clone=true`, `all_checks_passed=true`,
+`clean_tree_after_checks=true`, and `hidden_local_files=[]`. The clone gate
+independently observed Task 109 `verified` and Task 110
+`implemented_not_verified` on `main`. GitHub reported direct-push bypasses
+for PR-only and required `stage0` rules; this is not represented as hosted CI
+success. This does not claim native compilation or evaluator/compiler
+equivalence.
 
 ## Sequence status
 
@@ -95,7 +102,8 @@ under its exact `Arc.md:7999` instruction to defer overloading when
 deterministic resolution is not specified. Tasks 57–109 are verified, so Task
 110 is the earliest active, prerequisite-satisfied global task. This follows
 Task 56's explicit deferral clause and does not reclassify Task 56 as
-verified. Task 110 work has not started.
+verified. Task 110 remains `implemented_not_verified`; no Task 110 requirements
+were changed or verified during this Task 109 cycle.
 
 ## Boundaries
 

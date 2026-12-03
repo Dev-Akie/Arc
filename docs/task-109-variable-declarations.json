@@ -32,7 +32,7 @@
     "focused": "7 passed",
     "binding_regressions": "19 passed (Tasks 41, 108, 109)",
     "roadmap_audit_tests": "4 passed",
-    "full_suite": "548 tests in 64.798 seconds; OK (skipped=2; nested clean-clone gates guarded)",
+    "full_suite": "548 tests in 61.872 seconds; OK (skipped=2; nested clean-clone gates guarded)",
     "generated_audit": "770 individual tasks; Task 109 verified",
     "project_board": "64 phases; 860 tasks; Task 109 verified; Task 110 implemented_not_verified",
     "documentation_links": "checked=223 local_links=53 errors=0",
@@ -45,8 +45,8 @@
     "public_clone_gate": "150/150 passed at f671311997c774d7576eae3edd183a135ccbba50; remote clean clone/tree; hidden_files=0; Task 109 focused 7/7; full suite 548 in 63.012s, OK (skipped=2); audit=770; docs=223/53/0",
     "evidence_sync_commit": "1aaf93b35ee76c03f273625f6c9dce18ed32d8cc",
     "evidence_sync_clone_gate": "150/150 passed at 1aaf93b35ee76c03f273625f6c9dce18ed32d8cc; remote clean clone/tree; hidden_files=0; Task 109 focused 7/7; full suite 548 in 63.175s, OK (skipped=2); audit=770; docs=223/53/0",
-    "verified_state_commit": "pending",
-    "verified_state_clone_gate": "pending",
+    "verified_state_commit": "d20b723b15e159e357a3634be1bfe9e07ef50c5e",
+    "verified_state_clone_gate": "passed at d20b723b15e159e357a3634be1bfe9e07ef50c5e; schema=arc-contributor-reproduction-report-v1; clone_mode=remote_git_clone; clone_reference=https://github.com/Dev-Akie/Arc.git; branch=main; clean_git_clone=true; all_checks_passed=true; clean_tree_after_checks=true; hidden_local_files=[]",
     "commit": "f671311997c774d7576eae3edd183a135ccbba50"
   },
   "boundaries": {

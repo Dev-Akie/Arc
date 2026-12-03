@@ -1964,4 +1964,6 @@ Task 109 is outside this audit's 771–812 range. It remains `implemented_not_ve
 
 ## Current cross-range status — Task 109 verified (2026-12-03)
 
-Task 109 is outside this audit's 771–812 range and is verified in the global audit. The implementation/evidence and synchronized-record public-clone gates each passed 150/150 with clean clone/tree and zero hidden files. Task 56 remains globally earliest incomplete (`deferred`) by the exact `Arc.md:7999` clause; Tasks 57–109 are verified, so Task 110 is next active. This does not change Tasks 777/791 (`implemented_not_verified`), Task 792 (`partially_implemented`), or Task 812 (`completed_out_of_sequence`). The final verified-state clone check remains pending.
+Task 109 is outside this audit's 771–812 range and is verified in the global audit. The implementation/evidence and synchronized-record public-clone gates each passed 150/150 with clean clone/tree and zero hidden files. Task 56 remains globally earliest incomplete (`deferred`) by the exact `Arc.md:7999` clause; Tasks 57–109 are verified, so Task 110 is next active. This does not change Tasks 777/791 (`implemented_not_verified`), Task 792 (`partially_implemented`), or Task 812 (`completed_out_of_sequence`).
+
+The verified-state promotion commit `d20b723b15e159e357a3634be1bfe9e07ef50c5e` also passed the public remote-clone gate with all checks passing and both clone and post-check trees clean. This cross-range note does not alter statuses for Tasks 777/791/792/812.

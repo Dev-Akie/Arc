@@ -69,8 +69,12 @@ class Task109VariableDeclarationTests(unittest.TestCase):
             self.assertIn("150/150 passed", verification["evidence_sync_clone_gate"])
             self.assertIn(verification["evidence_sync_commit"], verification["evidence_sync_clone_gate"])
             if verification.get("verified_state_clone_gate") not in {None, "pending"}:
-                self.assertIn("150/150 passed", verification["verified_state_clone_gate"])
-                self.assertIn(verification["verified_state_commit"], verification["verified_state_clone_gate"])
+                verified_gate = verification["verified_state_clone_gate"]
+                self.assertIn(verification["verified_state_commit"], verified_gate)
+                self.assertIn("remote_git_clone", verified_gate)
+                self.assertIn("clean_git_clone=true", verified_gate)
+                self.assertIn("all_checks_passed=true", verified_gate)
+                self.assertIn("clean_tree_after_checks=true", verified_gate)
             if os.environ.get("ARC_AUDIT_GENERATION") != "1":
                 board = json.loads((ROOT / "docs" / "project-board.json").read_text(encoding="utf-8"))
                 board_tasks = {

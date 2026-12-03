@@ -45,6 +45,8 @@ clean clone/tree, zero hidden files, 548 full-suite tests with two expected
 skips, focused Task 109 7/7, audit 770, and docs `223/53/0`.
 
 Task 109 is verified only for parsing and constructing the existing `VarDecl`
-AST. The final clone of the status-promoted commit is retained as an additional
-record consistency gate. GitHub reported the direct push bypassed PR-only and
-required `stage0` rules; this is not treated as hosted CI success.
+AST. The public remote-clone gate for status-promotion commit
+`d20b723b15e159e357a3634be1bfe9e07ef50c5e` passed with a clean clone, all
+configured checks passing, a clean post-check tree, and no hidden local files.
+GitHub reported the direct push bypassed PR-only and required `stage0` rules;
+this is not treated as hosted CI success.
