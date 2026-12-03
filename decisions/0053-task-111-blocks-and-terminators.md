@@ -1,7 +1,7 @@
 # Decision 0053 — Task 111 block and statement source spans
 
-**Date:** 2026-12-04  
-**Global task:** 111 — “Implement blocks and expression/statement termination rules.”  
+**Date:** 2026-12-04
+**Global task:** 111 — “Implement blocks and expression/statement termination rules.”
 **Status:** Accepted implementation detail; Task 111 verification remains pending.
 
 ## Context
