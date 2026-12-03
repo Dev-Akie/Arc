@@ -733,7 +733,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8078`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 106: `implemented_not_verified`
+### Task 106: `verified`
 
 - Definition: Implement binary expressions using the frozen precedence and associativity table.
 - Source: `Arc.md:8079`

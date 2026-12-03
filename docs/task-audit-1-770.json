@@ -857,9 +857,9 @@
       "task": 106,
       "definition": "Implement binary expressions using the frozen precedence and associativity table.",
       "spec_source": "Arc.md:8079",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/parser.py consumes ARC_01_BINARY_PRECEDENCE and ARC_01_BINARY_ASSOCIATIVITY to build Binary AST nodes for all 20 frozen Arc 0.1 binary forms. docs/task-106-binary-expressions.md, docs/task-106-binary-expressions.json, decisions/0048-task-106-binary-expressions.md, and tests/test_task_106_binary_expressions.py cover the exact contract, all 400 ordered operator pairings, left associativity, syntax-only bitwise/shift behavior, and excluded **.",
-      "limitation": "The complete Task 106 focused, full-suite, freeze, synchronized-record, commit/push, and public-clone verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/parser.py constructs Binary AST nodes using the complete Arc 0.1 frozen binary precedence and associativity table; docs/task-106-binary-expressions.md, docs/task-106-binary-expressions.json, decisions/0048-task-106-binary-expressions.md, and tests/test_task_106_binary_expressions.py cover all 20 selected forms, all 400 ordered operator pairings, and each left-associativity rule. Task 105 unary/postfix parsing and Task 107 assignment separation remain intact. Binary bitwise/shift syntax is parse-only and Stage 0 checking rejects it with ARC336; excluded ** is rejected. Implementation commit eb034697c2aa06650c7b78b1526457383bfbb4bf is pushed, and the public-clone gate passed 146/146 with a clean clone/tree, 523 tests, Task 106 focused 9/9, audit 770, and docs 217/53/0.",
+      "limitation": "This verifies binary parser/AST grouping only; it does not claim bitwise/shift execution, native output, permanent Python, evaluator/compiler equivalence, or Arc self-hosting."
     },
     {
       "task": 107,

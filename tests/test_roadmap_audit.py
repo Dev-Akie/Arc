@@ -745,9 +745,11 @@ class RoadmapAuditTests(unittest.TestCase):
             records[105]["definition"],
             "Implement binary expressions using the frozen precedence and associativity table.",
         )
-        self.assertEqual(records[105]["status"], "implemented_not_verified")
+        self.assertEqual(records[105]["status"], "verified")
         self.assertIn("task-106-binary-expressions.md", records[105]["evidence"])
         self.assertIn("400 ordered operator pairings", records[105]["evidence"])
+        self.assertIn("eb034697c2aa06650c7b78b1526457383bfbb4bf", records[105]["evidence"])
+        self.assertIn("public-clone gate passed 146/146", records[105]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

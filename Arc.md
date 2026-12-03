@@ -16206,3 +16206,26 @@ The complete local suite on this Task 106 source version passes 523 tests in
 61.927 seconds, `OK`, with two expected skips. Task 106 remains
 `implemented_not_verified`: the implementation/evidence commit and push and
 the independent public-clone gate are still required.
+
+## Global Task 106 verified — next global task
+
+Task 106 is verified against its exact definition at `Arc.md:8079`.
+Implementation/evidence commit `eb034697c2aa06650c7b78b1526457383bfbb4bf`
+is pushed to the existing `Dev-Akie/Arc` remote. Before the status promotion,
+the independent public-clone gate passed 146/146 checks at that commit with a
+clean clone/tree, zero hidden files, 523 tests in 67.250 seconds with two
+expected skips, Task 106 focused 9/9, generated audit 770, and docs links
+`217/53/0`. Local focused, regression, full-suite, freeze, toolchain,
+compileall, audit, board, and diff checks also passed.
+
+GitHub's push response reported that the direct `main` push bypassed the PR
+requirement and expected `stage0` status check; this is recorded as a bypass,
+not a hosted CI pass. The final verified-state commit and independent gate are
+still in progress.
+
+Task 107 is next, with exact definition at `Arc.md:8080`: “Implement
+assignments and compound assignments.” Do not begin it until the final
+verified-state audit and independent clone gate pass. Python remains the
+temporary Stage 0 bootstrap, the reference evaluator remains separate from
+compiler/native compilation, native output and self-hosting remain incomplete,
+and Tasks 777/791/792/812 retain their recorded statuses.

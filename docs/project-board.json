@@ -806,7 +806,7 @@
         {
           "id": 106,
           "definition": "Implement binary expressions using the frozen precedence and associativity table.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8079
         },

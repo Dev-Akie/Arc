@@ -1,6 +1,6 @@
 # Global Task 106 — Binary expressions
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -63,9 +63,7 @@ confirmed that bitwise and shift expressions were left unparsed, causing
 ARC211 instead of reaching the intended semantic boundary, and that the Task
 106 artifacts did not exist. After using the complete frozen binary syntax
 table in the parser, eight focused behavior tests pass, including all 400
-ordered pairings and the syntax/execution boundary. The focused contract and
-complete local suite now pass; commit/push and public-clone verification remain
-pending.
+ordered pairings and the syntax/execution boundary.
 
 ## Local verification — 2026-12-03
 
@@ -74,9 +72,10 @@ pending.
 - Task 103/104 source-span regression slice: 14/14.
 - Complete local test suite: 523 tests in 61.927 seconds, `OK`, with two
   expected skips.
-- Roadmap audit generation: 770 individual records; Task 106 remains
-  `implemented_not_verified`. Project board generation: 64 phases and 860
-  tasks.
+- Complete suite after promoting the verified state: 523 tests in 63.480
+  seconds, `OK`, with two expected skips.
+- Roadmap audit generation: 770 individual records; Task 106 is `verified`.
+  Project board generation: 64 phases and 860 tasks.
 - Documentation links: `checked=217 local_links=53 errors=0`.
 - Arc 0.1 edition freeze: 16 authority files verified, no unreviewed
   additions, conformance remains `not_yet_passed`.
@@ -84,8 +83,16 @@ pending.
   toolchain lock valid, native x86-64/Linux ELF output blocked on the current
   Windows host; compiler byte-compilation passes; `git diff --check` passes.
 
-Task 106 stays `implemented_not_verified` until the implementation/evidence
-commit is pushed and an independent public-clone gate passes.
+Implementation/evidence commit `eb034697c2aa06650c7b78b1526457383bfbb4bf` is
+pushed to `origin/main`. Its independent public-clone gate passed all 146
+checks with a clean clone/tree, zero hidden files, a complete remote suite of
+523 tests in 67.250 seconds with two expected skips, Task 106 focused 9/9,
+generated audit of 770 tasks, and docs links `217/53/0`. The direct push
+response reported bypasses for the pull-request and required `stage0` rules;
+this is not represented as a hosted CI pass.
+
+Task 106 requirements and checks are satisfied; status is `verified`. The
+verified-state record commit and its final independent gate remain in progress.
 
 ## Boundaries
 

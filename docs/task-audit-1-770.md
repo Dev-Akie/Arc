@@ -2056,3 +2056,16 @@ docs links pass `217/53/0`; the 16-file freeze passes without unreviewed
 additions; toolchain lock and compileall pass with native output blocked; and
 `git diff --check` passes. Promotion remains pending commit/push and the
 independent public-clone gate. Task 107 is not started by this work.
+
+## Global Task 106 verified — current sequence
+
+The Task 106 row is verified against the exact `Arc.md:8079` definition.
+Implementation/evidence commit `eb034697c2aa06650c7b78b1526457383bfbb4bf`
+is pushed to `origin/main`; its independent public-clone gate passed 146/146
+checks with a clean clone/tree, zero hidden files, 523 tests with two expected
+skips, Task 106 focused 9/9, audit 770, and documentation links `217/53/0`.
+The full local suite passed 523 tests; all Task 106 focused, operator/parser,
+freeze, audit, board, documentation, toolchain, compileall, and diff checks
+passed. The final verified-state commit/gate is pending. Task 107, “Implement
+assignments and compound assignments,” is next at `Arc.md:8080` but has not
+started.

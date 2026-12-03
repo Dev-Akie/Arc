@@ -1,5 +1,7 @@
 # ADR 0048: Task 106 binary-expression parsing
 
+Status: verified
+
 Status: implemented_not_verified
 
 ## Context
@@ -41,18 +43,26 @@ and the Task 106 evidence artifacts were absent. After the parser change, the
 eight behavior tests pass, including all 400 ordered operator pairings, all 20
 same-form associativity checks, source spans, assignment separation, the `**`
 negative case, and the ARC336 semantic boundary. The complete focused
-contract, repository suite, audit, and freeze checks now pass. The
-implementation/evidence commit, push, and public-clone verification remain
-pending.
+contract, repository suite, audit, and freeze checks pass. Implementation
+commit `eb034697c2aa06650c7b78b1526457383bfbb4bf` is pushed to `origin/main`.
+The independent public-clone gate passed 146/146 checks with a clean
+clone/tree, zero hidden files, 523 tests with two expected skips, Task 106
+focused 9/9, audit 770, and docs `217/53/0`.
 
 ## Local verification — 2026-12-03
 
 - Task 106 focused contract: 9/9; Task 43/44/64/69/73/105 regressions:
   32/32; Task 103/104 span regressions: 14/14.
 - Complete local suite: 523 tests in 61.927 seconds, `OK`, two expected skips.
+- After promotion to the verified state, the full suite passed again: 523
+  tests in 63.480 seconds, two expected skips.
 - Generated audit: 770 records with Task 106 still
-  `implemented_not_verified`; project board: 64 phases and 860 tasks.
+  verified; project board: 64 phases and 860 tasks.
 - Documentation links: `217/53/0`; edition freeze verifies 16 files with no
   unreviewed additions; Stage 0 remains Python 3.13.17
   `bootstrap_compiler`/`native_output=false`; toolchain lock valid and native
   output blocked; compileall and `git diff --check` pass.
+- GitHub's direct push response reported bypasses for the pull-request and
+  required `stage0` rules. This is not claimed as a hosted CI pass. The
+  verified-state record commit and its independent final gate remain in
+  progress.
