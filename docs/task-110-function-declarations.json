@@ -47,10 +47,10 @@
     "toolchain_lock": "lock_valid=true; native status blocked on Windows host",
     "compileall": "passed",
     "git_diff_check": "passed",
-    "public_clone_gate": "pending",
+    "implementation_commit": "56b525d14f939fdd605126e1f5ccc5768e63929e",
+    "public_clone_gate": "remote_git_clone revision=56b525d14f939fdd605126e1f5ccc5768e63929e; clean_git_clone=true; all_checks_passed=true; clean_tree_after_checks=true; full suite 555 tests OK (skipped=2)",
     "evidence_sync_clone_gate": "pending",
     "verified_state_clone_gate": "pending",
-    "implementation_commit": "pending",
     "evidence_sync_commit": "pending"
   },
   "boundaries": {

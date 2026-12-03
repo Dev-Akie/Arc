@@ -66,7 +66,7 @@ rules.
 | Complete declaration/source spans | `Parser.parse_declaration`, `parse_type`; Task 110 span assertions | focused test passes |
 | Malformed declaration diagnostics | Task 110 negative matrix | focused test passes |
 | Complete suite, generated audit/board | contributor/roadmap reproduction and recorded full-suite checks | passed |
-| Independent public-clone evidence | implementation and synchronized-record commits | pending |
+| Independent public-clone evidence | implementation commit `56b525d14f939fdd605126e1f5ccc5768e63929e` | first public gate passed; synchronized-record gate pending |
 
 ## Verification results
 
@@ -82,9 +82,12 @@ rules.
   check passed with `native_output=false`; the toolchain lock is valid while
   native Linux/ELF remains blocked on the Windows host. `compileall` and
   `git diff --check` passed.
-- Public clean-clone gates, initial commit/push, synchronized evidence, and
-  promotion remain pending. Task 110 remains `implemented_not_verified` until
-  those gates pass.
+- Implementation/evidence commit `56b525d14f939fdd605126e1f5ccc5768e63929e`
+  is pushed to public `main`; its independent public clone reports
+  `clean_git_clone=true`, `all_checks_passed=true`,
+  `clean_tree_after_checks=true`, and 555 tests passed with two expected
+  skips. The synchronized-record clone gate and verified-state promotion
+  remain pending, so Task 110 stays `implemented_not_verified`.
 
 ## Sequence and project boundaries
 

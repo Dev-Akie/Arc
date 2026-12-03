@@ -4184,7 +4184,7 @@ def classify(
             110,
             "implemented_not_verified",
             "compiler/stage0/arc0/parser.py::Parser.parse_declaration, Parser.parse_function_after_header, and Parser.parse_type implement type-first function declarations, explicit return/parameter TypeRefs, optional visibility, ordered parameters, block bodies, and the required semicolon. docs/task-110-function-declarations.md, docs/task-110-function-declarations.json, decisions/0052-task-110-function-declarations.md, and tests/test_task_110_function_declarations.py define and exercise the exact spec/Arc.ebnf contract and source spans.",
-            "Task-specific focused/regression/full-suite checks, synchronized public-clone evidence, and generated audit promotion are incomplete.",
+            "Task-specific tests and the implementation-commit public clone pass; the synchronized-record clone and verified-state promotion remain pending.",
         )
     apply_range(records, 111, 117, "implemented_not_verified", "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.", "Each task still needs its exact individual requirements and complete task-specific verification.")
     apply_range(records, 118, 119, "partially_implemented", "Parser tests and compile-fail fixtures cover core syntax.", "There are not positive/negative tests for every grammar production.")
