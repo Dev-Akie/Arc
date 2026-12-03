@@ -14972,6 +14972,38 @@ self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791
 remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
 and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative update after Global Task 103 verification
+
+Global Task 103 is verified against its exact definition at `Arc.md:8076`:
+
+> Define AST source-span storage and parent/child ownership rules.
+
+The verified implementation is in `compiler/stage0/arc0/ast.py` and
+`compiler/stage0/arc0/parser.py`; the authority record, manifest, ADR 0045,
+and focused contract are the Task 103 artifacts named in the individual
+audit. The focused contract passes 7/7; the complete local suite passes 498
+tests in 582.167 seconds with two expected skips; generated audit emits 770
+records; documentation links pass `checked=211 local_links=53 errors=0`;
+Stage 0 reports `bootstrap_compiler` with `native_output=false`; toolchain
+validation is valid with native status `blocked`; compileall, project-board,
+and `git diff --check` pass.
+
+Implementation/evidence commit
+`3c9f7584df83a627b6a6ba40488d371a8e698593` is pushed to the authorized
+public remote. Its independent remote-clone gate reports
+`all_checks_passed=true`, `clean_git_clone=true`,
+`clean_tree_after_checks=true`, no hidden local files, a remote complete suite
+of 498 tests in 69.960 seconds with two expected skips, Task 103 focused 7/7,
+generated audit 770 records, and documentation `checked=211 local_links=53
+errors=0`. Global Task 104 is now the earliest globally incomplete task and
+must be started only from its exact definition at `Arc.md:8077`.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791
+remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
+and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative update during Global Task 103 implementation
 
 Global Task 103 is the earliest globally incomplete task. Its exact
@@ -16030,6 +16062,32 @@ suite passes 491 tests in 60.884 seconds with two expected skips, the Task 102
 focused contract passes 4/4, the generated audit emits 770 records, and
 documentation links pass `checked=209 local_links=53 errors=0`. Task 103 has
 not started and owns source-span storage and parent/child ownership rules.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791
+remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
+and Task 812 remains `completed_out_of_sequence`.
+
+## Final current authoritative sequence after Global Task 103 verification
+
+Global Task 103 is verified against `Arc.md:8076`: “Define AST source-span
+storage and parent/child ownership rules.” The focused contract passes 7/7;
+the complete local suite passes 498 tests in 582.167 seconds with two expected
+skips; generated audit emits 770 records; documentation links pass
+`checked=211 local_links=53 errors=0`; Stage 0 reports
+`bootstrap_compiler`/`native_output=false`; toolchain validation is valid with
+native status `blocked`; compileall, project-board, and `git diff --check`
+pass.
+
+Commit `3c9f7584df83a627b6a6ba40488d371a8e698593` is pushed. The independent
+public remote-clone gate at that exact revision reports
+`all_checks_passed=true`, `clean_git_clone=true`,
+`clean_tree_after_checks=true`, no hidden local files, a remote 498-test suite
+in 69.960 seconds with two expected skips, Task 103 focused 7/7, generated
+audit 770 records, and documentation `checked=211 local_links=53 errors=0`.
+Global Task 104 is now the earliest globally incomplete task and may be
+started only from its exact definition at `Arc.md:8077`.
 
 Python remains only the temporary Stage 0 bootstrap; the reference evaluator
 remains separate from compiler/native compilation; native output and Arc

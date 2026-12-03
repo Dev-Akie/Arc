@@ -1,6 +1,6 @@
 # Global Task 103 — AST source spans and ownership
 
-Status: implemented_not_verified
+Status: verified
 
 ## Authoritative definition
 
@@ -73,15 +73,21 @@ this record was absent. The green focused contract now passes 7/7. The
 repository roadmap audit passes 3/3, the contributor-reproduction contract
 passes 4/4, and the complete local discovery suite passes 498 tests in
 582.167 seconds with `OK`. The generated audit emits 770 records and keeps
-Task 103 `implemented_not_verified`; documentation links pass
+Task 103 is promoted to `verified` after the public gate below; documentation links pass
 `checked=211 local_links=53 errors=0`; the Stage 0 check reports
 `status=bootstrap_compiler` and `native_output=false`; toolchain validation
 reports `lock_valid=true` with native status `blocked`; compileall passes;
 the project board regenerates 64 phases and 860 tasks; and `git diff --check`
 passes with only the repository's normal LF/CRLF warnings.
 
-Promotion to `verified` additionally requires the synchronized records,
-committed and pushed evidence, and an independent public-clone gate to pass.
+The implementation/evidence commit `3c9f7584df83a627b6a6ba40488d371a8e698593`
+is pushed to `https://github.com/Dev-Akie/Arc.git`. The independent public
+remote-clone gate at that exact revision reports `all_checks_passed=true`,
+`clean_git_clone=true`, `clean_tree_after_checks=true`, and no hidden local
+files. Its remote complete suite passes 498 tests in 69.960 seconds with two
+expected skips; the Task 103 focused contract passes 7/7; the generated audit
+emits 770 records; and documentation links pass
+`checked=211 local_links=53 errors=0`.
 
 ## Boundaries and limitations
 
@@ -95,6 +101,7 @@ committed and pushed evidence, and an independent public-clone gate to pass.
 
 ## Current status
 
-The implementation and local gates are present, but this record remains
-`implemented_not_verified` until the commit/push and independent public-clone
-verification cycle is finished.
+The implementation, local gates, pushed commit, and independent public-clone
+gate satisfy the Task 103 verification contract. Task 103 is verified. This
+does not claim native output, permanent Python, evaluator/compiler
+equivalence, Task 104, or Arc self-hosting.

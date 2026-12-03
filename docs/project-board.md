@@ -715,7 +715,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8075`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 103: `implemented_not_verified`
+### Task 103: `verified`
 
 - Definition: Define AST source-span storage and parent/child ownership rules.
 - Source: `Arc.md:8076`

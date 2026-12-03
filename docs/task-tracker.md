@@ -2659,3 +2659,21 @@ from compiler/native compilation, native output and Arc self-hosting are not
 claimed, Task 56 remains `deferred`, Tasks 777 and 791 remain
 `implemented_not_verified`, Task 792 remains `partially_implemented`, and
 Task 812 remains `completed_out_of_sequence`.
+
+## Final authoritative sequence after Global Task 103 verification
+
+Global Task 103 is `verified` against `Arc.md:8076`: “Define AST source-span
+storage and parent/child ownership rules.” The focused contract passes 7/7;
+the complete local suite passes 498 tests in 582.167 seconds with two expected
+skips; generated audit emits 770 records; documentation links pass
+`checked=211 local_links=53 errors=0`; Stage 0 reports
+`bootstrap_compiler`/`native_output=false`; toolchain validation is valid with
+native status `blocked`; and compileall, project-board, and
+`git diff --check` pass.
+
+Commit `3c9f7584df83a627b6a6ba40488d371a8e698593` is pushed. The independent
+public remote-clone gate at that exact revision reports all checks passed, a
+clean clone/tree, no hidden files, a remote 498-test suite in 69.960 seconds
+with two expected skips, Task 103 focused 7/7, generated audit 770 records,
+and documentation `checked=211 local_links=53 errors=0`. Task 104 is now the
+next globally eligible task and has not started.

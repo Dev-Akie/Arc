@@ -833,9 +833,9 @@
       "task": 103,
       "definition": "Define AST source-span storage and parent/child ownership rules.",
       "spec_source": "Arc.md:8076",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/ast.py stores SourceSpan metadata on every AST node and provides ast_children/validate_ast; compiler/stage0/arc0/parser.py gives the Program a complete compilation-unit span; docs/task-103-ast-spans-and-ownership.json, docs/task-103-ast-spans-and-ownership.md, decisions/0045-task-103-ast-spans-and-ownership.md, and tests/test_task_103_ast_spans_and_ownership.py provide the source-span and ownership contract. The focused contract passes 7/7.",
-      "limitation": "The complete Task 103 focused, complete-suite, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/ast.py stores SourceSpan metadata on every AST node and validates rooted parent/child ownership; compiler/stage0/arc0/parser.py gives the Program a complete compilation-unit span; docs/task-103-ast-spans-and-ownership.json, docs/task-103-ast-spans-and-ownership.md, decisions/0045-task-103-ast-spans-and-ownership.md, and tests/test_task_103_ast_spans_and_ownership.py define and verify same-source identity, containment, unique ownership, and missing-span rejection. The focused contract passes 7/7.",
+      "limitation": "This verifies AST source-span storage and structural ownership for the current Stage 0 taxonomy only. It does not claim Task 104 primary-expression completeness, native output, permanent Python, evaluator/compiler equivalence, or Arc self-hosting."
     },
     {
       "task": 104,

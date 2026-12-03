@@ -1,6 +1,6 @@
 # ADR 0045: Task 103 AST spans and ownership
 
-Status: implemented_not_verified
+Status: verified
 
 ## Context
 
@@ -46,6 +46,10 @@ Task 103 evidence record was not yet present. The green focused contract
 passes 7/7. The roadmap audit passes 3/3, contributor-reproduction passes
 4/4, and the complete local suite passes 498 tests in 582.167 seconds with
 `OK`; documentation links, Stage 0, toolchain, compileall, project-board, and
-diff checks also pass. The record, manifest, and focused contract must still
-be paired with committed/pushed evidence and an independent public-clone gate
-before this ADR is promoted to `verified`.
+diff checks also pass. The implementation/evidence commit
+`3c9f7584df83a627b6a6ba40488d371a8e698593` is pushed to the authorized public
+remote. Its independent remote-clone gate reports `all_checks_passed=true`, a
+clean clone and post-check tree, no hidden local files, 498 remote tests in
+69.960 seconds with two expected skips, Task 103 focused 7/7, generated audit
+770 records, and documentation `checked=211 local_links=53 errors=0`. The
+decision is verified for the current Stage 0 AST boundary only.
