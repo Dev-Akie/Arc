@@ -56,6 +56,12 @@ focused 9/9, audit 770, and docs `217/53/0`.
 - Complete local suite: 523 tests in 61.927 seconds, `OK`, two expected skips.
 - After promotion to the verified state, the full suite passed again: 523
   tests in 63.480 seconds, two expected skips.
+- After synchronizing the final gate evidence, the full suite passed again:
+  523 tests in 61.410 seconds, two expected skips.
+- Verified-state commit `ad821bc39154dd2a83797becb88eb90f1c5a0f5c` is pushed;
+  its final independent public-clone gate passed 146/146 with a clean
+  clone/tree, zero hidden files, 523 tests in 67.153 seconds with two skips,
+  Task 106 focused 9/9, audit 770, and docs `217/53/0`.
 - Generated audit: 770 records with Task 106 still
   verified; project board: 64 phases and 860 tasks.
 - Documentation links: `217/53/0`; edition freeze verifies 16 files with no
@@ -63,6 +69,4 @@ focused 9/9, audit 770, and docs `217/53/0`.
   `bootstrap_compiler`/`native_output=false`; toolchain lock valid and native
   output blocked; compileall and `git diff --check` pass.
 - GitHub's direct push response reported bypasses for the pull-request and
-  required `stage0` rules. This is not claimed as a hosted CI pass. The
-  verified-state record commit and its independent final gate remain in
-  progress.
+  required `stage0` rules. This is not claimed as a hosted CI pass.

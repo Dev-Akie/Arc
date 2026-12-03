@@ -750,6 +750,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("400 ordered operator pairings", records[105]["evidence"])
         self.assertIn("eb034697c2aa06650c7b78b1526457383bfbb4bf", records[105]["evidence"])
         self.assertIn("public-clone gate passed 146/146", records[105]["evidence"])
+        self.assertIn("ad821bc39154dd2a83797becb88eb90f1c5a0f5c", records[105]["evidence"])
+        self.assertIn("final public-clone gate passed 146/146", records[105]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

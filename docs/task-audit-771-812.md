@@ -1909,8 +1909,8 @@ The focused Task 106 contract passes 9/9, prior-task/operator regressions pass
 32/32, Task 103/104 span regressions pass 14/14, and the complete suite passes
 523 tests in 61.927 seconds with two expected skips. No Task 777, Task 791,
 Task 792, or Task 812 status is changed by this cross-range implementation.
-Task 107 remains blocked from starting until the Task 106 commit/push and
-independent public-clone gate pass.
+Task 107 is eligible now that the Task 106 commit/push and independent
+public-clone gate have passed.
 
 ## Cross-range final status after Global Task 106 verification
 
@@ -1919,6 +1919,19 @@ Global Task 106, outside this audit's Part XL range, is verified against
 `eb034697c2aa06650c7b78b1526457383bfbb4bf` passes the independent public clone
 gate 146/146 with a clean clone/tree, no hidden files, 523 remote tests with
 two expected skips, Task 106 focused 9/9, audit 770, and docs `217/53/0`.
-Task 107 at `Arc.md:8080` is next after the verified-state audit/commit and
-final public-clone gate. This does not alter Task 777, Task 791, Task 792, or
-Task 812 classifications.
+Task 107 at `Arc.md:8080` is eligible after the verified-state audit/commit
+and final public-clone gate. This does not alter Task 777, Task 791, Task 792,
+or Task 812 classifications.
+
+## Final verified-state gate for cross-range Task 106
+
+Verified-state commit `ad821bc39154dd2a83797becb88eb90f1c5a0f5c` passes the
+independent public-clone gate 146/146, with clean clone/tree, zero hidden
+files, 523 tests in 67.153 seconds with two skips, Task 106 focused 9/9, audit
+770, and docs `217/53/0`. Task 106 is complete and verified. Task 107 at
+`Arc.md:8080`, “Implement assignments and compound assignments,” is now the
+next eligible global task. Task 777, Task 791, Task 792, and Task 812 statuses
+are unchanged.
+
+After final evidence synchronization, the complete local suite passes 523
+tests in 61.410 seconds with two expected skips.

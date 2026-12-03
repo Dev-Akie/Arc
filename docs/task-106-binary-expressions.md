@@ -74,6 +74,8 @@ ordered pairings and the syntax/execution boundary.
   expected skips.
 - Complete suite after promoting the verified state: 523 tests in 63.480
   seconds, `OK`, with two expected skips.
+- Complete suite after final evidence synchronization: 523 tests in 61.410
+  seconds, `OK`, with two expected skips.
 - Roadmap audit generation: 770 individual records; Task 106 is `verified`.
   Project board generation: 64 phases and 860 tasks.
 - Documentation links: `checked=217 local_links=53 errors=0`.
@@ -84,15 +86,17 @@ ordered pairings and the syntax/execution boundary.
   Windows host; compiler byte-compilation passes; `git diff --check` passes.
 
 Implementation/evidence commit `eb034697c2aa06650c7b78b1526457383bfbb4bf` is
-pushed to `origin/main`. Its independent public-clone gate passed all 146
-checks with a clean clone/tree, zero hidden files, a complete remote suite of
-523 tests in 67.250 seconds with two expected skips, Task 106 focused 9/9,
-generated audit of 770 tasks, and docs links `217/53/0`. The direct push
-response reported bypasses for the pull-request and required `stage0` rules;
-this is not represented as a hosted CI pass.
+pushed to `origin/main`; verified-state commit
+`ad821bc39154dd2a83797becb88eb90f1c5a0f5c` records the verified status.
+The final independent public-clone gate passed all 146 checks on that
+verified-state commit, with a clean clone/tree, zero hidden files, 523 remote
+tests in 67.153 seconds with two expected skips, Task 106 focused 9/9,
+generated audit of 770 tasks, and docs links `217/53/0`. GitHub reported PR and
+required `stage0` rule bypasses for direct pushes; this is not represented as
+a hosted CI pass.
 
 Task 106 requirements and checks are satisfied; status is `verified`. The
-verified-state record commit and its final independent gate remain in progress.
+verified-state commit and its final independent public-clone gate are complete.
 
 ## Boundaries
 

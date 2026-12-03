@@ -2786,7 +2786,7 @@ bitwise/shift execution. Task 107 remains next and must wait. Python stays
 temporary Stage 0, the reference evaluator stays separate, and native output
 and Arc self-hosting remain incomplete.
 
-## Global Task 106 verified — final gate in progress
+## Global Task 106 verified — final gate complete
 
 Task 106 is verified against `Arc.md:8079`. Its implementation/evidence
 commit `eb034697c2aa06650c7b78b1526457383bfbb4bf` is pushed to the authorized
@@ -2799,13 +2799,30 @@ pass; audit, board, edition freeze, toolchain, compileall, links, and diff
 checks pass.
 
 GitHub reported that the direct push bypassed the PR requirement and expected
-`stage0` status check. This is not reported as hosted CI success. The final
-verified-state audit/commit and independent clone gate remain in progress.
+`stage0` status check. This is not reported as hosted CI success. Verified-state
+commit `ad821bc39154dd2a83797becb88eb90f1c5a0f5c` passed the final independent
+clone gate 146/146 with a clean clone/tree, zero hidden files, 523 tests in
+67.153 seconds with two expected skips, Task 106 focused 9/9, audit 770, and
+docs `217/53/0`.
 
 Task 107 is the next global task, with exact definition at `Arc.md:8080`:
-“Implement assignments and compound assignments.” It will start after the
-verified-state gate. Python stays temporary Stage 0, the reference evaluator
+“Implement assignments and compound assignments.” It is eligible to start.
+Python stays temporary Stage 0, the reference evaluator
 stays separate, and native output/self-hosting remain incomplete. Task 56
 remains deferred; Tasks 777 and 791 remain `implemented_not_verified`; Task
 792 remains `partially_implemented`; Task 812 remains
 `completed_out_of_sequence`.
+
+## Task 106 final independent verification
+
+Verified-state commit `ad821bc39154dd2a83797becb88eb90f1c5a0f5c` passed the
+independent public-clone gate 146/146: clean clone and post-check tree, zero
+hidden files, 523 tests in 67.153 seconds with two expected skips, Task 106
+focused 9/9, generated audit 770, and docs links `217/53/0`. Task 106 remains
+`verified`. The next global task is Task 107 at `Arc.md:8080`, “Implement
+assignments and compound assignments.” Task 56 remains deferred; Tasks 777 and
+791 remain `implemented_not_verified`; Task 792 remains
+`partially_implemented`; Task 812 remains `completed_out_of_sequence`.
+
+After final evidence synchronization, the complete local suite passes 523
+tests in 61.410 seconds with two expected skips.

@@ -58,13 +58,14 @@
       "task_43_44_64_69_73_105": "32/32 passed",
       "task_103_104_source_spans": "14/14 passed"
     },
-    "full_suite": "523 tests passed in 61.927 seconds before promotion and 63.480 seconds after verified-state promotion; 2 expected skips each run",
+    "full_suite": "523 tests passed in 61.927 seconds before promotion, 63.480 seconds after promotion, and 61.410 seconds after final evidence synchronization; final public-clone suite: 523 tests in 67.153 seconds; 2 expected skips each run",
     "generated_audit": "770 task records; Task 106 verified",
     "edition_freeze": "16 files verified; no unreviewed additions; conformance not_yet_passed",
     "documentation_links": "checked=217 local_links=53 errors=0",
     "project_board": "64 phases; 860 tasks",
     "implementation_commit": "eb034697c2aa06650c7b78b1526457383bfbb4bf pushed to origin/main",
-    "public_clone_gate": "146/146 passed at eb034697c2aa06650c7b78b1526457383bfbb4bf; clean clone/tree; zero hidden files; 523 tests, 2 expected skips; Task 106 focused 9/9; audit 770; docs 217/53/0",
+    "verified_state_commit": "ad821bc39154dd2a83797becb88eb90f1c5a0f5c pushed to origin/main",
+    "public_clone_gate": "Final gate: 146/146 passed at verified-state commit ad821bc39154dd2a83797becb88eb90f1c5a0f5c; clean clone/tree; zero hidden files; 523 tests in 67.153 seconds, 2 expected skips; Task 106 focused 9/9; audit 770; docs 217/53/0",
     "push_protection_observation": "GitHub reported pull-request and expected stage0 rule bypasses; not a hosted CI pass"
   },
   "boundaries": [
