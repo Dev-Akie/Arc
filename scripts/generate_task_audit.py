@@ -3882,7 +3882,7 @@ def classify(
             105,
             105,
             "verified",
-            "compiler/stage0/arc0/parser.py Parser.parse_unary builds recursive Unary AST nodes for all Arc 0.1 prefix operators !, ~, +, and -. Prefix chains nest right-to-left, spans include the full operand, unary binds more tightly than binary operators, and postfix/parenthesized operands are covered by tests/test_task_105_unary_expressions.py (9/9). Tilde remains parse-only and is rejected by Stage 0 checking with ARC336.",
+            "compiler/stage0/arc0/parser.py Parser.parse_unary builds recursive Unary AST nodes for all Arc 0.1 prefix operators !, ~, +, and -. docs/task-105-unary-expressions.md, docs/task-105-unary-expressions.json, decisions/0047-task-105-unary-expressions.md, and tests/test_task_105_unary_expressions.py cover the exact contract (9/9). Prefix chains nest right-to-left, spans include the full operand, unary binds more tightly than binary operators, and postfix/parenthesized operands are covered. The independent public-clone gate passed on implementation commit dfacee148815dc6c19d034a48165862745253257: all_checks_passed=true, clean clone/tree, no hidden local files, and 514 tests passed with two expected skips. Tilde remains parse-only and is rejected by Stage 0 checking with ARC336.",
             "This verifies parser/AST syntax only; it does not claim bitwise complement execution, native output, permanent Python, evaluator/compiler equivalence, or Arc self-hosting.",
         )
     else:

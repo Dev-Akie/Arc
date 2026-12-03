@@ -62,9 +62,17 @@ class Task105UnaryExpressionTests(unittest.TestCase):
         self.assertEqual(manifest["schema"], "arc-task-105-unary-expressions-v1")
         self.assertEqual(manifest["task"], 105)
         self.assertEqual(manifest["definition"], TASK_DEFINITION)
+        self.assertEqual(manifest["status"], "verified")
         self.assertEqual(set(manifest["operators"]), ARC_01_PREFIX_OPERATORS)
         self.assertEqual(operator_policy.ARC_01_UNARY_OPERATORS, ARC_01_PREFIX_OPERATORS)
         self.assertNotIn("~", operator_policy.STAGE0_UNARY_OPERATORS)
+        public_gate = manifest["verification"]["public_clone_gate"]
+        self.assertTrue(public_gate["all_checks_passed"])
+        self.assertEqual(public_gate["revision"], "dfacee148815dc6c19d034a48165862745253257")
+        self.assertTrue(public_gate["clean_git_clone"])
+        self.assertTrue(public_gate["clean_tree_after_checks"])
+        self.assertEqual(public_gate["hidden_local_files"], [])
+        self.assertIn("514 tests", public_gate["complete_suite"])
 
     def test_all_arc_01_prefix_operators_create_unary_ast_nodes(self):
         for operator, operand in (("!", "ready"), ("~", "bits"), ("+", "count"), ("-", "count")):

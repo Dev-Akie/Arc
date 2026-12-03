@@ -2,7 +2,7 @@
   "schema": "arc-task-105-unary-expressions-v1",
   "task": 105,
   "definition": "Implement unary expressions.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "authoritative_grammar": "spec/Arc.ebnf:96-98 UnaryExpression/UnaryOperator",
   "source": "compiler/stage0/arc0/parser.py",
   "policy_source": "compiler/stage0/arc0/operator_policy.py",
@@ -33,8 +33,8 @@
       "task_104_primary_expressions": "7/7 passed",
       "compiler_and_ir": "22/22 passed"
     },
-    "local_suite": "514 tests in 63.566 seconds; OK; 2 expected skips",
-    "generated_audit": "770 task records; Task 105 remains implemented_not_verified",
+    "local_suite": "514 tests in 71.943 seconds; OK; 2 expected skips",
+    "generated_audit": "770 task records; Task 105 verified",
     "project_board": "64 phases and 860 tasks",
     "documentation": "checked=215 local_links=53 errors=0",
     "edition_freeze": "verified arc-edition-freeze-v1; 16 authority files; Task 73 focused 5/5; unreviewed_additions=[]; conformance=not_yet_passed",
@@ -42,7 +42,20 @@
     "toolchain": "lock_valid=true; native status=blocked",
     "compileall": "passed",
     "diff_check": "passed",
-    "remote_gate": "pending commit/push and independent public clone"
+    "implementation_commit": "dfacee148815dc6c19d034a48165862745253257",
+    "public_clone_gate": {
+      "command": "python scripts/check_contributor_reproduction.py --remote https://github.com/Dev-Akie/Arc.git --branch main",
+      "all_checks_passed": true,
+      "revision": "dfacee148815dc6c19d034a48165862745253257",
+      "clone_mode": "remote_git_clone",
+      "clean_git_clone": true,
+      "clean_tree_after_checks": true,
+      "hidden_local_files": [],
+      "complete_suite": "514 tests in 65.252 seconds; OK; 2 expected skips",
+      "focused_task_105": "9/9 passed",
+      "audit": "770 individual task records",
+      "documentation": "checked=215 local_links=53 errors=0"
+    }
   },
   "boundaries": [
     "Python is temporary Stage 0 only.",

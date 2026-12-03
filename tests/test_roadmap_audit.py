@@ -736,9 +736,11 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("task-104-primary-expressions.md", records[103]["evidence"])
         self.assertIn("parse_primary", records[103]["evidence"])
         self.assertEqual(records[104]["definition"], "Implement unary expressions.")
-        self.assertIn(records[104]["status"], {"implemented_not_verified", "verified"})
+        self.assertEqual(records[104]["status"], "verified")
         self.assertIn("task-105-unary-expressions.md", records[104]["evidence"])
         self.assertIn("parse_unary", records[104]["evidence"])
+        self.assertIn("dfacee148815dc6c19d034a48165862745253257", records[104]["evidence"])
+        self.assertIn("public-clone gate passed", records[104]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

@@ -727,7 +727,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8077`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 105: `implemented_not_verified`
+### Task 105: `verified`
 
 - Definition: Implement unary expressions.
 - Source: `Arc.md:8078`

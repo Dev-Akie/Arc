@@ -1,6 +1,6 @@
 # ADR 0047: Task 105 unary-expression parsing
 
-Status: implemented_not_verified
+Status: verified
 
 ## Context
 
@@ -40,10 +40,9 @@ The test-first red run executed nine focused tests and failed five because the
 Task 105 artifacts were absent and the parser rejected `~`. The green focused
 contract passes 9/9. Task 43 passes 4/4, Task 44 4/4, Task 69 6/6, Task 73
 freeze 5/5, Task 104 7/7, and the compiler/IR slice 22/22. The full local suite
-passes 514 tests in 63.566 seconds with `OK` and two expected skips.
+passes 514 tests in 71.943 seconds with `OK` and two expected skips.
 
-Audit generation emits 770 task records and leaves Task 105
-`implemented_not_verified`; board generation reports 64 phases and 860 tasks;
+Audit generation emits 770 task records; board generation reports 64 phases and 860 tasks;
 documentation links pass `checked=215 local_links=53 errors=0`; Stage 0 is
 Python 3.13.17 `bootstrap_compiler` with `native_output=false`; toolchain
 validation is valid with native status `blocked`; compileall and
@@ -51,5 +50,11 @@ validation is valid with native status `blocked`; compileall and
 reviewed manifest with `unreviewed_additions=[]` and conformance
 `not_yet_passed`; no grammar or operator selection changed.
 
-The Task 105 implementation/evidence commit, public push, and independent
-public-clone gate remain pending before promotion to `verified`.
+Implementation/evidence commit `dfacee148815dc6c19d034a48165862745253257` is
+pushed to `origin/main`. The independent public-clone gate for that commit
+reports `all_checks_passed=true`, `clean_git_clone=true`,
+`clean_tree_after_checks=true`, and no hidden files. Its complete suite passed
+514 tests in 65.252 seconds with two expected skips, Task 105 focused tests
+passed 9/9, docs links passed `checked=215 local_links=53 errors=0`, and audit
+generation emitted 770 records. The audit and task tracker now reflect the
+verified implementation evidence.

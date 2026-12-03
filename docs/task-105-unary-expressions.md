@@ -1,6 +1,6 @@
 # Global Task 105 — Unary expressions
 
-Status: implemented_not_verified
+Status: verified
 
 ## Exact authoritative definition
 
@@ -69,17 +69,27 @@ record, and manifest, the focused contract passes 9/9. The Task 43 and Task 44
 policy regressions, Task 69 precedence/associativity matrix, Task 104 primary
 regression, and compiler/IR regression slice also pass.
 
-The complete local discovery suite passes 514 tests in 63.566 seconds with
+The complete local discovery suite passes 514 tests in 71.943 seconds with
 `OK` and two expected skips under the contributor-gate environment. The Task
 73 freeze checker passes for all 16 hashed authority files; its focused
 contract passes 5/5, with no unreviewed syntax additions and conformance still
-`not_yet_passed`. Generated audit emits 770 records with Task 105
-`implemented_not_verified`; board generation reports 64 phases/860 tasks;
+`not_yet_passed`. Before promotion, generated audit emitted 770 records with
+Task 105 `implemented_not_verified`; board generation reports 64 phases/860 tasks;
 documentation links pass `checked=215 local_links=53 errors=0`; Stage 0 reports
 Python 3.13.17 `bootstrap_compiler`/`native_output=false`; toolchain validation
 is `lock_valid=true` with native status `blocked`; compileall and
-`git diff --check` pass. The implementation, commit/push, and public clone
-gate remain pending.
+`git diff --check` pass. Implementation/evidence commit
+`dfacee148815dc6c19d034a48165862745253257` is pushed to `origin/main`, and its
+independent public-clone gate passed.
+
+The independent clone report states `all_checks_passed=true`,
+`clone_mode=remote_git_clone`, `clean_git_clone=true`,
+`clean_tree_after_checks=true`, and `hidden_local_files=[]`. Its complete suite
+passed 514 tests in 65.252 seconds with two expected skips; the Task 105
+focused contract passed 9/9; documentation links passed
+`checked=215 local_links=53 errors=0`; and audit generation emitted 770 task
+records. The synchronized task record and audit now reflect the verified
+implementation and its independent clone evidence.
 
 ## Boundaries
 
@@ -91,7 +101,5 @@ gate remain pending.
 
 ## Current status
 
-The unary AST syntax is implemented. Task 105 remains
-`implemented_not_verified` until its complete focused contract, full suite,
-synchronized audit, commit/push, and independent public-clone verification
-pass.
+The unary AST syntax is implemented and Task 105 passes the independent
+public-clone verification recorded above.
