@@ -45,6 +45,9 @@ class Task104PrimaryExpressionTests(unittest.TestCase):
         self.assertTrue(DECISION.is_file())
         record = RECORD.read_text(encoding="utf-8").lower()
         self.assertIn(TASK_DEFINITION.lower(), record)
+        self.assertIn("status: verified", record)
+        self.assertIn("all_checks_passed=true", record)
+        self.assertIn("check_count=144", record)
         for required in ("integer", "floating-point", "string", "character", "boolean", "name", "parenthesized", "source span"):
             with self.subTest(required=required):
                 self.assertIn(required, record)
@@ -52,6 +55,8 @@ class Task104PrimaryExpressionTests(unittest.TestCase):
         self.assertEqual(manifest["schema"], "arc-task-104-primary-expressions-v1")
         self.assertEqual(manifest["task"], 104)
         self.assertEqual(manifest["definition"], TASK_DEFINITION)
+        self.assertEqual(manifest["status"], "verified")
+        self.assertIn("all_checks_passed=true", manifest["verification"]["public_gate"])
         for form in (
             "integer_literals",
             "floating_point_literals",

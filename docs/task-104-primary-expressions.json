@@ -2,7 +2,7 @@
   "schema": "arc-task-104-primary-expressions-v1",
   "task": 104,
   "definition": "Implement primary expressions: literals, names, and parenthesized expressions.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "authoritative_grammar": "spec/Arc.ebnf:108-115 PrimaryExpression",
   "source": "compiler/stage0/arc0/parser.py",
   "ast_source": "compiler/stage0/arc0/ast.py",
@@ -34,14 +34,15 @@
     "test_first_red": "Six initial focused tests ran; three failed because the Task 104 record was missing and parenthesized expression spans excluded delimiters.",
     "task_103_regression": "7/7 passed",
     "local_suite": "505 tests in 1071.032 seconds with OK",
-    "generated_audit": "770 task records; Task 104 remains implemented_not_verified",
+    "generated_audit": "770 task records; Task 104 is verified",
     "project_board": "64 phases and 860 tasks",
     "documentation": "checked=213 local_links=53 errors=0",
     "stage0": "Python 3.13.17 bootstrap_compiler; native_output=false",
     "toolchain": "lock_valid=true; native status=blocked",
     "compileall": "passed",
     "diff_check": "passed; LF/CRLF working-copy warnings only",
-    "public_gate": "pending commit/push and independent public-clone verification"
+    "implementation_commit": "b75e3baf505cbf46e70472a4c9780fbb27607ad6",
+    "public_gate": "all_checks_passed=true; check_count=144; clone_mode=remote_git_clone; revision=b75e3baf505cbf46e70472a4c9780fbb27607ad6; clean_git_clone=true; clean_tree_after_checks=true; hidden_local_files=[]; remote suite 505 tests in 71.411 seconds with 2 skips; Task 104 focused 7/7; Task 103 regression 7/7; generated audit 770 records; documentation checked=213 local_links=53 errors=0"
   },
   "boundaries": [
     "Python is temporary Stage 0 only.",

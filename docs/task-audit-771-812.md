@@ -1871,15 +1871,18 @@ documentation `checked=211 local_links=53 errors=0`. Task 104 is now the next
 global task outside this Part XL range. This does not change Task 777, Task
 791, Task 792, or Task 812.
 
-## Cross-range context during Global Task 104 implementation
+## Cross-range context after Global Task 104 verification
 
-Global Task 104 is outside this Part XL task range. Its exact authoritative
-definition is `Arc.md:8077`: “Implement primary expressions: literals,
-names, and parenthesized expressions.” Its focused implementation is
-`compiler/stage0/arc0/parser.py`, with record, manifest, ADR 0046, and focused
-tests under the Task 104 paths in the global audit. The focused contract passes
-7/7; the complete suite, synchronized audit, commit/push, and independent
-public-clone evidence remain pending. The focused contract passes 7/7, the
-Task 103 regression passes 7/7, and the complete local suite passes 505 tests
-in 1071.032 seconds. Task 105 must not start yet. This does not change Task
-777, Task 791, Task 792, or Task 812.
+Global Task 104 is outside this Part XL task range and is verified against its
+exact authoritative definition at `Arc.md:8077`: “Implement primary
+expressions: literals, names, and parenthesized expressions.” Its Stage 0
+implementation is `compiler/stage0/arc0/parser.py`; the task record, manifest,
+ADR 0046, and focused tests are listed in the global audit. Focused Task 104
+tests pass 7/7; Task 103 regressions pass 7/7; the complete local suite passes
+505 tests in 1071.032 seconds. Pushed implementation commit
+`b75e3baf505cbf46e70472a4c9780fbb27607ad6` independently passes all 144 public
+clone checks, including a 505-test remote suite in 71.411 seconds with two
+skips, a clean clone/tree, no hidden files, a generated 770-task audit, and
+docs links `checked=213 local_links=53 errors=0`. Task 105 is the next global
+task and has not started. This does not change Task 777, Task 791, Task 792,
+or Task 812.

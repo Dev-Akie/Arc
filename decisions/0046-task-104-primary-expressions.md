@@ -1,6 +1,6 @@
 # ADR 0046: Task 104 primary expressions
 
-Status: implemented_not_verified
+Status: verified
 
 ## Context
 
@@ -40,10 +40,13 @@ within their own tasks.
 ## Verification
 
 The test-first red run ran six focused tests and failed three because the task
-record was absent and grouped spans omitted parentheses. The focused contract,
-focused Task 103 regression both pass 7/7, and the complete local suite passes
-505 tests in 1071.032 seconds with `OK`. The generated audit emits 770 task
-records with Task 104 `implemented_not_verified`; board generation, docs
-links (`checked=213 local_links=53 errors=0`), Stage 0, toolchain, compileall,
-and diff checks pass. Pushed commits and the independent public-clone gate
-must still pass before this ADR is promoted to `verified`.
+record was absent and grouped spans omitted parentheses. The focused contract
+and Task 103 regression both pass 7/7; the complete local suite passes 505
+tests in 1071.032 seconds with `OK`. Implementation commit
+`b75e3baf505cbf46e70472a4c9780fbb27607ad6` is pushed. The independent public
+clone gate at that exact revision reports all 144 checks passed, a clean clone
+and post-check tree, no hidden local files, 505 remote tests in 71.411 seconds
+with two skips, Task 104 focused 7/7, Task 103 regression 7/7, generated audit
+770 records, and documentation `checked=213 local_links=53 errors=0`. Stage 0
+remains the Python bootstrap with `native_output=false`; native output remains
+blocked. Task 104 is verified; Task 105 is next.

@@ -1,6 +1,6 @@
 # Global Task 104 — Primary expressions
 
-Status: implemented_not_verified
+Status: verified
 
 ## Authoritative definition
 
@@ -66,16 +66,25 @@ addresses the span failures; the evidence record and manifest complete the
 focused contract. Green Task 104 focused tests pass 7/7, and the Task 103
 ownership/span regression contract also passes 7/7. The complete local
 discovery suite passes 505 tests in 1071.032 seconds with `OK`. Generated
-audit writes all 770 task records and keeps Task 104
-`implemented_not_verified`; the project board generates 64 phases and 860
-tasks; documentation links pass `checked=213 local_links=53 errors=0`; Stage
-0 reports Python 3.13.17 `bootstrap_compiler` with `native_output=false`;
-toolchain validation reports `lock_valid=true` with native status `blocked`;
-compileall and `git diff --check` pass. The full suite includes the roadmap
-and contributor-reproduction tests.
+audit writes all 770 task records; the project board generates 64 phases and
+860 tasks; documentation links pass `checked=213 local_links=53 errors=0`;
+Stage 0 reports Python 3.13.17 `bootstrap_compiler` with
+`native_output=false`; toolchain validation reports `lock_valid=true` with
+native status `blocked`; compileall and `git diff --check` pass.
 
-Promotion to `verified` additionally requires committed and pushed evidence
-and an independent public-clone gate.
+Implementation and evidence commit
+`b75e3baf505cbf46e70472a4c9780fbb27607ad6` is pushed to the authorized public
+remote. The independent gate cloned that exact revision from GitHub and
+reports `all_checks_passed=true`, `check_count=144`,
+`clone_mode=remote_git_clone`, `clean_git_clone=true`,
+`clean_tree_after_checks=true`, and `hidden_local_files=[]`. The remote suite
+passes 505 tests in 71.411 seconds with two expected skips; the Task 104
+primary-expression contract passes 7/7, the Task 103 span/ownership contract
+passes 7/7, generated audit emits 770 task records, documentation links pass
+`checked=213 local_links=53 errors=0`, Stage 0 remains
+`bootstrap_compiler`/`native_output=false`, and the toolchain lock remains
+valid with native output `blocked`. The gate also checks all examples and
+fixtures.
 
 ## Boundaries
 
@@ -87,6 +96,6 @@ and an independent public-clone gate.
 
 ## Current status
 
-The parser implementation and local verification gates pass. Task 104 remains
-`implemented_not_verified` until the commit/push and independent
-public-clone verification cycle passes.
+The implementation is committed and pushed, and the independent public clone
+verified it with all 144 checks passing. Task 104 is `verified`. Task 105 is
+the next global task and has not started.

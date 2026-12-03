@@ -721,7 +721,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8076`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 104: `implemented_not_verified`
+### Task 104: `verified`
 
 - Definition: Implement primary expressions: literals, names, and parenthesized expressions.
 - Source: `Arc.md:8077`

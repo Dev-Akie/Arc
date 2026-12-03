@@ -792,7 +792,7 @@
         {
           "id": 104,
           "definition": "Implement primary expressions: literals, names, and parenthesized expressions.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8077
         },

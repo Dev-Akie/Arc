@@ -2660,6 +2660,31 @@ claimed, Task 56 remains `deferred`, Tasks 777 and 791 remain
 `implemented_not_verified`, Task 792 remains `partially_implemented`, and
 Task 812 remains `completed_out_of_sequence`.
 
+## Final authoritative sequence after Global Task 104 verification
+
+Global Task 104 is `verified` against its exact definition at `Arc.md:8077`.
+The implementation is in `compiler/stage0/arc0/parser.py`, with focused
+source-span tests, JSON/Markdown evidence, and ADR 0046. The Task 104 focused
+contract passes 7/7, the Task 103 span/ownership regression passes 7/7, and
+the complete local suite passes 505 tests in 1071.032 seconds with `OK`.
+
+Implementation/evidence commit
+`b75e3baf505cbf46e70472a4c9780fbb27607ad6` is pushed to `origin/main`. Its
+independent public clone passes all 144 checks, reports a clean clone and
+post-check tree with no hidden local files, runs 505 tests in 71.411 seconds
+with two expected skips, passes Task 104 focused 7/7 and Task 103 regression
+7/7, generates 770 audit records, and passes documentation links at
+`checked=213 local_links=53 errors=0`. Stage 0 remains
+`bootstrap_compiler`/`native_output=false`; toolchain validation is valid and
+native x86-64/Linux ELF output remains blocked. Task 105 is the next global
+task and has not started.
+
+Python remains temporary Stage 0; the reference evaluator remains separate
+from compiler/native compilation; native output and Arc self-hosting are not
+claimed; Task 56 remains `deferred`; Tasks 777 and 791 remain
+`implemented_not_verified`; Task 792 remains `partially_implemented`; Task
+812 remains `completed_out_of_sequence`.
+
 ## Final authoritative sequence after Global Task 103 verification
 
 Global Task 103 is `verified` against `Arc.md:8076`: “Define AST source-span
@@ -2706,3 +2731,11 @@ from compiler/native compilation, native output and Arc self-hosting are not
 claimed, Task 56 remains `deferred`, Tasks 777 and 791 remain
 `implemented_not_verified`, Task 792 remains `partially_implemented`, and
 Task 812 remains `completed_out_of_sequence`.
+
+## Latest authoritative sequence after Global Task 104 verification
+
+Global Task 104 is `verified` against its exact definition at `Arc.md:8077`. The implementation is in `compiler/stage0/arc0/parser.py`, with focused source-span tests, JSON/Markdown evidence, and ADR 0046. The Task 104 focused contract passes 7/7, the Task 103 span/ownership regression passes 7/7, and the complete local suite passes 505 tests in 1071.032 seconds with `OK`.
+
+Implementation/evidence commit `b75e3baf505cbf46e70472a4c9780fbb27607ad6` is pushed to `origin/main`. Its independent public clone passes all 144 checks, reports a clean clone and post-check tree with no hidden local files, runs 505 tests in 71.411 seconds with two expected skips, passes Task 104 focused 7/7 and Task 103 regression 7/7, generates 770 audit records, and passes documentation links at `checked=213 local_links=53 errors=0`. Stage 0 remains `bootstrap_compiler`/`native_output=false`; toolchain validation is valid and native x86-64/Linux ELF output remains blocked. Task 105, “Implement unary expressions,” is the next global task and has not started.
+
+Python remains temporary Stage 0; the reference evaluator remains separate from compiler/native compilation; native output and Arc self-hosting are not claimed; Task 56 remains `deferred`; Tasks 777 and 791 remain `implemented_not_verified`; Task 792 remains `partially_implemented`; Task 812 remains `completed_out_of_sequence`.
