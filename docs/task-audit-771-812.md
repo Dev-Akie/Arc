@@ -1870,3 +1870,16 @@ two expected skips, Task 103 focused 7/7, generated audit 770 records, and
 documentation `checked=211 local_links=53 errors=0`. Task 104 is now the next
 global task outside this Part XL range. This does not change Task 777, Task
 791, Task 792, or Task 812.
+
+## Cross-range context during Global Task 104 implementation
+
+Global Task 104 is outside this Part XL task range. Its exact authoritative
+definition is `Arc.md:8077`: “Implement primary expressions: literals,
+names, and parenthesized expressions.” Its focused implementation is
+`compiler/stage0/arc0/parser.py`, with record, manifest, ADR 0046, and focused
+tests under the Task 104 paths in the global audit. The focused contract passes
+7/7; the complete suite, synchronized audit, commit/push, and independent
+public-clone evidence remain pending. The focused contract passes 7/7, the
+Task 103 regression passes 7/7, and the complete local suite passes 505 tests
+in 1071.032 seconds. Task 105 must not start yet. This does not change Task
+777, Task 791, Task 792, or Task 812.

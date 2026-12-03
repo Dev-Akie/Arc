@@ -1,0 +1,51 @@
+{
+  "schema": "arc-task-104-primary-expressions-v1",
+  "task": 104,
+  "definition": "Implement primary expressions: literals, names, and parenthesized expressions.",
+  "status": "implemented_not_verified",
+  "authoritative_grammar": "spec/Arc.ebnf:108-115 PrimaryExpression",
+  "source": "compiler/stage0/arc0/parser.py",
+  "ast_source": "compiler/stage0/arc0/ast.py",
+  "primary_forms": {
+    "integer_literals": ["decimal", "hexadecimal"],
+    "floating_point_literals": ["decimal"],
+    "string_literals": ["decoded string value"],
+    "character_literals": ["decoded character value"],
+    "boolean_literals": ["true", "false"],
+    "names": ["identifier represented as Name"],
+    "parenthesized_expressions": [
+      "A full expression is parsed between opening and closing parentheses.",
+      "The expression grouping shape is preserved.",
+      "The resulting expression span includes both delimiters, including nested groups."
+    ],
+    "array_literals": [
+      "The PrimaryExpression production in spec/Arc.ebnf includes ArrayLiteral.",
+      "The existing ArrayLiteral node keeps each parsed element as a child and spans both brackets."
+    ]
+  },
+  "diagnostics": {
+    "empty_parentheses": "ARC260",
+    "missing_closing_parenthesis": "ARC258"
+  },
+  "verification": {
+    "focused_test": "tests/test_task_104_primary_expressions.py",
+    "focused_result": "7/7 passed",
+    "negative_cases": ["empty parenthesized expression", "missing closing parenthesis"],
+    "test_first_red": "Six initial focused tests ran; three failed because the Task 104 record was missing and parenthesized expression spans excluded delimiters.",
+    "task_103_regression": "7/7 passed",
+    "local_suite": "505 tests in 1071.032 seconds with OK",
+    "generated_audit": "770 task records; Task 104 remains implemented_not_verified",
+    "project_board": "64 phases and 860 tasks",
+    "documentation": "checked=213 local_links=53 errors=0",
+    "stage0": "Python 3.13.17 bootstrap_compiler; native_output=false",
+    "toolchain": "lock_valid=true; native status=blocked",
+    "compileall": "passed",
+    "diff_check": "passed; LF/CRLF working-copy warnings only",
+    "public_gate": "pending commit/push and independent public-clone verification"
+  },
+  "boundaries": [
+    "Python is temporary Stage 0 only.",
+    "The reference evaluator remains separate from compiler/native compilation.",
+    "No native-output, permanent-Python, evaluator/compiler-equivalence, or self-hosting claim is made."
+  ]
+}

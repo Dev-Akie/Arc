@@ -230,6 +230,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
             "AST span and ownership contract",
             [sys.executable, "-m", "unittest", "tests.test_task_103_ast_spans_and_ownership", "-q"],
         ),
+        (
+            "primary-expression contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_104_primary_expressions", "-q"],
+        ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
     )
     for name, command in commands:

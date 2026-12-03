@@ -842,8 +842,8 @@
       "definition": "Implement primary expressions: literals, names, and parenthesized expressions.",
       "spec_source": "Arc.md:8077",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "compiler/stage0/arc0/parser.py Parser.parse_primary parses integer, floating-point, string, character, boolean, identifier, parenthesized, and EBNF array-literal primary expressions into the existing AST nodes. Parenthesized groups preserve grouping and carry SourceSpans including their delimiters; tests/test_task_104_primary_expressions.py passes 7/7, including nested source-owned spans and ARC258/ARC260 negative cases. docs/task-104-primary-expressions.json, docs/task-104-primary-expressions.md, and decisions/0046-task-104-primary-expressions.md record the exact contract and evidence.",
+      "limitation": "The complete Task 104 focused, complete-suite, generated-audit, synchronized-record, commit, push, and public remote-parity verification cycle is incomplete."
     },
     {
       "task": 105,

@@ -14972,6 +14972,40 @@ self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791
 remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
 and Task 812 remains `completed_out_of_sequence`.
 
+## Current authoritative update during Global Task 104 implementation
+
+Global Task 104 is the earliest globally incomplete task. Its exact
+authoritative definition at `Arc.md:8077` is:
+
+> Implement primary expressions: literals, names, and parenthesized expressions.
+
+The Stage 0 parser already handled these primary forms, but its parenthesized
+expression branch returned the inner node with a span that excluded the
+parentheses. The implementation now extends the existing expression node's
+span from the opening through closing delimiter, including nested groups,
+while preserving the AST node type and grouping tree. The focused contract
+also checks scalar literals, names, the array-literal form in
+`spec/Arc.ebnf`, and the ARC258/ARC260 malformed-group diagnostics.
+
+Evidence is in `docs/task-104-primary-expressions.md`, its JSON manifest,
+ADR 0046, and `tests/test_task_104_primary_expressions.py`. The initial
+test-first red run found the missing record and the excluded delimiter spans;
+the focused contract now passes 7/7; Task 103 span/ownership regressions pass
+7/7. The complete local discovery suite passes 505 tests in 1071.032 seconds
+with `OK`; generated audit emits 770 records with Task 104 still
+`implemented_not_verified`; project board generation reports 64 phases and
+860 tasks; docs links pass `checked=213 local_links=53 errors=0`; Stage 0
+reports `bootstrap_compiler`/`native_output=false`; toolchain validation is
+valid with native status `blocked`; compileall and `git diff --check` pass.
+Commit/push and the independent public-clone gate remain pending. Task 105
+must not start until Task 104 is verified.
+
+Python remains only the temporary Stage 0 bootstrap; the reference evaluator
+remains separate from compiler/native compilation; native output and Arc
+self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791
+remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
+and Task 812 remains `completed_out_of_sequence`.
+
 ## Current authoritative update after Global Task 103 verification
 
 Global Task 103 is verified against its exact definition at `Arc.md:8076`:
@@ -16094,3 +16128,13 @@ remains separate from compiler/native compilation; native output and Arc
 self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791
 remain `implemented_not_verified`, Task 792 remains `partially_implemented`,
 and Task 812 remains `completed_out_of_sequence`.
+
+## Latest authoritative sequence during Global Task 104 verification
+
+Global Task 103 remains verified at `564dd880776763d5fb95199d14557b135fdc240c`. Task 104 is the earliest globally incomplete task, with its unchanged definition at `Arc.md:8077`: “Implement primary expressions: literals, names, and parenthesized expressions.”
+
+The Stage 0 parser handles scalar literals, names, parenthesized expressions, and the array-literal primary form in `spec/Arc.ebnf`. Parenthesized expressions retain their AST node kind and grouping structure while their spans include both delimiters. Evidence is in `docs/task-104-primary-expressions.md`, its JSON manifest, ADR 0046, and the focused tests.
+
+Current focused results: Task 104 7/7 and Task 103 regression 7/7. The complete local suite previously passed 505 tests in 1071.032 seconds with `OK`; audit generation reports 770 tasks and keeps Task 104 `implemented_not_verified`; project board generation reports 64 phases / 860 tasks; docs links pass `checked=213 local_links=53 errors=0`; Stage 0 remains `bootstrap_compiler` with `native_output=false`; toolchain lock is valid and native ELF output remains blocked; compileall and `git diff --check` pass. The current roadmap-audit, contributor-reproduction, and regenerated-audit checks are still running. Task 104 must remain `implemented_not_verified` until the complete verification, commit/push, and independent public-clone gate pass. Task 105 must not start before then.
+
+Python remains the temporary Stage 0 bootstrap, the reference evaluator remains distinct from compiler/native compilation, and native output and Arc self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791 remain `implemented_not_verified`, Task 792 remains `partially_implemented`, and Task 812 remains `completed_out_of_sequence`.

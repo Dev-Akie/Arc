@@ -728,6 +728,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(records[102]["status"], {"implemented_not_verified", "verified"})
         self.assertIn("task-103-ast-spans-and-ownership.md", records[102]["evidence"])
         self.assertIn("ast.py", records[102]["evidence"])
+        self.assertEqual(
+            records[103]["definition"],
+            "Implement primary expressions: literals, names, and parenthesized expressions.",
+        )
+        self.assertIn(records[103]["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("task-104-primary-expressions.md", records[103]["evidence"])
+        self.assertIn("parse_primary", records[103]["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

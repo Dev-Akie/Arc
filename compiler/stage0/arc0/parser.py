@@ -403,9 +403,13 @@ class Parser:
             self.advance()
             return Name(token.lexeme, token.span)
         if self.match("("):
+            opening = self.previous()
             expression = self.parse_expression()
-            self.expect(")", "ARC258", "expected `)` after the expression")
-            return expression
+            closing = self.expect(")", "ARC258", "expected `)` after the expression")
+            return replace(
+                expression,
+                span=self.span_from(opening.span, closing.span),
+            )
         if self.match("["):
             items: list[object] = []
             if not self.check("]"):

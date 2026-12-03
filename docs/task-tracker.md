@@ -2677,3 +2677,32 @@ clean clone/tree, no hidden files, a remote 498-test suite in 69.960 seconds
 with two expected skips, Task 103 focused 7/7, generated audit 770 records,
 and documentation `checked=211 local_links=53 errors=0`. Task 104 is now the
 next globally eligible task and has not started.
+
+## Current authoritative sequence during Global Task 104 implementation
+
+Global Task 104 is the earliest globally incomplete task. Its exact
+definition at `Arc.md:8077` is “Implement primary expressions: literals,
+names, and parenthesized expressions.” The implementation is in
+`compiler/stage0/arc0/parser.py`; the focused evidence is in
+`docs/task-104-primary-expressions.md`, its JSON manifest, ADR 0046, and
+`tests/test_task_104_primary_expressions.py`.
+
+The test-first focused contract passes 7/7, covering integer/floating-point,
+string/character/boolean literals, names, the EBNF array-literal primary,
+parenthesized grouping and delimiter-inclusive spans, and ARC258/ARC260
+negative cases. Task 103 span/ownership regressions pass 7/7. The complete
+local suite passes 505 tests in 1071.032 seconds with `OK`; the generated audit
+emits 770 records with Task 104 `implemented_not_verified`; the board contains
+64 phases and 860 tasks; documentation links pass
+`checked=213 local_links=53 errors=0`; Stage 0 reports
+`bootstrap_compiler`/`native_output=false`; toolchain validation is valid with
+native status `blocked`; compileall and diff checks pass. The implementation
+closes the existing grouped-expression span gap. Task 104 remains
+`implemented_not_verified` pending commit/push and the independent public
+clone gate. Task 105 must not start yet.
+
+Python remains temporary Stage 0, the reference evaluator remains separate
+from compiler/native compilation, native output and Arc self-hosting are not
+claimed, Task 56 remains `deferred`, Tasks 777 and 791 remain
+`implemented_not_verified`, Task 792 remains `partially_implemented`, and
+Task 812 remains `completed_out_of_sequence`.
