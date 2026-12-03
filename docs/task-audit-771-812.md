@@ -1968,4 +1968,4 @@ Task 109 is outside this audit's 771–812 range and is verified in the global a
 
 The verified-state promotion commit `d20b723b15e159e357a3634be1bfe9e07ef50c5e` also passed the public remote-clone gate with all checks passing and both clone and post-check trees clean. This cross-range note does not alter statuses for Tasks 777/791/792/812.
 
-Task 110 is outside this audit's 771–812 range. Its exact definition is at `Arc.md:8083`; it is `verified` after the focused/parser contract, complete suite, generated audit/board, and two independent public clones passed. The verified-state clone of the promotion commit remains pending. This update does not change Tasks 777/791/792/812.
+Task 110 is outside this audit's 771–812 range. Its exact definition is at `Arc.md:8083`; it is `verified` after the focused/parser contract, complete suite, generated audit/board, and three independent public clones passed. The verified-state clone of `8677b932b7f975e1d1900d035f94c87b72894b17` reports 151 checks, zero failures, clean clone/tree, and 555 tests with two nested-gate skips. This update does not change Tasks 777/791/792/812.

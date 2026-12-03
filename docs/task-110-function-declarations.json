@@ -50,7 +50,7 @@
     "implementation_commit": "56b525d14f939fdd605126e1f5ccc5768e63929e",
     "public_clone_gate": "remote_git_clone revision=56b525d14f939fdd605126e1f5ccc5768e63929e; clean_git_clone=true; all_checks_passed=true; clean_tree_after_checks=true; full suite 555 tests OK (skipped=2)",
     "evidence_sync_clone_gate": "remote_git_clone revision=69f81a640f6c2ab798c38f93e55b1c595124401c; clean_git_clone=true; all_checks_passed=true; clean_tree_after_checks=true; checks=151 failures=0; full suite 555 tests OK (skipped=2)",
-    "verified_state_clone_gate": "pending",
+    "verified_state_clone_gate": "remote_git_clone revision=8677b932b7f975e1d1900d035f94c87b72894b17; clean_git_clone=true; all_checks_passed=true; clean_tree_after_checks=true; checks=151 failures=0; full suite 555 tests in 86.367 seconds OK (skipped=2); Task 110 focused 7 passed; git_diff_check=true",
     "evidence_sync_commit": "69f81a640f6c2ab798c38f93e55b1c595124401c"
   },
   "boundaries": {

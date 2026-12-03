@@ -66,7 +66,7 @@ rules.
 | Complete declaration/source spans | `Parser.parse_declaration`, `parse_type`; Task 110 span assertions | focused test passes |
 | Malformed declaration diagnostics | Task 110 negative matrix | focused test passes |
 | Complete suite, generated audit/board | contributor/roadmap reproduction and recorded full-suite checks | passed |
-| Independent public-clone evidence | implementation commit `56b525d14f939fdd605126e1f5ccc5768e63929e`; evidence-sync commit `69f81a640f6c2ab798c38f93e55b1c595124401c` | both gates passed; final verified-state clone confirmation pending |
+| Independent public-clone evidence | implementation `56b525d14f939fdd605126e1f5ccc5768e63929e`; evidence-sync `69f81a640f6c2ab798c38f93e55b1c595124401c`; verified-state `8677b932b7f975e1d1900d035f94c87b72894b17` | all three public gates passed |
 
 ## Verification results
 
@@ -89,9 +89,12 @@ rules.
   and evidence-sync commit `69f81a640f6c2ab798c38f93e55b1c595124401c` both
   passed independent public clones with clean clone/tree and all checks
   passing. The second gate ran 151 checks with zero failures; its full suite
-  passed 555 tests with two expected skips. Task 110 is recorded `verified`
-  after both gates and the complete suite passed; the final public clone of
-  the verified-state commit remains pending as a final synchronization check.
+  passed 555 tests with two expected skips. The verified-state commit
+  `8677b932b7f975e1d1900d035f94c87b72894b17` also passed 151 checks with zero
+  failures, a clean clone and post-check tree, and 555 tests in 86.367 seconds
+  (`OK`, two nested-gate skips); Task 110's focused contract passed 7/7.
+  Task 110 is verified, and the final public clone agrees with the committed
+  audit and board.
 
 ## Sequence and project boundaries
 

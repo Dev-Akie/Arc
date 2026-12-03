@@ -55,8 +55,12 @@ contributor gate pass; the generated audit and board both classify Task 110
 verified. A first promotion audit failed because the generated verified-row
 description omitted the Task 110 record paths required by the roadmap audit;
 the generator was corrected and rerun successfully. Task 110 is now verified
-for parser/AST syntax and evidence. Its final verified-state public clone is
-pending.
+for parser/AST syntax and evidence. The verified-state commit
+`8677b932b7f975e1d1900d035f94c87b72894b17` also passed a public remote clone
+with 151 checks, zero failures, a clean clone and post-check tree, 555 tests
+in 86.367 seconds (`OK`, two expected skips), Task 110 focused 7/7, and
+`git diff --check` passing. This confirms the committed verified audit and
+board state.
 
 Python remains temporary Stage 0. The reference evaluator is not the compiler;
 native code generation and Arc self-hosting remain future objectives.
