@@ -71,23 +71,30 @@ Task 23 now has the complete Section 196 directory structure and a short
 README in each listed subsystem directory, with four focused structure tests
 and a generator gate. Its implementation commit is `80b0362`; the complete
 suite passed 128 tests and the toolchain/native limitation remains explicit.
-Task 24's ignore rules remain verified. Task 25 is now `verified` because the
-authorized `Dev-Akie/Arc` repository has synchronized `main`, the required
-branch protection and Code Owner review settings, the hosted issue-template
-configuration, and the active `v*` release-tag ruleset. The final synchronized
-commit is `a71327b`; GitHub's final public API recheck reports
-`main.protected: true` and its final Actions run is recorded as failure. Evidence is in
+Task 24's ignore rules remain verified. Task 25 was initially verified at
+baseline commit `a71327b`; that commit and its then-current CI result are
+historical evidence. A new hosted-state recheck on 2026-12-04 confirms
+`Dev-Akie/Arc` is public, owned by `Dev-Akie`, and uses default branch `main`;
+the public API reports `main.protected: true`. The signed-in GitHub page
+identifies the account as repository owner and shows the `main` rule requiring
+pull requests, one approval, stale-review dismissal, Code Owner review,
+`stage0`, up-to-date branches, and conversation resolution. Active ruleset
+`28332066` protects `refs/tags/v*` from deletion, non-fast-forward, and update
+operations, with no bypass actors. The repository contains `* @Dev-Akie`, all
+issue templates, and the corresponding release policy. The unauthenticated
+branch-protection detail endpoint returns HTTP 401; the individual settings
+are supported by the authenticated UI observation. Task 25 remains `verified`
+and its focused contract now passes 10 tests. Evidence is in
 `docs/task-025-governance-configuration.md` and
-`docs/task-025-hosting-access-inspection.md`; the focused test and independent
-GitHub's hosted governance settings are active; the hosted `stage0` check is
-not a Task 25 success claim. Task 26 is now `verified`: its documentation-link,
+`docs/task-025-hosting-access-inspection.md`. Task 26 is `verified`: its documentation-link,
 repository-structure, deterministic manifest, byte-compilation, complete-suite,
 valid-example, and invalid-fixture gates are present, the formatter preserves
 leading SPDX headers, and hosted runs `46253632805` for `5bc4d05` and
 `46254155276` for final evidence commit `29108d1` both completed successfully
 in the `stage0` job. The focused Task 26/compiler slice passed 14
 tests, the complete local suite passed 142 tests, and the generator emitted the
-verified record. Task 27 is now verified by its six architecture decision
+verified record. Task 56 remains explicitly deferred under `Arc.md:7999`;
+Tasks 57–110 are verified, so Task 111 is the next active task. Task 27 is now verified by its six architecture decision
 records and public tests. Task 28 is verified by `docs/task-028-project-board.md`,
 `docs/project-board.json`, `docs/project-board.md`, and five focused board tests
 covering all 64 phases and 860 task cards. Task 29 is verified by
@@ -2872,3 +2879,15 @@ Implementation/evidence commit `56b525d14f939fdd605126e1f5ccc5768e63929e` and ev
 Task 110’s exact `Arc.md:8083` requirement is verified. The test-first parser contract passes 7/7; related regressions pass 45/45; the direct suite passes all 555 tests with no skips. The generated audit records 770 tasks and the board records 64 phases/860 tasks, both classifying Task 110 `verified`; the clean-copy contributor audit passed after correcting the verified evidence string to include the Task 110 record and decision paths. Documentation links, Stage 0, toolchain lock, compileall, and diff checks pass. Public clones of `56b525d14f939fdd605126e1f5ccc5768e63929e` and `69f81a640f6c2ab798c38f93e55b1c595124401c` both pass; the latter reports 151 checks and zero failures. Next active task is Task 111. Task 56 remains globally earliest incomplete (`deferred`) under its explicit roadmap clause. Python remains temporary Stage 0; the evaluator is separate from native compilation and Arc self-hosting remains required.
 
 Final verified-state public clone of `8677b932b7f975e1d1900d035f94c87b72894b17` passed 151 checks with zero failures, clean clone/tree, 555 tests in 86.367 seconds with two expected nested-gate skips, Task 110 focused 7/7, and `git diff --check` passing.
+
+## Task 25 hosted-state recheck results — 2026-12-04
+
+Task 25 remains `verified` against its unchanged definition at `Arc.md:7951`.
+The focused governance suite passes 11/11; the complete suite passes 557 tests
+in 563.479 seconds (`OK`); audit generation emits all 770 individual records;
+the Stage 0 manifest check passes with `native_output=false`; toolchain-lock
+validation passes with `lock_valid=true` and zero errors; and `git diff --check`
+passes. Native Linux/ELF tools remain unavailable on Windows. The live hosted
+configuration evidence and HTTP 401 API limitation are documented in
+`docs/task-025-governance-configuration.md`. Task 26 remains verified, Task 56
+remains explicitly deferred, and Task 111 is the next active task.

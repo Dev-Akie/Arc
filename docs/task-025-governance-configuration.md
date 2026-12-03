@@ -135,7 +135,7 @@ The bypass list is empty and tag creation is not restricted, so the authorized
 maintainer can create a correctly reviewed release tag while existing release
 tags cannot be moved, deleted, or force-updated through the protected ruleset.
 
-## Hosted CI observation and boundary
+## Initial hosted CI snapshot — 2026-11-30
 
 The protected `main` rule requires the existing `stage0` check. GitHub's
 public Actions API independently showed the runs for `f67118b`, `d481203`, and
@@ -151,11 +151,11 @@ The final run's job URL is
 Its hosted log shows the workflow reached the complete suite and failed on
 host-specific checks; Task 26 owns that correction.
 
-This is an honest CI observation, not a Task 26 verification claim. Task 26
-remains `implemented_not_verified`; no Task 26 implementation or status change
-is being smuggled into Task 25. The branch rule is configured to require the
-check, so a normal non-admin merge remains blocked until the pre-existing CI
-failure is resolved.
+This is a historical CI observation, not a Task 26 verification claim. At the
+time, Task 26 was still incomplete. Its later workflow correction and
+successful hosted runs are recorded in the current task tracker. The branch
+rule is configured to require the check, so a normal non-admin merge remains
+blocked whenever the required status check has not passed.
 
 ## Verification and status
 
@@ -166,14 +166,28 @@ and the Python/reference-evaluator/self-hosting boundaries. The focused run,
 full test suite, audit generator, Stage 0 check, toolchain validation, and
 `git diff --check` are recorded in the task tracker and project note.
 
+2026-12-04 verification results:
+
+- `python -m unittest tests.test_task_25_governance_configuration -q` — 11
+  tests passed (final run after updating the saved-results regression).
+- `python -m unittest discover -s tests -q` — 557 tests passed in 563.479
+  seconds, `OK`.
+- `python scripts/generate_task_audit.py` — passed; emitted 770 individual
+  global-task records after the hosted-state recheck.
+- `python scripts/build_stage0.py --check` — passed; reports
+  `native_output=false` and the temporary Python 3.13.17 bootstrap manifest.
+- `python scripts/validate_toolchain_lock.py` — passed with
+  `lock_valid=true`, `errors=[]`; native Linux/ELF tools remain unavailable on
+  this Windows host.
+- `git diff --check` — passed.
+
 Task 25 is **verified**. The status is supported by the local artifacts,
 successful authenticated push, GitHub's branch-rule creation confirmation,
 public repository metadata/API checks, hosted issue-template inspection, and
-the saved active `v*` repository ruleset. Task 26 remains
-`implemented_not_verified` and is the next global task.
-
-Task 26 remains `implemented_not_verified` until its own official requirements
-and hosted CI evidence pass.
+the saved active `v*` repository ruleset. Task 26 remains `verified` under its
+own CI requirements. Task 56 remains explicitly deferred
+under `Arc.md:7999`; Task 111 is the next active task after verified Tasks
+57–110.
 
 ## Architecture boundaries
 
@@ -181,3 +195,40 @@ Arc-owned documents use Apache License, Version 2.0. Python remains only the
 temporary Stage 0 bootstrap; the reference evaluator remains a separate
 semantic oracle; and this governance milestone makes no native-compilation or
 self-hosting claim.
+
+## Current hosted-state recheck — 2026-12-04
+
+The public GitHub repository metadata API independently returned repository
+`Dev-Akie/Arc` as public, owned by `Dev-Akie`, with `main` as its default
+branch. At the start of this recheck the API reported:
+
+```text
+visibility=public
+default_branch=main
+baseline main_sha=a68bcaa118e1c9d0641a0db724c282370eb08325
+main.protected=true
+ruleset id=28332066 name=Arc v* release tags target=tag enforcement=active
+include=refs/tags/v*
+```
+
+The authenticated GitHub page
+identifies the signed-in account as the repository owner and exposes its
+settings. The `main` protection form was inspected in that session and showed
+pull requests required, one approval, stale-review dismissal, Code Owner
+review, the `stage0` required check, up-to-date branches, and conversation
+resolution. The `* @Dev-Akie` CODEOWNERS assignment and all three issue-template
+files were independently retrieved from the public repository.
+
+The public ruleset API returned ID `28332066`, name `Arc v* release tags`,
+target `tag`, enforcement `active`, and inclusion `refs/tags/v*`; its rules
+are deletion, non-fast-forward, and update restrictions, and its bypass-actor
+list is empty. The repository tree exposes `.github/CODEOWNERS`, the bug and
+feature templates, `config.yml`, and this release-tag policy.
+
+The unauthenticated branch-protection detail endpoint returned HTTP 401, so
+this recheck uses the signed-in settings form for individual branch-rule
+controls and the public API only for `main.protected: true`. No administrator-
+bypass exclusion or hosted CI success is claimed. This recheck preserves Task
+25 as `verified`; Task 26 is independently `verified`, Task 56 is the globally
+earliest incomplete task under its explicit `deferred` clause, and Task 111 is
+the next active task.

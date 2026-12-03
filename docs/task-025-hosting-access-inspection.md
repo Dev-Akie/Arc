@@ -148,7 +148,7 @@ committed file at SHA `bcbc03dbae7d4e5e340e08449a500999bf1e29fc`:
 
 This is an authorized real account, not an invented team or placeholder.
 
-## CI observation and non-claims
+## Initial CI observation and non-claims — 2026-11-30
 
 The hosted workflow `Arc bootstrap checks` exists and exposes the check name
 `stage0`. The public Actions API returned completed `failure` conclusions for
@@ -165,14 +165,68 @@ The authenticated UI log shows steps through the complete suite; its
 host-specific failures are the Task 26 correction target, not a hidden CI
 success claim for Task 25.
 
-This record does not claim that CI passed, that Task 26 is verified, that the
-native backend exists, or that the Python bootstrap has become permanent.
+At the time of this initial Task 25 verification, Task 26 had not yet passed
+its own hosted CI requirements. Task 26 is now verified in its own evidence
+record. This historic Task 25 run is not presented as a CI pass. Neither
+record claims that the native backend exists or that the Python bootstrap has
+become permanent.
 
 ## Conclusion
 
 The original external blocker is resolved for the authorized destination.
 Task 25's local artifacts, remote push, branch protection, Code Owner review,
 issue-template configuration, release-tagging policy, and active `v*`
-repository ruleset are now independently evidenced. Task 25 is
-`verified`; Task 26 remains `implemented_not_verified` and is the next global
-task. No task was renumbered or skipped.
+repository ruleset are independently evidenced. Task 25 is `verified`; the
+next active task is Task 111 because Task 56 is explicitly deferred and Tasks
+57–110 are verified. No task was renumbered or skipped.
+
+## Current hosted-state recheck — 2026-12-04
+
+The authenticated GitHub page says the signed-in account owns `Dev-Akie/Arc`
+and permits access to its Settings. The page displays the public repository,
+owner `Dev-Akie`, default branch `main`, and current history. The local
+verification clone was taken from `origin/main`; before this evidence update,
+the repository API returned:
+
+```text
+full_name       Dev-Akie/Arc
+visibility      public
+default_branch  main
+owner           Dev-Akie
+baseline main_sha=a68bcaa118e1c9d0641a0db724c282370eb08325
+main.protected  true
+```
+
+In the signed-in branch-protection form for pattern `main`, the following
+controls were visibly selected: require a pull request before merging and
+require approvals: 1; dismiss stale approvals when new commits are pushed;
+require review from Code Owners; require the `stage0` status check; require
+branches to be up to date; and require conversation resolution. Force pushes and branch
+deletions were disabled. The administrator bypass control was not selected;
+this evidence does not claim that administrators are unable to bypass the
+rule.
+
+The unauthenticated GitHub branch-protection detail API returned HTTP 401.
+The exact protected-branch controls above are therefore attributed to the
+signed-in settings form, while the independent public API confirms only
+`main.protected: true`.
+
+The public ruleset API independently returned:
+
+```text
+id=28332066 name=Arc v* release tags target=tag enforcement=active
+include=refs/tags/v*
+rules=deletion,non_fast_forward,update
+bypass_actors=[]
+```
+
+The public tree and file contents confirm `.github/CODEOWNERS` contains
+`* @Dev-Akie`; `bug_report.md`, `feature_request.md`, and `config.yml` are
+present; and `docs/release-tagging-policy.md` now names the active ruleset.
+No tag was created or moved in this recheck. `Dev-Akie/CITE-Track` was not
+used or modified.
+
+Task 25 is `verified`. Task 26 is also `verified`; Task 56 remains globally earliest incomplete (`deferred`)
+under its explicit clause in `Arc.md:7999`, and Task 111 is the next active task. Python remains temporary
+Stage 0; the reference evaluator remains separate from native compilation;
+native code generation and Arc self-hosting remain future requirements.

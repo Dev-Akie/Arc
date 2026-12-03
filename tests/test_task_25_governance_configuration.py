@@ -84,7 +84,8 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
             "up to date",
             "conversation resolution",
             "task 25 is **verified**",
-            "task 26 remains `implemented_not_verified`",
+            "task 26 remains `verified`",
+            "task 111 is the next active task",
         ):
             self.assertIn(phrase, governance, phrase)
 
@@ -96,8 +97,66 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
             "changelog",
             "no tag deletion",
             "release commit",
+            "active github ruleset",
+            "28332066",
+            "refs/tags/v*",
+            "enforcement: `active`",
         ):
             self.assertIn(phrase, release, phrase)
+        self.assertNotIn("remain blocked by the absent git remote", release)
+
+    def test_current_hosted_recheck_records_observed_settings(self) -> None:
+        governance = self.documents["docs/task-025-governance-configuration.md"].lower()
+        inspection = self.documents["docs/task-025-hosting-access-inspection.md"].lower()
+        for text, phrases in (
+            (
+                governance,
+                (
+                    "current hosted-state recheck",
+                    "2026-12-04",
+                    "repository metadata api",
+                    "visibility=public",
+                    "default_branch=main",
+                    "main.protected=true",
+                    "a68bcaa118e1c9d0641a0db724c282370eb08325",
+                    "ruleset id=28332066",
+                    "refs/tags/v*",
+                    "enforcement=active",
+                ),
+            ),
+            (
+                inspection,
+                (
+                    "current hosted-state recheck",
+                    "authenticated github page says the signed-in account owns `dev-akie/arc`",
+                    "require a pull request before merging",
+                    "require approvals: 1",
+                    "require review from code owners",
+                    "stage0",
+                    "branches to be up to date",
+                    "http 401",
+                    "task 56 remains globally earliest incomplete (`deferred`)",
+                    "task 111 is the next active task",
+                ),
+            ),
+        ):
+            for phrase in phrases:
+                with self.subTest(phrase=phrase):
+                    self.assertIn(phrase, text)
+
+    def test_saved_verification_results_and_next_task_are_current(self) -> None:
+        tracker = (ROOT / "docs/task-tracker.md").read_text(encoding="utf-8").lower()
+        audit = (ROOT / "docs/task-audit-1-770.md").read_text(encoding="utf-8").lower()
+        for text in (tracker, audit):
+            flat = " ".join(text.split())
+            self.assertTrue("11/11" in text, "Task 25 focused-test result missing")
+            self.assertTrue("557 tests in 563.479 seconds" in flat, "full-suite result missing")
+            self.assertTrue("task 111" in text, "next global task missing")
+
+        arc = self.arc.lower()
+        self.assertIn("557 tests in 563.479 seconds", arc)
+        self.assertIn("native_output=false", arc)
+        self.assertIn("lock_valid=true", arc)
 
     def test_hosting_access_inspection_records_independent_hosted_checks(self) -> None:
         inspection = self.documents["docs/task-025-hosting-access-inspection.md"].lower()
@@ -107,7 +166,7 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
             "https://github.com/dev-akie/arc",
             "full_name       dev-akie/arc",
             "main.protected  true",
-            "main_sha        a71327bef7a3696fb3cadc9a42992bea19b06fa4",
+            "baseline main_sha=a68bcaa118e1c9d0641a0db724c282370eb08325",
             "branch protection rule created",
             "https://github.com/dev-akie/arc/settings/rules/28332066",
             "active",
@@ -116,8 +175,9 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
             "restrict deletions",
             "block force pushes",
             "46252378458",
-            "task 25 is\n`verified`",
-            "task 26 remains `implemented_not_verified`",
+            "task 25 is `verified`",
+            "task 26 is also `verified`",
+            "task 111 is the next active task",
         ):
             self.assertIn(phrase, inspection, phrase)
 

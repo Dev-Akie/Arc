@@ -16290,3 +16290,39 @@ The Task 110 implementation commit `56b525d14f939fdd605126e1f5ccc5768e63929e` an
 Task 110 retains its exact definition at `Arc.md:8083`: “Implement function declarations, parameters, and return annotations.” The lexer-to-AST contract passes 7/7; related Task 42/55/102/103/108/109 regressions pass 45/45; the direct full suite passes 555 tests in 541.648 seconds with no skips. Audit generation now passes the Task 30 clean-copy contributor gate and emits 770 task records; the board has 64 phases and 860 tasks, with Task 110 verified. Documentation links pass `225/53/0`; Stage 0 build, toolchain lock, compileall, and diff checks pass. The implementation and evidence-sync public clones both pass. One promotion attempt exposed a missing Task 110 evidence path in the generated verified-row description; the generator was fixed and the clean-copy audit rerun passed. This verifies function syntax/AST only; Task 42/55 semantics remain distinct from native compilation. Task 56 remains globally earliest incomplete (`deferred`) under `Arc.md:7999`; Tasks 57–110 are verified, and Task 111 is next active.
 
 Final public clone of verified-state commit `8677b932b7f975e1d1900d035f94c87b72894b17` passed 151 checks with zero failures, clean clone and post-check tree, 555 tests in 86.367 seconds with two expected nested-gate skips, Task 110 focused 7/7, and `git diff --check` passing. Task 110 is committed and externally clone-verified; Task 111 is now the next active global task.
+
+## Task 25 hosted-state recheck — 2026-12-04
+
+Global Task 25's unchanged authoritative definition at `Arc.md:7951` is
+“Configure branch protection, pull-request review, code ownership, issue
+templates, and release tagging policy.” Task 25 remains `verified`; this
+recheck corrected stale evidence without changing its definition or compiler
+implementation. The public GitHub API confirms `Dev-Akie/Arc` is public, its
+default branch is `main`, and `main.protected=true`. In the authenticated
+GitHub session the signed-in account is the repository owner; the `main` rule
+visibly requires pull requests, one approval, stale-review dismissal, Code
+Owner review, the `stage0` check, up-to-date branches, and conversation
+resolution. The public API reports active ruleset `28332066` for
+`refs/tags/v*`, protecting deletion, non-fast-forward, and update operations
+with no bypass actor. Public contents confirm `* @Dev-Akie`, the issue
+templates, and the release-tag policy. The unauthenticated branch-protection
+detail endpoint returned HTTP 401, so no API-level settings payload is claimed.
+
+The Task 25 focused suite now passes 11/11. The exact recheck details are in
+`docs/task-025-governance-configuration.md` and
+`docs/task-025-hosting-access-inspection.md`; the aggregate Task 1–770 audit
+and task tracker are synchronized. Task 26 remains independently `verified`.
+Task 56 remains globally earliest incomplete (`deferred`) under its exact
+`Arc.md:7999` clause; Tasks 57–110 are verified, so Task 111 is next active.
+The GitHub Actions failure recorded for the 2026-11-30 Task 25 baseline is
+historical and is not presented as current Task 26 status or as Task 25 CI
+success. Python remains temporary Stage 0, the reference evaluator remains
+separate from native compilation, and Arc self-hosting remains required.
+
+Verification after this hosted-state recheck: the Task 25 focused suite passes
+11/11; the complete suite passes 557 tests in 563.479 seconds (`OK`); audit
+generation emits 770 task records; `python scripts/build_stage0.py --check`
+passes with `native_output=false`; `python scripts/validate_toolchain_lock.py`
+passes with `lock_valid=true` and no errors; and `git diff --check` passes.
+Native Linux/ELF tools remain unavailable on the Windows host. Task 111 is the
+next active task.
