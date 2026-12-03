@@ -2757,3 +2757,31 @@ Task 105 is verified against `Arc.md:8078`, “Implement unary expressions.” T
 Implementation/evidence commit `dfacee148815dc6c19d034a48165862745253257` is pushed. Its independent public-clone gate passed all checks with a clean clone/tree, no hidden files, 514 tests in 65.252 seconds, Task 105 focused 9/9, audit 770, and documentation `215/53/0`. GitHub reported that this direct `main` push bypassed the pull-request and required `stage0` checks; this is recorded as an observed bypass and is not claimed as a hosted CI pass.
 
 Task 106 is the next global task: “Implement binary expressions using the frozen precedence and associativity table.” Task 105 only adds parser/AST syntax; `~` remains rejected by Stage 0 checking with ARC336. Python remains temporary Stage 0 and the reference evaluator remains separate from compiler/native compilation. Task 56 remains deferred; Tasks 777 and 791 remain `implemented_not_verified`; Task 792 remains `partially_implemented`; Task 812 remains `completed_out_of_sequence`.
+
+## Current authoritative sequence during Global Task 106 implementation
+
+Task 106 is the earliest incomplete global task, with its unchanged exact
+definition at `Arc.md:8079`. The parser builds `Binary` AST nodes for all 20
+Arc 0.1 binary forms using the frozen Task 44 syntax precedence and
+associativity table. Tests cover all 400 ordered operator pairings, every
+operator's left associativity, source spans/ownership, unary and postfix
+interaction, right-associative assignment separation, excluded `**`, and
+ARC336 rejection for syntax-only bitwise/shift execution.
+
+Status remains `implemented_not_verified` pending commit/push and the
+independent public-clone gate.
+Focused Task 106 passes 9/9; Task 43/44/64/69/73/105/106 regressions pass
+41/41; Task 103/104 span regressions pass 14/14; audit generation writes 770
+records; and the full local suite passes 523 tests in 61.927 seconds with two
+expected skips. The board has 64 phases/860 tasks; documentation links report
+`217/53/0`; the 16-file edition freeze passes with no unreviewed additions;
+Stage 0 is Python 3.13.17
+`bootstrap_compiler`/`native_output=false`; toolchain validation is valid with
+native output blocked; compileall and `git diff --check` pass.
+
+`parser.PRECEDENCE` remains the executable Stage 0 subset required by the
+existing Task 64 policy test. The actual binary parse loop reads the complete
+Arc 0.1 syntax table, preserving Task 106 parser coverage without claiming
+bitwise/shift execution. Task 107 remains next and must wait. Python stays
+temporary Stage 0, the reference evaluator stays separate, and native output
+and Arc self-hosting remain incomplete.

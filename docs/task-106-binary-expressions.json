@@ -1,0 +1,74 @@
+{
+  "schema": "arc-task-106-binary-expressions-v1",
+  "task": 106,
+  "definition": "Implement binary expressions using the frozen precedence and associativity table.",
+  "status": "implemented_not_verified",
+  "authority": {
+    "roadmap": "Arc.md:8079",
+    "grammar": "spec/Arc.ebnf:74-93",
+    "precedence_and_associativity": "spec/evaluation-order.md; Task 44; compiler/stage0/arc0/operator_policy.py"
+  },
+  "binary_operators": [
+    "||", "or", "&&", "and", "|", "^", "&", "==", "!=", "<", "<=", ">", ">=", "<<", ">>", "+", "-", "*", "/", "%"
+  ],
+  "precedence": {
+    "||": 2,
+    "or": 2,
+    "&&": 3,
+    "and": 3,
+    "|": 4,
+    "^": 5,
+    "&": 6,
+    "==": 7,
+    "!=": 7,
+    "<": 8,
+    "<=": 8,
+    ">": 8,
+    ">=": 8,
+    "<<": 9,
+    ">>": 9,
+    "+": 10,
+    "-": 10,
+    "*": 11,
+    "/": 11,
+    "%": 11
+  },
+  "associativity": {
+    "||": "left", "or": "left", "&&": "left", "and": "left", "|": "left", "^": "left", "&": "left",
+    "==": "left", "!=": "left", "<": "left", "<=": "left", ">": "left", ">=": "left", "<<": "left", ">>": "left",
+    "+": "left", "-": "left", "*": "left", "/": "left", "%": "left"
+  },
+  "ast_contract": {
+    "node": "Binary",
+    "span": "left operand start through right operand end",
+    "same_precedence": "left-associative",
+    "assignment": "parsed separately; Task 107 scope"
+  },
+  "execution_boundary": {
+    "syntax_only": ["&", "|", "^", "<<", ">>"],
+    "unsupported_stage0_diagnostic": "ARC336",
+    "excluded_power_operator": "** remains rejected with ARC260"
+  },
+  "verification": {
+    "focused_test": "tests/test_task_106_binary_expressions.py",
+    "test_first_red": "Initial three-test run: 11 failing cases exposed missing syntax for selected bitwise/shift forms and missing Task 106 artifacts.",
+    "behavior_slice": "8 behavior tests passed after the parser began consuming the frozen binary table; includes all 400 ordered operator pairings and all 20 individually parsed forms.",
+    "focused_result": "9/9 passed",
+    "regression_results": {
+      "task_43_44_64_69_73_105": "32/32 passed",
+      "task_103_104_source_spans": "14/14 passed"
+    },
+    "full_suite": "523 tests passed in 61.927 seconds; 2 expected skips",
+    "generated_audit": "770 task records; Task 106 remains implemented_not_verified",
+    "edition_freeze": "16 files verified; no unreviewed additions; conformance not_yet_passed",
+    "documentation_links": "checked=217 local_links=53 errors=0",
+    "project_board": "64 phases; 860 tasks",
+    "commit_and_push": "pending",
+    "public_clone_gate": "pending"
+  },
+  "boundaries": [
+    "Python remains only the temporary Stage 0 bootstrap.",
+    "The reference evaluator remains separate from compiler/native compilation.",
+    "No bitwise/shift execution, native output, permanent Python, evaluator/native equivalence, or Arc self-hosting claim is made."
+  ]
+}

@@ -16171,3 +16171,38 @@ The Task 105 contract passes 9/9; Task 43/44/69/73/104 and compiler/IR regressio
 Implementation/evidence commit `dfacee148815dc6c19d034a48165862745253257` is pushed to `origin/main`. Its independent public-clone gate reports `all_checks_passed=true`, `clone_mode=remote_git_clone`, a clean clone and post-check tree, no hidden files, 514 remote tests in 65.252 seconds with two skips, Task 105 focused 9/9, generated audit 770 records, and docs links `215/53/0`. GitHub's push response explicitly reported that the main-branch push bypassed the pull-request and required `stage0` check rules; the hosted Task 25 settings and evidence remain unchanged, and this bypass is not represented as a successful hosted CI run.
 
 Task 106 is next: “Implement binary expressions using the frozen precedence and associativity table.” Python remains temporary Stage 0; the reference evaluator remains separate from compiler/native compilation; native output and self-hosting are not claimed. Task 56 remains deferred; Tasks 777 and 791 remain `implemented_not_verified`; Task 792 remains `partially_implemented`; Task 812 remains `completed_out_of_sequence`.
+
+## Current authoritative update during Global Task 106 implementation
+
+Global Task 106 is the earliest incomplete task. Its exact definition at
+`Arc.md:8079` is “Implement binary expressions using the frozen precedence
+and associativity table.” The parser now constructs `Binary` AST nodes for all
+20 Arc 0.1 selected binary forms using the Task 44 frozen precedence and
+associativity data. Automated coverage checks all 400 ordered operator
+pairings, every operator's left associativity, AST spans, and syntax/runtime
+boundaries. Bitwise and shift forms parse but Stage 0 semantic checking rejects
+their execution with ARC336; assignment remains separately right-associative
+for Task 107.
+
+Task 106 remains `implemented_not_verified` until the full suite, regenerated
+audits, commit/push, and independent public-clone gate pass. Focused Task 106
+tests pass 9/9. Task 43/44/64/69/73/105/106 regressions pass 41/41, and Task
+103/104 parser-span regressions pass 14/14. The edition freeze verifies 16
+files with no unreviewed additions; Stage 0 remains Python 3.13.17
+`bootstrap_compiler` with `native_output=false`; toolchain validation is valid
+while native x86-64/Linux ELF output remains blocked. Documentation links pass
+217 checks with 53 local links and zero errors. The audit generator emits 770
+individual records and currently classifies Task 106
+`implemented_not_verified`.
+
+The parser retains `PRECEDENCE` as the Stage 0 executable subset for existing
+Task 44/64 compatibility checks, while the parser's binary-climbing routine
+uses the full frozen Arc 0.1 binary syntax table. Python remains temporary
+Stage 0, the reference evaluator remains separate from compilation, and no
+native output, permanent-Python, evaluator/native equivalence, or self-hosting
+claim is made. Task 107 must wait until Task 106 passes its complete gate.
+
+The complete local suite on this Task 106 source version passes 523 tests in
+61.927 seconds, `OK`, with two expected skips. Task 106 remains
+`implemented_not_verified`: the implementation/evidence commit and push and
+the independent public-clone gate are still required.

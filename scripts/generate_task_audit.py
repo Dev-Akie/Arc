@@ -147,6 +147,7 @@ TASK_102_RECORD = ROOT / "docs" / "task-102-ast-node-types.md"
 TASK_103_RECORD = ROOT / "docs" / "task-103-ast-spans-and-ownership.md"
 TASK_104_RECORD = ROOT / "docs" / "task-104-primary-expressions.md"
 TASK_105_RECORD = ROOT / "docs" / "task-105-unary-expressions.md"
+TASK_106_RECORD = ROOT / "docs" / "task-106-binary-expressions.md"
 
 
 def verify_task_11_focused_tests() -> None:
@@ -2532,6 +2533,35 @@ def task_105_record_is_verified() -> bool:
     return any(line.strip() == "Status: verified" for line in text.splitlines())
 
 
+def verify_task_106_focused_tests() -> None:
+    """Require the public Task 106 binary-expression contract."""
+    if not TASK_106_RECORD.is_file():
+        raise RuntimeError(f"missing Task 106 binary-expression record: {TASK_106_RECORD}")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_106_binary_expressions", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError(
+            "Task 106 cannot be promoted until its binary-expression contract passes\n"
+            + details
+        )
+
+
+def task_106_record_is_verified() -> bool:
+    """Require the Task 106 record to be promoted explicitly."""
+    try:
+        text = TASK_106_RECORD.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return any(line.strip() == "Status: verified" for line in text.splitlines())
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -2689,6 +2719,7 @@ def classify(
     task_103_verified: bool,
     task_104_verified: bool,
     task_105_verified: bool,
+    task_106_verified: bool,
 ) -> None:
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -3894,7 +3925,25 @@ def classify(
             "compiler/stage0/arc0/parser.py Parser.parse_unary builds recursive Unary AST nodes for the Arc 0.1 prefix operators !, ~, +, and -. docs/task-105-unary-expressions.md, docs/task-105-unary-expressions.json, decisions/0047-task-105-unary-expressions.md, and tests/test_task_105_unary_expressions.py cover all four operators, including syntax-only tilde. Focused tests pass 9/9 and the full suite passes 514 tests with two skips.",
             "Task 105 remains implemented_not_verified until its implementation/evidence is committed and pushed, and the independent public-clone gate passes.",
         )
-    apply_range(records, 106, 117, "implemented_not_verified", "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.", "Full grammar production and hostile-input coverage is incomplete.")
+    if task_106_verified:
+        apply_range(
+            records,
+            106,
+            106,
+            "verified",
+            "compiler/stage0/arc0/parser.py constructs Binary AST nodes using the complete Arc 0.1 frozen binary precedence and associativity table; tests/test_task_106_binary_expressions.py covers all 20 selected forms, all 400 ordered operator pairings, and each left-associativity rule. Task 105 unary/postfix parsing and Task 107 assignment separation remain intact. Binary bitwise/shift syntax is parse-only and Stage 0 checking rejects it with ARC336; excluded ** is rejected.",
+            "This verifies binary parser/AST grouping only; it does not claim bitwise/shift execution, native output, permanent Python, evaluator/compiler equivalence, or Arc self-hosting.",
+        )
+    else:
+        apply_range(
+            records,
+            106,
+            106,
+            "implemented_not_verified",
+            "compiler/stage0/arc0/parser.py consumes ARC_01_BINARY_PRECEDENCE and ARC_01_BINARY_ASSOCIATIVITY to build Binary AST nodes for all 20 frozen Arc 0.1 binary forms. docs/task-106-binary-expressions.md, docs/task-106-binary-expressions.json, decisions/0048-task-106-binary-expressions.md, and tests/test_task_106_binary_expressions.py cover the exact contract, all 400 ordered operator pairings, left associativity, syntax-only bitwise/shift behavior, and excluded **.",
+            "The complete Task 106 focused, full-suite, freeze, synchronized-record, commit/push, and public-clone verification cycle is incomplete.",
+        )
+    apply_range(records, 107, 117, "implemented_not_verified", "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.", "Full grammar production and hostile-input coverage is incomplete.")
     apply_range(records, 118, 119, "partially_implemented", "Parser tests and compile-fail fixtures cover core syntax.", "There are not positive/negative tests for every grammar production.")
     apply_range(records, 120, 120, "not_started", "No parser fuzz harness is present.")
     apply_range(records, 121, 121, "implemented_not_verified", "Repeated compile/AST tests demonstrate deterministic output.", "The complete parser corpus and formal determinism gate are incomplete.")
@@ -4047,7 +4096,8 @@ def main() -> int:
     verify_task_103_focused_tests()
     verify_task_104_focused_tests()
     verify_task_105_focused_tests()
-    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified())
+    verify_task_106_focused_tests()
+    classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
         "generated_on": "2026-11-30",

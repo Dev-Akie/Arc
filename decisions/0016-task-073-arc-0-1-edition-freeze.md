@@ -67,6 +67,18 @@ state remains `not_yet_passed`.
   skips. The first complete Arc 0.1 conformance suite remains
   `not_yet_passed` by design.
 
+## Reviewed implementation-boundary update — Global Task 106
+
+Task 106 implements parser/AST coverage for the 20 binary operators already
+selected by the frozen Arc 0.1 grammar and precedence/associativity table.
+The selected operators and their table values are unchanged. The implementation
+status prose in the frozen `spec/operator-policy.md` and
+`spec/evaluation-order.md` now distinguishes syntax parsing from Stage 0
+execution. Their digests were refreshed in `spec/arc-0.1-edition.json` through
+this reviewed process; ADR 0048 records the parser decision. The deferred
+syntax inventory is unchanged, `unreviewed_additions` remains empty, and the
+first conformance suite remains `not_yet_passed`.
+
 ## Boundaries
 
 Python remains only the temporary Stage 0 bootstrap. The separate reference

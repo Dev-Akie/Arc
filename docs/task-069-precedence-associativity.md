@@ -26,9 +26,10 @@ manifest. It enumerates:
   recorded separately.
 
 The manifest distinguishes normative policy rows from the temporary Python Stage 0
-execution subset. It retains selected bitwise/shift rows and
-prefix `~` as policy cases without pretending that those forms are executable
-in Stage 0. Task 105 separately verifies parsing `~` into the AST.
+execution subset. It retains selected bitwise/shift rows and prefix
+`~` without pretending that those forms are executable in Stage 0. Task 105
+separately verifies unary `~` parsing, and Task 106 verifies all 20 binary
+forms and all 400 ordered binary-operator pairings from the frozen table.
 
 ## Test cases
 
@@ -47,7 +48,8 @@ surface:
 The parser checks inspect the AST before semantic type checking so a policy
 pair is not silently omitted merely because the current Stage 0 type checker
 does not execute every selected 0.1 operator. Task 105 separately checks the
-syntax-only prefix `~` case. Existing Task 44 and Task 64
+syntax-only prefix `~` case; Task 106 checks the complete selected binary
+syntax table. Existing Task 44 and Task 64
 behavior tests continue to cover reference-evaluator results, expression
 sequencing, short-circuiting, and typed-IR equivalence for the supported
 runtime subset.
@@ -98,8 +100,9 @@ native output, or an Arc-written/self-hosted compiler.
 
 The selected bitwise/shift forms and prefix `~` remain outside executable
 Stage 0 semantics because their later implementation work is not silently
-pulled into this task. Task 105 now parses prefix `~` into an AST node, while
-the checker, evaluator, and lowering still reject execution support.
+pulled into this task. Task 105 parses prefix `~`, and Task 106 parses the
+selected binary forms, while checker/evaluator/lowering execution remains
+unsupported.
 The excluded `**` operator has no manifest row and remains rejected because
 Arc 0.1 defines no exact power precedence or associativity for it.
 

@@ -858,8 +858,8 @@
       "definition": "Implement binary expressions using the frozen precedence and associativity table.",
       "spec_source": "Arc.md:8079",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "compiler/stage0/arc0/parser.py consumes ARC_01_BINARY_PRECEDENCE and ARC_01_BINARY_ASSOCIATIVITY to build Binary AST nodes for all 20 frozen Arc 0.1 binary forms. docs/task-106-binary-expressions.md, docs/task-106-binary-expressions.json, decisions/0048-task-106-binary-expressions.md, and tests/test_task_106_binary_expressions.py cover the exact contract, all 400 ordered operator pairings, left associativity, syntax-only bitwise/shift behavior, and excluded **.",
+      "limitation": "The complete Task 106 focused, full-suite, freeze, synchronized-record, commit/push, and public-clone verification cycle is incomplete."
     },
     {
       "task": 107,

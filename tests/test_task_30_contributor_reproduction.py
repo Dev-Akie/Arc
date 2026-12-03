@@ -69,6 +69,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "tests.test_task_103_ast_spans_and_ownership",
             "tests.test_task_104_primary_expressions",
             "tests.test_task_105_unary_expressions",
+            "tests.test_task_106_binary_expressions",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

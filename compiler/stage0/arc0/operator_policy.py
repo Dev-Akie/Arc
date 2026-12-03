@@ -73,6 +73,21 @@ ARC_01_OPERATOR_ASSOCIATIVITY = {
     **{operator: "right" for operator in {"=", "+=", "-=", "*=", "/=", "%=", "!", "~"}},
 }
 
+ARC_01_BINARY_OPERATORS = frozenset(
+    set(ARC_01_OPERATOR_PRECEDENCE)
+    - set(ARC_01_ASSIGNMENT_OPERATORS)
+    - set(ARC_01_COMPOUND_ASSIGNMENT_OPERATORS)
+    - {"!", "~"}
+)
+ARC_01_BINARY_PRECEDENCE = {
+    operator: precedence
+    for operator, precedence in ARC_01_OPERATOR_PRECEDENCE.items()
+    if operator in ARC_01_BINARY_OPERATORS
+}
+ARC_01_BINARY_ASSOCIATIVITY = {
+    operator: ARC_01_OPERATOR_ASSOCIATIVITY[operator] for operator in ARC_01_BINARY_PRECEDENCE
+}
+
 ARC_01_SELECTED_OPERATORS = frozenset(
     set(ARC_01_ARITHMETIC_OPERATORS)
     | set(ARC_01_COMPARISON_OPERATORS)
@@ -86,10 +101,10 @@ ARC_01_SELECTED_OPERATORS = frozenset(
 )
 
 # These are the forms that the current temporary Python Stage 0 can type-check,
-# evaluate, and lower. The parser builds syntax ASTs for all Arc 0.1 unary
-# forms, including the syntax-only bitwise complement; keeping the executable
-# subset separate prevents parser coverage from being misreported as runtime
-# support, native compilation, or a completed implementation of future ops.
+# evaluate, and lower. The parser's Arc 0.1 syntax inventory is broader: it
+# builds unary ASTs for all selected prefixes and binary ASTs for the complete
+# frozen precedence table. Keeping syntax and executable subsets separate
+# prevents parser coverage from being misreported as runtime or native support.
 STAGE0_ASSIGNMENT_OPERATORS = frozenset({"=", "+=", "-=", "*=", "/=", "%="})
 STAGE0_UNARY_OPERATORS = frozenset({"!", "+", "-"})
 STAGE0_BINARY_OPERATORS = frozenset(

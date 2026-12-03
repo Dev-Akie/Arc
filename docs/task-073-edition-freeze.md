@@ -117,3 +117,12 @@ operator-policy document's implementation-status wording was clarified and
 its digest refreshed through the required reviewed-manifest process.
 `unreviewed_additions` remains empty, and first conformance remains
 `not_yet_passed`.
+
+Task 106 adds parser/AST grouping for all 20 binary operators already selected
+by the frozen Arc 0.1 grammar and precedence table. It does not alter operator
+selection, precedence, associativity, or evaluation order. The implementation
+status wording in the frozen `spec/operator-policy.md` and
+`spec/evaluation-order.md` now distinguishes full parser syntax coverage from
+the smaller executable Stage 0 subset. Their reviewed digests were refreshed
+in `spec/arc-0.1-edition.json`; ADR 0048 records the task decision and
+`unreviewed_additions` remains empty.

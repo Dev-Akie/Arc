@@ -30,9 +30,9 @@ The table below is the single precedence table for the selected Arc 0.1
 operators and postfix forms. Higher levels bind more tightly. Binary operators
 at one level associate left-to-right, except assignment and compound
 assignment, which associate right-to-left. Prefix operators nest right-to-left
-and postfix operations chain left-to-right. The parser's implemented binary
-levels are checked against this policy; selected bitwise and shift rows remain
-language-specification rows until their later execution work is complete.
+and postfix operations chain left-to-right. The Task 106 parser consumes the
+complete selected binary syntax table; the executable Stage 0 subset remains
+smaller, so selected bitwise and shift forms parse but are not executed.
 
 `**` is excluded from Arc 0.1 because no exact precedence and associativity
 are defined for it. A parser, evaluator, or compiler must reject it rather
@@ -141,7 +141,7 @@ are both observable: changing either rule changes the result or the output.
 ## Implementation and evidence boundary
 
 `compiler/stage0/arc0/operator_policy.py` is the source-level precedence and
-associativity inventory; `parser.py` derives its implemented binary levels
+associativity inventory; `parser.py` derives its Arc 0.1 binary syntax levels
 from it. `evaluator.py` evaluates the supported operands, arguments, array
 elements, indexing, members, conversions, declarations, and short-circuit
 conditions in the order specified here. `lowering.py` emits equivalent typed
@@ -150,8 +150,8 @@ blocks. The Task 64 test runs the worked program through the separate
 reference evaluator and through the test-only IR machine and compares output
 and exit status.
 
-The selected bitwise/shift rows are normative syntax/policy rows, but their
-Stage 0 execution remains later work. This task is a language specification
+The selected bitwise/shift rows parse into syntax ASTs under Task 106, but
+their Stage 0 execution remains later work. This task is a language specification
 and bounded behavior verification; it is **not native compilation**. Python
 remains only the temporary Stage 0 bootstrap, the reference evaluator remains
 separate from compiler/native compilation, and no native output, permanent
@@ -191,10 +191,9 @@ operator inventory.
 
 The assignment row is parsed separately from binary expressions so the parser
 can enforce lvalues and preserve right-associative chains such as
-`first = second = value`. The current Stage 0 parser derives its implemented
-binary levels from `compiler/stage0/arc0/operator_policy.py`; selected bitwise
-and shift rows are present in this authoritative table even though their Stage
-0 implementation is still later work.
+`first = second = value`. Task 106 derives all selected binary syntax levels
+from `compiler/stage0/arc0/operator_policy.py`; Stage 0 execution of selected
+bitwise and shift rows remains later work.
 
 ## Power operator decision
 

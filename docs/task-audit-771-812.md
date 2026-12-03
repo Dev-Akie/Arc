@@ -1897,3 +1897,17 @@ Task 105 remains `implemented_not_verified` after local verification. Its focuse
 ## Cross-range final status after Global Task 105 verification
 
 Global Task 105, outside this audit's numeric range, is verified. The exact definition is `Arc.md:8078`; its recursive unary AST implementation passes the focused contract 9/9, preserves the Stage 0 `~` rejection boundary, and is recorded in the Task 105 Markdown/JSON evidence and ADR 0047. The complete local suite passes 514 tests in 71.943 seconds with two skips, and the public-clone gate for implementation commit `dfacee148815dc6c19d034a48165862745253257` passes with a clean clone/tree and no hidden files. Task 106 is next. This does not alter Task 777, Task 791, Task 792, or Task 812 classifications.
+
+## Cross-range context during Global Task 106 implementation
+
+Global Task 106 is outside this Part XL numeric range and remains
+`implemented_not_verified` in the individual global audit. Its exact
+definition is `Arc.md:8079`. The parser constructs AST nodes for all 20
+selected Arc 0.1 binary forms; focused coverage checks 400 ordered operator
+pairings and confirms bitwise/shift forms remain non-executable in Stage 0.
+The focused Task 106 contract passes 9/9, prior-task/operator regressions pass
+32/32, Task 103/104 span regressions pass 14/14, and the complete suite passes
+523 tests in 61.927 seconds with two expected skips. No Task 777, Task 791,
+Task 792, or Task 812 status is changed by this cross-range implementation.
+Task 107 remains blocked from starting until the Task 106 commit/push and
+independent public-clone gate pass.

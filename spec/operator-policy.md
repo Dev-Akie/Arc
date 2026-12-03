@@ -9,16 +9,17 @@ Verbatim Task 43 sentence: **Freeze arithmetic, comparison, equality, logical, b
 ## Scope and status
 
 This document freezes the operator vocabulary selected for Arc 0.1. It does
-not claim that every selected operator is already implemented by the temporary
-Stage 0 bootstrap. The source-level inventory is centralized in
-`compiler/stage0/arc0/operator_policy.py`; the current parser, checker,
-separate reference evaluator, and target-independent lowering expose the
-implemented subset explicitly.
+not claim that every selected operator is executable by the temporary Stage 0
+bootstrap. The source-level inventory is centralized in
+`compiler/stage0/arc0/operator_policy.py`; parser AST coverage and the smaller
+Stage 0 type-checker, reference-evaluator, and lowering subset are recorded
+separately.
 
 The selected language contract, parser AST coverage, and executable Stage 0
 support are separate facts. Task 105 adds AST parsing for all Arc 0.1 unary
-forms; `~` remains outside the temporary compiler's type-checker, evaluator,
-and lowering support:
+forms, and Task 106 adds AST parsing for all Arc 0.1 binary forms. Prefix `~`
+and binary bitwise/shift operators remain unsupported by the temporary
+compiler's type checker, evaluator, and lowering:
 
 | Category | Arc 0.1 selected forms | Stage 0 status |
 | --- | --- | --- |
@@ -26,17 +27,16 @@ and lowering support:
 | Comparison | `<`, `<=`, `>`, `>=` | Implemented and tested for numeric/string ordering |
 | Equality | `==`, `!=` | Implemented and tested for matching values |
 | Logical | `&&`, `||`; readable aliases `and`, `or`; unary `!` | Implemented; `&&`/`||` short-circuit in the evaluator |
-| Bitwise | `&`, `|`, `^`; unary `~` | `~` parses into a unary AST under Task 105 but is not executable; binary bitwise forms and runtime semantics remain later work |
-| Shift | `<<`, `>>` | Selected for 0.1; Stage 0 implementation is later work |
+| Bitwise | `&`, `|`, `^`; unary `~` | Tasks 105/106 parse syntax into AST nodes; Stage 0 type checking, execution, and lowering remain unsupported |
+| Shift | `<<`, `>>` | Task 106 parses syntax into AST nodes; Stage 0 type checking, execution, and lowering remain unsupported |
 | Assignment | `=` | Implemented and tested for mutable lvalues |
 | Compound assignment | `+=`, `-=`, `*=`, `/=`, `%=` | Implemented and tested; `string += string` is the existing concatenation case |
 
 The bitwise and shift entries are selected language features, not deferred
-from Arc 0.1. The Stage 0 parser now records unary `~` as syntax in the AST,
-but the type checker rejects it as unsupported and the reference evaluator
-and lowering do not execute it. Binary bitwise and shift forms remain outside
-the Stage 0 parser. A source program using these features must not be
-described as executable today.
+from Arc 0.1. The Stage 0 parser records unary `~` and binary `&`, `|`, `^`,
+`<<`, and `>>` as AST syntax, but the type checker rejects these forms with
+ARC336 and the reference evaluator and lowering do not execute them. A source
+program using these features must not be described as executable today.
 
 ## Deliberate exclusions from this freeze
 
@@ -74,9 +74,10 @@ described as executable today.
 `tests/test_task_43_operator_policy.py` checks the exact definition, every
 operator category, the centralized source inventory, current public
 reference-path behavior, and negative Stage 0 behavior for selected bitwise
-and shift forms. `tests/test_task_105_unary_expressions.py` separately checks
-that all four Arc 0.1 prefix operators parse into AST nodes while `~` remains
-non-executable. This is not native compilation or evaluator/native
+and shift forms. `tests/test_task_105_unary_expressions.py` checks the Arc 0.1
+prefix operators; `tests/test_task_106_binary_expressions.py` checks the full
+binary table while selected bitwise/shift syntax remains non-executable. This
+is not native compilation or evaluator/native
 equivalence, does not make Python permanent, and does not establish Arc
 self-hosting.
 

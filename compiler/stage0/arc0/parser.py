@@ -36,6 +36,8 @@ from .ast import (
 )
 from .diagnostics import CompilerFailure, DiagnosticBag
 from .operator_policy import (
+    ARC_01_BINARY_ASSOCIATIVITY,
+    ARC_01_BINARY_PRECEDENCE,
     ARC_01_UNARY_OPERATORS,
     STAGE0_ASSIGNMENT_OPERATORS,
     STAGE0_BINARY_PRECEDENCE,
@@ -52,6 +54,9 @@ TYPE_NAMES = {
 }
 VISIBILITIES = {"public", "private", "protected", "internal"}
 ASSIGNMENT_OPERATORS = STAGE0_ASSIGNMENT_OPERATORS
+# Keep the historical public Stage 0 executable subset for evaluator and IR
+# policy checks. Binary parsing itself consults the complete frozen Arc syntax
+# table below so parse coverage cannot be confused with executable support.
 PRECEDENCE = STAGE0_BINARY_PRECEDENCE
 
 
@@ -340,11 +345,12 @@ class Parser:
         left = self.parse_unary()
         while True:
             operator = self.peek().lexeme
-            precedence = PRECEDENCE.get(operator, -1)
+            precedence = ARC_01_BINARY_PRECEDENCE.get(operator, -1)
             if precedence < minimum_precedence:
                 break
             self.advance()
-            right = self.parse_binary(precedence + 1)
+            next_minimum = precedence + (1 if ARC_01_BINARY_ASSOCIATIVITY[operator] == "left" else 0)
+            right = self.parse_binary(next_minimum)
             left = Binary(operator, left, right, self.span_from(left.span, right.span))
         return left
 

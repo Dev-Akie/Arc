@@ -11,8 +11,9 @@ Verbatim Task 44 sentence: **Publish a complete operator-precedence and associat
 Task 44 publishes the complete Arc 0.1 selected-operator table in
 `spec/evaluation-order.md`. The source-level precedence and associativity
 inventory is centralized in
-`compiler/stage0/arc0/operator_policy.py`, and the existing Stage 0 parser
-derives its implemented binary levels from that inventory.
+`compiler/stage0/arc0/operator_policy.py`. Task 106 now derives the complete
+Arc 0.1 binary syntax levels from that inventory; executable Stage 0 behavior
+remains a smaller subset.
 
 The chosen order, highest to lowest, is:
 
@@ -44,10 +45,11 @@ partial power syntax is claimed.
 
 ## Implementation boundary
 
-The parser now uses the centralized table for the already implemented Stage 0
-binary operators. This preserves existing relative grouping while preventing
-the parser's numeric levels from drifting away from the normative table. The
-source table also contains the selected bitwise/shift rows from Task 43 even
+The parser uses the centralized table for all selected Arc 0.1 binary syntax,
+while the checker/evaluator/lowering support only their implemented subset.
+This preserves existing relative grouping while preventing the parser's
+numeric levels from drifting away from the normative table. The source table
+also contains the selected bitwise/shift rows from Task 43 even
 though Stage 0 does not yet implement those operators. Assignment remains a
 separate parser path so lvalue validation and right associativity are explicit.
 
@@ -60,7 +62,7 @@ Python, evaluator/native equivalence, or self-hosting.
 | Requirement | Evidence | Limitation |
 | --- | --- | --- |
 | Complete selected table | `spec/evaluation-order.md` lists all Task 43 forms, precedence, and associativity | It is the Arc 0.1 table, not the larger Arc 1.x inventory |
-| Source alignment | `ARC_01_OPERATOR_PRECEDENCE`, `ARC_01_OPERATOR_ASSOCIATIVITY`, and parser `PRECEDENCE` derive from `operator_policy.py` | Bitwise/shift implementation remains later work |
+| Source alignment | `ARC_01_OPERATOR_PRECEDENCE`, `ARC_01_OPERATOR_ASSOCIATIVITY`, and parser syntax precedence derive from `operator_policy.py` | Bitwise/shift execution remains later work |
 | Left grouping | Public reference-path test covers multiplicative/additive/logical grouping | Full precedence-pair corpus remains later Task 69 work |
 | Right grouping | Public reference-path test covers chained assignment | Definite-initialization/lvalue completeness remains later Task 49 work |
 | `**` condition | `**` is absent from the selected table and negative compile test rejects it | No power semantics are inferred |

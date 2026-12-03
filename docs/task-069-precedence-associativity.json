@@ -3,7 +3,7 @@
   "task": 69,
   "definition": "Create test cases for every operator-precedence pair and every associativity rule.",
   "authority": "Arc.md:8015; spec/evaluation-order.md; compiler/stage0/arc0/operator_policy.py",
-  "boundary": "The matrix includes normative policy rows for selected bitwise/shift operators. Task 105 parses prefix `~` into an AST node, but it remains outside executable Stage 0 semantics; this task's parser cases cover the executable subset.",
+  "boundary": "The matrix includes normative policy rows for selected bitwise/shift operators. Task 105 parses prefix `~` and Task 106 parses all 20 binary forms, but bitwise/shift syntax remains outside executable Stage 0 semantics; this task's parser cases preserve its original executable-subset contract.",
   "forms": [
     {
       "id": "binary:!=",
