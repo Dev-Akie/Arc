@@ -258,6 +258,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
             "function declaration, parameter, and return annotation contract",
             [sys.executable, "-m", "unittest", "tests.test_task_110_function_declarations", "-q"],
         ),
+        (
+            "block and statement terminator contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_111_blocks_and_terminators", "-q"],
+        ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),
     )

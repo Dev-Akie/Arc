@@ -1,0 +1,51 @@
+{
+  "schema": "arc-task-111-blocks-and-terminators-v1",
+  "task": 111,
+  "definition": "Implement blocks and expression/statement termination rules.",
+  "status": "implemented_not_verified",
+  "grammar_sources": ["spec/Arc.ebnf", "spec/block-policy.md"],
+  "syntax": {
+    "expression_statement": "Expression ;",
+    "return_statement": "return [Expression] ;",
+    "break_statement": "break ;",
+    "continue_statement": "continue ;",
+    "nested_block_statement": "Block ;",
+    "function_declaration": "[Visibility] Type Identifier (Parameters) Block ;"
+  },
+  "implementation": {
+    "file": "compiler/stage0/arc0/parser.py",
+    "behavior": "The standalone nested Block AST span includes its required trailing semicolon.",
+    "grammar_changed": false,
+    "diagnostics_changed": false
+  },
+  "tests": {
+    "file": "tests/test_task_111_blocks_and_terminators.py",
+    "focused_tests": 10,
+    "coverage": [
+      "exact authoritative task definition and frozen EBNF/policy",
+      "record and decision boundaries",
+      "registration in CI and the clean-clone contributor gate",
+      "declaration, expression, and return spans include semicolons",
+      "nested block span includes the completed-block semicolon",
+      "break and continue spans include semicolons",
+      "negative missing-terminator diagnostics for six statement forms",
+      "formatter round-trip, reference evaluation, and verified IR lowering"
+    ]
+  },
+  "verification": {
+    "red_first": "The initial focused run exposed the nested Block.span stopping before the required semicolon.",
+    "focused": "10 tests passed",
+    "related_regressions": "56 tests passed (Task 51, Task 109, Task 110, CLI, compiler, IR)",
+    "full_suite": "567 tests in 592.679 seconds; OK",
+    "generated_audit": "770 records; Task 111 implemented_not_verified",
+    "project_board": "64 phases; 860 tasks; Task 111 implemented_not_verified",
+    "documentation_links": "checked=227 local_links=53 errors=0",
+    "stage0_build_check": "passed; native_output=false",
+    "toolchain_lock": "lock_valid=true; errors=[]; native Linux/ELF unavailable on Windows",
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "contributor_reproduction": "pending",
+    "public_clone_gate": "pending",
+    "implementation_commit": "pending"
+  }
+}

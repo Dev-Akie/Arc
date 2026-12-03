@@ -2891,3 +2891,26 @@ passes. Native Linux/ELF tools remain unavailable on Windows. The live hosted
 configuration evidence and HTTP 401 API limitation are documented in
 `docs/task-025-governance-configuration.md`. Task 26 remains verified, Task 56
 remains explicitly deferred, and Task 111 is the next active task.
+
+## Global Task 111 implementation progress — 2026-12-04
+
+Task 111's unchanged authoritative definition is `Arc.md:8084`: “Implement
+blocks and expression/statement termination rules.” Status remains
+`implemented_not_verified`. Its frozen EBNF/Task 51 syntax is unchanged. The
+test-first contract exposed that the nested `Block` AST span omitted its
+required terminating semicolon; `Parser.parse_statement` now extends the span
+through `;`. Focused tests pass 10/10, covering exact grammar, all simple
+statement terminators, the completed-block span, six negative missing-
+terminator diagnostics, formatting, reference evaluation, and IR verification.
+The test is registered in GitHub Actions and the clean-clone contributor gate.
+
+Task 111's focused tests pass 10/10; related regressions pass 56/56; the
+complete suite passes 567 tests in 592.679 seconds (`OK`); audit and board
+generation pass with 770 tasks and 64 phases/860 tasks, keeping Task 111
+`implemented_not_verified`; docs links pass 227/53/0; Stage 0 and toolchain
+lock checks pass; compileall and `git diff --check` pass. The independent
+public remote-clone gate, implementation commit, and verified-state promotion
+remain pending. Task 56 remains explicitly deferred; Task 111 is the active
+task after verified Tasks 57–110.
+Python remains temporary Stage 0; reference evaluation remains separate from
+native compilation; Arc self-hosting remains the long-term objective.

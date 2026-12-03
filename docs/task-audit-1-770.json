@@ -898,15 +898,15 @@
       "definition": "Implement blocks and expression/statement termination rules.",
       "spec_source": "Arc.md:8084",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
+      "evidence": "compiler/stage0/arc0/parser.py recognizes blocks and statement terminators; docs/task-111-blocks-and-terminators.md, docs/task-111-blocks-and-terminators.json, decisions/0053-task-111-blocks-and-terminators.md, and tests/test_task_111_blocks_and_terminators.py record and exercise the exact Task 111 syntax/AST contract.",
+      "limitation": "Complete tests, generated records, and an independent clean public-clone gate are required before verification."
     },
     {
       "task": 112,
       "definition": "Implement `if`, `else if`, and `else` parsing, including nested conditionals.",
       "spec_source": "Arc.md:8085",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "evidence": "ast.py/parser.py implement the initial control-flow syntax, recovery, and deterministic AST output.",
       "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
@@ -914,7 +914,7 @@
       "definition": "Implement `switch`, `option`, and `default` parsing.",
       "spec_source": "Arc.md:8086",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "evidence": "ast.py/parser.py implement the initial control-flow syntax, recovery, and deterministic AST output.",
       "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
@@ -922,7 +922,7 @@
       "definition": "Implement `repeat` counting, `repeat each`, `while`, and `do while` parsing.",
       "spec_source": "Arc.md:8087",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "evidence": "ast.py/parser.py implement the initial control-flow syntax, recovery, and deterministic AST output.",
       "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
@@ -930,7 +930,7 @@
       "definition": "Implement `break`, `continue`, and `return` parsing.",
       "spec_source": "Arc.md:8088",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "evidence": "ast.py/parser.py implement the initial control-flow syntax, recovery, and deterministic AST output.",
       "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
@@ -938,7 +938,7 @@
       "definition": "Implement syntax error recovery at semicolons and block boundaries without infinite loops.",
       "spec_source": "Arc.md:8089",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "evidence": "ast.py/parser.py implement the initial control-flow syntax, recovery, and deterministic AST output.",
       "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
@@ -946,7 +946,7 @@
       "definition": "Implement AST pretty-print/debug output.",
       "spec_source": "Arc.md:8090",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "evidence": "ast.py/parser.py implement the initial control-flow syntax, recovery, and deterministic AST output.",
       "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {

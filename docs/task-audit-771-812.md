@@ -1969,3 +1969,19 @@ Task 109 is outside this audit's 771–812 range and is verified in the global a
 The verified-state promotion commit `d20b723b15e159e357a3634be1bfe9e07ef50c5e` also passed the public remote-clone gate with all checks passing and both clone and post-check trees clean. This cross-range note does not alter statuses for Tasks 777/791/792/812.
 
 Task 110 is outside this audit's 771–812 range. Its exact definition is at `Arc.md:8083`; it is `verified` after the focused/parser contract, complete suite, generated audit/board, and three independent public clones passed. The verified-state clone of `8677b932b7f975e1d1900d035f94c87b72894b17` reports 151 checks, zero failures, clean clone/tree, and 555 tests with two nested-gate skips. This update does not change Tasks 777/791/792/812.
+
+## Global Task 111 implementation progress — 2026-12-04
+
+Task 111 is individually tracked in the generated Tasks 1–770 audit; it is
+currently `implemented_not_verified`. Its exact definition is preserved at
+`Arc.md:8084`. The focused contract passes 10/10 after a red-first test exposed
+that nested block AST spans omitted the required semicolon. The parser now
+extends that span through `;`; frozen grammar and diagnostic rules are
+unchanged. Related regressions pass 56/56; the complete suite passes 567 tests
+in 592.679 seconds (`OK`); audit and board generate 770 tasks and 64 phases/
+860 tasks while Task 111 remains `implemented_not_verified`; docs links pass
+227/53/0; Stage 0, toolchain lock, compileall, and diff checks pass. The
+public-clone gate and verified-state commit remain pending. This status update
+does not change Tasks 777/791/792/812, Python's temporary Stage 0 role, the
+separate reference evaluator boundary, or the long-term Arc self-hosting
+objective.

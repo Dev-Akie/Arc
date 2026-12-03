@@ -154,8 +154,8 @@ class Parser:
             self.fail(self.peek(), "ARC212", "empty statements are not part of the Arc 0.1 subset")
         if self.check("{"):
             block = self.parse_block()
-            self.expect(";", "ARC261", "expected `;` after the complete nested block")
-            return block
+            terminator = self.expect(";", "ARC261", "expected `;` after the complete nested block")
+            return replace(block, span=self.span_from(block.span or terminator.span, terminator.span))
         if self.check_word("var") or self.check_word("const"):
             return self.parse_variable_declaration()
         if self.looks_like_type_declaration():
