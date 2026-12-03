@@ -1,0 +1,59 @@
+{
+  "schema": "arc-task-108-function-calls-v1",
+  "task": 108,
+  "definition": "Implement function calls and argument lists.",
+  "status": "implemented_not_verified",
+  "syntax_source": "spec/Arc.ebnf",
+  "semantic_policy": "docs/task-055-function-policy.md",
+  "syntax": {
+    "postfix_call": true,
+    "empty_argument_list_allowed": true,
+    "argument_expression": "full Expression",
+    "separator": ",",
+    "argument_order": "source order",
+    "trailing_comma_allowed": false,
+    "composes_with_postfix_operations": ["call", "index", "member", "conversion"]
+  },
+  "ast": {
+    "node": "Call",
+    "fields": ["callee", "arguments", "span"],
+    "span_includes_delimiters": true
+  },
+  "diagnostics": {
+    "malformed_argument_expression": "ARC260",
+    "missing_closing_delimiter": "ARC255"
+  },
+  "tests": {
+    "file": "tests/test_task_108_function_calls.py",
+    "focused_tests": 8,
+    "coverage": [
+      "exact Task 108 definition and normative EBNF",
+      "empty and ordered positional arguments",
+      "full assignment and binary expressions as arguments",
+      "nested calls and argument boundaries",
+      "composition with index and member postfix operations",
+      "AST spans, source ownership, and serialization",
+      "malformed commas and missing closing delimiter"
+    ]
+  },
+  "verification": {
+    "focused": "8 passed",
+    "regressions": "Task 55 and Task 107 plus Task 108: 26/26 passed",
+    "full_suite": "541 tests passed in 569.226 seconds; OK",
+    "generated_audit": "770 individual records; Task 108 remains implemented_not_verified pending public clone",
+    "edition_freeze": "16 authority files; unreviewed_additions=[]; conformance=not_yet_passed",
+    "documentation_links": "checked=221 local_links=53 errors=0",
+    "stage0": "Python 3.13.17 temporary bootstrap; native_output=false",
+    "toolchain": "lock_valid=true; native x86-64/Linux ELF path blocked on current Windows host",
+    "compileall": "passed",
+    "diff_check": "passed",
+    "public_clone_gate": "pending",
+    "commit": "pending"
+  },
+  "boundaries": {
+    "python_role": "temporary Stage 0 bootstrap only",
+    "reference_evaluator_separate_from_compiler": true,
+    "native_output_claimed": false,
+    "self_hosting_claimed": false
+  }
+}

@@ -874,8 +874,8 @@
       "definition": "Implement function calls and argument lists.",
       "spec_source": "Arc.md:8081",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_postfix and compiler/stage0/arc0/ast.py::Call implement zero-argument and positional comma-separated full-expression calls. docs/task-108-function-calls.md, docs/task-108-function-calls.json, decisions/0050-task-108-function-calls.md, and tests/test_task_108_function_calls.py cover nested calls, postfix composition, spans, serialization, and malformed separators/delimiters against spec/Arc.ebnf.",
+      "limitation": "The complete focused/full-suite, generated-audit, synchronized-record, commit/push, and independent public-clone verification cycle is incomplete."
     },
     {
       "task": 109,

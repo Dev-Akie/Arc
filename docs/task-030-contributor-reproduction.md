@@ -66,7 +66,8 @@ The gate runs all currently available repository checks from the clean clone:
 9. The existing clean-build/reproducibility check.
 10. Generation of the individual Tasks 1–770 audit.
 11. Focused lexer and parser/AST contracts, including Global Task 107
-    assignment-expression parsing.
+    assignment-expression parsing and Global Task 108 function-call/argument
+    parsing.
 12. Every valid example's `check`, `ir`, and `fmt --check` command.
 13. Rejection of every invalid fixture.
 14. A final clean-tree check after all generators and checks finish.
