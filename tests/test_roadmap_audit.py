@@ -768,6 +768,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Parser.parse_postfix", task108["evidence"])
         self.assertIn("148/148 checks", task108["evidence"])
         self.assertIn("149/149 checks", task108["evidence"])
+        task109 = records[108]
+        task109_manifest = json.loads((ROOT / "docs" / "task-109-variable-declarations.json").read_text(encoding="utf-8"))
+        self.assertEqual(task109["definition"], "Implement variable and constant declarations.")
+        self.assertEqual(task109["status"], task109_manifest["status"])
+        self.assertIn(task109["status"], {"implemented_not_verified", "verified"})
+        self.assertIn("docs/task-109-variable-declarations.md", task109["evidence"])
+        self.assertIn("Parser.parse_variable_declaration", task109["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
@@ -792,6 +799,9 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("Earliest incomplete task globally:** Task **52", global_audit)
         self.assertIn("Earliest incomplete task globally:** Task **54", global_audit)
         self.assertIn("Earliest incomplete task globally:** Task **55", global_audit)
+        self.assertIn("Task 56 remains the globally earliest incomplete task", global_audit)
+        self.assertIn("is the earliest active, prerequisite-satisfied task", global_audit)
+        self.assertIn("Arc.md:7999", global_audit)
         self.assertIn("Earliest incomplete task in the currently active Part XL phase:** Task", global_audit)
         self.assertIn("Task **777**", global_audit)
         self.assertIn("Tasks **1–48**", global_audit)

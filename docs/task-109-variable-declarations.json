@@ -1,0 +1,53 @@
+{
+  "schema": "arc-task-109-variable-declarations-v1",
+  "task": 109,
+  "definition": "Implement variable and constant declarations.",
+  "status": "implemented_not_verified",
+  "syntax_source": "spec/Arc.ebnf",
+  "semantic_policy": "spec/binding-policy.md (Global Task 41)",
+  "forms": [
+    {"kind": "var", "type_annotation": "optional", "initializer": "required"},
+    {"kind": "const", "type_annotation": "optional", "initializer": "required"},
+    {"kind": "type_first", "mutability": "mutable", "initializer": "required"}
+  ],
+  "terminator": ";",
+  "ast": {
+    "node": "VarDecl",
+    "fields": ["name", "type_ref", "initializer", "is_const", "span"]
+  },
+  "tests": {
+    "file": "tests/test_task_109_variable_declarations.py",
+    "focused_tests": 7,
+    "coverage": [
+      "exact Task 109 definition and normative EBNF",
+      "all inferred and explicitly annotated var/const forms",
+      "global and local type-first forms",
+      "mutable/constant flags and optional TypeRef",
+      "full-expression and array initializers",
+      "source spans, AST ownership, and serialization",
+      "missing names, types, initializers, and semicolons"
+    ]
+  },
+  "verification": {
+    "focused": "7 passed",
+    "binding_regressions": "19 passed (Tasks 41, 108, 109)",
+    "roadmap_audit_tests": "4 passed",
+    "full_suite": "548 tests in 64.798 seconds; OK (skipped=2; nested clean-clone gates guarded)",
+    "generated_audit": "770 individual tasks; Task 109 implemented_not_verified",
+    "project_board": "64 phases; 860 tasks; Task 109 implemented_not_verified",
+    "documentation_links": "checked=223 local_links=53 errors=0",
+    "edition_freeze": "16 files checked; no unreviewed syntax/spec changes",
+    "stage0_build_check": "passed; bootstrap_compiler; native_output=false",
+    "toolchain_lock": "lock_valid=true; native status blocked on Windows host",
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "public_clone_gate": "pending",
+    "commit": "pending"
+  },
+  "boundaries": {
+    "python_role": "temporary Stage 0 bootstrap only",
+    "reference_evaluator_separate_from_compiler": true,
+    "native_output_claimed": false,
+    "self_hosting_claimed": false
+  }
+}
