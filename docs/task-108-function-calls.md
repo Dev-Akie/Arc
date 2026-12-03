@@ -2,7 +2,7 @@
 
 **Authoritative definition:** “Implement function calls and argument lists.” (`Arc.md:8081`)
 
-Status: implemented_not_verified
+Status: verified
 
 ## Scope and authoritative syntax
 
@@ -54,11 +54,18 @@ Focused Task 108 contract: 8/8 passed. Task 55 and Task 107 regressions plus
 Task 108 pass 26/26. The complete local suite passes 541 tests in 569.226
 seconds, `OK`. Edition-freeze validation passes for 16 authority files with no
 unreviewed additions; generated audit contains 770 individual task records
-and currently leaves Task 108 `implemented_not_verified`; documentation links
-pass `checked=221 local_links=53 errors=0`; Stage 0 and toolchain validation
-pass with native output still blocked; compileall and `git diff --check` pass.
-The commit and independent public-clone verification remain pending. No claim
-is made here about native compilation or evaluator/compiler equivalence.
+and classifies Task 108 as `verified`; documentation links pass
+`checked=221 local_links=53 errors=0`; Stage 0 and toolchain validation pass
+with native output still blocked; compileall and `git diff --check` pass. The
+generated project board contains 64 phases and 860 tasks and selects Task 109
+next. The
+independent public clone of evidence commit
+`2f67170f5ea4a9f57303e4a421d3be3f2c779ec4` passed 148/148 checks with a clean
+clone and post-check tree, zero hidden files, 541 tests in 66.233 seconds with
+two expected skips, Task 108 focused 8/8, generated audit 770, and docs
+`221/53/0`. The verified-state record commit's final clone gate is pending.
+No claim is made here about native compilation or evaluator/compiler
+equivalence.
 
 ## Boundaries
 

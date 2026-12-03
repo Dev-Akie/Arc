@@ -2,7 +2,7 @@
   "schema": "arc-task-108-function-calls-v1",
   "task": 108,
   "definition": "Implement function calls and argument lists.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "syntax_source": "spec/Arc.ebnf",
   "semantic_policy": "docs/task-055-function-policy.md",
   "syntax": {
@@ -12,11 +12,20 @@
     "separator": ",",
     "argument_order": "source order",
     "trailing_comma_allowed": false,
-    "composes_with_postfix_operations": ["call", "index", "member", "conversion"]
+    "composes_with_postfix_operations": [
+      "call",
+      "index",
+      "member",
+      "conversion"
+    ]
   },
   "ast": {
     "node": "Call",
-    "fields": ["callee", "arguments", "span"],
+    "fields": [
+      "callee",
+      "arguments",
+      "span"
+    ],
     "span_includes_delimiters": true
   },
   "diagnostics": {
@@ -40,15 +49,16 @@
     "focused": "8 passed",
     "regressions": "Task 55 and Task 107 plus Task 108: 26/26 passed",
     "full_suite": "541 tests passed in 569.226 seconds; OK",
-    "generated_audit": "770 individual records; Task 108 remains implemented_not_verified pending public clone",
+    "generated_audit": "770 individual records; Task 108 verified; Task 109 next",
     "edition_freeze": "16 authority files; unreviewed_additions=[]; conformance=not_yet_passed",
     "documentation_links": "checked=221 local_links=53 errors=0",
     "stage0": "Python 3.13.17 temporary bootstrap; native_output=false",
     "toolchain": "lock_valid=true; native x86-64/Linux ELF path blocked on current Windows host",
     "compileall": "passed",
     "diff_check": "passed",
-    "public_clone_gate": "pending",
-    "commit": "pending"
+    "public_clone_gate": "148/148 passed at evidence commit 2f67170f5ea4a9f57303e4a421d3be3f2c779ec4; clean clone and post-check tree; zero hidden files; 541 tests in 66.233 seconds with 2 expected skips; Task 108 focused 8/8; audit 770; docs 221/53/0",
+    "project_board": "64 phases; 860 tasks; Task 109 next after Task 108 verification",
+    "implementation_evidence_commit": "2f67170f5ea4a9f57303e4a421d3be3f2c779ec4"
   },
   "boundaries": {
     "python_role": "temporary Stage 0 bootstrap only",

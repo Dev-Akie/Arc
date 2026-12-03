@@ -763,9 +763,10 @@ class RoadmapAuditTests(unittest.TestCase):
         task108_manifest = json.loads((ROOT / "docs" / "task-108-function-calls.json").read_text(encoding="utf-8"))
         self.assertEqual(task108["definition"], "Implement function calls and argument lists.")
         self.assertEqual(task108["status"], task108_manifest["status"])
-        self.assertIn(task108["status"], {"implemented_not_verified", "verified"})
+        self.assertEqual(task108["status"], "verified")
         self.assertIn("docs/task-108-function-calls.md", task108["evidence"])
         self.assertIn("Parser.parse_postfix", task108["evidence"])
+        self.assertIn("148/148 checks", task108["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

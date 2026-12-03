@@ -51,6 +51,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "generate_task_audit.py",
             "check_reproducible_stage0.py",
             "check_clean_checkout_stage0.py",
+            "generate_project_board.py",
             "tests.test_task_87_token_enum",
             "tests.test_task_88_whitespace_newlines",
             "tests.test_task_89_comments",

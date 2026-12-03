@@ -62,6 +62,17 @@ class Task108FunctionCallTests(unittest.TestCase):
         self.assertEqual(manifest["definition"], TASK_DEFINITION)
         self.assertIn(manifest["status"], {"implemented_not_verified", "verified"})
         self.assertEqual(manifest["tests"]["focused_tests"], 8)
+        if manifest["status"] == "verified":
+            self.assertIn("148/148 passed", manifest["verification"]["public_clone_gate"])
+            self.assertEqual(manifest["verification"]["implementation_evidence_commit"], "2f67170f5ea4a9f57303e4a421d3be3f2c779ec4")
+            board = json.loads((ROOT / "docs" / "project-board.json").read_text(encoding="utf-8"))
+            board_tasks = {
+                task["id"]: task
+                for phase in board["phases"]
+                for task in phase["tasks"]
+            }
+            self.assertEqual(board_tasks[108]["status"], "verified")
+            self.assertEqual(board_tasks[109]["status"], "implemented_not_verified")
         self.assertIn("Task 55", decision_path.read_text(encoding="utf-8"))
 
     def test_empty_argument_list_builds_a_zero_argument_call(self):

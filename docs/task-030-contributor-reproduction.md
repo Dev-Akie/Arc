@@ -64,7 +64,8 @@ The gate runs all currently available repository checks from the clean clone:
    blocker status.
 8. The complete unit/integration suite.
 9. The existing clean-build/reproducibility check.
-10. Generation of the individual Tasks 1–770 audit.
+10. Generation of the individual Tasks 1–770 audit and the 64-phase,
+    860-task repository-controlled project board.
 11. Focused lexer and parser/AST contracts, including Global Task 107
     assignment-expression parsing and Global Task 108 function-call/argument
     parsing.

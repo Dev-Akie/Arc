@@ -745,7 +745,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8080`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 108: `implemented_not_verified`
+### Task 108: `verified`
 
 - Definition: Implement function calls and argument lists.
 - Source: `Arc.md:8081`
