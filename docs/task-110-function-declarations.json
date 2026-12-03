@@ -1,0 +1,63 @@
+{
+  "schema": "arc-task-110-function-declarations-v1",
+  "task": 110,
+  "definition": "Implement function declarations, parameters, and return annotations.",
+  "status": "implemented_not_verified",
+  "grammar_source": "spec/Arc.ebnf:20-24 and Type production",
+  "type_policy": "Global Task 42; spec/type-annotation-policy.md",
+  "function_policy": "Global Task 55; spec/function-policy.md",
+  "syntax": {
+    "return_type": "required; explicit Type before function name",
+    "parameters": "optional ordered comma-separated Type Identifier list",
+    "visibility": ["public", "private", "protected", "internal"],
+    "default_visibility": "internal",
+    "body": "Block",
+    "terminator": ";"
+  },
+  "ast": {
+    "function_node": "FunctionDecl",
+    "function_fields": ["name", "return_type", "parameters", "body", "visibility", "span", "documentation"],
+    "parameter_node": "Parameter",
+    "parameter_fields": ["name", "type_ref", "span"],
+    "type_node": "TypeRef",
+    "array_type_span_includes_suffix": true
+  },
+  "tests": {
+    "file": "tests/test_task_110_function_declarations.py",
+    "focused_tests": 7,
+    "coverage": [
+      "exact Task 110 definition and normative grammar",
+      "all built-in return and parameter types",
+      "all visibility forms and default internal visibility",
+      "ordered and empty parameter lists",
+      "complete function and array-type source spans",
+      "AST serialization and ownership",
+      "malformed headers, delimiters, body, and semicolon diagnostics"
+    ]
+  },
+  "verification": {
+    "focused": "7 passed",
+    "related_regressions": "45 passed (Tasks 42, 55, 102, 103, 108, 109, 110)",
+    "roadmap_audit": "4 passed in 249.994 seconds; Task 30 clean-copy contributor reproduction included",
+    "full_suite": "555 tests in 62.077 seconds; OK (skipped=2; nested clone gates guarded)",
+    "generated_audit": "770 individual tasks; Task 110 implemented_not_verified",
+    "project_board": "64 phases; 860 tasks; Task 109 verified; Tasks 110 and 111 implemented_not_verified",
+    "documentation_links": "checked=225 local_links=53 errors=0",
+    "stage0_build_check": "passed; bootstrap_compiler; native_output=false",
+    "toolchain_lock": "lock_valid=true; native status blocked on Windows host",
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "public_clone_gate": "pending",
+    "evidence_sync_clone_gate": "pending",
+    "verified_state_clone_gate": "pending",
+    "implementation_commit": "pending",
+    "evidence_sync_commit": "pending"
+  },
+  "boundaries": {
+    "python_role": "temporary Stage 0 bootstrap only",
+    "reference_evaluator_separate_from_compiler": true,
+    "native_compilation_claimed": false,
+    "self_hosting_claimed": false,
+    "scope": "parser syntax and AST only; Task 42/55 semantics remain separately specified"
+  }
+}

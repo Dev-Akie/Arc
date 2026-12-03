@@ -82,8 +82,9 @@ class Task109VariableDeclarationTests(unittest.TestCase):
                     for phase in board["phases"]
                     for task in phase["tasks"]
                 }
+                task110 = json.loads((ROOT / "docs" / "task-110-function-declarations.json").read_text(encoding="utf-8"))
                 self.assertEqual(board_tasks[109]["status"], "verified")
-                self.assertEqual(board_tasks[110]["status"], "implemented_not_verified")
+                self.assertEqual(board_tasks[110]["status"], task110["status"])
         self.assertIn("Task 41", decision_path.read_text(encoding="utf-8"))
 
     def test_all_keyword_led_forms_preserve_mutability_annotation_and_initializer(self):

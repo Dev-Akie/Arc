@@ -254,6 +254,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
             "variable and constant declaration contract",
             [sys.executable, "-m", "unittest", "tests.test_task_109_variable_declarations", "-q"],
         ),
+        (
+            "function declaration, parameter, and return annotation contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_110_function_declarations", "-q"],
+        ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),
     )

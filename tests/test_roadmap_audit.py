@@ -775,6 +775,12 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(task109["status"], "verified")
         self.assertIn("docs/task-109-variable-declarations.md", task109["evidence"])
         self.assertIn("Parser.parse_variable_declaration", task109["evidence"])
+        task110 = records[109]
+        task110_manifest = json.loads((ROOT / "docs" / "task-110-function-declarations.json").read_text(encoding="utf-8"))
+        self.assertEqual(task110["definition"], "Implement function declarations, parameters, and return annotations.")
+        self.assertEqual(task110["status"], task110_manifest["status"])
+        self.assertIn("docs/task-110-function-declarations.md", task110["evidence"])
+        self.assertIn("Parser.parse_function_after_header", task110["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

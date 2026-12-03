@@ -93,6 +93,7 @@ class Parser:
         return Program(declarations, span)
 
     def parse_declaration(self) -> object:
+        declaration_start = self.peek().span
         if self.check_word("function"):
             self.fail(self.peek(), "ARC200", "the `function` declaration keyword is obsolete; put the return type before the function name", "Use `public int name(...) { ... };`.")
         if self.check_word("var") or self.check_word("const"):
@@ -105,7 +106,7 @@ class Parser:
         type_ref = self.parse_type()
         name_token = self.expect_identifier("ARC202", "expected a declaration name after the type")
         if self.match("("):
-            return self.parse_function_after_header(name_token, type_ref, visibility)
+            return self.parse_function_after_header(name_token, type_ref, visibility, declaration_start)
         if visibility != "internal":
             self.fail(name_token, "ARC203", "a visibility modifier is only valid on a function in Arc 0.1")
         initializer = None
@@ -116,7 +117,13 @@ class Parser:
         self.expect(";", "ARC205", "expected `;` after the declaration")
         return VarDecl(name_token.lexeme, type_ref, initializer, False, self.span_from(type_ref.span or name_token.span, self.previous().span))
 
-    def parse_function_after_header(self, name_token: Token, return_type: TypeRef, visibility: str) -> FunctionDecl:
+    def parse_function_after_header(
+        self,
+        name_token: Token,
+        return_type: TypeRef,
+        visibility: str,
+        declaration_start: SourceSpan,
+    ) -> FunctionDecl:
         parameters: list[Parameter] = []
         if not self.check(")"):
             while True:
@@ -128,7 +135,7 @@ class Parser:
         self.expect(")", "ARC207", "expected `)` after function parameters")
         body = self.parse_block()
         self.expect(";", "ARC208", "expected `;` after the complete function declaration")
-        return FunctionDecl(name_token.lexeme, return_type, parameters, body, visibility, self.span_from(return_type.span or name_token.span, self.previous().span))
+        return FunctionDecl(name_token.lexeme, return_type, parameters, body, visibility, self.span_from(declaration_start, self.previous().span))
 
     def parse_variable_declaration(self) -> VarDecl:
         keyword = self.advance()
@@ -323,10 +330,12 @@ class Parser:
             self.fail(token, "ARC252", "expected a type name")
         self.advance()
         array = False
+        type_span = token.span
         if self.match("["):
-            self.expect("]", "ARC253", "expected `]` in an array type")
+            closing = self.expect("]", "ARC253", "expected `]` in an array type")
             array = True
-        return TypeRef(token.lexeme, array, token.span)
+            type_span = self.span_from(token.span, closing.span)
+        return TypeRef(token.lexeme, array, type_span)
 
     def parse_expression(self) -> object:
         return self.parse_assignment()

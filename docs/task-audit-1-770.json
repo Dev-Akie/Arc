@@ -890,64 +890,64 @@
       "definition": "Implement function declarations, parameters, and return annotations.",
       "spec_source": "Arc.md:8083",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_declaration, Parser.parse_function_after_header, and Parser.parse_type implement type-first function declarations, explicit return/parameter TypeRefs, optional visibility, ordered parameters, block bodies, and the required semicolon. docs/task-110-function-declarations.md, docs/task-110-function-declarations.json, decisions/0052-task-110-function-declarations.md, and tests/test_task_110_function_declarations.py define and exercise the exact spec/Arc.ebnf contract and source spans.",
+      "limitation": "Task-specific focused/regression/full-suite checks, synchronized public-clone evidence, and generated audit promotion are incomplete."
     },
     {
       "task": 111,
       "definition": "Implement blocks and expression/statement termination rules.",
       "spec_source": "Arc.md:8084",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
       "task": 112,
       "definition": "Implement `if`, `else if`, and `else` parsing, including nested conditionals.",
       "spec_source": "Arc.md:8085",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
       "task": 113,
       "definition": "Implement `switch`, `option`, and `default` parsing.",
       "spec_source": "Arc.md:8086",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
       "task": 114,
       "definition": "Implement `repeat` counting, `repeat each`, `while`, and `do while` parsing.",
       "spec_source": "Arc.md:8087",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
       "task": 115,
       "definition": "Implement `break`, `continue`, and `return` parsing.",
       "spec_source": "Arc.md:8088",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
       "task": 116,
       "definition": "Implement syntax error recovery at semicolons and block boundaries without infinite loops.",
       "spec_source": "Arc.md:8089",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
       "task": 117,
       "definition": "Implement AST pretty-print/debug output.",
       "spec_source": "Arc.md:8090",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "ast.py/parser.py implement the initial blocks, control flow, recovery, and deterministic AST output.",
+      "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
     },
     {
       "task": 118,
