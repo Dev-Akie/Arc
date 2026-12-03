@@ -44,7 +44,7 @@ class Task43OperatorPolicyTests(unittest.TestCase):
         self.assertIn("bitwise and shift forms are selected", record)
         self.assertIn("is not selected for arc 0.1", record)
 
-    def test_source_policy_matches_the_stage0_parser_inventory_and_freezes_future_forms(self):
+    def test_source_policy_matches_the_stage0_execution_inventory_and_freezes_future_forms(self):
         self.assertEqual(ASSIGNMENT_OPERATORS, operator_policy.STAGE0_ASSIGNMENT_OPERATORS)
         self.assertEqual(
             operator_policy.STAGE0_IMPLEMENTED_OPERATORS,

@@ -17,7 +17,7 @@ ARC_01_EQUALITY_OPERATORS = frozenset({"==", "!="})
 ARC_01_LOGICAL_CANONICAL_OPERATORS = frozenset({"&&", "||"})
 ARC_01_LOGICAL_ALIASES = frozenset({"and", "or"})
 ARC_01_LOGICAL_OPERATORS = ARC_01_LOGICAL_CANONICAL_OPERATORS | ARC_01_LOGICAL_ALIASES
-ARC_01_UNARY_OPERATORS = frozenset({"!", "+", "-"})
+ARC_01_UNARY_OPERATORS = frozenset({"!", "~", "+", "-"})
 ARC_01_BITWISE_OPERATORS = frozenset({"&", "|", "^", "~"})
 ARC_01_SHIFT_OPERATORS = frozenset({"<<", ">>"})
 ARC_01_ASSIGNMENT_OPERATORS = frozenset({"="})
@@ -85,10 +85,11 @@ ARC_01_SELECTED_OPERATORS = frozenset(
     | set(ARC_01_COMPOUND_ASSIGNMENT_OPERATORS)
 )
 
-# These are the forms that the current temporary Python Stage 0 can parse,
-# type-check, evaluate, and lower.  They are deliberately kept separate from
-# the selected 0.1 vocabulary so a policy freeze cannot be misreported as
-# native compilation or as a completed implementation of future operators.
+# These are the forms that the current temporary Python Stage 0 can type-check,
+# evaluate, and lower. The parser builds syntax ASTs for all Arc 0.1 unary
+# forms, including the syntax-only bitwise complement; keeping the executable
+# subset separate prevents parser coverage from being misreported as runtime
+# support, native compilation, or a completed implementation of future ops.
 STAGE0_ASSIGNMENT_OPERATORS = frozenset({"=", "+=", "-=", "*=", "/=", "%="})
 STAGE0_UNARY_OPERATORS = frozenset({"!", "+", "-"})
 STAGE0_BINARY_OPERATORS = frozenset(

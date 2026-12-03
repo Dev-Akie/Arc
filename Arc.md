@@ -16146,3 +16146,18 @@ Global Task 104 is verified against its exact definition at `Arc.md:8077`: “Im
 Implementation and evidence commit `b75e3baf505cbf46e70472a4c9780fbb27607ad6` is pushed. Its independent public-clone gate passes all 144 checks with a clean clone and post-check tree, no hidden local files, a remote 505-test suite in 71.411 seconds with two expected skips, Task 104 focused 7/7, Task 103 regression 7/7, generated audit 770 tasks, and documentation `checked=213 local_links=53 errors=0`. Stage 0 remains Python `bootstrap_compiler` with `native_output=false`; the toolchain lock is valid and native x86-64/Linux ELF output remains blocked. Task 105, “Implement unary expressions,” is the next global task and has not started.
 
 Python remains the temporary Stage 0 bootstrap; the reference evaluator remains separate from compiler/native compilation; native output and Arc self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791 remain `implemented_not_verified`, Task 792 remains `partially_implemented`, and Task 812 remains `completed_out_of_sequence`.
+
+## Current authoritative update during Global Task 105 implementation
+
+Global Task 105 is the earliest incomplete task. Its exact definition at `Arc.md:8078` is “Implement unary expressions.” The normative Arc 0.1 production in `spec/Arc.ebnf:96-98` selects prefix `!`, `~`, `+`, and `-`, with recursive operands.
+
+The test-first run added nine focused cases and was red: five failed because the task evidence was absent and `~` was not parsed. The parser now uses `ARC_01_UNARY_OPERATORS` to construct the existing recursive `Unary` nodes for all four selected forms. Focused tests pass 9/9 and verify right-to-left prefix chains, full spans, binary precedence, postfix/parenthesized operands, malformed operands, and the Arc 0.1 exclusions for `&` and `*`.
+
+Task 105 is still `implemented_not_verified`. The new `~` AST is syntax coverage only: the Stage 0 executable unary subset remains `!`, `+`, and `-`; checking `~` fails with ARC336. The evaluator and lowering are not claimed to support it. Task 43 and Task 69 records now distinguish parse-only `~` from execution support. Full-suite, generated-audit, commit/push, and independent public-clone evidence remain pending. Task 106 must not start before Task 105 is verified.
+
+Python remains the temporary Stage 0 bootstrap, the reference evaluator remains separate from compiler/native compilation, and native output/self-hosting are not claimed. Task 56 remains `deferred`, Tasks 777 and 791 remain `implemented_not_verified`, Task 792 remains `partially_implemented`, and Task 812 remains `completed_out_of_sequence`.
+## Local verification update during Global Task 105
+
+Global Task 105 remains `implemented_not_verified`. Its focused unary contract passes 9/9. Task 43 operator policy passes 4/4, Task 44 precedence policy 4/4, Task 69 precedence matrix 6/6, Task 73 freeze 5/5, Task 104 regression 7/7, and compiler/IR regressions 22/22. The complete local suite passes 514 tests in 63.566 seconds with `OK` and two expected skips under the contributor-gate environment.
+
+The 770-record audit and 64-phase/860-task board generate successfully. Documentation links pass `checked=215 local_links=53 errors=0`. The edition-freeze checker verifies all 16 authority hashes; `unreviewed_additions=[]` and conformance remains `not_yet_passed`. Stage 0 is Python 3.13.17 `bootstrap_compiler` with `native_output=false`; toolchain validation is valid with native status `blocked`; compileall and `git diff --check` pass. Implementation commit, push, and independent public-clone verification remain pending. Task 106 must not start yet.

@@ -36,6 +36,19 @@ review state.
 
 No unreviewed syntax additions are present in the current frozen manifest.
 
+## Reviewed implementation-boundary update — 2026-12-03
+
+Task 105 adds parser/AST recognition for prefix `~`, which was already present
+in the frozen Arc 0.1 grammar and selected operator inventory. It does not add
+or alter syntax: the Stage 0 checker still rejects `~` with `ARC336`, and no
+reference-evaluator, lowering, or native execution support is claimed. The
+updated `spec/operator-policy.md` only distinguishes syntax parsing from
+execution status; its operator selection is unchanged. Its reviewed digest is
+refreshed in `spec/arc-0.1-edition.json`, and
+`decisions/0047-task-105-unary-expressions.md` records the implementation
+decision. `unreviewed_additions` remains empty, and the first conformance-suite
+state remains `not_yet_passed`.
+
 ## Evidence
 
 - `spec/arc-0.1-edition.json` contains the edition identity, exact definition,

@@ -15,8 +15,10 @@ Stage 0 bootstrap. The source-level inventory is centralized in
 separate reference evaluator, and target-independent lowering expose the
 implemented subset explicitly.
 
-The selected language contract and the current implementation status are
-separate facts:
+The selected language contract, parser AST coverage, and executable Stage 0
+support are separate facts. Task 105 adds AST parsing for all Arc 0.1 unary
+forms; `~` remains outside the temporary compiler's type-checker, evaluator,
+and lowering support:
 
 | Category | Arc 0.1 selected forms | Stage 0 status |
 | --- | --- | --- |
@@ -24,15 +26,17 @@ separate facts:
 | Comparison | `<`, `<=`, `>`, `>=` | Implemented and tested for numeric/string ordering |
 | Equality | `==`, `!=` | Implemented and tested for matching values |
 | Logical | `&&`, `||`; readable aliases `and`, `or`; unary `!` | Implemented; `&&`/`||` short-circuit in the evaluator |
-| Bitwise | `&`, `|`, `^`; unary `~` | Selected for 0.1; Stage 0 implementation is later work |
+| Bitwise | `&`, `|`, `^`; unary `~` | `~` parses into a unary AST under Task 105 but is not executable; binary bitwise forms and runtime semantics remain later work |
 | Shift | `<<`, `>>` | Selected for 0.1; Stage 0 implementation is later work |
 | Assignment | `=` | Implemented and tested for mutable lvalues |
 | Compound assignment | `+=`, `-=`, `*=`, `/=`, `%=` | Implemented and tested; `string += string` is the existing concatenation case |
 
 The bitwise and shift entries are selected language features, not deferred
-from Arc 0.1. Their absence from the current Stage 0 parser/evaluator is
-recorded honestly and belongs to later implementation work. A source program
-using them must not be silently accepted or described as working today.
+from Arc 0.1. The Stage 0 parser now records unary `~` as syntax in the AST,
+but the type checker rejects it as unsupported and the reference evaluator
+and lowering do not execute it. Binary bitwise and shift forms remain outside
+the Stage 0 parser. A source program using these features must not be
+described as executable today.
 
 ## Deliberate exclusions from this freeze
 
@@ -70,8 +74,9 @@ using them must not be silently accepted or described as working today.
 `tests/test_task_43_operator_policy.py` checks the exact definition, every
 operator category, the centralized source inventory, current public
 reference-path behavior, and negative Stage 0 behavior for selected bitwise
-and shift forms. Passing this test verifies the policy freeze and the honest
-Stage 0 boundary. It is not native compilation, is not evaluator/native
+and shift forms. `tests/test_task_105_unary_expressions.py` separately checks
+that all four Arc 0.1 prefix operators parse into AST nodes while `~` remains
+non-executable. This is not native compilation or evaluator/native
 equivalence, does not make Python permanent, and does not establish Arc
 self-hosting.
 

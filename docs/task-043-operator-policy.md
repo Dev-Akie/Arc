@@ -30,22 +30,25 @@ compound-assignment forms selected.
 
 ## Implementation boundary
 
-The existing Stage 0 compiler/evaluator currently implements arithmetic,
+The existing Stage 0 compiler/evaluator implements arithmetic,
 comparison/equality, logical, assignment, and the five arithmetic compound
-forms. Bitwise and shift operators are selected for Arc 0.1 but are not yet
-implemented by Stage 0; negative tests prove that they are rejected rather
-than silently claimed as working. This is a policy milestone, not an
-implementation claim for the later operator implementation tasks.
+forms. Task 105 subsequently added parser AST support for unary `~`, but the
+Stage 0 type checker rejects it and the evaluator/lowering do not execute it.
+Binary bitwise and shift forms remain unimplemented by Stage 0; negative tests
+prove the compiler rejects those forms rather than silently claiming support.
+This is a policy milestone, not an implementation claim for later operator
+execution work.
 
 Bitwise and shift forms are selected for Arc 0.1; their Stage 0 implementation
 is intentionally pending.
 
 `**` is not selected for Arc 0.1.
 
-The parser now imports the Stage 0 assignment and unary inventories from the
-policy module. This is a source-level drift guard and does not change existing
-parse behavior. The evaluator remains a separate semantic oracle, and the
-target-independent IR/lowering path remains compiler-owned and non-native.
+The parser imports the Stage 0 assignment inventory and the complete Arc 0.1
+unary syntax inventory. Unary `~` constructs an AST node for parser coverage;
+the separate executable Stage 0 unary inventory intentionally excludes it.
+The evaluator remains a separate semantic oracle, and the target-independent
+IR/lowering path remains compiler-owned and non-native.
 
 ## Evidence matrix
 
@@ -54,7 +57,7 @@ target-independent IR/lowering path remains compiler-owned and non-native.
 | Arithmetic | `ARC_01_ARITHMETIC_OPERATORS`, checker/evaluator/lowering behavior, and the public reference-path test | Checked signed-64-bit/floating behavior remains governed by later numeric tasks |
 | Comparison/equality | Separate source sets plus checker/evaluator tests | No native code generation claim |
 | Logical | Canonical/alias sets, `!` unary set, and short-circuit evaluator behavior | Full sequencing remains Task 45/46 scope |
-| Bitwise/shift | Frozen selected sets with an explicit Stage 0-not-yet-implemented status | Later implementation must add typing, runtime, lowering, and conformance evidence |
+| Bitwise/shift | Frozen selected sets; `~` parses into a Unary AST under Task 105 but fails Stage 0 type checking; binary bitwise/shift remain rejected | Later implementation must add typing, runtime, lowering, and conformance evidence |
 | Assignment/compound assignment | Central policy set, parser import, checker/evaluator behavior, and passing execution test | Lvalue/definite-initialization details remain later policy tasks |
 | Exclusions | Explicit `**`, `not`, null/range/pipeline/reference/pointer and increment/decrement decisions | No accidental Arc 1.x syntax expansion |
 

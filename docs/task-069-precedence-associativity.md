@@ -25,10 +25,10 @@ manifest. It enumerates:
 - all 34 associativity rules, with the binary, prefix, and postfix families
   recorded separately.
 
-The manifest distinguishes normative policy rows from the current temporary Python Stage 0
-parser subset. It retains selected bitwise/shift rows and prefix `~`
-as policy cases without pretending that those forms are already executable in
-Stage 0.
+The manifest distinguishes normative policy rows from the temporary Python Stage 0
+execution subset. It retains selected bitwise/shift rows and
+prefix `~` as policy cases without pretending that those forms are executable
+in Stage 0. Task 105 separately verifies parsing `~` into the AST.
 
 ## Test cases
 
@@ -46,7 +46,8 @@ surface:
 
 The parser checks inspect the AST before semantic type checking so a policy
 pair is not silently omitted merely because the current Stage 0 type checker
-does not execute every selected 0.1 operator. Existing Task 44 and Task 64
+does not execute every selected 0.1 operator. Task 105 separately checks the
+syntax-only prefix `~` case. Existing Task 44 and Task 64
 behavior tests continue to cover reference-evaluator results, expression
 sequencing, short-circuiting, and typed-IR equivalence for the supported
 runtime subset.
@@ -95,8 +96,10 @@ the reference evaluator remains separate from compiler/native compilation;
 and this task does not claim evaluator/native equivalence, permanent Python,
 native output, or an Arc-written/self-hosted compiler.
 
-The selected bitwise/shift forms and prefix `~` remain policy-only because
-their later Stage 0 execution work is not silently pulled into this task.
+The selected bitwise/shift forms and prefix `~` remain outside executable
+Stage 0 semantics because their later implementation work is not silently
+pulled into this task. Task 105 now parses prefix `~` into an AST node, while
+the checker, evaluator, and lowering still reject execution support.
 The excluded `**` operator has no manifest row and remains rejected because
 Arc 0.1 defines no exact power precedence or associativity for it.
 

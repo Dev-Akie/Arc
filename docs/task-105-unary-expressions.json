@@ -1,0 +1,52 @@
+{
+  "schema": "arc-task-105-unary-expressions-v1",
+  "task": 105,
+  "definition": "Implement unary expressions.",
+  "status": "implemented_not_verified",
+  "authoritative_grammar": "spec/Arc.ebnf:96-98 UnaryExpression/UnaryOperator",
+  "source": "compiler/stage0/arc0/parser.py",
+  "policy_source": "compiler/stage0/arc0/operator_policy.py",
+  "operators": ["!", "~", "+", "-"],
+  "ast_contract": {
+    "node": "Unary",
+    "operand": "recursively parsed UnaryExpression",
+    "associativity": "prefix chains nest right-to-left",
+    "span": "prefix operator through the full operand span",
+    "precedence": "prefix unary binds more tightly than Stage 0 binary operators",
+    "postfix_operands": ["call", "index", "member", "conversion"],
+    "parenthesized_operands": "retain Task 104 delimiter-inclusive span"
+  },
+  "implementation_boundary": {
+    "tilde": "parses into Unary AST; Stage 0 type checking rejects it with ARC336; no evaluator/lowering support is claimed",
+    "excluded_prefixes": ["&", "*"],
+    "missing_operand": "ARC260"
+  },
+  "verification": {
+    "focused_test": "tests/test_task_105_unary_expressions.py",
+    "test_first_red": "Nine initial tests ran; five failed because the Task 105 artifacts were missing and parser rejected tilde.",
+    "focused_result": "9/9 passed",
+    "regression_tests": {
+      "task_43_operator_policy": "4/4 passed",
+      "task_44_precedence_policy": "4/4 passed",
+      "task_69_precedence_associativity": "6/6 passed",
+      "task_73_edition_freeze": "5/5 passed",
+      "task_104_primary_expressions": "7/7 passed",
+      "compiler_and_ir": "22/22 passed"
+    },
+    "local_suite": "514 tests in 63.566 seconds; OK; 2 expected skips",
+    "generated_audit": "770 task records; Task 105 remains implemented_not_verified",
+    "project_board": "64 phases and 860 tasks",
+    "documentation": "checked=215 local_links=53 errors=0",
+    "edition_freeze": "verified arc-edition-freeze-v1; 16 authority files; Task 73 focused 5/5; unreviewed_additions=[]; conformance=not_yet_passed",
+    "stage0": "Python 3.13.17 bootstrap_compiler; native_output=false",
+    "toolchain": "lock_valid=true; native status=blocked",
+    "compileall": "passed",
+    "diff_check": "passed",
+    "remote_gate": "pending commit/push and independent public clone"
+  },
+  "boundaries": [
+    "Python is temporary Stage 0 only.",
+    "The reference evaluator remains separate from compiler/native compilation.",
+    "No native-output, permanent-Python, evaluator/compiler-equivalence, or self-hosting claim is made."
+  ]
+}

@@ -36,9 +36,9 @@ from .ast import (
 )
 from .diagnostics import CompilerFailure, DiagnosticBag
 from .operator_policy import (
+    ARC_01_UNARY_OPERATORS,
     STAGE0_ASSIGNMENT_OPERATORS,
     STAGE0_BINARY_PRECEDENCE,
-    STAGE0_UNARY_OPERATORS,
 )
 from .source import SourceSpan
 from .tokens import Token
@@ -349,7 +349,7 @@ class Parser:
         return left
 
     def parse_unary(self) -> object:
-        if self.peek().lexeme in STAGE0_UNARY_OPERATORS:
+        if self.peek().lexeme in ARC_01_UNARY_OPERATORS:
             operator = self.advance()
             operand = self.parse_unary()
             return Unary(operator.lexeme, operand, self.span_from(operator.span, operand.span))

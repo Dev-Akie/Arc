@@ -850,8 +850,8 @@
       "definition": "Implement unary expressions.",
       "spec_source": "Arc.md:8078",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "compiler/stage0/arc0/parser.py Parser.parse_unary builds recursive Unary AST nodes for the Arc 0.1 prefix operators !, ~, +, and -. docs/task-105-unary-expressions.md, docs/task-105-unary-expressions.json, decisions/0047-task-105-unary-expressions.md, and tests/test_task_105_unary_expressions.py cover all four operators, including syntax-only tilde. Focused tests pass 9/9 and the full suite passes 514 tests with two skips.",
+      "limitation": "Task 105 remains implemented_not_verified until its implementation/evidence is committed and pushed, and the independent public-clone gate passes."
     },
     {
       "task": 106,

@@ -17,7 +17,7 @@
     "spec/identifier-policy.md": "c99de80ed3edb902cc1a69c9974a942379db1cfa1ff35377cfc71f2f01461ae2",
     "spec/string-policy.md": "85711d864b317c5d06f8621ab3353e3df39e73a38197d3e0a62a582ea1b4cd89",
     "spec/numeric-literal-policy.md": "5f46c391f35c5da14c743daf36797a6507dc20bb54791fb3f7654df819558c08",
-    "spec/operator-policy.md": "dcafef052e308a654b9b99333f6c5bafd587ba4f1f8ed9235a44266cd29f75c6",
+    "spec/operator-policy.md": "fa0e5cb93ca131ac68ee1ffe579d8ed116cef1fc39111763324b39724a74a0bc",
     "spec/binding-policy.md": "25ac5c0ac1ffc7e08589331c6797a498f4c1914e9b8c3664a4b4df7709630d3d",
     "spec/function-policy.md": "879626e545dc020e7daed1c87a75fb092e2b9c82c22264b64f3f6e568c604329",
     "decisions/0003-arc-0.1-language-subset.md": "def4001149589afa8bac6a1f0b1961e63635180d5bce6b019d54f5888b75bbce",

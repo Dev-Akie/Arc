@@ -106,3 +106,14 @@ remains separate from compiler/native compilation and is not native
 compilation. No native output, permanent Python implementation,
 evaluator/native equivalence, or Arc self-hosting claim is made by this task.
 Task 74's bootstrap-choice work remains separate.
+
+## Reviewed implementation-boundary update — 2026-12-03
+
+Task 105 implements parser/AST recognition for prefix `~`, already selected
+by the frozen Arc 0.1 grammar and operator inventory. No language syntax or
+operator-selection decision changed: `~` remains rejected by Stage 0 checking
+with `ARC336`, and runtime, lowering, and native support are not claimed. The
+operator-policy document's implementation-status wording was clarified and
+its digest refreshed through the required reviewed-manifest process.
+`unreviewed_additions` remains empty, and first conformance remains
+`not_yet_passed`.

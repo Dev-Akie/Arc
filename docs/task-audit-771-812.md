@@ -1886,3 +1886,10 @@ skips, a clean clone/tree, no hidden files, a generated 770-task audit, and
 docs links `checked=213 local_links=53 errors=0`. Task 105 is the next global
 task and has not started. This does not change Task 777, Task 791, Task 792,
 or Task 812.
+
+## Cross-range context during Global Task 105 implementation
+
+Global Task 105 is outside this Part XL range. Its exact definition is `Arc.md:8078`: “Implement unary expressions.” The Arc 0.1 EBNF selects `!`, `~`, `+`, and `-`; the parser now constructs recursive Unary AST nodes for all four, with full spans. Its focused contract passes 9/9. The `~` form is parse-only and fails Stage 0 checking with ARC336; native execution is not claimed. Task 105 remains `implemented_not_verified` pending full suite, synchronized audit, commit/push, and public-clone verification. Task 106 has not started. This does not change Task 777, Task 791, Task 792, or Task 812.
+## Local verification update during Global Task 105
+
+Task 105 remains `implemented_not_verified` after local verification. Its focused contract passes 9/9; Task 43/44/69/73/104 and compiler/IR regressions pass 48/48; the full suite passes 514 tests in 63.566 seconds with two expected skips; the generated global audit has 770 records; and the public board has 64 phases/860 tasks. The Task 73 edition freeze passes, with no unreviewed syntax additions and conformance still `not_yet_passed`. Task 106 has not started. Task 777, Task 791, Task 792, and Task 812 classifications are unchanged.
