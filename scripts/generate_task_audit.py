@@ -2629,6 +2629,8 @@ def task_108_record_is_verified() -> bool:
         and manifest.get("status") == "verified"
         and "148/148 passed" in manifest.get("verification", {}).get("public_clone_gate", "")
         and bool(manifest.get("verification", {}).get("implementation_evidence_commit"))
+        and "149/149 passed" in manifest.get("verification", {}).get("verified_state_clone_gate", "")
+        and manifest.get("verification", {}).get("verified_state_commit") == "0b14d7be71cc2129b9681958fc973bd6ea4292d8"
     )
 
 
@@ -4039,7 +4041,7 @@ def classify(
             108,
             108,
             "verified",
-            "compiler/stage0/arc0/parser.py::Parser.parse_postfix parses zero-argument and positional comma-separated full-expression calls into Call nodes, composes calls with the other frozen postfix operations, preserves source order and spans, and rejects malformed separators/delimiters. docs/task-108-function-calls.md, docs/task-108-function-calls.json, decisions/0050-task-108-function-calls.md, and tests/test_task_108_function_calls.py verify the exact Task 108 definition against spec/Arc.ebnf. The independent public clone of evidence commit 2f67170f5ea4a9f57303e4a421d3be3f2c779ec4 passed 148/148 checks with a clean clone/tree, zero hidden files, 541 tests in 66.233 seconds with two expected skips, Task 108 focused 8/8, audit 770, and docs 221/53/0. Task 55 remains the separate named-function semantic policy; this is parser/AST evidence, not native compilation.",
+            "compiler/stage0/arc0/parser.py::Parser.parse_postfix parses zero-argument and positional comma-separated full-expression calls into Call nodes, composes calls with the other frozen postfix operations, preserves source order and spans, and rejects malformed separators/delimiters. docs/task-108-function-calls.md, docs/task-108-function-calls.json, decisions/0050-task-108-function-calls.md, and tests/test_task_108_function_calls.py verify the exact Task 108 definition against spec/Arc.ebnf. The independent public clone of evidence commit 2f67170f5ea4a9f57303e4a421d3be3f2c779ec4 passed 148/148 checks with a clean clone/tree, zero hidden files, 541 tests in 66.233 seconds with two expected skips, Task 108 focused 8/8, audit 770, and docs 221/53/0. The verified-state clone of 0b14d7be71cc2129b9681958fc973bd6ea4292d8 passed 149/149 checks with a clean clone/tree, zero hidden files, 541 tests in 63.230 seconds with two expected skips, Task 108 focused 8/8, audit 770, board 64/860 with Task 109 next, and docs 221/53/0. Task 55 remains the separate named-function semantic policy; this is parser/AST evidence, not native compilation.",
             "The verified claim is limited to call syntax and AST construction; semantic execution remains governed by Task 55 and later compiler/runtime tasks.",
         )
     else:

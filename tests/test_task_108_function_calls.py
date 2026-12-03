@@ -65,6 +65,8 @@ class Task108FunctionCallTests(unittest.TestCase):
         if manifest["status"] == "verified":
             self.assertIn("148/148 passed", manifest["verification"]["public_clone_gate"])
             self.assertEqual(manifest["verification"]["implementation_evidence_commit"], "2f67170f5ea4a9f57303e4a421d3be3f2c779ec4")
+            self.assertIn("149/149 passed", manifest["verification"]["verified_state_clone_gate"])
+            self.assertEqual(manifest["verification"]["verified_state_commit"], "0b14d7be71cc2129b9681958fc973bd6ea4292d8")
             board = json.loads((ROOT / "docs" / "project-board.json").read_text(encoding="utf-8"))
             board_tasks = {
                 task["id"]: task

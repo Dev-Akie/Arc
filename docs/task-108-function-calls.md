@@ -63,9 +63,12 @@ independent public clone of evidence commit
 `2f67170f5ea4a9f57303e4a421d3be3f2c779ec4` passed 148/148 checks with a clean
 clone and post-check tree, zero hidden files, 541 tests in 66.233 seconds with
 two expected skips, Task 108 focused 8/8, generated audit 770, and docs
-`221/53/0`. The verified-state record commit's final clone gate is pending.
-No claim is made here about native compilation or evaluator/compiler
-equivalence.
+`221/53/0`. Verified-state commit `0b14d7be71cc2129b9681958fc973bd6ea4292d8`
+also passed its independent final public-clone gate 149/149, with a clean clone
+and post-check tree, zero hidden files, 541 tests in 63.230 seconds with two
+expected skips, Task 108 focused 8/8, audit 770, board 64/860 with Task 109
+next, and docs `221/53/0`. No claim is made here about native compilation or
+evaluator/compiler equivalence.
 
 ## Boundaries
 

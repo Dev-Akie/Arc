@@ -767,6 +767,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("docs/task-108-function-calls.md", task108["evidence"])
         self.assertIn("Parser.parse_postfix", task108["evidence"])
         self.assertIn("148/148 checks", task108["evidence"])
+        self.assertIn("149/149 checks", task108["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])
