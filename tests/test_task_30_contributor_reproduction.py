@@ -70,6 +70,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "tests.test_task_104_primary_expressions",
             "tests.test_task_105_unary_expressions",
             "tests.test_task_106_binary_expressions",
+            "tests.test_task_107_assignments",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

@@ -752,6 +752,12 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("public-clone gate passed 146/146", records[105]["evidence"])
         self.assertIn("ad821bc39154dd2a83797becb88eb90f1c5a0f5c", records[105]["evidence"])
         self.assertIn("final public-clone gate passed 146/146", records[105]["evidence"])
+        task107 = records[106]
+        task107_manifest = json.loads((ROOT / "docs" / "task-107-assignments.json").read_text(encoding="utf-8"))
+        self.assertEqual(task107["definition"], "Implement assignments and compound assignments.")
+        self.assertEqual(task107["status"], task107_manifest["status"])
+        self.assertIn("docs/task-107-assignments.md", task107["evidence"])
+        self.assertIn("36 ordered operator pairs", task107["evidence"])
         self.assertEqual(records[-1]["task"], 770)
         for record in records:
             self.assertTrue(record["definition"])

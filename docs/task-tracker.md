@@ -2826,3 +2826,11 @@ assignments and compound assignments.” Task 56 remains deferred; Tasks 777 and
 
 After final evidence synchronization, the complete local suite passes 523
 tests in 61.410 seconds with two expected skips.
+
+## Global Task 107 active — 2026-12-03
+
+The earliest incomplete global task is Task 107, exactly as defined at `Arc.md:8080`: “Implement assignments and compound assignments.” Existing `Parser.parse_assignment`, `Assign`, and the frozen operator inventory are preserved. The new focused Task 107 contract passes 10/10 and covers the six selected forms, all 36 ordered pairs, precedence, targets, invalid-target diagnostics, expression statements, AST spans/serialization, and the Task 49 member-mutation boundary. Status remains `implemented_not_verified` pending full-suite and generated-audit verification, commit/push, and an independent public clone. Task 108 has not started. Python remains temporary Stage 0; the reference evaluator remains separate from compiler/native compilation.
+
+## Task 107 local verification — still not verified
+
+Global Task 107 remains `implemented_not_verified`. Focused tests pass 10/10; Task 49/69/106 plus Task 30 gate-contract regressions pass 30/30; Task 73 edition-freeze plus Task 107 passes 15/15; the unguarded complete suite passes 533 tests in 536.019 seconds, `OK`. Generated audit: 770 tasks; board: 64 phases/860 tasks; docs links: `219/53/0`; Stage 0 and toolchain validation pass with native output still blocked; compileall and diff checks pass. The local Task 30 clone gate passed. A commit/push and independent public-remote gate remain required before Task 107 can be marked `verified`.

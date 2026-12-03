@@ -16242,3 +16242,11 @@ The verified Task 106 status is confirmed. Task 107 is eligible to begin now:
 
 After synchronizing the final gate evidence, the complete local suite passes
 523 tests in 61.410 seconds with two expected skips.
+
+## Global Task 107 current implementation record — 2026-12-03
+
+The exact Task 107 definition remains unchanged: “Implement assignments and compound assignments” (`Arc.md:8080`). The preserved Stage 0 parser and `Assign` AST already implement the selected syntax. `tests/test_task_107_assignments.py` adds ten focused checks for the six frozen operators, all 36 ordered operator pairs, precedence, targets, invalid-target diagnostics, expression statements, spans, serialization, and the Task 49 semantic boundary. Focused tests pass 10/10. Task 107 remains `implemented_not_verified` until the complete suite, generated audit, records, commit/push, and independent public-clone gate pass. Task 108 has not started.
+
+## Global Task 107 local verification update — 2026-12-03
+
+Task 107 remains `implemented_not_verified`. The focused contract passes 10/10; Task 49, Task 69, Task 106, and the Task 30 gate-contract regression slice passes 30/30; Task 73 edition freeze plus Task 107 passes 15/15; and the unguarded complete local suite passes 533 tests in 536.019 seconds with `OK`. Audit generation emits 770 records and keeps Task 107 incomplete; board generation reports 64 phases/860 tasks. Documentation links pass `219/53/0`; Stage 0 remains Python 3.13.17 `bootstrap_compiler`/`native_output=false`; toolchain validation passes with native x86-64/Linux ELF blocked; compileall and `git diff --check` pass. The local Task 30 clone gate passed within the suite. Task 107 cannot be promoted until its committed public-clone gate passes.

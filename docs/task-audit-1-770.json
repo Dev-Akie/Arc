@@ -866,8 +866,8 @@
       "definition": "Implement assignments and compound assignments.",
       "spec_source": "Arc.md:8080",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial declarations, expressions, blocks, control flow, recovery, and deterministic AST output.",
-      "limitation": "Full grammar production and hostile-input coverage is incomplete."
+      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_assignment and compiler/stage0/arc0/ast.py::Assign already implement ordinary and compound assignment syntax. docs/task-107-assignments.md, docs/task-107-assignments.json, decisions/0049-task-107-assignments.md, and tests/test_task_107_assignments.py define and exercise the six operators, all 36 ordered operator pairs for right association, precedence, assignment targets, invalid-target rejection, spans, AST serialization, and the Task 49 semantic boundary.",
+      "limitation": "The complete Task 107 focused/full-suite, generated-audit, synchronized-record, commit/push, and independent public-clone verification cycle is incomplete."
     },
     {
       "task": 108,

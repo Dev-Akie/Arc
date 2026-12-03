@@ -2083,3 +2083,11 @@ next eligible global task: “Implement assignments and compound assignments”
 
 After final gate evidence synchronization, the complete local suite passes
 523 tests in 61.410 seconds with two expected skips.
+
+## Cross-range status for Global Task 107 — 2026-12-03
+
+Task 107 is the earliest incomplete global task and retains the exact `Arc.md:8080` definition. Existing parser/AST code handles the six frozen assignment operators; `tests/test_task_107_assignments.py` passes 10/10 for operator selection, right association, precedence, lvalue syntax, rejection, spans, AST serialization, and the Task 49 semantic boundary. The task remains `implemented_not_verified` until full-suite, generated-audit, commit/push, and independent public-clone checks pass. Task 108 has not started.
+
+## Task 107 local verification — status remains implemented_not_verified
+
+The 10-test Task 107 contract passes; related Task 49/69/106 and Task 30 gate-contract tests pass 30/30; Task 73 edition freeze plus Task 107 passes 15/15. The unguarded complete suite passes 533 tests in 536.019 seconds, `OK`. The generated audit contains 770 individual records and retains Task 107 as `implemented_not_verified`; board generation reports 64 phases/860 tasks, docs links `219/53/0`, Stage 0/toolchain validation and compileall pass, and `git diff --check` passes. Task 107 still needs commit/push and an independent public-remote clone gate.

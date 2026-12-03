@@ -1,0 +1,53 @@
+{
+  "schema": "arc-task-107-assignments-v1",
+  "task": 107,
+  "definition": "Implement assignments and compound assignments.",
+  "status": "implemented_not_verified",
+  "syntax_source": "spec/Arc.ebnf",
+  "assignment_operators": ["=", "+=", "-=", "*=", "/=", "%="],
+  "associativity": "right",
+  "precedence": "lower than binary operators",
+  "parser_targets": ["name", "index", "member syntax"],
+  "negative_diagnostic": "ARC254",
+  "semantic_boundary": {
+    "source": "spec/binding-policy.md (Global Task 49)",
+    "unsupported_member_mutation": "ARC346",
+    "native_compilation_claimed": false,
+    "reference_evaluator_is_compiler": false
+  },
+  "tests": {
+    "file": "tests/test_task_107_assignments.py",
+    "focused_tests": 10,
+    "coverage": [
+      "exact six-operator inventory",
+      "all 36 ordered operator pairs are right-associative",
+      "binary precedence within assignment operands",
+      "name, index, and member syntax targets",
+      "invalid non-lvalue rejection",
+      "assignment expression statements",
+      "AST serialization and source spans",
+      "Task 49 semantic boundary for member mutation"
+    ]
+  },
+  "verification": {
+    "focused": "10 passed",
+    "regressions": "Task 49, Task 69, Task 106, and Task 30 gate contract: 30/30 passed; Task 73 edition freeze plus Task 107: 15/15 passed",
+    "full_suite": "533 tests passed in 536.019 seconds; OK",
+    "generated_audit": "770 individual records; Task 107 implemented_not_verified pending public gate",
+    "project_board": "64 phases; 860 tasks; Task 107 earliest incomplete",
+    "documentation_links": "checked=219 local_links=53 errors=0",
+    "stage0": "Python 3.13.17 temporary bootstrap; native_output=false",
+    "toolchain": "lock_valid=true; native x86-64/Linux ELF path blocked on current Windows host",
+    "compileall": "passed",
+    "diff_check": "passed",
+    "local_clone_gate": "passed as part of the complete local suite",
+    "public_clone_gate": "pending",
+    "commit": "pending"
+  },
+  "boundaries": {
+    "python_role": "temporary Stage 0 bootstrap only",
+    "reference_evaluator_separate_from_compiler": true,
+    "native_output_claimed": false,
+    "self_hosting_claimed": false
+  }
+}

@@ -65,9 +65,11 @@ The gate runs all currently available repository checks from the clean clone:
 8. The complete unit/integration suite.
 9. The existing clean-build/reproducibility check.
 10. Generation of the individual Tasks 1–770 audit.
-11. Every valid example's `check`, `ir`, and `fmt --check` command.
-12. Rejection of every invalid fixture.
-13. A final clean-tree check after all generators and checks finish.
+11. Focused lexer and parser/AST contracts, including Global Task 107
+    assignment-expression parsing.
+12. Every valid example's `check`, `ir`, and `fmt --check` command.
+13. Rejection of every invalid fixture.
+14. A final clean-tree check after all generators and checks finish.
 
 The final tree check is the hidden-local-file guard: a newly cloned copy has
 no untracked project input, and the checks do not depend on ignored local
