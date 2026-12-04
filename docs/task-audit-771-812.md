@@ -2056,3 +2056,8 @@ Task118 remains `implemented_not_verified` while its complete suite and final ga
 The current 1–770 audit verifies Task118 after 88/88 productions and 93 positive examples, the 638-test full suite, focused/regression tests, and repository gates pass. Task119 is now the next incomplete global task and remains `partially_implemented` until its own requirements pass. Task812 remains `completed_out_of_sequence` and has no sequencing effect.
 
 Task118 verified-state commit `0962355ca5d297006948c3a99955fba2ad479dcc` is recorded. Task119 is now the next eligible global task. Task812 remains `completed_out_of_sequence` and does not satisfy any earlier requirement.
+
+## Global Task 119 verified; Task 120 next — 2026-12-04
+
+The Task119 evidence in the 1–770 individual audit now marks it `verified`: five focused tests cover 15 malformed inputs across all five required categories with exact diagnostic spans; the related parser regression slice passes 85/85; and the complete suite passes 643 tests in 618.395 seconds (`OK`). The audit generator emitted 770 task records and a 64-phase/860-task board, and the final repository gates passed. Task120 is the next global task after Task119's commit. Task812 remains `completed_out_of_sequence` and does not alter global order.
+Global Task119 has started after Task118 verified-state commit `0962355ca5d297006948c3a99955fba2ad479dcc` and record-sync commit `7e784db66105bccb2d1ef65350e1efb005165505`. Task119 remains `implemented_not_verified` pending its complete suite and final gates; Task120 has not started. Task812 remains `completed_out_of_sequence`.

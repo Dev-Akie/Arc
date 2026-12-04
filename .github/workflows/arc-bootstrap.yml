@@ -104,6 +104,10 @@ jobs:
         run: python -m unittest tests.test_task_116_parser_error_recovery -q
       - name: Check AST pretty-print and debug output contract
         run: python -m unittest tests.test_task_117_ast_debug_output -q
+      - name: Check positive grammar production coverage
+        run: python -m unittest tests.test_task_118_positive_grammar -q
+      - name: Check negative parser syntax categories
+        run: python -m unittest tests.test_task_119_negative_parser -q
       - name: Check documentation links
         run: python scripts/check_documentation_links.py
       - name: Check canonical repository structure

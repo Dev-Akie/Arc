@@ -54,6 +54,13 @@ REQUIRED_PATHS = (
     "docs/task-117-ast-debug-output.json",
     "decisions/0059-task-117-ast-debug-output.md",
     "tests/test_task_117_ast_debug_output.py",
+    "docs/task-118-positive-grammar-tests.md",
+    "docs/task-118-positive-grammar-tests.json",
+    "decisions/0060-task-118-repeat-each-grammar-conflict.md",
+    "tests/test_task_118_positive_grammar.py",
+    "docs/task-119-negative-parser.md",
+    "docs/task-119-negative-parser.json",
+    "tests/test_task_119_negative_parser.py",
     "compiler/stage0/arc0",
     "tests",
 )
@@ -309,6 +316,14 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         (
             "AST pretty-print and debug output contract",
             [sys.executable, "-m", "unittest", "tests.test_task_117_ast_debug_output", "-q"],
+        ),
+        (
+            "positive grammar production coverage",
+            [sys.executable, "-m", "unittest", "tests.test_task_118_positive_grammar", "-q"],
+        ),
+        (
+            "negative parser syntax categories",
+            [sys.executable, "-m", "unittest", "tests.test_task_119_negative_parser", "-q"],
         ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),

@@ -811,7 +811,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8091`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 119: `partially_implemented`
+### Task 119: `verified`
 
 - Definition: Add negative parser tests for missing semicolons, missing braces, malformed declarations, malformed calls, and malformed control flow.
 - Source: `Arc.md:8092`

@@ -961,9 +961,9 @@
       "task": 119,
       "definition": "Add negative parser tests for missing semicolons, missing braces, malformed declarations, malformed calls, and malformed control flow.",
       "spec_source": "Arc.md:8092",
-      "status": "partially_implemented",
-      "evidence": "Parser tests and compile-fail fixtures cover core syntax.",
-      "limitation": "Task 119 remains incomplete and must follow verified Task 118 in global order."
+      "status": "verified",
+      "evidence": "docs/task-119-negative-parser.md and tests/test_task_119_negative_parser.py verify 15 malformed parser inputs across all five required categories, with stable ARC2xx codes and exact source spans; focused, complete-suite, audit, and integrity evidence pass.",
+      "limitation": "This verifies parser rejection and diagnostic spans for the covered malformed syntax; it does not claim native compilation or self-hosting."
     },
     {
       "task": 120,

@@ -2173,3 +2173,12 @@ regeneration, docs links, toolchain lock, and `git diff --check` passed. See
 ## Task 118 verified-state commit — 2026-12-04
 
 Task118's tests, manifest, decision resolution, generated 770-task audit, and project board are committed at `0962355ca5d297006948c3a99955fba2ad479dcc`. The worktree was clean after commit. Latest full suite: 638 tests in 668.025 seconds (`OK`). Task119 is the next eligible global task and remains `partially_implemented`; Task812 remains `completed_out_of_sequence`.
+
+
+## Task 119 individual status — 2026-12-04
+
+**Status:** `implemented_not_verified`. The exact `Arc.md:8092` definition is covered by 15 direct negative parser inputs across missing semicolons, missing braces, malformed declarations, malformed calls, and malformed control flow. Focused Task119 tests pass 5/5 with exact `ARC2xx` codes and offending-token/EOF spans; related Task108–116 parser regressions pass 85/85. The generated audit currently preserves `implemented_not_verified`; the complete suite is pending. No parser source was changed. Task120 remains untouched.
+
+## Task 119 verified status — 2026-12-04
+
+**Status:** `verified`. The exact authoritative definition at `Arc.md:8092` is preserved and covered by 15 direct negative parser inputs in all five required categories. The focused matrix passes 5/5, related Task108–116 parser regressions pass 85/85, and the full suite passes 643 tests in 618.395 seconds (`OK`). The final generated audit contains 770 task records and marks Task119 `verified`; the project board contains 64 phases and 860 tasks. Documentation links pass 243/53/0, Stage0 reports `native_output=false`, the toolchain lock validates, compileall passes, and `git diff --check` passes. No production parser source changed. Task120 is next; Task56 remains deferred under its authoritative roadmap clause.

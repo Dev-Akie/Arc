@@ -1,0 +1,59 @@
+{
+  "schema": "arc-task-119-negative-parser-v1",
+  "task": 119,
+  "definition": "Add negative parser tests for missing semicolons, missing braces, malformed declarations, malformed calls, and malformed control flow.",
+  "status": "verified",
+  "implementation": {
+    "test_file": "tests/test_task_119_negative_parser.py",
+    "interface": "Arc Stage 0 lexer and parser directly",
+    "required_categories": [
+      "missing_semicolons",
+      "missing_braces",
+      "malformed_declarations",
+      "malformed_calls",
+      "malformed_control_flow"
+    ],
+    "case_count": 15,
+    "cases_by_category": {
+      "missing_semicolons": [
+        "ARC205",
+        "ARC216",
+        "ARC220"
+      ],
+      "missing_braces": [
+        "ARC221",
+        "ARC222",
+        "ARC221"
+      ],
+      "malformed_declarations": [
+        "ARC209",
+        "ARC260",
+        "ARC206"
+      ],
+      "malformed_calls": [
+        "ARC260",
+        "ARC255",
+        "ARC260"
+      ],
+      "malformed_control_flow": [
+        "ARC225",
+        "ARC246",
+        "ARC248"
+      ]
+    },
+    "production_code_changed": false,
+    "span_assertion": "Every expected diagnostic matches the exact offending-token offsets or the zero-width EOF offset, plus its source-owned line and column."
+  },
+  "verification": {
+    "focused_tests": "passed: 5 focused tests; 15/15 malformed source cases across all required categories; exact diagnostic codes and source spans.",
+    "related_regressions": "passed: 85 parser tests across Tasks 108-116.",
+    "full_suite": "passed: python -m unittest discover -s tests -q; Ran 643 tests in 618.395s; OK.",
+    "audit": "passed: scripts/generate_task_audit.py emitted 770 task records and a 64-phase/860-task board; final regeneration validates Task119 verified.",
+    "documentation_links": "passed: checked=243; local_links=53; errors=0.",
+    "stage0": "passed: status=bootstrap_compiler; native_output=false; temporary Python 3.13.17 bootstrap.",
+    "toolchain_lock": "passed: lock_valid=true; errors=0; native x86-64 Linux/ELF assembler-linker remains blocked on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler.",
+    "git_diff_check": "passed",
+    "next_global_task": 120
+  }
+}

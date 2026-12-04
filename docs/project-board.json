@@ -897,7 +897,7 @@
         {
           "id": 119,
           "definition": "Add negative parser tests for missing semicolons, missing braces, malformed declarations, malformed calls, and malformed control flow.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8092
         },
