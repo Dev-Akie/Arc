@@ -50,6 +50,6 @@ The policy's semantic rules (pattern typing, duplicate pattern values, guards, m
 - `git diff --check` passed after the final record and generated audit/board updates.
 - Independent public clean-clone gate passed for commit `45d54dfb8f9384b044616bce49c23aeed7c29907`: 154/154 checks; clean Git clone and post-check tree; no hidden local files; Task113 focused contract 10/10; complete clone suite 590 tests in 79.573 seconds (`OK`, two expected nested-gate skips). Report: `docs/task-113-public-clone-report.json`.
 - Implementation/evidence commit: `45d54dfb8f9384b044616bce49c23aeed7c29907`, pushed to public `main`.
-- Verified-state commit: `946300c64bfefcff8c0b9e2e65596245855e37d6`, pushed to public `main`; `git ls-remote` matched the commit. The final synchronized-state complete suite passed 590 tests in 674.415 seconds. Final hash-sync commit is pending.
+- Verified-state commit: `946300c64bfefcff8c0b9e2e65596245855e37d6`. Final evidence-sync commit `72dae57218b1414fc17bcf0f490d9e038d978a65` is pushed; public `main` matches it and the working tree is clean. The synchronized-state complete suite passed 590 tests in 674.415 seconds.
 
 Python remains only the temporary Stage 0 bootstrap. The reference evaluator remains separate from compiler/native compilation, and Arc self-hosting remains mandatory long-term work.
