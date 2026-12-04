@@ -62,8 +62,22 @@ class Task111BlocksAndTerminatorsTests(unittest.TestCase):
         self.assertEqual(manifest["definition"], TASK_DEFINITION)
         self.assertIn(manifest["status"], {"implemented_not_verified", "verified"})
         self.assertIn(f"Status: `{manifest['status']}`", record.read_text(encoding="utf-8"))
+        verification = manifest["verification"]
+        report_path = ROOT / verification.get("public_clone_report", "")
+        if report_path.is_file():
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["schema"], "arc-contributor-reproduction-report-v1")
+            self.assertEqual(report["revision"], verification["implementation_commit"])
+            self.assertEqual(report["clone_mode"], "remote_git_clone")
+            self.assertTrue(report["clean_git_clone"])
+            self.assertTrue(report["all_checks_passed"])
+            self.assertTrue(report["clean_tree_after_checks"])
+            self.assertEqual(report["hidden_local_files"], [])
+            named_checks = {item["name"]: item for item in report["checks"]}
+            self.assertTrue(named_checks["block and statement terminator contract"]["passed"])
+            self.assertTrue(named_checks["complete test suite"]["passed"])
 
-    def test_generated_audit_and_board_match_the_task_manifest(self):
+    def test_generated_audit_and_board_preserve_the_global_task(self):
         manifest = json.loads((ROOT / "docs" / "task-111-blocks-and-terminators.json").read_text(encoding="utf-8"))
         audit = json.loads((ROOT / "docs" / "task-audit-1-770.json").read_text(encoding="utf-8"))
         audit_record = next(row for row in audit["records"] if row["task"] == 111)
@@ -77,6 +91,7 @@ class Task111BlocksAndTerminatorsTests(unittest.TestCase):
             if task["id"] == 111
         )
         self.assertEqual(board_task["definition"], TASK_DEFINITION)
+        self.assertEqual(board_task["status"], audit_record["status"])
         self.assertIn(board_task["status"], {"implemented_not_verified", "verified"})
         self.assertIn(manifest["status"], {"implemented_not_verified", "verified"})
 

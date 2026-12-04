@@ -763,7 +763,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8083`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 111: `implemented_not_verified`
+### Task 111: `verified`
 
 - Definition: Implement blocks and expression/statement termination rules.
 - Source: `Arc.md:8084`

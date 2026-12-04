@@ -2,7 +2,7 @@
   "schema": "arc-task-111-blocks-and-terminators-v1",
   "task": 111,
   "definition": "Implement blocks and expression/statement termination rules.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "grammar_sources": ["spec/Arc.ebnf", "spec/block-policy.md"],
   "syntax": {
     "expression_statement": "Expression ;",
@@ -36,16 +36,18 @@
     "red_first": "The initial focused run exposed the nested Block.span stopping before the required semicolon.",
     "focused": "10 tests passed",
     "related_regressions": "56 tests passed (Task 51, Task 109, Task 110, CLI, compiler, IR)",
-    "full_suite": "567 tests in 592.679 seconds; OK",
-    "generated_audit": "770 records; Task 111 implemented_not_verified",
-    "project_board": "64 phases; 860 tasks; Task 111 implemented_not_verified",
+    "full_suite": "567 tests passed in 563.274 seconds; OK",
+    "generated_audit": "770 individual records; Task 111 verified",
+    "project_board": "64 phases; 860 tasks; Task 111 verified",
     "documentation_links": "checked=227 local_links=53 errors=0",
     "stage0_build_check": "passed; native_output=false",
     "toolchain_lock": "lock_valid=true; errors=[]; native Linux/ELF unavailable on Windows",
     "compileall": "passed",
     "git_diff_check": "passed",
-    "contributor_reproduction": "pending",
-    "public_clone_gate": "pending",
-    "implementation_commit": "pending"
+    "contributor_reproduction": "passed; remote public clone is clean and all 152 checks pass",
+    "public_clone_report": "docs/task-111-public-clone-report.json",
+    "public_clone_gate": "remote_git_clone; implementation_commit=d37af7a2d115fa7ecab623f4669d4ccb5586c49f; clean_git_clone=true; all_checks_passed=true; clean_tree_after_checks=true; 152 checks; full suite 567 tests in 68.589 seconds; OK (skipped=2)",
+    "implementation_commit": "d37af7a2d115fa7ecab623f4669d4ccb5586c49f",
+    "verified_state_commit": "pending"
   }
 }

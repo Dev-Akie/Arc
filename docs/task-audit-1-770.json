@@ -897,9 +897,9 @@
       "task": 111,
       "definition": "Implement blocks and expression/statement termination rules.",
       "spec_source": "Arc.md:8084",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/parser.py recognizes blocks and statement terminators; docs/task-111-blocks-and-terminators.md, docs/task-111-blocks-and-terminators.json, decisions/0053-task-111-blocks-and-terminators.md, and tests/test_task_111_blocks_and_terminators.py record and exercise the exact Task 111 syntax/AST contract.",
-      "limitation": "Complete tests, generated records, and an independent clean public-clone gate are required before verification."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_statement requires the completed-block semicolon and includes it in the standalone Block AST span. docs/task-111-blocks-and-terminators.md, docs/task-111-blocks-and-terminators.json, decisions/0053-task-111-blocks-and-terminators.md, and tests/test_task_111_blocks_and_terminators.py preserve the exact Arc.md/Arc.ebnf/Task 51 policy contract, all required statement terminators, negative diagnostics, formatter round-trip, reference-evaluator behavior, and verified IR lowering. The focused contract is registered in GitHub Actions and the clean-clone contributor gate. The implementation commit independently passes the public remote-clone gate with a clean clone/tree.",
+      "limitation": "This verifies Stage 0 parser/AST termination and block-span behavior only. It does not claim native compilation, permanent Python, evaluator-as-compiler, or Arc self-hosting."
     },
     {
       "task": 112,

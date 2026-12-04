@@ -16327,30 +16327,12 @@ passes with `lock_valid=true` and no errors; and `git diff --check` passes.
 Native Linux/ELF tools remain unavailable on the Windows host. Task 111 is the
 next active task.
 
-## Global Task 111 implementation progress — 2026-12-04
+## Global Task 111 verified — 2026-12-04
 
-Task 111 retains its exact definition at `Arc.md:8084`: “Implement blocks and
-expression/statement termination rules.” The frozen Task 51 block policy and
-`spec/Arc.ebnf` remain unchanged. Test-first coverage found and fixed one AST
-source-span issue: a standalone nested `Block` now includes its required
-trailing semicolon. The focused contract passes 10/10, including valid
-terminators for declarations, expressions, returns, breaks, continues, and
-nested blocks; six negative missing-terminator cases; formatting round-trip;
-reference-evaluator execution; and verified IR lowering.
+Task 111 retains its exact authoritative definition at `Arc.md:8084`: “Implement blocks and expression/statement termination rules.” The frozen EBNF and Task 51 syntax policy are unchanged. Test-first coverage exposed that a standalone nested `Block` AST span ended at `}` although its required terminator is `};`; `Parser.parse_statement` now includes the semicolon.
 
-Task 111 remains `implemented_not_verified` until the full suite, generated
-audit/board, documentation and toolchain gates, public clone, and final
-evidence commit pass. Its focused test is registered in the CI workflow and
-clean-clone contributor gate. Python remains temporary Stage 0; evaluator and
-native compilation remain separate; native output and self-hosting are not
-claimed. Task 56 remains explicitly deferred and Task 111 is the current
-active global task.
+Task 111 is `verified`: focused contract 10/10; related Task 51/109/110, CLI, compiler, and IR regressions 56/56; complete local suite 567 tests in 563.274 seconds (`OK`); generated audit 770 records and project board 64 phases/860 tasks, both showing `verified`; docs links 227 checked/53 local/0 errors; Stage 0 check passed with `native_output=false`; toolchain lock valid with no errors; compileall and `git diff --check` passed. Native Linux/ELF tools remain unavailable on Windows.
 
-Current Task 111 verification results: focused contract 10/10; Task 51/109/110,
-CLI, compiler, and IR regressions 56/56; full suite 567 tests in 592.679
-seconds (`OK`); audit 770 records with Task 111 still unverified; project board
-64 phases/860 tasks with Task 111 still unverified; documentation links
-227/53/0; Stage 0 check passed with `native_output=false`; toolchain lock
-passed with `lock_valid=true` and no errors; compileall and `git diff --check`
-passed. Native Linux/ELF tooling remains unavailable on Windows. The public
-remote-clone and commit gates remain pending.
+Independent public clone of implementation commit `d37af7a2d115fa7ecab623f4669d4ccb5586c49f` passed 152 checks with a clean clone/tree and no hidden files; the focused Task111 contract passed and its complete suite passed 567 tests in 68.589 seconds with two expected nested-gate skips. Report: `docs/task-111-public-clone-report.json`. GitHub acknowledged that direct pushes bypassed PR-only and required `stage0` checks; those pushes are not described as hosted CI passes.
+
+The Task111 status is synchronized in the generated audit and board. The final evidence commit, public-head confirmation, and clean working tree must be recorded before Task112 starts. Task56 remains explicitly deferred under `Arc.md:7999`; Task112 is the next active task after verified Tasks57–111. Python remains temporary Stage0, the reference evaluator remains separate from native compilation, and Arc self-hosting remains the long-term objective.

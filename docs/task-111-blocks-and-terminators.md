@@ -2,7 +2,7 @@
 
 **Authoritative definition:** “Implement blocks and expression/statement termination rules.” (`Arc.md:8084`)
 
-Status: `implemented_not_verified`
+Status: `verified`
 
 ## Frozen syntax and implementation scope
 
@@ -41,17 +41,24 @@ the nested-block span because it omitted `;`. The parser span correction made
 the focused contract pass (10/10). The tests are registered in GitHub Actions
 and the clean-clone contributor gate.
 
-Task 111 remains `implemented_not_verified` pending the public remote-clone
-gate and committed verified-state records. Current local results:
+Task 111 is `verified`. The independent public remote-clone gate for implementation
+commit `d37af7a2d115fa7ecab623f4669d4ccb5586c49f` passes all 152 checks with a
+clean clone/tree; its complete suite passes 567 tests in 68.589 seconds with
+two expected nested-gate skips. The exact report is saved in
+`docs/task-111-public-clone-report.json`. Current local results:
 
 - Focused Task 111 contract: 10/10.
 - Task 51/109/110, CLI, compiler, and IR regression group: 56/56.
-- Full suite: 567 tests in 592.679 seconds, `OK`.
-- Generated audit: 770 records; Task 111 remains `implemented_not_verified`.
-- Project board: 64 phases/860 tasks; Task 111 remains
-  `implemented_not_verified`.
+- Full suite: 567 tests in 563.274 seconds, `OK`.
+- Generated audit: 770 records; Task 111 `verified`.
+- Project board: 64 phases/860 tasks; Task 111 `verified`.
 - Documentation links: 227 checked, 53 local, zero errors.
 - Stage 0 manifest: passed, `native_output=false`.
 - Toolchain lock: `lock_valid=true`, no errors; native Linux/ELF tools remain
   unavailable on this Windows host.
 - `compileall` and `git diff --check`: passed.
+
+The generated audit and project board now use the verified status after the
+focused, full-suite, toolchain, and public-clone checks above. The verified-
+state evidence commit and public-head confirmation are recorded after commit
+and push.

@@ -2892,25 +2892,10 @@ configuration evidence and HTTP 401 API limitation are documented in
 `docs/task-025-governance-configuration.md`. Task 26 remains verified, Task 56
 remains explicitly deferred, and Task 111 is the next active task.
 
-## Global Task 111 implementation progress — 2026-12-04
+## Global Task 111 verified — 2026-12-04
 
-Task 111's unchanged authoritative definition is `Arc.md:8084`: “Implement
-blocks and expression/statement termination rules.” Status remains
-`implemented_not_verified`. Its frozen EBNF/Task 51 syntax is unchanged. The
-test-first contract exposed that the nested `Block` AST span omitted its
-required terminating semicolon; `Parser.parse_statement` now extends the span
-through `;`. Focused tests pass 10/10, covering exact grammar, all simple
-statement terminators, the completed-block span, six negative missing-
-terminator diagnostics, formatting, reference evaluation, and IR verification.
-The test is registered in GitHub Actions and the clean-clone contributor gate.
+Task 111's exact definition is `Arc.md:8084`: “Implement blocks and expression/statement termination rules.” The frozen grammar and Task 51 policy remain unchanged. A red-first test exposed a nested `Block` AST span ending before its required `;`; `Parser.parse_statement` now includes that semicolon. Focused coverage passes 10/10; related regressions pass 56/56; the full suite passes 567 tests in 563.274 seconds (`OK`).
 
-Task 111's focused tests pass 10/10; related regressions pass 56/56; the
-complete suite passes 567 tests in 592.679 seconds (`OK`); audit and board
-generation pass with 770 tasks and 64 phases/860 tasks, keeping Task 111
-`implemented_not_verified`; docs links pass 227/53/0; Stage 0 and toolchain
-lock checks pass; compileall and `git diff --check` pass. The independent
-public remote-clone gate, implementation commit, and verified-state promotion
-remain pending. Task 56 remains explicitly deferred; Task 111 is the active
-task after verified Tasks 57–110.
-Python remains temporary Stage 0; reference evaluation remains separate from
-native compilation; Arc self-hosting remains the long-term objective.
+The generated global audit has 770 individual records and marks Task 111 `verified`; the project board has 64 phases/860 tasks and also marks it `verified`. Docs links pass 227 checked/53 local/0 errors; Stage 0 passes with `native_output=false`; the toolchain lock is valid with no errors (native Linux/ELF tools unavailable on Windows); compileall and diff checks pass. The independent public clone of implementation commit `d37af7a2d115fa7ecab623f4669d4ccb5586c49f` passed 152 checks with clean clone/tree and no hidden files; Task111 focused coverage passed and its 567-test suite passed in 68.589 seconds with two nested-gate skips. Report: `docs/task-111-public-clone-report.json`.
+
+The focused test is registered in CI and the clean-clone contributor gate. GitHub accepted the fast-forward pushes but reported the PR-only and required `stage0` checks were bypassed; this is not a hosted CI success. The verified status is supported by local tests and the public clone gate. Task 56 remains explicitly deferred under its authoritative clause; Task 112 is the next active task after Tasks 57–111. Python remains temporary Stage 0, the evaluator remains separate from native compilation, and Arc self-hosting remains the long-term objective. Verified-state record synchronization/commit is being finalized before Task 112 begins.

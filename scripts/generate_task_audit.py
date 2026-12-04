@@ -2761,6 +2761,11 @@ def task_111_record_is_verified() -> bool:
     except (OSError, json.JSONDecodeError):
         return False
     verification = manifest.get("verification", {})
+    report_path = ROOT / verification.get("public_clone_report", "")
+    try:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
     clone_markers = (
         "remote_git_clone",
         "clean_git_clone=true",
@@ -2769,6 +2774,7 @@ def task_111_record_is_verified() -> bool:
     )
     implementation_commit = verification.get("implementation_commit", "")
     public_clone = verification.get("public_clone_gate", "")
+    named_checks = {item.get("name"): item for item in report.get("checks", [])}
     return (
         manifest.get("definition") == "Implement blocks and expression/statement termination rules."
         and manifest.get("status") == "verified"
@@ -2776,6 +2782,15 @@ def task_111_record_is_verified() -> bool:
         and any(line.strip() == "Status: `verified`" for line in record.splitlines())
         and implementation_commit in public_clone
         and all(marker in public_clone for marker in clone_markers)
+        and report.get("schema") == "arc-contributor-reproduction-report-v1"
+        and report.get("revision") == implementation_commit
+        and report.get("clone_mode") == "remote_git_clone"
+        and report.get("clean_git_clone") is True
+        and report.get("all_checks_passed") is True
+        and report.get("clean_tree_after_checks") is True
+        and report.get("hidden_local_files") == []
+        and named_checks.get("block and statement terminator contract", {}).get("passed") is True
+        and named_checks.get("complete test suite", {}).get("passed") is True
         and "passed" in verification.get("focused", "")
         and "passed" in verification.get("full_suite", "")
         and "passed" in verification.get("git_diff_check", "")
@@ -4443,9 +4458,22 @@ def main() -> int:
     }
     OUTPUT.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUTPUT} with {len(records)} individual task records")
+    board_result = subprocess.run(
+        [sys.executable, "scripts/generate_project_board.py"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if board_result.returncode != 0:
+        raise RuntimeError(
+            "the generated project board did not synchronize with the task audit\n"
+            + (board_result.stdout + board_result.stderr).strip()
+        )
+    print((board_result.stdout + board_result.stderr).strip())
     # Task 30 clones the repository and reruns this generator. Write the
-    # classified audit before that clean-tree gate so the clone compares the
-    # current generated artifact rather than the previous task's snapshot.
+    # classified audit and synchronized board before that clean-tree gate so
+    # the clone compares current generated artifacts rather than snapshots.
     verify_task_30_focused_tests()
     return 0
 

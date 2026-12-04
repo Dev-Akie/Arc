@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-04
 **Global task:** 111 — “Implement blocks and expression/statement termination rules.”
-**Status:** Accepted implementation detail; Task 111 verification remains pending.
+**Status:** Accepted implementation detail; Task 111 verified on 2026-12-04.
 
 ## Context
 
