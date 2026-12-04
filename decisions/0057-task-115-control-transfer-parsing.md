@@ -2,7 +2,7 @@
 
 **Task:** 115 — “Implement `break`, `continue`, and `return` parsing.”
 
-**Status:** `implemented_not_verified`
+**Status:** `verified`
 
 ## Decision
 
@@ -23,10 +23,12 @@ The existing parser branches appear to implement the three forms, including opti
 - Existing parser implementation was inspected at `compiler/stage0/arc0/parser.py::Parser.parse_statement`; no production gap has been demonstrated yet.
 - Focused parser contract: 10/10. Related Task54/55/102/103/111/114/115/compiler/CLI regression slice: 71/71.
 - Complete suite: 610 tests in 618.577 seconds, `OK` (zero skips).
+- Final complete suite after the manifest, audit, and board all showed `verified`: 610 tests in 595.055 seconds, `OK` (zero skips).
 - Audit generation passed with 770 task records; project board generation passed with 64 phases / 860 tasks. Task 115 remains `implemented_not_verified` pending the public clone.
+- Public clone of implementation commit `2d1c1d56e9fd3a0174802b149676983338622f6a` passed 156/156 checks, clean clone/post-check tree, zero hidden files, Task 115 focused 10/10, and remote suite 610 tests in 71.741 seconds (`OK`, two expected nested-gate skips). Report: `docs/task-115-public-clone-report.json`.
 - Documentation links 235/53/0; Stage0 manifest `native_output=false`; toolchain lock valid with zero errors (native Linux/ELF unavailable on Windows); compileall and `git diff --check` pass.
 - Task 54 and Task 55 remain the authorities for loop control legality and return semantics. Task 115 verifies syntax/AST only.
 
-Task 115 remains `implemented_not_verified` until the focused, complete-suite, repository, and independent public-clone requirements pass.
+The parser/AST requirements are verified; public `main` matched the implementation commit. Verified-state and final evidence-sync commits remain pending.
 
 Python is temporary Stage 0; the reference evaluator is separate from native compilation; Arc self-hosting remains mandatory.

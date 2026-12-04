@@ -929,9 +929,9 @@
       "task": 115,
       "definition": "Implement `break`, `continue`, and `return` parsing.",
       "spec_source": "Arc.md:8088",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_statement already recognizes the three frozen control-transfer forms and constructs ReturnStmt, BreakStmt, and ContinueStmt. docs/task-115-control-transfer-parsing.md, docs/task-115-control-transfer-parsing.json, decisions/0057-task-115-control-transfer-parsing.md, and tests/test_task_115_control_transfer_parsing.py define and test the exact Arc.md:8088 / Task 54 / Task 55 / spec/Arc.ebnf parser contract.",
-      "limitation": "Focused and related parser regressions, the complete suite, audit/board and clean-copy gates, documentation, Stage 0, toolchain, compileall, and diff checks pass. Task 115 remains incomplete pending the independent public remote-clone gate and synchronized verified-state commit."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_statement constructs ReturnStmt, BreakStmt, and ContinueStmt for the exact frozen productions, with bare/value return forms, complete expressions, and semicolon-inclusive spans. docs/task-115-control-transfer-parsing.md, docs/task-115-control-transfer-parsing.json, decisions/0057-task-115-control-transfer-parsing.md, and tests/test_task_115_control_transfer_parsing.py verify Arc.md:8088 and preserve Task 54/55 semantics. The focused test runs in CI and the independent public clean-clone gate passed it and the complete suite.",
+      "limitation": "This verifies parsing/AST construction only. Task 54 remains authoritative for loop-control legality and behavior; Task 55 remains authoritative for return typing and function-exit semantics. No native compilation or self-hosting claim is made."
     },
     {
       "task": 116,

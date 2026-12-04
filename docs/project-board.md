@@ -787,7 +787,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8087`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 115: `implemented_not_verified`
+### Task 115: `verified`
 
 - Definition: Implement `break`, `continue`, and `return` parsing.
 - Source: `Arc.md:8088`

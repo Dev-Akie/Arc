@@ -2,7 +2,7 @@
 
 **Authoritative definition:** “Implement `break`, `continue`, and `return` parsing.” (`Arc.md:8088`)
 
-**Current status:** `implemented_not_verified`
+**Current status:** `verified`
 
 ## Scope and frozen syntax
 
@@ -41,10 +41,11 @@ These parser checks do not duplicate Task 54/55 semantic or reference-evaluator 
 - The initial focused run exposed missing Task 115 records/gate registration and an incorrect test accessor for the callee name. The test now reads `Name.value`; task records and gates are being registered.
 - Focused parser contract: 10/10.
 - Related Task 54 loops, Task 55 functions/returns, Task 102/103 AST, Task 111 statements, Task 114/115 parser, compiler, and CLI slice: 71/71.
-- Complete suite: `python -m unittest discover -s tests -q` passed 610 tests in 618.577 seconds (`OK`, zero skips).
-- Audit generation emitted 770 individual records and regenerated the 64-phase/860-task board. Task 114 remains `verified`, Task 115 remains `implemented_not_verified`, and Task 116 is unchanged.
+- Complete suite: an initial local run passed 610 tests in 618.577 seconds; the final run against synchronized verified-state records passed 610 tests in 595.055 seconds (`OK`, zero skips).
+- Audit generation emitted 770 individual records and regenerated the 64-phase/860-task board. Before public clone evidence passed, Task 115 remained `implemented_not_verified`; it has now been promoted to `verified`, while Task 116 is unchanged.
 - Documentation links 235 checked / 53 local / 0 errors; Stage 0 manifest valid with `native_output=false`; toolchain lock valid with zero errors (native Linux/ELF unavailable on Windows); compileall and `git diff --check` pass.
-- Independent public clone, verified-state synchronization, commit, and public-head parity: pending.
+- Independent public clone of implementation commit `2d1c1d56e9fd3a0174802b149676983338622f6a`: 156/156 checks passed, clean clone and post-check tree, no hidden local files. Task 115 focused contract passed 10/10; remote full suite passed 610 tests in 71.741 seconds (`OK`, 2 expected nested-gate skips). Report: `docs/task-115-public-clone-report.json`.
+- Public `main` was independently confirmed at the tested implementation commit. Verified-state and final evidence-sync commits are pending.
 
 Current repository checks: docs 235 checked / 53 local / 0 errors; Stage 0 manifest valid with `native_output=false`; toolchain lock valid with zero errors (native Linux/ELF unavailable on this Windows host); compileall and `git diff --check` pass.
 

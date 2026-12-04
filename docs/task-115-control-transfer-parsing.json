@@ -2,7 +2,7 @@
   "schema": "arc-task-115-control-transfer-parsing-v1",
   "task": 115,
   "definition": "Implement `break`, `continue`, and `return` parsing.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "grammar_sources": [
     "spec/Arc.ebnf",
     "spec/control-flow-policy.md",
@@ -40,17 +40,17 @@
     "test_first": "Initial red run found the missing Task 115 records and gate registrations and an incorrect test accessor; after adding the artifacts/gates and using Name.value, the focused parser contract passes. No parser-source defect has been found.",
     "focused": "10 tests passed",
     "related_regressions": "71 tests passed: Task 54 loops, Task 55 functions/returns, Task 102/103 AST, Task 111 statements, Task 114/115 parser, compiler, and CLI.",
-    "full_suite": "passed: python -m unittest discover -s tests -q: 610 tests in 618.577 seconds; OK (zero skips).",
+    "full_suite": "passed: python -m unittest discover -s tests -q: 610 tests in 595.055 seconds against synchronized verified-state records; OK (zero skips). Earlier local run also passed 610 tests in 618.577 seconds.",
     "generated_audit": "passed: scripts/generate_task_audit.py emitted 770 individual records; Task 115 remains implemented_not_verified and Task 114 verified.",
-    "project_board": "passed: docs/project-board.json and docs/project-board.md regenerated with 64 phases / 860 tasks; Task 115 remains implemented_not_verified and Task 116 unchanged.",
+    "project_board": "passed: docs/project-board.json and docs/project-board.md regenerated with 64 phases / 860 tasks; Task 115 verified and Task 116 unchanged.",
     "documentation_links": "passed: 235 Markdown files checked, 53 local links, zero errors.",
     "stage0_build_check": "passed: scripts/build_stage0.py --check; bootstrap_compiler manifest reports native_output=false.",
     "toolchain_lock": "passed: lock_valid=true, errors=0; native Linux/ELF toolchain remains unavailable on this Windows host, outside this parsing task.",
     "compileall": "passed: python -m compileall -q compiler.",
     "git_diff_check": "passed: git diff --check.",
-    "public_clone_report": "pending",
-    "public_clone_gate": "pending",
-    "implementation_commit": "pending",
+    "public_clone_report": "docs/task-115-public-clone-report.json",
+    "public_clone_gate": "passed: remote_git_clone; clean_git_clone=true; all_checks_passed=true (156/156); clean_tree_after_checks=true; hidden_local_files=[]; revision=2d1c1d56e9fd3a0174802b149676983338622f6a.",
+    "implementation_commit": "2d1c1d56e9fd3a0174802b149676983338622f6a",
     "verified_state_commit": "pending"
   }
 }
