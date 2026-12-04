@@ -1001,16 +1001,16 @@
       "task": 124,
       "definition": "Add hints and suggestions only when the compiler can justify them safely.",
       "spec_source": "Arc.md:8106",
-      "status": "not_started",
-      "evidence": "No justified suggestion system or terminal-color implementation exists.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/semantics.py limits identifier hints to a unique one-edit candidate in the relevant visible namespace; tests/test_task_124_safe_hints.py covers positive, ambiguous, distant, immutable, and namespace-negative cases plus parser hints and deterministic text/JSON output.",
+      "limitation": "Hints are advisory Stage 0 diagnostics only; Arc syntax/type rules and source are not rewritten, Python remains temporary, and this does not claim native compilation or self-hosting."
     },
     {
       "task": 125,
       "definition": "Support terminal color with a plain-text fallback.",
       "spec_source": "Arc.md:8107",
       "status": "not_started",
-      "evidence": "No justified suggestion system or terminal-color implementation exists.",
+      "evidence": "Terminal color with a plain-text fallback is not implemented.",
       "limitation": ""
     },
     {

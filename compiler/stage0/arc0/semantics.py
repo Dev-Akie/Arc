@@ -128,6 +128,48 @@ def type_from_ref(ref: TypeRef, diagnostics: DiagnosticBag) -> ArcType:
     return base
 
 
+def _one_edit_apart(left: str, right: str) -> bool:
+    """Return whether two names differ by exactly one insertion, deletion, or substitution."""
+
+    if left == right or abs(len(left) - len(right)) > 1:
+        return False
+    if len(left) == len(right):
+        return sum(a != b for a, b in zip(left, right)) == 1
+
+    shorter, longer = sorted((left, right), key=len)
+    short_index = long_index = 0
+    skipped = False
+    while short_index < len(shorter) and long_index < len(longer):
+        if shorter[short_index] == longer[long_index]:
+            short_index += 1
+            long_index += 1
+            continue
+        if skipped:
+            return False
+        skipped = True
+        long_index += 1
+    return True
+
+
+def _unique_name_suggestion(name: str, candidates) -> str | None:
+    """Suggest only one exact one-edit candidate; never choose between ties."""
+
+    matches = sorted(candidate for candidate in set(candidates) if _one_edit_apart(name, candidate))
+    return matches[0] if len(matches) == 1 else None
+
+
+def _visible_symbols(scope: "Scope") -> dict[str, "Symbol"]:
+    """Return visible bindings, with nearer scopes shadowing their parents."""
+
+    visible: dict[str, Symbol] = {}
+    current: Scope | None = scope
+    while current is not None:
+        for name, symbol in current.values.items():
+            visible.setdefault(name, symbol)
+        current = current.parent
+    return visible
+
+
 @dataclass
 class Symbol:
     name: str
@@ -381,7 +423,9 @@ class Checker:
                 elif expression.value in self.functions:
                     self.diagnostics.add("ARC323", f"function `{expression.value}` must be called", expression.span)
                 else:
-                    self.diagnostics.add("ARC324", f"unknown name `{expression.value}`", expression.span)
+                    suggestion = _unique_name_suggestion(expression.value, _visible_symbols(scope))
+                    hint = f"Did you mean `{suggestion}`?" if suggestion is not None else None
+                    self.diagnostics.add("ARC324", f"unknown name `{expression.value}`", expression.span, hint=hint)
                 return UNKNOWN
             return symbol.type
         if isinstance(expression, ArrayLiteral):
@@ -484,7 +528,12 @@ class Checker:
                 return STRING
             signature = self.functions.get(name)
             if signature is None:
-                self.diagnostics.add("ARC340", f"unknown function `{name}`", expression.callee.span)
+                suggestion = _unique_name_suggestion(
+                    name,
+                    {*self.functions, "print", "input"},
+                )
+                hint = f"Did you mean `{suggestion}`?" if suggestion is not None else None
+                self.diagnostics.add("ARC340", f"unknown function `{name}`", expression.callee.span, hint=hint)
                 for argument in expression.arguments:
                     self.check_expression(argument, scope)
                 return UNKNOWN
@@ -506,7 +555,17 @@ class Checker:
         if isinstance(expression, Name):
             symbol = scope.lookup(expression.value)
             if symbol is None:
-                self.diagnostics.add("ARC344", f"unknown assignment target `{expression.value}`", expression.span)
+                mutable_names = (
+                    name for name, candidate in _visible_symbols(scope).items() if candidate.mutable
+                )
+                suggestion = _unique_name_suggestion(expression.value, mutable_names)
+                hint = f"Did you mean `{suggestion}`?" if suggestion is not None else None
+                self.diagnostics.add(
+                    "ARC344",
+                    f"unknown assignment target `{expression.value}`",
+                    expression.span,
+                    hint=hint,
+                )
                 return UNKNOWN
             if not symbol.mutable:
                 self.diagnostics.add("ARC345", f"cannot assign to immutable binding `{expression.value}`", expression.span)

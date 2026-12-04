@@ -845,7 +845,7 @@ Source: Part XXXI, `Arc.md:8100`. Task cards 122–132; 11 cards.
 - Source: `Arc.md:8105`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 124: `not_started`
+### Task 124: `verified`
 
 - Definition: Add hints and suggestions only when the compiler can justify them safely.
 - Source: `Arc.md:8106`

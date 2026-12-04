@@ -1,0 +1,51 @@
+{
+  "schema": "arc-task-124-safe-hints-v1",
+  "task": 124,
+  "definition": "Add hints and suggestions only when the compiler can justify them safely.",
+  "spec_source": "Arc.md:8106",
+  "status": "verified",
+  "policy": "spec/diagnostic-hints.md",
+  "implementation": {
+    "semantic_source": "compiler/stage0/arc0/semantics.py",
+    "parser_source": "compiler/stage0/arc0/parser.py",
+    "candidate_rule": "exactly one case-sensitive insertion, deletion, or substitution",
+    "unknown_value_namespace": "visible lexical bindings with inner scopes shadowing outer scopes",
+    "unknown_call_namespace": "declared functions and print/input built-ins",
+    "unknown_assignment_namespace": "visible mutable bindings only",
+    "application": "advisory only; no source edits are applied"
+  },
+  "requirements": {
+    "unique_one_edit_value_candidate": true,
+    "unique_one_edit_function_candidate": true,
+    "unique_one_edit_mutable_assignment_candidate": true,
+    "ambiguous_candidates_get_no_hint": true,
+    "distant_candidates_get_no_hint": true,
+    "unrelated_namespaces_get_no_hint": true,
+    "immutable_assignment_candidate_gets_no_hint": true,
+    "grammar_hints_do_not_invent_visibility": true,
+    "text_and_json_are_deterministic": true
+  },
+  "evidence": {
+    "task_record": "docs/task-124-safe-hints.md",
+    "policy": "spec/diagnostic-hints.md",
+    "decision": "decisions/0066-task-124-diagnostic-hints.md",
+    "focused_tests": "tests/test_task_124_safe_hints.py"
+  },
+  "verification": {
+    "focused_tests": "passed: 15/15 Task124 tests",
+    "related_regressions": "passed: 57/57 Task124, binding, scope, nested-fixture, compiler-result, and diagnostic regression tests",
+    "full_suite": "passed: 686 tests in 618.962 seconds (OK)",
+    "audit_generation": "passed final generation: 770 individual task records and synchronized 64-phase/860-card board; Task124 verified in both generated artifacts",
+    "documentation_links": "passed: 256 Markdown files checked, 53 local links, 0 errors",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; native_output=false",
+    "toolchain_lock": "passed: lock_valid=true; native x86-64 Linux/ELF assembler-linker unavailable on this Windows host",
+    "compileall": "passed: python -m compileall -q compiler scripts tests",
+    "git_diff_check": "passed"
+  },
+  "boundaries": [
+    "No Arc grammar or type-system changes.",
+    "Python remains temporary Stage 0.",
+    "The reference evaluator remains separate from compiler diagnostics and native compilation.",
+    "No native-compilation or self-hosting completion is claimed."
+  ]
+}

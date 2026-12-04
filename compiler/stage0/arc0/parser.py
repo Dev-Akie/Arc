@@ -114,7 +114,12 @@ class Parser:
     def parse_declaration(self) -> object:
         declaration_start = self.peek().span
         if self.check_word("function"):
-            self.fail(self.peek(), "ARC200", "the `function` declaration keyword is obsolete; put the return type before the function name", "Use `public int name(...) { ... };`.")
+            self.fail(
+                self.peek(),
+                "ARC200",
+                "the `function` declaration keyword is obsolete; put the return type before the function name",
+                "Use a type-first declaration, such as `int name(...) { ... };`.",
+            )
         if self.check_word("var") or self.check_word("const"):
             return self.parse_variable_declaration()
         visibility = "internal"
@@ -208,7 +213,12 @@ class Parser:
             self.expect(";", "ARC218", "expected `;` after `continue`")
             return ContinueStmt(self.span_from(keyword.span, self.previous().span))
         if self.check_word("function"):
-            self.fail(self.peek(), "ARC219", "the `function` declaration keyword is obsolete; put the return type before the function name")
+            self.fail(
+                self.peek(),
+                "ARC219",
+                "the `function` declaration keyword is obsolete; put the return type before the function name",
+                "Function declarations must be at the top level; move this declaration outside the block.",
+            )
         expression = self.parse_expression()
         self.expect(";", "ARC220", "expected `;` after the statement")
         return ExprStmt(expression, self.span_from(expression.span, self.previous().span))

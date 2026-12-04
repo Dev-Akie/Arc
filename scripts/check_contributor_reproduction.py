@@ -83,6 +83,11 @@ REQUIRED_PATHS = (
     "docs/task-123-diagnostic-snippets.json",
     "decisions/0065-task-123-diagnostic-snippets.md",
     "tests/test_task_123_diagnostic_snippets.py",
+    "spec/diagnostic-hints.md",
+    "docs/task-124-safe-hints.md",
+    "docs/task-124-safe-hints.json",
+    "decisions/0066-task-124-diagnostic-hints.md",
+    "tests/test_task_124_safe_hints.py",
     "compiler/stage0/arc0",
     "tests",
 )
@@ -362,6 +367,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         (
             "diagnostic source snippets and span underlining contract",
             [sys.executable, "-m", "unittest", "tests.test_task_123_diagnostic_snippets", "-q"],
+        ),
+        (
+            "evidence-bounded diagnostic hints contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_124_safe_hints", "-q"],
         ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),
