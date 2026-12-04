@@ -2216,3 +2216,5 @@ Verified-state commit: `4ef59e201d6a0f99fc0ce0407d7ff16f01d1927d` (`feat(diagnos
 ## Task 124 individual status — 2026-12-04
 
 **Status:** `verified`. Exact definition (`Arc.md:8106`): “Add hints and suggestions only when the compiler can justify them safely.” `compiler/stage0/arc0/semantics.py` now suggests a name only for a unique, case-sensitive one-edit candidate in the relevant visible namespace; unknown assignment suggestions exclude immutable bindings. `compiler/stage0/arc0/parser.py` provides grammar-based hints for the obsolete `function` keyword without prescribing `public`, and for nested declarations. The 15-test focused suite, 57-test broader regression slice, and full suite (686 tests in 618.962 seconds) pass. Docs links pass 256/53/0; Stage0, toolchain lock, compileall, and diff checks pass. The final generated audit and board also classify Task124 `verified`. This is temporary Python Stage 0 behavior; no grammar/type-system change, native compilation, or self-hosting completion is claimed.
+
+Verified-state commit: `74f569976486d0d28756a8d567707f36db3a580d` (`feat(diagnostics): add safe name suggestions`).

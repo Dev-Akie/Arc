@@ -2104,3 +2104,5 @@ Task124 is verified in the authoritative global 1–770 sequence. Its 15 focused
 tests, 57 related regressions, 686-test complete suite, docs/Stage0/toolchain/
 compileall/diff checks, and final generated audit/board pass. Task125 begins after
 Task124 is committed. Task812 remains `completed_out_of_sequence`.
+
+Task124 verified-state commit: `74f569976486d0d28756a8d567707f36db3a580d`.

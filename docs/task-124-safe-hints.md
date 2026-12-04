@@ -48,3 +48,5 @@ the reference evaluator remains separate, and native code generation and the
 Arc-written self-hosted compiler remain future requirements.
 
 **Next global task:** Task125, only after Task124 is fully verified and committed.
+
+Verified-state commit: `74f569976486d0d28756a8d567707f36db3a580d` (`feat(diagnostics): add safe name suggestions`).

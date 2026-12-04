@@ -33,3 +33,5 @@ Stage 0/toolchain checks, compileall, and `git diff --check`. Task 124 verificat
 - Python remains the temporary Stage 0 bootstrap.
 - The reference evaluator remains separate from the compiler.
 - No native-compilation or self-hosting completion is claimed.
+
+Implementation/evidence commit: `74f569976486d0d28756a8d567707f36db3a580d` (`feat(diagnostics): add safe name suggestions`).

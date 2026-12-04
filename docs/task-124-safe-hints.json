@@ -47,5 +47,9 @@
     "Python remains temporary Stage 0.",
     "The reference evaluator remains separate from compiler diagnostics and native compilation.",
     "No native-compilation or self-hosting completion is claimed."
-  ]
+  ],
+  "implementation_commit": {
+    "hash": "74f569976486d0d28756a8d567707f36db3a580d",
+    "subject": "feat(diagnostics): add safe name suggestions"
+  }
 }
