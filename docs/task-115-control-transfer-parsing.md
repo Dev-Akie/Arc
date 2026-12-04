@@ -45,7 +45,7 @@ These parser checks do not duplicate Task 54/55 semantic or reference-evaluator 
 - Audit generation emitted 770 individual records and regenerated the 64-phase/860-task board. Before public clone evidence passed, Task 115 remained `implemented_not_verified`; it has now been promoted to `verified`, while Task 116 is unchanged.
 - Documentation links 235 checked / 53 local / 0 errors; Stage 0 manifest valid with `native_output=false`; toolchain lock valid with zero errors (native Linux/ELF unavailable on Windows); compileall and `git diff --check` pass.
 - Independent public clone of implementation commit `2d1c1d56e9fd3a0174802b149676983338622f6a`: 156/156 checks passed, clean clone and post-check tree, no hidden local files. Task 115 focused contract passed 10/10; remote full suite passed 610 tests in 71.741 seconds (`OK`, 2 expected nested-gate skips). Report: `docs/task-115-public-clone-report.json`.
-- Public `main` was independently confirmed at the tested implementation commit. Verified-state and final evidence-sync commits are pending.
+- Public `main` was independently confirmed at the tested implementation commit. Verified-state commit `e5c8ad08ef0c894ded666b48209a10c3a7dcd5cb` records the synchronized verified status; the final evidence-sync commit and public-head confirmation are pending.
 
 Current repository checks: docs 235 checked / 53 local / 0 errors; Stage 0 manifest valid with `native_output=false`; toolchain lock valid with zero errors (native Linux/ELF unavailable on this Windows host); compileall and `git diff --check` pass.
 

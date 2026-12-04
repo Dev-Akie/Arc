@@ -29,6 +29,6 @@ The existing parser branches appear to implement the three forms, including opti
 - Documentation links 235/53/0; Stage0 manifest `native_output=false`; toolchain lock valid with zero errors (native Linux/ELF unavailable on Windows); compileall and `git diff --check` pass.
 - Task 54 and Task 55 remain the authorities for loop control legality and return semantics. Task 115 verifies syntax/AST only.
 
-The parser/AST requirements are verified; public `main` matched the implementation commit. Verified-state and final evidence-sync commits remain pending.
+The parser/AST requirements are verified; public `main` matched the implementation commit. Verified-state commit `e5c8ad08ef0c894ded666b48209a10c3a7dcd5cb` records the promoted status; final evidence-sync commit and public-head confirmation are pending.
 
 Python is temporary Stage 0; the reference evaluator is separate from native compilation; Arc self-hosting remains mandatory.
