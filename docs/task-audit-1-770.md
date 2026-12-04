@@ -2122,3 +2122,19 @@ Task 109 is `verified` after focused 7/7, Task 41/108 regressions 19/19, roadmap
 Task 110 retains its exact `Arc.md:8083` definition. Its focused syntax/AST contract passes 7/7; Task 42/55/102/103/108/109 regressions pass 45/45; the roadmap audit and Task 30 clean-copy reproduction pass; and the complete direct suite passes 555 tests in 541.648 seconds with no skips. Audit and board contain 770 records and 64 phases/860 tasks, respectively, with Task 110 `verified`; docs links pass `225/53/0`; Stage 0, toolchain lock, compileall, and diff checks pass. Test-first checks found and fixed two incomplete parser spans without changing the frozen EBNF or Task 42/55 semantics. Independent public clones of implementation commit `56b525d14f939fdd605126e1f5ccc5768e63929e` and evidence-sync commit `69f81a640f6c2ab798c38f93e55b1c595124401c` passed; the second ran 151 checks with zero failures and 555 tests/two skips. Task 56 remains globally earliest incomplete (`deferred`) under `Arc.md:7999`; Tasks 57–110 are verified, so Task 111 is the next active task. Task 111 was not started in this update.
 
 Final verified-state clone of `8677b932b7f975e1d1900d035f94c87b72894b17` passed 151/151 checks, with clean clone and post-check tree, 555 tests in 86.367 seconds (`OK`, two nested-gate skips), Task 110 focused 7/7, and `git diff --check` passing.
+
+## Global Task 118 individual audit — 2026-12-04
+
+**Exact definition (`Arc.md:8091`):** “Add positive parser tests for every grammar production.”
+
+**Status:** `partially_implemented` (not verified).
+
+**Evidence:** `spec/Arc.ebnf` contains 88 named productions; existing Task104–117 tests cover core expression, declaration, statement, and control-flow forms, but there is no exhaustive production-to-positive-input matrix. A syntax conflict prevents completing the matrix safely: the EBNF's repeat-each form requires an extra identifier after an optional pair, while verified Task54 policy specifies the accepted indexed spelling without that identifier. The parser accepts the Task54 form and rejects the literal EBNF expansion with `ARC239`.
+
+**Records:** `docs/task-118-positive-grammar-tests.md`, `docs/task-118-positive-grammar-tests.json`, `decisions/0060-task-118-repeat-each-grammar-conflict.md`.
+
+**Next step:** Wait for the project owner's decision on the canonical repeat-each form. Neither specification nor parser code has been changed. Task119 retains its generated `partially_implemented` status from pre-existing parser tests and compile-fail fixtures; it is not eligible while Task118 is incomplete, and no new Task119 work has been performed during this blocker investigation.
+
+### Retrospective Task 25 revalidation — 2026-12-04
+
+Task25 remains `verified`. Public GitHub metadata confirms `Dev-Akie/Arc` is public with default branch `main`; the branch API reports `main.protected=true` at `1ec13172ed921a698d87ef82334f1c0f821701b2`, matching `origin/main`. Active ruleset `28332066` protects `refs/tags/v*`; issue templates are present and the public CODEOWNERS page shows `* @Dev-Akie`. The current environment has no authenticated GitHub CLI/token, and the branch-protection detail API returns HTTP 401; prior authenticated settings-page evidence remains in `docs/task-025-hosting-access-inspection.md`. No hosted changes or push were made. Current revalidation: Task25 focused 11/11; full suite 629 tests in 570.511s (`OK`); audit generation wrote 770 tasks and a 64-phase/860-task board; `git diff --check` passed after the final wording correction.

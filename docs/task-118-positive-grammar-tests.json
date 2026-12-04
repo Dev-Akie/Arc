@@ -1,0 +1,33 @@
+{
+  "schema": "arc-task-118-positive-grammar-tests-v1",
+  "task": 118,
+  "definition": "Add positive parser tests for every grammar production.",
+  "status": "partially_implemented",
+  "grammar_source": "spec/Arc.ebnf",
+  "grammar_production_count": 88,
+  "implementation": {
+    "test_file": "pending specification resolution",
+    "coverage_scope": "Existing parser tests cover many core productions, but there is not yet a dedicated exhaustive positive-production matrix.",
+    "production_source_change": "None. The parser was inspected and exercised read-only for the conflicting repeat-each forms."
+  },
+  "blocker": {
+    "kind": "authoritative syntax specification conflict",
+    "ebnf": "RepeatEachStatement permits an optional parenthesized pair and then requires another Identifier before `in`.",
+    "verified_task_54_policy": "The verified control-flow policy freezes `repeat each (index, item) in collection` without an additional identifier.",
+    "observed_parser_behavior": "The parser accepts the Task 54 form and rejects the literal EBNF expansion `repeat each (index, item) value in values` with ARC239 (`expected `in` in a repeat-each loop`).",
+    "resolution_needed": "The project owner must identify which syntax is authoritative before Task118 can claim positive coverage of every EBNF production. No grammar, policy, or parser implementation was changed."
+  },
+  "verification": {
+    "authoritative_task_definition": "Read from Arc.md:8091.",
+    "grammar_inventory": "88 named production definitions counted from spec/Arc.ebnf.",
+    "read_only_parser_probe": "Task 54 repeat-each syntax accepted; literal EBNF expansion rejected with ARC239.",
+    "focused_tests": "Not added: complete test cases depend on resolving the contradictory repeat-each syntax.",
+    "full_suite": "Not run for Task118; no Task118 implementation or test suite has been created.",
+    "next_global_task": 118
+  },
+  "sequencing": {
+    "task_119_existing_audit_status": "partially_implemented",
+    "task_119_existing_evidence": "The generated audit attributes this status to pre-existing parser tests and compile-fail fixtures.",
+    "task_119_eligibility": "No Task119 work was started in this review; it is ineligible until Task118 is resolved and verified."
+  }
+}

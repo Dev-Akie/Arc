@@ -230,3 +230,31 @@ Task 25 is `verified`. Task 26 is also `verified`; Task 56 remains globally earl
 under its explicit clause in `Arc.md:7999`, and Task 111 is the next active task. Python remains temporary
 Stage 0; the reference evaluator remains separate from native compilation;
 native code generation and Arc self-hosting remain future requirements.
+
+## Follow-up check during sequential continuation — 2026-12-04
+
+The user repeated the authorized Task 25 request after the roadmap had
+advanced. The existing `Dev-Akie/Arc` repository was inspected; no duplicate
+repository was created and no hosted settings or Git history were changed.
+`git ls-remote origin refs/heads/main` and the public repository/branch APIs
+agree that `main` is at `1ec13172ed921a698d87ef82334f1c0f821701b2`, is the
+default branch, and is protected. Public metadata confirms `Dev-Akie/Arc` is
+public. The public ruleset API confirms ruleset `28332066` is active for
+`refs/tags/v*` and restricts deletion, non-fast-forward, and updates. The
+public contents API lists `bug_report.md`, `feature_request.md`, and
+`config.yml`; the public CODEOWNERS page currently shows `* @Dev-Akie`.
+
+The current environment has no `gh` executable and neither `GH_TOKEN` nor
+`GITHUB_TOKEN` is set. The unauthenticated branch-protection-detail API returns
+HTTP 401, so this follow-up did not reauthenticate push/admin permissions or
+reopen the signed-in settings form. The earlier authenticated UI inspection
+above remains evidence for individual required-review controls; no new claim
+of fresh authenticated inspection is made. The repository already exists and
+the recorded Task 25 configuration remains verified, so no write was needed.
+
+On this checkout, `tests.test_task_25_governance_configuration` passed 11/11;
+`python scripts/generate_task_audit.py` completed and emitted 770 task records
+plus a 64-phase/860-task board; `python -m unittest discover -s tests -q`
+passed 629 tests in 570.511 seconds (`OK`). The final documentation-only
+correction to Task119's existing status was followed by a fresh
+`git diff --check`.
