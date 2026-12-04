@@ -1,0 +1,1269 @@
+{
+  "all_checks_passed": true,
+  "branch": "main",
+  "checks": [
+    {
+      "command": "git status --porcelain",
+      "expected": 0,
+      "name": "required repository files",
+      "passed": true,
+      "returncode": 0,
+      "summary": ""
+    },
+    {
+      "command": "git diff --check",
+      "expected": 0,
+      "name": "git diff check",
+      "passed": true,
+      "returncode": 0,
+      "summary": ""
+    },
+    {
+      "command": "python scripts/check_documentation_links.py",
+      "expected": 0,
+      "name": "documentation links",
+      "passed": true,
+      "returncode": 0,
+      "summary": "documentation_links: checked=237 local_links=53 errors=0"
+    },
+    {
+      "command": "python -m unittest tests.test_repository_layout -q",
+      "expected": 0,
+      "name": "repository layout",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 1 test in 0.001s | OK"
+    },
+    {
+      "command": "python scripts/build_stage0.py --check",
+      "expected": 0,
+      "name": "deterministic Stage 0 manifest",
+      "passed": true,
+      "returncode": 0,
+      "summary": "], | \"status\": \"bootstrap_compiler\" | }"
+    },
+    {
+      "command": "python -m compileall -q compiler",
+      "expected": 0,
+      "name": "bootstrap byte compilation",
+      "passed": true,
+      "returncode": 0,
+      "summary": ""
+    },
+    {
+      "command": "python scripts/validate_toolchain_lock.py",
+      "expected": 0,
+      "name": "bootstrap toolchain validation",
+      "passed": true,
+      "returncode": 0,
+      "summary": "\"status\": \"blocked\" | } | }"
+    },
+    {
+      "command": "python -m unittest discover -s tests -q",
+      "expected": 0,
+      "name": "complete test suite",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 620 tests in 72.950s | OK (skipped=2)"
+    },
+    {
+      "command": "python scripts/check_reproducible_stage0.py",
+      "expected": 0,
+      "name": "existing clean-build reproducibility",
+      "passed": true,
+      "returncode": 0,
+      "summary": "\"schema\": \"arc-stage0-reproducibility-report-v1\", | \"tests_passed\": true | }"
+    },
+    {
+      "command": "python scripts/check_clean_checkout_stage0.py --source .",
+      "expected": 0,
+      "name": "clean-checkout Stage 0 executable",
+      "passed": true,
+      "returncode": 0,
+      "summary": "\"schema\": \"arc-stage0-clean-checkout-build-v1\", | \"stage0_executable_passed\": true | }"
+    },
+    {
+      "command": "python -m unittest tests.test_task_87_token_enum -q",
+      "expected": 0,
+      "name": "complete token enum contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 5 tests in 0.008s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_88_whitespace_newlines -q",
+      "expected": 0,
+      "name": "whitespace and newline contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 4 tests in 0.012s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_89_comments -q",
+      "expected": 0,
+      "name": "single-line and block comment contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 5 tests in 0.006s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_90_identifiers_keywords -q",
+      "expected": 0,
+      "name": "identifier and keyword contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 5 tests in 0.006s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_91_numeric_literals -q",
+      "expected": 0,
+      "name": "numeric literal contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 6 tests in 0.006s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_92_string_literals -q",
+      "expected": 0,
+      "name": "string literal contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 6 tests in 0.006s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_93_punctuation -q",
+      "expected": 0,
+      "name": "punctuation contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 5 tests in 0.005s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_94_operator_tokens -q",
+      "expected": 0,
+      "name": "operator-token contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 5 tests in 0.005s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_95_token_spans -q",
+      "expected": 0,
+      "name": "token-span contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 5 tests in 0.005s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_96_token_snapshots -q",
+      "expected": 0,
+      "name": "token-snapshot contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 3 tests in 0.015s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_97_lexical_positive -q",
+      "expected": 0,
+      "name": "positive lexical corpus",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 9 tests in 0.017s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_98_lexical_negative -q",
+      "expected": 0,
+      "name": "negative lexical corpus",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 5 tests in 0.013s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_99_lexer_fuzz -q",
+      "expected": 0,
+      "name": "lexer fuzz corpus",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 4 tests in 1.240s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_101_tokenization_determinism -q",
+      "expected": 0,
+      "name": "fixture tokenization determinism",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 4 tests in 1.242s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_102_ast_node_types -q",
+      "expected": 0,
+      "name": "AST node-type contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 4 tests in 0.010s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_103_ast_spans_and_ownership -q",
+      "expected": 0,
+      "name": "AST span and ownership contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 7 tests in 0.009s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_104_primary_expressions -q",
+      "expected": 0,
+      "name": "primary-expression contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 7 tests in 0.010s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_105_unary_expressions -q",
+      "expected": 0,
+      "name": "unary-expression contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 9 tests in 0.012s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_106_binary_expressions -q",
+      "expected": 0,
+      "name": "binary-expression contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 9 tests in 0.140s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_107_assignments -q",
+      "expected": 0,
+      "name": "assignment-expression contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 10 tests in 0.022s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_108_function_calls -q",
+      "expected": 0,
+      "name": "function-call and argument-list contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 8 tests in 0.013s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_109_variable_declarations -q",
+      "expected": 0,
+      "name": "variable and constant declaration contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 7 tests in 0.013s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_110_function_declarations -q",
+      "expected": 0,
+      "name": "function declaration, parameter, and return annotation contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 7 tests in 0.011s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_111_blocks_and_terminators -q",
+      "expected": 0,
+      "name": "block and statement terminator contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 10 tests in 0.028s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_112_conditionals -q",
+      "expected": 0,
+      "name": "conditional parser contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 13 tests in 0.021s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_113_switch_parsing -q",
+      "expected": 0,
+      "name": "switch parser contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 10 tests in 0.025s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_114_loop_parsing -q",
+      "expected": 0,
+      "name": "loop parser contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 10 tests in 0.027s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_115_control_transfer_parsing -q",
+      "expected": 0,
+      "name": "control transfer parser contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 10 tests in 0.023s | OK"
+    },
+    {
+      "command": "python -m unittest tests.test_task_116_parser_error_recovery -q",
+      "expected": 0,
+      "name": "parser error recovery contract",
+      "passed": true,
+      "returncode": 0,
+      "summary": "---------------------------------------------------------------------- | Ran 10 tests in 0.490s | OK"
+    },
+    {
+      "command": "python scripts/generate_task_audit.py",
+      "expected": 0,
+      "name": "generated task audit",
+      "passed": true,
+      "returncode": 0,
+      "summary": "wrote C:\\Users\\Administrator\\AppData\\Local\\Temp\\arc-contributor-o5gd_g8p\\Arc\\docs\\task-audit-1-770.json with 770 individual task records | wrote C:\\Users\\Administrator\\AppData\\Local\\Temp\\arc-contributor-o5gd_g8p\\Arc\\docs\\project-board.json (64 phases, 860 tasks) and C:\\Users\\Administrator\\AppData\\Local\\Temp\\arc-contributor-o5gd_g8p\\Arc\\docs\\project-board.md"
+    },
+    {
+      "command": "python scripts/generate_project_board.py",
+      "expected": 0,
+      "name": "generated project board",
+      "passed": true,
+      "returncode": 0,
+      "summary": "wrote C:\\Users\\Administrator\\AppData\\Local\\Temp\\arc-contributor-o5gd_g8p\\Arc\\docs\\project-board.json (64 phases, 860 tasks) and C:\\Users\\Administrator\\AppData\\Local\\Temp\\arc-contributor-o5gd_g8p\\Arc\\docs\\project-board.md"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check examples/control_flow/Main.Arc",
+      "expected": 0,
+      "name": "valid example examples/control_flow/Main.Arc: check",
+      "passed": true,
+      "returncode": 0,
+      "summary": "ok examples/control_flow/Main.Arc"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 ir examples/control_flow/Main.Arc",
+      "expected": 0,
+      "name": "valid example examples/control_flow/Main.Arc: ir",
+      "passed": true,
+      "returncode": 0,
+      "summary": "jump do_condition | } | verified arc-ir-v1"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 fmt examples/control_flow/Main.Arc --check",
+      "expected": 0,
+      "name": "valid example examples/control_flow/Main.Arc: fmt --check",
+      "passed": true,
+      "returncode": 0,
+      "summary": "examples/control_flow/Main.Arc: formatted"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check examples/functions/Main.Arc",
+      "expected": 0,
+      "name": "valid example examples/functions/Main.Arc: check",
+      "passed": true,
+      "returncode": 0,
+      "summary": "ok examples/functions/Main.Arc"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 ir examples/functions/Main.Arc",
+      "expected": 0,
+      "name": "valid example examples/functions/Main.Arc: ir",
+      "passed": true,
+      "returncode": 0,
+      "summary": "return v7 | } | verified arc-ir-v1"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 fmt examples/functions/Main.Arc --check",
+      "expected": 0,
+      "name": "valid example examples/functions/Main.Arc: fmt --check",
+      "passed": true,
+      "returncode": 0,
+      "summary": "examples/functions/Main.Arc: formatted"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check examples/hello/Main.Arc",
+      "expected": 0,
+      "name": "valid example examples/hello/Main.Arc: check",
+      "passed": true,
+      "returncode": 0,
+      "summary": "ok examples/hello/Main.Arc"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 ir examples/hello/Main.Arc",
+      "expected": 0,
+      "name": "valid example examples/hello/Main.Arc: ir",
+      "passed": true,
+      "returncode": 0,
+      "summary": "return v1 | } | verified arc-ir-v1"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 fmt examples/hello/Main.Arc --check",
+      "expected": 0,
+      "name": "valid example examples/hello/Main.Arc: fmt --check",
+      "passed": true,
+      "returncode": 0,
+      "summary": "examples/hello/Main.Arc: formatted"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/001-unexpected-at.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/001-unexpected-at.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/001-unexpected-at.Arc:3:1: error ARC100: unexpected character '@' | @ | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/002-unexpected-hash.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/002-unexpected-hash.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/002-unexpected-hash.Arc:3:1: error ARC100: unexpected character '#' | # | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/003-unexpected-dollar.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/003-unexpected-dollar.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/003-unexpected-dollar.Arc:3:1: error ARC100: unexpected character '$' | $ | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/004-unexpected-copyright.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/004-unexpected-copyright.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/004-unexpected-copyright.Arc:3:1: error ARC100: unexpected character '\u00a9' | \u00a9 | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/005-unexpected-backslash.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/005-unexpected-backslash.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/005-unexpected-backslash.Arc:3:1: error ARC100: unexpected character '\\\\' | \\ | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/006-unexpected-euro.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/006-unexpected-euro.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/006-unexpected-euro.Arc:3:1: error ARC100: unexpected character '\u20ac' | \u20ac | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/007-unexpected-section.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/007-unexpected-section.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/007-unexpected-section.Arc:3:1: error ARC100: unexpected character '\u00a7' | \u00a7 | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/008-unexpected-cjk.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/008-unexpected-cjk.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/008-unexpected-cjk.Arc:3:1: error ARC100: unexpected character '\\u4e2d' | \\u4e2d | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/009-unexpected-emoji.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/009-unexpected-emoji.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/009-unexpected-emoji.Arc:3:1: error ARC100: unexpected character '\\U0001f642' | \\U0001f642 | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/010-unexpected-inverted-question.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/010-unexpected-inverted-question.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/010-unexpected-inverted-question.Arc:3:1: error ARC100: unexpected character '\u00bf' | \u00bf | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/011-unterminated-comment-alpha.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/011-unterminated-comment-alpha.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/011-unterminated-comment-alpha.Arc:3:1: error ARC101: unterminated block comment | /* unfinished alpha | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/012-unterminated-comment-beta.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/012-unterminated-comment-beta.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/012-unterminated-comment-beta.Arc:3:1: error ARC101: unterminated block comment | /* unfinished beta | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/013-unterminated-comment-gamma.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/013-unterminated-comment-gamma.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/013-unterminated-comment-gamma.Arc:3:1: error ARC101: unterminated block comment | /* unfinished gamma | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/014-unterminated-comment-delta.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/014-unterminated-comment-delta.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/014-unterminated-comment-delta.Arc:3:1: error ARC101: unterminated block comment | /* unfinished delta | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/015-unterminated-comment-epsilon.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/015-unterminated-comment-epsilon.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/015-unterminated-comment-epsilon.Arc:3:1: error ARC101: unterminated block comment | /* unfinished epsilon | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/016-invalid-unicode-empty.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/016-invalid-unicode-empty.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/016-invalid-unicode-empty.Arc:3:11: error ARC103: invalid Unicode escape; expected \\u{HEX} | print(\"\\u{}\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/017-invalid-unicode-hex.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/017-invalid-unicode-hex.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/017-invalid-unicode-hex.Arc:3:11: error ARC103: invalid Unicode escape; expected \\u{HEX} | print(\"\\u{ZZ}\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/018-invalid-unicode-range.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/018-invalid-unicode-range.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/018-invalid-unicode-range.Arc:3:11: error ARC103: invalid Unicode scalar value | print(\"\\u{110000}\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/019-invalid-unicode-surrogate.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/019-invalid-unicode-surrogate.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/019-invalid-unicode-surrogate.Arc:3:11: error ARC103: invalid Unicode scalar value | print(\"\\u{D800}\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/020-invalid-unicode-missing-close.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/020-invalid-unicode-missing-close.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/020-invalid-unicode-missing-close.Arc:3:11: error ARC103: invalid Unicode escape; expected \\u{HEX} | print(\"\\u{12G}\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/021-invalid-escape-q.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/021-invalid-escape-q.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/021-invalid-escape-q.Arc:3:11: error ARC104: invalid escape sequence \\q | print(\"\\q\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/022-invalid-escape-x.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/022-invalid-escape-x.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/022-invalid-escape-x.Arc:3:11: error ARC104: invalid escape sequence \\x | print(\"\\x\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/023-invalid-escape-v.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/023-invalid-escape-v.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/023-invalid-escape-v.Arc:3:11: error ARC104: invalid escape sequence \\v | print(\"\\v\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/024-invalid-escape-a.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/024-invalid-escape-a.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/024-invalid-escape-a.Arc:3:11: error ARC104: invalid escape sequence \\a | print(\"\\a\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/025-invalid-escape-zero.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/025-invalid-escape-zero.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/025-invalid-escape-zero.Arc:3:11: error ARC104: invalid escape sequence \\0 | print(\"\\0\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/026-unbalanced-interpolation-open.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/026-unbalanced-interpolation-open.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/026-unbalanced-interpolation-open.Arc:3:11: error ARC108: unbalanced opening brace in string interpolation | print(\"{\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/027-unbalanced-interpolation-close.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/027-unbalanced-interpolation-close.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/027-unbalanced-interpolation-close.Arc:3:11: error ARC108: unbalanced closing brace in string interpolation | print(\"}\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/028-empty-interpolation.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/028-empty-interpolation.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/028-empty-interpolation.Arc:3:11: error ARC108: string interpolation expression cannot be empty | print(\"{ }\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/029-unbalanced-interpolation-prefix.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/029-unbalanced-interpolation-prefix.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/029-unbalanced-interpolation-prefix.Arc:3:11: error ARC108: unbalanced opening brace in string interpolation | print(\"value {name\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/030-unbalanced-interpolation-suffix.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/030-unbalanced-interpolation-suffix.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/030-unbalanced-interpolation-suffix.Arc:3:11: error ARC108: unbalanced closing brace in string interpolation | print(\"value }\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/031-obsolete-function-old.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/031-obsolete-function-old.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/031-obsolete-function-old.Arc:3:5: error ARC219: the `function` declaration keyword is obsolete; put the return type before the function name | function oldA; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/032-obsolete-function-legacy.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/032-obsolete-function-legacy.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/032-obsolete-function-legacy.Arc:3:5: error ARC219: the `function` declaration keyword is obsolete; put the return type before the function name | function legacy; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/033-obsolete-function-helper.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/033-obsolete-function-helper.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/033-obsolete-function-helper.Arc:3:5: error ARC219: the `function` declaration keyword is obsolete; put the return type before the function name | function helper; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/034-obsolete-function-worker.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/034-obsolete-function-worker.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/034-obsolete-function-worker.Arc:3:5: error ARC219: the `function` declaration keyword is obsolete; put the return type before the function name | function worker; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/035-obsolete-function-temp.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/035-obsolete-function-temp.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/035-obsolete-function-temp.Arc:3:5: error ARC219: the `function` declaration keyword is obsolete; put the return type before the function name | function temporary; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/036-import-network.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/036-import-network.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/036-import-network.Arc:2:1: error ARC201: modules are not part of the Arc 0.1 Stage 0 subset | import network; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/037-import-io.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/037-import-io.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/037-import-io.Arc:2:1: error ARC201: modules are not part of the Arc 0.1 Stage 0 subset | import io; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/038-import-math.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/038-import-math.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/038-import-math.Arc:2:1: error ARC201: modules are not part of the Arc 0.1 Stage 0 subset | import math; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/039-import-user.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/039-import-user.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/039-import-user.Arc:2:1: error ARC201: modules are not part of the Arc 0.1 Stage 0 subset | import user; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/040-import-runtime.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/040-import-runtime.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/040-import-runtime.Arc:2:1: error ARC201: modules are not part of the Arc 0.1 Stage 0 subset | import runtime; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/041-public-variable-answer.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/041-public-variable-answer.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/041-public-variable-answer.Arc:2:12: error ARC203: a visibility modifier is only valid on a function in Arc 0.1 | public int answer = 1; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/042-public-variable-count.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/042-public-variable-count.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/042-public-variable-count.Arc:2:12: error ARC203: a visibility modifier is only valid on a function in Arc 0.1 | public int count = 2; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/043-public-variable-ready.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/043-public-variable-ready.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/043-public-variable-ready.Arc:2:13: error ARC203: a visibility modifier is only valid on a function in Arc 0.1 | public bool ready = true; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/044-public-variable-title.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/044-public-variable-title.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/044-public-variable-title.Arc:2:15: error ARC203: a visibility modifier is only valid on a function in Arc 0.1 | public string title = \"arc\"; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/045-public-variable-letter.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/045-public-variable-letter.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/045-public-variable-letter.Arc:2:13: error ARC203: a visibility modifier is only valid on a function in Arc 0.1 | public char letter = 'a'; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/046-uninitialized-int.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/046-uninitialized-int.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/046-uninitialized-int.Arc:2:12: error ARC204: a type-first variable declaration requires an initializer | int missing; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/047-uninitialized-bool.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/047-uninitialized-bool.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/047-uninitialized-bool.Arc:2:10: error ARC204: a type-first variable declaration requires an initializer | bool flag; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/048-uninitialized-string.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/048-uninitialized-string.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/048-uninitialized-string.Arc:2:12: error ARC204: a type-first variable declaration requires an initializer | string text; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/049-uninitialized-array.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/049-uninitialized-array.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/049-uninitialized-array.Arc:2:13: error ARC204: a type-first variable declaration requires an initializer | int[] values; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/050-uninitialized-char.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/050-uninitialized-char.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/050-uninitialized-char.Arc:2:12: error ARC204: a type-first variable declaration requires an initializer | char symbol; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/051-empty-statement-main.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/051-empty-statement-main.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/051-empty-statement-main.Arc:3:5: error ARC212: empty statements are not part of the Arc 0.1 subset | ; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/052-empty-statement-leading.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/052-empty-statement-leading.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/052-empty-statement-leading.Arc:3:5: error ARC212: empty statements are not part of the Arc 0.1 subset | ; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/053-empty-statement-spaced.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/053-empty-statement-spaced.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/053-empty-statement-spaced.Arc:3:5: error ARC212: empty statements are not part of the Arc 0.1 subset | ; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/054-empty-statement-after-call.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/054-empty-statement-after-call.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/054-empty-statement-after-call.Arc:4:5: error ARC212: empty statements are not part of the Arc 0.1 subset | ; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/055-empty-statement-before-close.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/055-empty-statement-before-close.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/055-empty-statement-before-close.Arc:4:5: error ARC212: empty statements are not part of the Arc 0.1 subset | ; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/056-assignment-literal-sum.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/056-assignment-literal-sum.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/056-assignment-literal-sum.Arc:3:13: error ARC254: the left side of an assignment must be a variable, index, or member | (1 + 2) = 3; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/057-assignment-literal-product.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/057-assignment-literal-product.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/057-assignment-literal-product.Arc:3:13: error ARC254: the left side of an assignment must be a variable, index, or member | (2 * 3) = 4; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/058-assignment-boolean.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/058-assignment-boolean.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/058-assignment-boolean.Arc:3:12: error ARC254: the left side of an assignment must be a variable, index, or member | (true) = false; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/059-assignment-equality.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/059-assignment-equality.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/059-assignment-equality.Arc:3:14: error ARC254: the left side of an assignment must be a variable, index, or member | (1 == 1) = true; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/060-assignment-ordering.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/060-assignment-ordering.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/060-assignment-ordering.Arc:3:13: error ARC254: the left side of an assignment must be a variable, index, or member | (1 < 2) = true; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/061-break-outside-loop.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/061-break-outside-loop.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/061-break-outside-loop.Arc:3:5: error ARC316: `break` is only valid inside a loop | break; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/062-continue-outside-loop.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/062-continue-outside-loop.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/062-continue-outside-loop.Arc:3:5: error ARC316: `continue` is only valid inside a loop | continue; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/063-break-with-comment.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/063-break-with-comment.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/063-break-with-comment.Arc:3:5: error ARC316: `break` is only valid inside a loop | break; // invalid outside loop | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/064-continue-with-comment.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/064-continue-with-comment.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/064-continue-with-comment.Arc:3:5: error ARC316: `continue` is only valid inside a loop | continue; // invalid outside loop | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/065-break-after-print.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/065-break-after-print.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/065-break-after-print.Arc:4:5: error ARC316: `break` is only valid inside a loop | break; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/066-unknown-name-alpha.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/066-unknown-name-alpha.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/066-unknown-name-alpha.Arc:3:5: error ARC324: unknown name `missingA` | missingA; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/067-unknown-name-beta.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/067-unknown-name-beta.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/067-unknown-name-beta.Arc:3:5: error ARC324: unknown name `missingB` | missingB; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/068-unknown-name-gamma.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/068-unknown-name-gamma.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/068-unknown-name-gamma.Arc:3:5: error ARC324: unknown name `missingC` | missingC; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/069-unknown-name-delta.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/069-unknown-name-delta.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/069-unknown-name-delta.Arc:3:5: error ARC324: unknown name `missingD` | missingD; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/070-unknown-name-epsilon.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/070-unknown-name-epsilon.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/070-unknown-name-epsilon.Arc:3:5: error ARC324: unknown name `missingE` | missingE; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/071-array-items-bool.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/071-array-items-bool.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/071-array-items-bool.Arc:3:24: error ARC326: array literal items must have one common type | int[] values = [1, true]; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/072-array-items-string.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/072-array-items-string.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/072-array-items-string.Arc:3:24: error ARC326: array literal items must have one common type | int[] values = [1, \"one\"]; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/073-array-items-reversed.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/073-array-items-reversed.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/073-array-items-reversed.Arc:3:25: error ARC326: array literal items must have one common type | var values = [true, 1]; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/074-array-items-float.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/074-array-items-float.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/074-array-items-float.Arc:3:24: error ARC326: array literal items must have one common type | int[] values = [1, 2.0]; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/075-array-items-char.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/075-array-items-char.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/075-array-items-char.Arc:3:24: error ARC326: array literal items must have one common type | int[] values = [1, 'a']; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/076-binary-plus-bool.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/076-binary-plus-bool.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/076-binary-plus-bool.Arc:3:5: error ARC328: operator `+` requires matching numeric operands | 1 + true; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/077-binary-minus-bool.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/077-binary-minus-bool.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/077-binary-minus-bool.Arc:3:5: error ARC328: operator `-` requires matching numeric operands | 1 - false; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/078-binary-string-multiply.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/078-binary-string-multiply.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/078-binary-string-multiply.Arc:3:5: error ARC328: operator `*` requires matching numeric operands | \"a\" * 2; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/079-binary-bool-divide.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/079-binary-bool-divide.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/079-binary-bool-divide.Arc:3:5: error ARC328: operator `/` requires matching numeric operands | true / 2; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/080-binary-int-string-remainder.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/080-binary-int-string-remainder.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/080-binary-int-string-remainder.Arc:3:5: error ARC328: operator `%` requires matching numeric operands | 1 % \"x\"; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/081-conversion-bool-int.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/081-conversion-bool-int.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/081-conversion-bool-int.Arc:3:5: error ARC335: no safe conversion from `bool` to `int` | true -> int; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/082-conversion-bool-float.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/082-conversion-bool-float.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/082-conversion-bool-float.Arc:3:5: error ARC335: no safe conversion from `bool` to `float` | false -> float; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/083-conversion-int-bool.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/083-conversion-int-bool.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/083-conversion-int-bool.Arc:3:5: error ARC335: no safe conversion from `int` to `bool` | 1 -> bool; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/084-conversion-float-char.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/084-conversion-float-char.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/084-conversion-float-char.Arc:3:5: error ARC335: no safe conversion from `float` to `char` | 1.0 -> char; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/085-conversion-bool-void.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/085-conversion-bool-void.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/085-conversion-bool-void.Arc:3:5: error ARC335: no safe conversion from `bool` to `void` | true -> void; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/086-print-no-arguments.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/086-print-no-arguments.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/086-print-no-arguments.Arc:3:5: error ARC337: `print` expects exactly one argument | print(); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/087-print-two-integers.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/087-print-two-integers.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/087-print-two-integers.Arc:3:5: error ARC337: `print` expects exactly one argument | print(1, 2); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/088-print-two-strings.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/088-print-two-strings.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/088-print-two-strings.Arc:3:5: error ARC337: `print` expects exactly one argument | print(\"a\", \"b\"); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/089-print-two-booleans.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/089-print-two-booleans.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/089-print-two-booleans.Arc:3:5: error ARC337: `print` expects exactly one argument | print(true, false); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/090-print-three-values.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/090-print-three-values.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/090-print-three-values.Arc:3:5: error ARC337: `print` expects exactly one argument | print(1, 2, 3); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/091-immutable-int.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/091-immutable-int.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/091-immutable-int.Arc:4:5: error ARC345: cannot assign to immutable binding `x` | x = 2; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/092-immutable-string.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/092-immutable-string.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/092-immutable-string.Arc:4:5: error ARC345: cannot assign to immutable binding `label` | label = \"y\"; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/093-immutable-bool.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/093-immutable-bool.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/093-immutable-bool.Arc:4:5: error ARC345: cannot assign to immutable binding `ready` | ready = false; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/094-immutable-float.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/094-immutable-float.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/094-immutable-float.Arc:4:5: error ARC345: cannot assign to immutable binding `ratio` | ratio = 2.0; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/095-immutable-char.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/095-immutable-char.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/095-immutable-char.Arc:4:5: error ARC345: cannot assign to immutable binding `letter` | letter = 'b'; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/096-if-integer-condition.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/096-if-integer-condition.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/096-if-integer-condition.Arc:3:9: error ARC348: if condition must have type `bool`, got `int` | if (1) { print(\"x\"); }; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/097-if-string-condition.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/097-if-string-condition.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/097-if-string-condition.Arc:3:9: error ARC348: if condition must have type `bool`, got `string` | if (\"x\") { print(\"x\"); }; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/098-if-float-condition.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/098-if-float-condition.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/098-if-float-condition.Arc:3:9: error ARC348: if condition must have type `bool`, got `float` | if (0.0) { print(\"x\"); }; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/099-if-char-condition.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/099-if-char-condition.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/099-if-char-condition.Arc:3:9: error ARC348: if condition must have type `bool`, got `char` | if ('a') { print(\"x\"); }; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/100-if-arithmetic-condition.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/100-if-arithmetic-condition.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/100-if-arithmetic-condition.Arc:3:9: error ARC348: if condition must have type `bool`, got `int` | if (1 + 2) { print(\"x\"); }; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/BadEntryPoint.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/BadEntryPoint.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/BadEntryPoint.Arc:3:1: error ARC306: `main` must return `int` | private void main() { | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/ConstAssignment.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/ConstAssignment.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/ConstAssignment.Arc:5:5: error ARC345: cannot assign to immutable binding `answer` | answer = 7; | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/MissingSemicolon.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/MissingSemicolon.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/MissingSemicolon.Arc:3:1: error ARC308: function `main` may finish without returning `int` | public int main() { | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/UnknownName.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/UnknownName.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/UnknownName.Arc:4:11: error ARC324: unknown name `notDeclared` | print(notDeclared); | ^"
+    },
+    {
+      "command": "python -m compiler.stage0.arc0 check fixtures/invalid/WrongType.Arc",
+      "expected": "nonzero",
+      "name": "invalid fixture rejected fixtures/invalid/WrongType.Arc",
+      "passed": true,
+      "returncode": 1,
+      "summary": "fixtures/invalid/WrongType.Arc:4:18: error ARC318: initializer type `int` does not match declared type `bool` | bool ready = 1; | ^"
+    },
+    {
+      "command": "git status --porcelain",
+      "expected": "empty",
+      "name": "clean tree after checks",
+      "passed": true,
+      "returncode": 0,
+      "summary": ""
+    },
+    {
+      "command": "tracked contributor files",
+      "expected": "present",
+      "name": "required contributor files",
+      "passed": true,
+      "returncode": 0,
+      "summary": "checked=27"
+    }
+  ],
+  "clean_git_clone": true,
+  "clean_tree_after_checks": true,
+  "clone_mode": "remote_git_clone",
+  "clone_reference": "https://github.com/Dev-Akie/Arc.git",
+  "hidden_local_files": [],
+  "revision": "92ba4832e3bfd84c6f1a1e93867d26fd3b59a52c",
+  "schema": "arc-contributor-reproduction-report-v1"
+}

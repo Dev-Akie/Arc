@@ -2,7 +2,7 @@
 
 **Authoritative definition:** “Implement syntax error recovery at semicolons and block boundaries without infinite loops.” (`Arc.md:8089`)
 
-**Current status:** `implemented_not_verified`
+**Current status:** `verified`
 
 ## Scope
 
@@ -32,6 +32,6 @@ The two isolated subprocess checks bound failures; they do not rely on an in-pro
 - Test-first red evidence: the no-op synchronizer child process timed out after five seconds against the pre-fix parser, while the ordinary malformed-input behavior tests passed.
 - After adding the block-level progress guard, all eight behavior and termination tests passed.
 - The complete focused contract now passes 10/10 after registering the artifacts and gates.
-- The Task 54/55, Task 111–116, compiler, and CLI regression slice passes 93/93. The full suite passed 620 tests in 622.891 seconds (OK, zero skips). Documentation links passed 237 checked/53 local/0 errors; Stage0 reports native_output=false; the toolchain lock is valid with zero errors, while native Linux/ELF is unavailable; compileall and git diff --check passed. Regenerated audit/board, public clean-clone verification, and synchronized commits remain pending. Do not promote status before all pass.
+- The Task 54/55, Task 111–116, compiler, and CLI regression slice passes 93/93. The full suite first passed 620 tests in 622.891 seconds and then passed 620 tests in 615.216 seconds against synchronized verified records (OK, zero skips). Documentation links passed 237 checked/53 local/0 errors; Stage0 reports native_output=false; the toolchain lock is valid with zero errors, while native Linux/ELF is unavailable; compileall and git diff --check passed. The generated 770-task audit and 64-phase/860-task board classify Task116 verified. The public clone passed 157/157 checks at implementation commit 92ba4832e3bfd84c6f1a1e93867d26fd3b59a52c, with a clean clone/tree, focused 10/10, and remote suite 620 tests in 72.950 seconds (OK, two expected nested-gate skips). Verified-state/evidence-sync commits remain to be written and pushed.
 
 Python remains temporary Stage 0, reference evaluation remains separate from native compilation, and Arc self-hosting remains mandatory.

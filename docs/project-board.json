@@ -876,7 +876,7 @@
         {
           "id": 116,
           "definition": "Implement syntax error recovery at semicolons and block boundaries without infinite loops.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8089
         },
