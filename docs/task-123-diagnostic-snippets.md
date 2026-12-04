@@ -47,3 +47,5 @@ write 770 individual task records and a 64-phase/860-task board; both classify
 Task123 as `verified`.
 
 **Next global task:** Task124, only after Task123 is verified and committed.
+
+Verified-state commit: `4ef59e201d6a0f99fc0ce0407d7ff16f01d1927d` (`feat(diagnostics): render numbered source spans`).

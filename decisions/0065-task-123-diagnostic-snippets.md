@@ -38,4 +38,3 @@ versus JSON output.
 See `spec/diagnostic-snippets.md`, `docs/task-123-diagnostic-snippets.md`,
 `docs/task-123-diagnostic-snippets.json`, and
 `tests/test_task_123_diagnostic_snippets.py`.
-

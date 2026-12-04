@@ -49,4 +49,3 @@ The renderer is part of the temporary Stage 0 compiler. It is not the
 reference evaluator and does not claim native compilation. Python remains a
 temporary bootstrap only; native code generation and an Arc-written,
 self-hosted compiler remain required goals.
-
