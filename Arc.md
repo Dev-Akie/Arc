@@ -16336,3 +16336,12 @@ Task 111 is `verified`: focused contract 10/10; related Task 51/109/110, CLI, co
 Independent public clone of implementation commit `d37af7a2d115fa7ecab623f4669d4ccb5586c49f` passed 152 checks with a clean clone/tree and no hidden files; the focused Task111 contract passed and its complete suite passed 567 tests in 68.589 seconds with two expected nested-gate skips. Report: `docs/task-111-public-clone-report.json`. GitHub acknowledged that direct pushes bypassed PR-only and required `stage0` checks; those pushes are not described as hosted CI passes.
 
 The Task111 status is synchronized in the generated audit and board. Verified-state commit `866fff40ca67be3c71547bd0702fbf41d7b83876` is pushed to public `main`; `git ls-remote` confirmed the same public head and the working tree is clean. Task112 is now eligible. Task56 remains explicitly deferred under `Arc.md:7999`; Task112 is the next active task after verified Tasks57–111. Python remains temporary Stage0, the reference evaluator remains separate from native compilation, and Arc self-hosting remains the long-term objective.
+
+
+## Global Task 112 implementation progress — 2026-12-04
+
+Task 112's exact definition at `Arc.md:8085` is “Implement `if`, `else if`, and `else` parsing, including nested conditionals.” The frozen EBNF and Task 52 policy remain unchanged. The 13-test contract covers all branch forms, source order, nested branches, complete spans, malformed punctuation/order, and gate registration.
+
+Test-first verification exposed a real policy gap: `else (` produced `ARC221`/`ARC252` instead of frozen `ARC224` for malformed `else if` with the `if` keyword omitted. `Parser.parse_if` now emits `ARC224` for that form without changing accepted syntax. The focused tests pass 13/13; the Task 52/102/103, compiler, and CLI regression slice passes 44/44; the complete post-fix suite passes 580 tests in 595.221 seconds (`OK`, no skips). Roadmap-audit tests pass 4/4; regenerated-audit checks keep Task 112 `implemented_not_verified` pending public clone. Docs links pass 229/53/0; Stage 0 and toolchain-lock validation pass; compileall and `git diff --check` pass.
+
+Task 112 remains `implemented_not_verified` until an independent public clone confirms the implementation commit, verified audit/board records are generated, and commits are pushed with clean remote parity. Task 113 must wait. Python remains temporary Stage 0; the reference evaluator is separate from native compilation; self-hosting remains the long-term objective.

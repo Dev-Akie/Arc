@@ -233,6 +233,8 @@ class Parser:
             self.advance()
             if self.check_word("if"):
                 branches.append(self.parse_condition_block("else if"))
+            elif self.check("("):
+                self.fail(self.peek(), "ARC224", "expected `if` after `else`")
             else:
                 else_block = self.parse_block()
                 break

@@ -30,6 +30,10 @@ REQUIRED_PATHS = (
     "scripts/build_stage0.py",
     "scripts/check_documentation_links.py",
     "scripts/generate_task_audit.py",
+    "docs/task-112-conditional-parsing.md",
+    "docs/task-112-conditional-parsing.json",
+    "decisions/0054-task-112-conditional-parsing.md",
+    "tests/test_task_112_conditionals.py",
     "compiler/stage0/arc0",
     "tests",
 )
@@ -261,6 +265,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         (
             "block and statement terminator contract",
             [sys.executable, "-m", "unittest", "tests.test_task_111_blocks_and_terminators", "-q"],
+        ),
+        (
+            "conditional parser contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_112_conditionals", "-q"],
         ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),

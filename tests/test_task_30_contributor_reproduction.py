@@ -76,6 +76,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "tests.test_task_109_variable_declarations",
             "tests.test_task_110_function_declarations",
             "tests.test_task_111_blocks_and_terminators",
+            "tests.test_task_112_conditionals",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

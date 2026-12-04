@@ -1,0 +1,55 @@
+{
+  "schema": "arc-task-112-conditional-parsing-v1",
+  "task": 112,
+  "definition": "Implement `if`, `else if`, and `else` parsing, including nested conditionals.",
+  "status": "implemented_not_verified",
+  "grammar_sources": [
+    "spec/Arc.ebnf",
+    "spec/control-flow-policy.md",
+    "spec/block-policy.md"
+  ],
+  "grammar": {
+    "if": "if (Expression) Block",
+    "else_if": "zero or more else if (Expression) Block branches",
+    "else": "optional single final else Block",
+    "nested": "conditionals are statements within branch Blocks and each consumes its own semicolon",
+    "terminator": "one semicolon after the complete conditional"
+  },
+  "implementation": {
+    "file": "compiler/stage0/arc0/parser.py",
+    "entry_point": "Parser.parse_if",
+    "behavior": "Builds source-ordered IfStmt branches with an optional final else, recursively parses nested branch statements, consumes the final semicolon, and emits frozen diagnostic ARC224 when `else (` reveals a missing `if`.",
+    "production_source_changed_for_task": true
+  },
+  "tests": {
+    "file": "tests/test_task_112_conditionals.py",
+    "focused_tests": 13,
+    "coverage": [
+      "exact authoritative task definition and frozen grammar/policy",
+      "simple if without a fallback",
+      "multiple ordered else-if branches and optional final else",
+      "nested if statements in every branch-body position",
+      "AST serialization and complete semicolon-inclusive source span",
+      "missing condition delimiters and missing complete-conditional terminator",
+      "repeated else, else-if after else, and detached else rejection",
+      "record, audit, board, CI, and contributor-gate registration"
+    ]
+  },
+  "verification": {
+    "test_first": "A new negative case first failed because `else (` emitted ARC221/ARC252 rather than frozen diagnostic ARC224. Parser.parse_if was corrected without changing the EBNF.",
+    "focused": "13 tests passed",
+    "related_regressions": "44 tests passed after the ARC224 correction (Task 52, Task 102, Task 103, compiler, CLI)",
+    "full_suite": "580 tests passed in 595.221 seconds; OK; no skips (post-ARC224 fix)",
+    "generated_audit": "770 records; Task 112 implemented_not_verified pending public clone",
+    "project_board": "64 phases; 860 tasks; Task 112 implemented_not_verified pending public clone",
+    "documentation_links": "checked=229 local_links=53 errors=0",
+    "stage0_build_check": "passed; native_output=false",
+    "toolchain_lock": "lock_valid=true; errors=[]; native toolchain remains blocked on Windows",
+    "compileall": "passed for compiler, scripts, and tests",
+    "git_diff_check": "passed",
+    "public_clone_report": "",
+    "public_clone_gate": "pending",
+    "implementation_commit": "pending",
+    "verified_state_commit": "pending"
+  }
+}

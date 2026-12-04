@@ -2797,6 +2797,85 @@ def task_111_record_is_verified() -> bool:
     )
 
 
+def verify_task_112_focused_tests() -> None:
+    """Require the Task 112 parser contract before classifying its record."""
+    required = (
+        ROOT / "docs" / "task-112-conditional-parsing.md",
+        ROOT / "docs" / "task-112-conditional-parsing.json",
+        ROOT / "decisions" / "0054-task-112-conditional-parsing.md",
+        ROOT / "tests" / "test_task_112_conditionals.py",
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task 112 cannot be classified without its task record, decision, and focused tests")
+
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_112_conditionals", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task 112 conditional parser contract failed\n" + details)
+
+
+def task_112_record_is_verified() -> bool:
+    """Require focused evidence and an independently verified public clone."""
+    record_path = ROOT / "docs" / "task-112-conditional-parsing.md"
+    manifest_path = ROOT / "docs" / "task-112-conditional-parsing.json"
+    try:
+        record = record_path.read_text(encoding="utf-8")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    relative_report = verification.get("public_clone_report")
+    if not isinstance(relative_report, str) or not relative_report:
+        return False
+    try:
+        report = json.loads((ROOT / relative_report).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    implementation_commit = verification.get("implementation_commit", "")
+    public_clone = verification.get("public_clone_gate", "")
+    named_checks = {
+        item.get("name"): item
+        for item in report.get("checks", [])
+        if isinstance(item, dict)
+    }
+    required_clone_markers = (
+        "remote_git_clone",
+        "clean_git_clone=true",
+        "all_checks_passed=true",
+        "clean_tree_after_checks=true",
+    )
+    return (
+        manifest.get("definition") == "Implement `if`, `else if`, and `else` parsing, including nested conditionals."
+        and manifest.get("status") == "verified"
+        and manifest.get("tests", {}).get("focused_tests") == 13
+        and any(line.strip() == "**Status:** `verified`" for line in record.splitlines())
+        and bool(implementation_commit)
+        and implementation_commit in public_clone
+        and all(marker in public_clone for marker in required_clone_markers)
+        and report.get("schema") == "arc-contributor-reproduction-report-v1"
+        and report.get("revision") == implementation_commit
+        and report.get("clone_mode") == "remote_git_clone"
+        and report.get("clean_git_clone") is True
+        and report.get("all_checks_passed") is True
+        and report.get("clean_tree_after_checks") is True
+        and report.get("hidden_local_files") == []
+        and named_checks.get("conditional parser contract", {}).get("passed") is True
+        and named_checks.get("complete test suite", {}).get("passed") is True
+        and "13 tests passed" in verification.get("focused", "")
+        and "passed" in verification.get("full_suite", "")
+        and "passed" in verification.get("git_diff_check", "")
+    )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -2961,6 +3040,7 @@ def classify(
     task_110_verified: bool,
 ) -> None:
     task_111_verified = task_111_record_is_verified()
+    task_112_verified = task_112_record_is_verified()
     apply_range(records, 1, 1, "verified", "docs/learning/task-001-binary-and-integer-representation.md records the exact Task 1 definition, explanations, conversions, signed/unsigned ranges, two's-complement encoding/decoding, worked examples, and verification questions; tests/test_learning_tasks_1_3.py validates the calculations and record.")
     apply_range(records, 2, 2, "verified", "docs/learning/task-002-cpu-and-memory-foundations.md records the exact Task 2 definition, high-level CPU/register/ALU/ISA/bus/cache/RAM explanations, worked execution and locality examples, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
     apply_range(records, 3, 3, "verified", "docs/learning/task-003-code-to-process-artifacts.md records the exact Task 3 definition, source/assembly/machine/object/executable/library/process distinctions, conceptual pipeline, worked example, and verification questions; tests/test_learning_tasks_1_3.py validates coverage.")
@@ -4280,7 +4360,43 @@ def classify(
             "compiler/stage0/arc0/parser.py recognizes blocks and statement terminators; docs/task-111-blocks-and-terminators.md, docs/task-111-blocks-and-terminators.json, decisions/0053-task-111-blocks-and-terminators.md, and tests/test_task_111_blocks_and_terminators.py record and exercise the exact Task 111 syntax/AST contract.",
             "Complete tests, generated records, and an independent clean public-clone gate are required before verification.",
         )
-    apply_range(records, 112, 117, "implemented_not_verified", "ast.py/parser.py implement the initial control-flow syntax, recovery, and deterministic AST output.", "Each task still needs its exact individual requirements and complete task-specific verification.")
+    if task_112_verified:
+        apply_range(
+            records,
+            112,
+            112,
+            "verified",
+            "compiler/stage0/arc0/parser.py::Parser.parse_if builds the frozen if / zero-or-more else-if / optional-final-else grammar into a source-ordered IfStmt, parses nested conditionals in each Task 51 block, diagnoses missing delimiters and a missing complete-conditional semicolon, and preserves the full source span. docs/task-112-conditional-parsing.md, docs/task-112-conditional-parsing.json, decisions/0054-task-112-conditional-parsing.md, and tests/test_task_112_conditionals.py verify the exact Arc.md:8085 definition and Task 52 / spec/Arc.ebnf boundaries. The focused contract is registered in CI and contributor reproduction. Independent public clone of the implementation/evidence commit passed the Task 112 parser contract and complete suite with a clean clone/tree and no hidden files.",
+            "This verifies conditional parser/AST construction only. Task 52 remains authoritative for condition typing, branch execution, and scope; no native compilation or self-hosting claim is made.",
+        )
+    else:
+        try:
+            task_112_manifest = json.loads(
+                (ROOT / "docs" / "task-112-conditional-parsing.json").read_text(encoding="utf-8")
+            )
+            task_112_suite_result = task_112_manifest.get("verification", {}).get("full_suite", "")
+        except (OSError, json.JSONDecodeError):
+            task_112_suite_result = ""
+        if "passed" in task_112_suite_result:
+            task_112_limitation = (
+                "The post-fix focused, related, complete-suite, audit, documentation, Stage 0, toolchain, "
+                "compileall, and diff checks pass. Task 112 remains incomplete pending an independently "
+                "verified public clone and synchronized verified-state commit."
+            )
+        else:
+            task_112_limitation = (
+                "The post-fix complete suite, generated records, repository gates, commit/push, and "
+                "independent public-clone checks must pass before Task 112 is verified."
+            )
+        apply_range(
+            records,
+            112,
+            112,
+            "implemented_not_verified",
+            "compiler/stage0/arc0/parser.py::Parser.parse_if builds the exact frozen if / zero-or-more else-if / optional-final-else grammar into source-ordered IfStmt branches, parses nested conditionals, consumes the complete-conditional semicolon, and now reports frozen ARC224 for `else (` with an omitted `if` keyword. docs/task-112-conditional-parsing.md, docs/task-112-conditional-parsing.json, decisions/0054-task-112-conditional-parsing.md, and tests/test_task_112_conditionals.py verify the exact Arc.md:8085 / Task 52 / spec/Arc.ebnf boundaries.",
+            task_112_limitation,
+        )
+    apply_range(records, 113, 117, "implemented_not_verified", "ast.py/parser.py implement the initial control-flow syntax, recovery, and deterministic AST output.", "Each task still needs its exact individual requirements and complete task-specific verification.")
     apply_range(records, 118, 119, "partially_implemented", "Parser tests and compile-fail fixtures cover core syntax.", "There are not positive/negative tests for every grammar production.")
     apply_range(records, 120, 120, "not_started", "No parser fuzz harness is present.")
     apply_range(records, 121, 121, "implemented_not_verified", "Repeated compile/AST tests demonstrate deterministic output.", "The complete parser corpus and formal determinism gate are incomplete.")
@@ -4439,6 +4555,7 @@ def main() -> int:
     verify_task_109_focused_tests()
     verify_task_110_focused_tests()
     verify_task_111_focused_tests()
+    verify_task_112_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
