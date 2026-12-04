@@ -73,6 +73,11 @@ REQUIRED_PATHS = (
     "decisions/0063-task-121-parser-determinism.md",
     "scripts/check_parser_determinism.py",
     "tests/test_task_121_parser_determinism.py",
+    "spec/diagnostic-codes.md",
+    "docs/task-122-diagnostic-codes.md",
+    "docs/task-122-diagnostic-codes.json",
+    "decisions/0064-task-122-diagnostic-codes.md",
+    "tests/test_task_122_diagnostic_codes.py",
     "compiler/stage0/arc0",
     "tests",
 )
@@ -344,6 +349,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         (
             "parser determinism and AST equivalence contract",
             [sys.executable, "-m", "unittest", "tests.test_task_121_parser_determinism", "-q"],
+        ),
+        (
+            "stable lexer and parser diagnostic code contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_122_diagnostic_codes", "-q"],
         ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),

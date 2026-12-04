@@ -929,7 +929,7 @@
         {
           "id": 122,
           "definition": "Define stable diagnostic codes for lexer and parser errors.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8104
         },

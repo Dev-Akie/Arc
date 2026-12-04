@@ -833,7 +833,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 
 Source: Part XXXI, `Arc.md:8100`. Task cards 122–132; 11 cards.
 
-### Task 122: `implemented_not_verified`
+### Task 122: `verified`
 
 - Definition: Define stable diagnostic codes for lexer and parser errors.
 - Source: `Arc.md:8104`

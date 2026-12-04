@@ -985,17 +985,17 @@
       "task": 122,
       "definition": "Define stable diagnostic codes for lexer and parser errors.",
       "spec_source": "Arc.md:8104",
-      "status": "implemented_not_verified",
-      "evidence": "Stable diagnostic codes and source-span/snippet rendering exist for the subset.",
-      "limitation": "The complete lexer/parser diagnostic catalogue is incomplete."
+      "status": "verified",
+      "evidence": "spec/diagnostic-codes.md and docs/task-122-diagnostic-codes.json define all 75 literal lexer/parser diagnostic code assignments; tests/test_task_122_diagnostic_codes.py verifies source-site inventory, phase/range/category uniqueness, and 14 previously untested emitted codes.",
+      "limitation": "ARC213 is retained as an explicitly documented, presently unreachable code site. The catalogue verifies the temporary Python Stage 0 front end only and does not change Arc grammar or type-system specifications."
     },
     {
       "task": 123,
       "definition": "Render source snippets with line/column indicators and underline spans.",
       "spec_source": "Arc.md:8105",
       "status": "implemented_not_verified",
-      "evidence": "Stable diagnostic codes and source-span/snippet rendering exist for the subset.",
-      "limitation": "The complete lexer/parser diagnostic catalogue is incomplete."
+      "evidence": "Source-span and snippet rendering exist for the implemented subset.",
+      "limitation": "Complete source-snippet and underline-span behavior for lexer/parser diagnostics remains separately unverified under Task 123."
     },
     {
       "task": 124,
