@@ -104,6 +104,7 @@ class Diagnostic:
     span: SourceSpan | None = None
     hint: str | None = None
     category: DiagnosticCategory | str | None = None
+    file: str | None = None
 
     def __post_init__(self) -> None:
         metadata = resolve_error_code(self.code)
@@ -113,6 +114,8 @@ class Diagnostic:
         object.__setattr__(self, "severity", severity)
         object.__setattr__(self, "category", category)
         object.__setattr__(self, "message", _normalize_message(self.message))
+        if self.file is not None:
+            object.__setattr__(self, "file", str(self.file))
         if self.hint is not None:
             object.__setattr__(self, "hint", _normalize_message(self.hint))
 
@@ -122,9 +125,10 @@ class Diagnostic:
             "category": self.category.value,
             "severity": self.severity.value,
             "message": self.message,
+            "file": self.span.source.path if self.span is not None else self.file,
+            "range": None,
         }
         if self.span is not None:
-            item["file"] = self.span.source.path
             item["range"] = {
                 "start": {"line": self.span.line, "column": self.span.column},
                 "end": {
@@ -192,8 +196,9 @@ class DiagnosticBag:
         severity: DiagnosticSeverity | str = DiagnosticSeverity.ERROR,
         hint: str | None = None,
         category: DiagnosticCategory | str | None = None,
+        file: str | None = None,
     ) -> None:
-        self.items.append(Diagnostic(code, severity, message, span, hint, category))
+        self.items.append(Diagnostic(code, severity, message, span, hint, category, file))
 
     @property
     def has_errors(self) -> bool:

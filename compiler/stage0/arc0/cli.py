@@ -115,7 +115,7 @@ def read_source(path_text: str | None, diagnostics: DiagnosticBag):
     try:
         return load_source_file(path_text).text
     except SourceLoadError as error:
-        diagnostics.add(error.code, error.message)
+        diagnostics.add(error.code, error.message, file=path_text)
         return None
 
 

@@ -3128,3 +3128,42 @@ artifacts remain supported by the prior independent inspection. Task126 is the
 next global task after verified Task125. Python remains temporary Stage0, the
 reference evaluator remains separate, native compilation is not claimed, and
 Arc self-hosting remains required.
+
+## Task 25 final remote-head correction — 2026-12-05
+
+The earlier protected-branch API observation at `f3b97ead7392dba32791bfeb5e89af9576c7fd68`
+predates the final Task25 evidence-sync push. The evidence-sync commit
+`dd2646b9b9dc48eaf6048968a1673c47463e1ede` was pushed to the authorized
+`Dev-Akie/Arc` `main` branch by fast-forward; `git ls-remote origin
+refs/heads/main` confirmed that SHA. GitHub reported the operation-specific
+PR/`stage0` bypass. No reviewed PR or hosted CI success is claimed. The
+branch-protection and ruleset detail APIs were not freshly confirmed after the
+sync because unauthenticated requests were rate-limited; previously inspected
+hosted settings remain the stated evidence. Task25 remains `verified` under
+its unchanged official requirements.
+
+## Global Task 126 verified — 2026-12-05
+
+Exact definition (`Arc.md:8108`): “Support JSON diagnostics with file, range,
+code, severity, and message.” `compiler/stage0/arc0/diagnostics.py` now emits
+all five fields for every JSON diagnostic; spanless events use explicit null
+locations, and `compiler/stage0/arc0/cli.py` preserves the requested path for
+source-loader errors. The first test-first run failed three checks because the
+Task126 evidence artifact and location fields were missing. The focused suite
+passes 6/6; related Task126/59/84/125/source-loader/CLI checks pass 36/36. The
+standard unguarded complete suite passes 702 tests in 673.423 seconds (`OK`)
+with no skipped tests; this includes the Task30 clean-clone integration.
+
+Final audit generation (`ARC_CONTRIBUTOR_GATE=1 python
+scripts/generate_task_audit.py`) exits 0 and writes all 770 individual task
+records plus a 64-phase/860-card board; Task126 is `verified` in both the
+individual audit and project board. The environment flag avoided repeating
+the Task30 clone after the unguarded suite had already exercised it.
+Documentation links pass 261 checked / 53 local / 0 errors; Stage0 reports
+Python 3.13.17 with `native_output=false`; the toolchain lock is valid, while
+the x86-64 Linux/ELF assembler-linker remains unavailable on this Windows host;
+`compileall` and `git diff --check` pass. Arc's syntax and type-system
+specifications are unchanged. Python remains the temporary Stage0 bootstrap,
+the reference evaluator remains separate, and native compilation and Arc
+self-hosting remain incomplete. Task126's verification record is included in
+the task commit; Task127 remains next and has not started.

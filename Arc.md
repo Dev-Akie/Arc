@@ -16577,3 +16577,23 @@ with 770 task records and a 64-phase/860-card board. Documentation links pass
 259/53/0; Stage0 reports `native_output=false`; the toolchain lock, compileall,
 and diff gates pass. Task25 remains `verified`; Task126 is next after verified
 Task125.
+
+## Repository implementation evidence: Global Task 126
+
+This non-normative implementation note preserves the Task126 definition above:
+“Support JSON diagnostics with file, range, code, severity, and message.”
+Task126 is `verified` in `docs/task-audit-1-770.json` and
+`docs/task-126-json-diagnostics.json`. The implementation is in
+`compiler/stage0/arc0/diagnostics.py` and `compiler/stage0/arc0/cli.py`; the
+serialization contract is documented in `spec/diagnostics-json.md`, with
+acceptance tests in `tests/test_task_126_json_diagnostics.py`.
+
+The standard unguarded full suite passes 702 tests in 673.423 seconds (`OK`)
+with no skipped tests; focused Task126 tests pass 6/6 and related regressions
+pass 36/36. Audit generation passes and produces 770 individual tasks and the
+64-phase/860-card board. Documentation links pass 261/53/0; Stage0 reports
+Python 3.13.17 and `native_output=false`; the pinned toolchain lock, compileall,
+and diff checks pass. This is JSON reporting in the temporary Python Stage0
+bootstrap. It does not claim native compilation; the reference evaluator stays
+separate, and the Arc-written self-hosted compiler remains incomplete. Global
+Task127 is next.

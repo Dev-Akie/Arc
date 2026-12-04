@@ -294,3 +294,17 @@ records. The authoritative Task 25 definition remains unchanged.
 - `compileall` and `git diff --check`: passed.
 
 The Task 25 evidence records the authorized push to `f3b97ead7392dba32791bfeb5e89af9576c7fd68` and GitHub's explicit bypass message. This was not a reviewed pull request or a hosted CI success. Earlier authenticated branch-settings evidence and prior independent public inspection continue to support the required review controls, CODEOWNERS, issue templates, and active `v*` tag rule; the latest unauthenticated ruleset/content requests were rate-limited. No compiler implementation source changed in this Task 25 recheck. Task 25 remains `verified`; Task 126 is next in the global sequence after the already verified Task 125.
+
+## Final evidence-sync push — 2026-12-05
+
+After that recorded Task 25 state, the evidence-sync commit
+`dd2646b9b9dc48eaf6048968a1673c47463e1ede` was pushed to the authorized
+`Dev-Akie/Arc` `main` branch as a fast-forward. A fresh
+`git ls-remote origin refs/heads/main` returned the same SHA as local `HEAD`.
+The earlier public branch-protection response observed `protected=true` at
+`f3b97ead7392dba32791bfeb5e89af9576c7fd68`, before this final evidence-sync
+commit; the latest hosted detail recheck was rate-limited. GitHub's push
+response reported this evidence push bypassed required PR and `stage0` rules.
+This confirms the push and operation-specific bypass, not PR review or hosted
+CI success. Task 25 remains `verified` under its exact requirements. Task126
+was next after verified Task125 at the time of this recheck.

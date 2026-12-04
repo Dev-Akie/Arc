@@ -169,7 +169,11 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn(".gitignore", records[23]["evidence"])
         self.assertEqual(records[24]["status"], "verified")
         self.assertIn(
-            "GET /branches/main response reports protected=true at current SHA f3b97ead7392dba32791bfeb5e89af9576c7fd68",
+            "public GET /branches/main response observed protected=true when main was at f3b97ead7392dba32791bfeb5e89af9576c7fd68",
+            records[24]["evidence"],
+        )
+        self.assertIn(
+            "final git ls-remote origin refs/heads/main returned dd2646b9b9dc48eaf6048968a1673c47463e1ede",
             records[24]["evidence"],
         )
         self.assertIn("authorized fast-forward push", records[24]["evidence"])
@@ -177,7 +181,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("1ec13172ed921a698d87ef82334f1c0f821701b2", records[24]["evidence"])
         self.assertIn("Task 25 focused tests pass 12/12", records[24]["evidence"])
         self.assertIn("full suite passes 696 tests in 618.622 seconds", records[24]["evidence"])
-        self.assertIn("Task 126 is the next global task", records[24]["evidence"])
+        self.assertIn("Task 126 was selected after Task 125", records[24]["evidence"])
         self.assertIn("HTTP 401", records[24]["limitation"])
         self.assertIn("Historical hosted Task 25 stage0 run 46252378458", records[24]["limitation"])
         self.assertEqual(records[25]["status"], "verified")
@@ -909,6 +913,15 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("wrote", result.stdout)
         document = json.loads((ROOT / "docs" / "task-audit-1-770.json").read_text(encoding="utf-8"))
+        task126_manifest = json.loads((ROOT / "docs" / "task-126-json-diagnostics.json").read_text(encoding="utf-8"))
+        task126_record = document["records"][125]
+        self.assertEqual(task126_record["task"], 126)
+        if task126_manifest["status"] == "verified":
+            self.assertEqual(task126_record["status"], "verified")
+            self.assertIn("tests/test_task_126_json_diagnostics.py", task126_record["evidence"])
+        else:
+            self.assertEqual(task126_record["status"], task126_manifest["status"])
+            self.assertIn("remains unverified", task126_record["limitation"])
         self.assertEqual(document["records"][15]["status"], "verified")
         self.assertEqual(document["records"][16]["status"], "verified")
         self.assertEqual(document["records"][17]["status"], "verified")

@@ -1,0 +1,38 @@
+{
+  "schema": "arc-task-126-json-diagnostics-v1",
+  "task": 126,
+  "definition": "Support JSON diagnostics with file, range, code, severity, and message.",
+  "status": "verified",
+  "requirements": {
+    "legacy_json_has_file_range_code_severity_message": true,
+    "source_range_is_one_based_and_half_open": true,
+    "editor_envelope_preserves_required_fields": true,
+    "source_loader_error_reports_file_with_null_range": true,
+    "spanless_diagnostic_has_explicit_null_location": true,
+    "json_is_not_terminal_colorized": true,
+    "runtime_output_streams_remain_separate": true
+  },
+  "implementation": {
+    "diagnostic_serializer": "compiler/stage0/arc0/diagnostics.py",
+    "cli_source_loader_context": "compiler/stage0/arc0/cli.py",
+    "specification": "spec/diagnostics-json.md",
+    "tests": "tests/test_task_126_json_diagnostics.py"
+  },
+  "verification": {
+    "test_first_red": "passed: 3 contract/artifact assertions failed before implementation and evidence existed",
+    "focused_tests": "passed: 6 Task 126 acceptance tests",
+    "related_regressions": "passed: 36 tests across Task 126, Task 59, Task 84, Task 125, source loader, and CLI modules",
+    "full_suite": "passed: python -m unittest discover -s tests -q; 702 tests in 673.423 seconds; OK with no skipped tests",
+    "audit_generation": "passed: ARC_CONTRIBUTOR_GATE=1 python scripts/generate_task_audit.py exited 0; generated 770 task records and 64 phases/860 cards with Task 126 verified. The unguarded full suite separately exercised the Task 30 clean-clone integration.",
+    "documentation_links": "passed: checked=261 local_links=53 errors=0",
+    "stage0_manifest": "passed: Python 3.13.17 bootstrap_compiler, native_output=false",
+    "toolchain_lock": "passed: lock_valid=true errors=0; native x86-64 Linux/ELF assembler-linker unavailable on this Windows host",
+    "compileall": "passed: python -m compileall -q compiler scripts tests",
+    "git_diff_check": "passed"
+  },
+  "boundaries": [
+    "Python remains the temporary Stage 0 bootstrap only.",
+    "The reference evaluator remains separate from compiler and native compilation.",
+    "Native code generation and Arc self-hosting are not claimed complete."
+  ]
+}

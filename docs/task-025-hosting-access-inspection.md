@@ -403,3 +403,17 @@ not represent a reviewed PR or hosted CI success. Task 25's official
 configuration requirements remain satisfied by the earlier authenticated UI
 inspection and independent public evidence; the most recent API limiter
 prevented a fresh ruleset/content read. Task 126 is the next global task.
+
+## Final evidence-sync push — 2026-12-05
+
+The subsequent Task 25 evidence-sync commit
+`dd2646b9b9dc48eaf6048968a1673c47463e1ede` was pushed to `main` by
+fast-forward. A fresh `git ls-remote origin refs/heads/main` matched that SHA
+and local `HEAD`. The earlier public branch response's `protected=true`
+observation was made at `f3b97ead7392dba32791bfeb5e89af9576c7fd68` before the
+final evidence-sync commit. Later unauthenticated ruleset/content requests
+were rate-limited, so no newer independent branch-rule detail is claimed.
+GitHub explicitly reported that the evidence push bypassed PR and expected
+`stage0` requirements; that is operation-specific and not a claim of PR review
+or hosted CI success. Task25 remains `verified`; the global sequence advanced
+to Task126 after Task125.

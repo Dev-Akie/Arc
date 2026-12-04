@@ -4004,6 +4004,89 @@ def task_125_manifest_is_verified() -> bool:
     )
 
 
+TASK_126_MANIFEST = ROOT / "docs" / "task-126-json-diagnostics.json"
+TASK_126_RECORD = ROOT / "docs" / "task-126-json-diagnostics.md"
+TASK_126_SPEC = ROOT / "spec" / "diagnostics-json.md"
+TASK_126_DEFINITION = "Support JSON diagnostics with file, range, code, severity, and message."
+
+
+def task_126_declared_status() -> str:
+    """Read Task 126's explicit status without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_126_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_126_focused_tests() -> None:
+    """Run the Task 126 JSON diagnostic contract tests before audit output."""
+    required = (
+        TASK_126_MANIFEST,
+        TASK_126_RECORD,
+        TASK_126_SPEC,
+        ROOT / "tests" / "test_task_126_json_diagnostics.py",
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task 126 requires its specification, manifest, record, and focused tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_126_json_diagnostics", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task 126 JSON diagnostic acceptance tests failed\n" + details)
+
+
+def task_126_manifest_is_verified() -> bool:
+    """Require every Task 126 output and final verification gate."""
+    try:
+        manifest = json.loads(TASK_126_MANIFEST.read_text(encoding="utf-8"))
+        record = TASK_126_RECORD.read_text(encoding="utf-8")
+        specification = TASK_126_SPEC.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-126-json-diagnostics-v1"
+        and manifest.get("task") == 126
+        and manifest.get("definition") == TASK_126_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(requirements.get(key) is True for key in (
+            "legacy_json_has_file_range_code_severity_message",
+            "source_range_is_one_based_and_half_open",
+            "editor_envelope_preserves_required_fields",
+            "source_loader_error_reports_file_with_null_range",
+            "spanless_diagnostic_has_explicit_null_location",
+            "json_is_not_terminal_colorized",
+            "runtime_output_streams_remain_separate",
+        ))
+        and all("passed" in verification.get(key, "") for key in (
+            "focused_tests",
+            "related_regressions",
+            "full_suite",
+            "audit_generation",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+        ))
+        and verification.get("git_diff_check") == "passed"
+        and TASK_126_DEFINITION in " ".join(record.split())
+        and "half-open" in specification
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -4266,7 +4349,7 @@ def classify(
             25,
             25,
             "verified",
-            "The exact Task 25 definition is preserved in Arc.md and its repository artifacts are present: .github/pull_request_template.md, .github/CODEOWNERS with * @Dev-Akie, all three .github/ISSUE_TEMPLATE files, docs/task-025-governance-configuration.md, docs/task-025-hosting-access-inspection.md, and docs/release-tagging-policy.md. The authorized fast-forward push updated public Dev-Akie/Arc main from 1ec13172ed921a698d87ef82334f1c0f821701b2 to f3b97ead7392dba32791bfeb5e89af9576c7fd68; pre-push origin/main...HEAD divergence was 0 19, and post-push git ls-remote matched local HEAD. The public GET /branches/main response reports protected=true at current SHA f3b97ead7392dba32791bfeb5e89af9576c7fd68; repository metadata confirms public visibility, owner=Dev-Akie, and default_branch=main. GitHub's push response explicitly says this operation bypassed the pull-request and expected stage0 rules. This proves the authorized push and operation-specific bypass, not a reviewed merge, successful hosted stage0 run, general administrator role, or non-bypass enforcement. The rule's administrator/bypass exclusion remains disabled. Earlier authenticated settings-page evidence records required PR, one approval, stale-review dismissal, Code Owner review, stage0, up-to-date branches, and conversation resolution; unauthenticated branch-protection details returned HTTP 401. Earlier public API evidence confirms active ruleset 28332066 for refs/tags/v* with deletion, non-fast-forward, and update restrictions, and public CODEOWNERS/issue-template files; latest re-fetch requests were rate-limited. Task 25 focused tests pass 12/12; the full suite passes 696 tests in 618.622 seconds (OK). Audit generation emits 770 task records and a 64-phase/860-card board; documentation links pass 259/53/0; Stage 0 reports Python 3.13.17 and native_output=false; toolchain lock is valid with native Linux/ELF tools blocked on this Windows host; compileall and git diff --check pass. Task 26 is verified, Task 56 remains deferred under its exact clause, and Task 126 is the next global task after verified Task 125.",
+            "The exact Task 25 definition is preserved in Arc.md and its repository artifacts are present: .github/pull_request_template.md, .github/CODEOWNERS with * @Dev-Akie, all three .github/ISSUE_TEMPLATE files, docs/task-025-governance-configuration.md, docs/task-025-hosting-access-inspection.md, and docs/release-tagging-policy.md. The authorized fast-forward push advanced public Dev-Akie/Arc main from 1ec13172ed921a698d87ef82334f1c0f821701b2 to f3b97ead7392dba32791bfeb5e89af9576c7fd68 with pre-push divergence 0 19. The subsequent Task 25 evidence-sync commit dd2646b9b9dc48eaf6048968a1673c47463e1ede was pushed without rewriting history; final git ls-remote origin refs/heads/main returned dd2646b9b9dc48eaf6048968a1673c47463e1ede and matched local HEAD. The public GET /branches/main response observed protected=true when main was at f3b97ead7392dba32791bfeb5e89af9576c7fd68, before the final evidence-sync commit; repository metadata confirms public visibility, owner=Dev-Akie, and default_branch=main. GitHub's push response explicitly says this operation bypassed the pull-request and expected stage0 rules. This proves the authorized push and operation-specific bypass, not a reviewed merge, successful hosted stage0 run, general administrator role, or non-bypass enforcement. The rule's administrator/bypass exclusion remains disabled. Earlier authenticated settings-page evidence records required PR, one approval, stale-review dismissal, Code Owner review, stage0, up-to-date branches, and conversation resolution; unauthenticated branch-protection details returned HTTP 401. Earlier public API evidence confirms active ruleset 28332066 for refs/tags/v* with deletion, non-fast-forward, and update restrictions, and public CODEOWNERS/issue-template files; latest re-fetch requests were rate-limited. Task 25 focused tests pass 12/12; the full suite passes 696 tests in 618.622 seconds (OK). Audit generation emits 770 task records and a 64-phase/860-card board; documentation links pass 259/53/0; Stage 0 reports Python 3.13.17 and native_output=false; toolchain lock is valid with native Linux/ELF tools blocked on this Windows host; compileall and git diff --check pass. Task 26 is verified and Task 56 remains deferred under its exact clause. Task 126 was selected after Task 125; its current status is recorded separately.",
             "Historical hosted Task 25 stage0 run 46252378458 for baseline a71327b concluded failure; this dated observation is not a Task 25 hosted-CI success claim. Task 26's later correction and successful hosted runs remain independently verified. The current push bypassed PR and expected-stage0 rules as GitHub explicitly reported; it is not described as a reviewed merge or CI pass. Exact branch controls remain attributed to the earlier authenticated settings page because the latest unauthenticated detail endpoint returned HTTP 401. Task 25 does not claim native compilation, permanent Python, an evaluator-as-compiler, or Arc self-hosting.",
         )
     elif task_25_verified is False:
@@ -5790,7 +5873,27 @@ def classify(
             "Stage 0 supports TTY severity colors and plain-text fallback paths." if status != "not_started" else "No terminal-color implementation evidence is recorded.",
             "Task 125 remains unverified until the terminal/fallback acceptance tests, full suite, audit, documentation, toolchain, and integrity gates pass.",
         )
-    apply_range(records, 126, 126, "verified", "JSON diagnostics include file/range/code/severity/message and are covered by CLI tests.")
+    if task_126_manifest_is_verified():
+        apply_range(
+            records,
+            126,
+            126,
+            "verified",
+            "compiler/stage0/arc0/diagnostics.py emits file, range, code, severity, and message for spanful diagnostics, with explicit null locations when a meaningful source range is unavailable; compiler/stage0/arc0/cli.py preserves the requested file on loader errors. spec/diagnostics-json.md defines the stable contract, docs/task-126-json-diagnostics.md and its manifest record the exact scope, and tests/test_task_126_json_diagnostics.py checks legacy JSON, the editor envelope, exact source coordinates, loader failures, and spanless values.",
+            "This verifies JSON reporting in temporary Python Stage 0. The reference evaluator remains separate; native compilation and Arc self-hosting are not claimed.",
+        )
+    else:
+        status = task_126_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            126,
+            126,
+            status,
+            "JSON diagnostics have partial implementation evidence in Stage 0." if status != "not_started" else "No Task 126 JSON diagnostic implementation or acceptance record is present.",
+            "Task 126 remains unverified until its exact field/range tests, full suite, generated audit, documentation, Stage 0/toolchain, and integrity gates pass.",
+        )
     apply_range(records, 127, 131, "implemented_not_verified", "Formatter, idempotence, reparsing, and fmt CLI coverage exist.", "Full semantic round-trip and diagnostic regression coverage is incomplete.")
     apply_range(records, 132, 132, "not_started", "No complete diagnostic regression corpus exists.")
 
@@ -5956,6 +6059,7 @@ def main() -> int:
     verify_task_123_focused_tests()
     verify_task_124_focused_tests()
     verify_task_125_focused_tests()
+    verify_task_126_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
