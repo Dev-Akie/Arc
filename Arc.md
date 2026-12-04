@@ -16405,3 +16405,7 @@ Added `tests/test_task_117_ast_debug_output.py` and task evidence/decision recor
 ### Task 117 local verification checkpoint — 2026-12-04
 
 The full suite passed 629 tests in 601.476 seconds (`OK`, zero skips). Audit generation emitted 770 task records and a 64-phase/860-task board; both retain Task117 `implemented_not_verified`. Documentation links passed 239 files / 53 local links / 0 errors; Stage0 remains `native_output=false`; the toolchain lock is valid with zero errors, though native x86-64 Linux/ELF remains unavailable on Windows; compileall and diff check pass. Public clone and commit synchronization remain pending.
+
+### Task 117 public clone passed — 2026-12-04
+
+Independent remote clone of implementation/evidence commit `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad` passed 158/158 checks, with a clean clone and post-check tree and no hidden files. Its focused Task117 contract passed 9/9; its full suite passed 629 tests in 68.992 seconds (`OK`, two expected nested-gate skips). Report: `docs/task-117-public-clone-report.json`. `git ls-remote` independently confirmed public `main` at the tested commit. GitHub reported direct-push bypass of pull-request-only and required `stage0` rules; this is not hosted CI success. Task117 remains `implemented_not_verified` while evidence/status synchronization and final commit confirmation are pending.

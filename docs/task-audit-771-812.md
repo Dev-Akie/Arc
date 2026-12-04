@@ -2030,3 +2030,7 @@ Task 117 belongs to the authoritative 1–770 range, so its generated per-task s
 ### Task 117 local verification checkpoint
 
 The full suite passes 629 tests in 601.476 seconds (`OK`, zero skips). The generated 770-task audit and 64-phase/860-task board both retain Task117 `implemented_not_verified`; docs links pass 239/53/0; Stage0, toolchain lock, compileall, and diff checks pass. Public clone and synchronized commits remain required before Task118.
+
+### Task 117 public clone checkpoint
+
+Independent public clone of `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad` passes 158/158 checks with a clean clone/tree, zero hidden files, focused Task117 tests 9/9, and remote suite 629 tests in 68.992 seconds (`OK`, two expected nested-gate skips). Public `main` matches the implementation revision. The direct push bypassed PR-only and required `stage0` protections per GitHub; this is not hosted CI evidence. Task117 remains `implemented_not_verified` until final status synchronization and commit confirmation.

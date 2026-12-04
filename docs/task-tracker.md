@@ -2960,3 +2960,7 @@ The exact official definition is “Implement AST pretty-print/debug output.” 
 ### Task 117 local verification checkpoint
 
 The complete suite passes 629 tests in 601.476 seconds (`OK`, zero skips). Audit generation reports 770 individual tasks and the board has 64 phases/860 tasks; Task117 remains `implemented_not_verified`. Documentation links pass 239/53/0; Stage0, toolchain-lock, compileall, and `git diff --check` gates pass. The independent public clone and synchronized status/commit gates are still pending; do not begin Task118 before they pass.
+
+### Task 117 public clone and evidence commit
+
+The public clean-clone report `docs/task-117-public-clone-report.json` passes 158/158 checks at implementation commit `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad`: clean clone/tree, zero hidden files, Task117 focused 9/9, and remote suite 629 tests in 68.992 seconds (`OK`, two expected nested-gate skips). Public `main` matches the tested implementation commit. GitHub reported the direct push bypassed PR-only and required `stage0` settings, so no hosted CI success is claimed. Task117 remains `implemented_not_verified` until the clone evidence is committed and synchronized; Task118 has not started.
