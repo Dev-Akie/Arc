@@ -950,7 +950,7 @@
         {
           "id": 125,
           "definition": "Support terminal color with a plain-text fallback.",
-          "status": "not_started",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8107
         },

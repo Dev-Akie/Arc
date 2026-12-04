@@ -1,0 +1,49 @@
+{
+  "schema": "arc-task-125-terminal-color-v1",
+  "task": 125,
+  "definition": "Support terminal color with a plain-text fallback.",
+  "spec_source": "Arc.md:8107",
+  "status": "verified",
+  "policy": "spec/diagnostic-color.md",
+  "implementation": {
+    "cli_source": "compiler/stage0/arc0/cli.py",
+    "formatter_source": "compiler/stage0/arc0/diagnostics.py",
+    "color_scope": "text diagnostic severity word only",
+    "selection": "TTY detection with NO_COLOR and TERM=dumb fallback",
+    "json": "never decorated"
+  },
+  "requirements": {
+    "interactive_text_diagnostics_use_color": true,
+    "redirected_text_uses_plain_fallback": true,
+    "no_color_environment_disables_color": true,
+    "dumb_terminal_uses_plain_fallback": true,
+    "json_diagnostics_remain_uncolored": true,
+    "runtime_text_diagnostics_follow_terminal_policy": true,
+    "stable_formatter_default_remains_plain": true
+  },
+  "evidence": {
+    "task_record": "docs/task-125-terminal-color.md",
+    "policy": "spec/diagnostic-color.md",
+    "decision": "decisions/0067-task-125-terminal-color.md",
+    "focused_tests": "tests/test_task_125_terminal_color.py"
+  },
+  "verification": {
+    "test_first_baseline": "passed: baseline demonstrated missing TTY color and missing Task 125 records",
+    "focused_tests": "passed: 9/9 Task125 terminal-color tests",
+    "compatibility_tests": "passed: 4/4 Task81 exact diagnostic formatting tests and 10/10 Task123 snippet tests within the recorded regression slice",
+    "related_regressions": "passed: 44/44 Task125, Task81, Task123, Task124, and CLI tests",
+    "full_suite": "passed: 695 tests in 617.318 seconds (OK), after removing malformed inherited GIT_CONFIG_* overrides from the test process; repository/global Git configuration was not changed",
+    "audit_generation": "passed: final sanitized scripts/generate_task_audit.py exited 0 and wrote 770 records plus 64 phases/860 task cards; Task125 verified in both",
+    "documentation_links": "passed: 259 Markdown files checked, 53 local links, 0 errors",
+    "stage0_manifest": "passed: Python 3.13.17 bootstrap_compiler; native_output=false",
+    "toolchain_lock": "passed: lock_valid=true; native x86-64 Linux/ELF assembler-linker unavailable on this Windows host",
+    "compileall": "passed: python -m compileall -q compiler scripts tests",
+    "git_diff_check": "passed"
+  },
+  "boundaries": [
+    "No Arc grammar or type-system changes.",
+    "Python remains temporary Stage 0.",
+    "The reference evaluator remains separate from compiler and native compilation.",
+    "No native-compilation or self-hosting completion is claimed."
+  ]
+}

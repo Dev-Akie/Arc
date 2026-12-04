@@ -851,7 +851,7 @@ Source: Part XXXI, `Arc.md:8100`. Task cards 122–132; 11 cards.
 - Source: `Arc.md:8106`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 125: `not_started`
+### Task 125: `verified`
 
 - Definition: Support terminal color with a plain-text fallback.
 - Source: `Arc.md:8107`

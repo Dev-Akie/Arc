@@ -16515,3 +16515,36 @@ Task123 verified-state commit: `4ef59e201d6a0f99fc0ce0407d7ff16f01d1927d` (`feat
 Task124 exact definition (`Arc.md:8106`): “Add hints and suggestions only when the compiler can justify them safely.” Status: `verified`.  Stage0 name suggestions require exactly one case-sensitive insertion/deletion/substitution candidate in the applicable visible namespace; assignment suggestions consider mutable bindings only. Ambiguous, distant, unrelated-namespace, and immutable candidates receive no suggestion. Parser hints describe the type-first declaration and top-level-only function declaration rules without inventing a visibility modifier. Tests pass 15/15 focused, 57/57 broader related regressions, and 686/686 in the complete suite (618.962 seconds, `OK`). Docs links pass 256/53/0; Stage0 manifest, toolchain lock, compileall, and diff checks pass. The final generated audit and board classify Task124 `verified` (770 records, 64 phases/860 cards). Task125 begins after the Task124 commit. Task56 remains `deferred`; Task812 remains `completed_out_of_sequence`.
 
 Task124 verified-state commit: `74f569976486d0d28756a8d567707f36db3a580d` (`feat(diagnostics): add safe name suggestions`).
+
+## Global Task 25 authorization recheck and Task 125 verified — 2026-12-04
+
+The newly repeated Task 25 authorization was reconciled against the existing
+Task 25 evidence before any hosted action. The authoritative destination is
+already `https://github.com/Dev-Akie/Arc.git`; `git ls-remote origin main`
+returned `1ec13172ed921a698d87ef82334f1c0f821701b2`. The existing hosted record
+documents the public `Dev-Akie/Arc` repository, protected `main` with required
+pull requests and Code Owner review, `@Dev-Akie` in CODEOWNERS, issue templates,
+and the active `refs/tags/v*` ruleset. Task 25 remains `verified`; this recheck
+made no hosted changes, pushed no local task branch, and did not access or alter
+`Dev-Akie/CITE-Track`. Task 26 is already verified, so the repeated Task 25
+request does not rewind the global sequence.
+
+Global Task125 exact definition (`Arc.md:8107`): “Support terminal color with a
+plain-text fallback.” Test-first acceptance coverage was added before the
+formatter change; its initial baseline failed for missing interactive and
+runtime color and missing task artifacts. `compiler/stage0/arc0/cli.py` now
+enables severity colors only for TTY text diagnostics, with plain-text fallback
+for redirected streams, non-empty `NO_COLOR`, `TERM=dumb`, or unavailable TTY
+detection. The default `format_diagnostic` output stays plain; JSON output is
+not decorated. The focused Task125 suite passes 9/9; the Task125 plus
+Task81/123/124 and CLI regression slice passes 44/44; the full suite passes
+695 tests in 617.318 seconds (`OK`). Documentation links pass 259/53/0; Stage0
+and toolchain checks, compileall, and `git diff --check` pass. The first
+audit-generator attempt failed only because an inherited incomplete
+`GIT_CONFIG_*` override broke nested `git init`; sanitized audit generation
+then passed. The final generator also exited 0 and classifies Task125
+`verified` in the 770-record audit and 64-phase/860-card board. Python remains
+temporary Stage0, the reference evaluator remains separate from native
+compilation, and the Arc-written self-hosted compiler remains mandatory.
+Task126 is next; its exact definition at `Arc.md:8108` is “Support JSON
+diagnostics with file, range, code, severity, and message.”

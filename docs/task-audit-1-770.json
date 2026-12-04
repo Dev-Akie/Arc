@@ -1009,9 +1009,9 @@
       "task": 125,
       "definition": "Support terminal color with a plain-text fallback.",
       "spec_source": "Arc.md:8107",
-      "status": "not_started",
-      "evidence": "Terminal color with a plain-text fallback is not implemented.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/cli.py enables severity colors for TTY text diagnostics and falls back to plain text for redirected streams, NO_COLOR, TERM=dumb, or unavailable terminal detection; tests/test_task_125_terminal_color.py covers text/runtime color, all fallbacks, JSON isolation, and evidence artifacts.",
+      "limitation": "The policy is presentation-only for temporary Python Stage 0. JSON, diagnostic semantics, Arc syntax/type rules, and evaluator/native boundaries are unchanged; no native compilation or self-hosting completion is claimed."
     },
     {
       "task": 126,

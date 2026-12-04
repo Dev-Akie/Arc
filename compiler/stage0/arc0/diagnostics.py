@@ -308,15 +308,24 @@ def _render_source_snippet(span: SourceSpan) -> str:
     return "\n" + "\n".join(rendered)
 
 
-def format_diagnostic(diagnostic: Diagnostic) -> str:
+def format_diagnostic(diagnostic: Diagnostic, *, color: bool = False) -> str:
     location = "<unknown>"
     excerpt = ""
     if diagnostic.span:
         span = diagnostic.span
         location = span.short()
         excerpt = _render_source_snippet(span)
+    severity = diagnostic.severity.value
+    if color:
+        severity_color = {
+            "error": "31",
+            "warning": "33",
+            "note": "34",
+            "help": "36",
+        }[severity]
+        severity = f"\x1b[1;{severity_color}m{severity}\x1b[0m"
     suffix = f"\n  hint: {diagnostic.hint}" if diagnostic.hint else ""
-    return f"{location}: {diagnostic.severity.value} {diagnostic.code}: {diagnostic.message}{excerpt}{suffix}"
+    return f"{location}: {severity} {diagnostic.code}: {diagnostic.message}{excerpt}{suffix}"
 
 
 class CompilerFailure(Exception):

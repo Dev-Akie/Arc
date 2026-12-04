@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -32,6 +33,19 @@ from .source import SourceLoadError, load_source_file
 VERSION = "arc-seed 0.1.0-stage0"
 SOURCE_COMMANDS = ("tokens", "ast", "check", "run", "build", "ir", "fmt")
 REQUIRED_TASK_78_COMMANDS = ("check", "tokens", "ast", "build", "run", "version")
+
+
+def terminal_color_enabled(stream=None) -> bool:
+    """Return whether human-readable output should use ANSI terminal colors."""
+    output_stream = sys.stderr if stream is None else stream
+    if os.environ.get("NO_COLOR"):
+        return False
+    if os.environ.get("TERM", "").lower() == "dumb":
+        return False
+    try:
+        return bool(output_stream.isatty())
+    except (AttributeError, OSError, ValueError):
+        return False
 
 
 def add_json_option(command: argparse.ArgumentParser) -> None:
@@ -128,8 +142,9 @@ def print_diagnostics(
         else:
             print(diagnostics.as_json())
     else:
+        color = terminal_color_enabled(sys.stderr)
         for diagnostic in diagnostics.items:
-            print(format_diagnostic(diagnostic), file=sys.stderr)
+            print(format_diagnostic(diagnostic, color=color), file=sys.stderr)
 
 
 def print_runtime_failure(
@@ -157,7 +172,7 @@ def print_runtime_failure(
         else:
             print(json.dumps([diagnostic.to_dict()], indent=2, sort_keys=True), file=sys.stderr)
     else:
-        print(format_diagnostic(diagnostic), file=sys.stderr)
+        print(format_diagnostic(diagnostic, color=terminal_color_enabled(sys.stderr)), file=sys.stderr)
 
 
 def print_build_log(log: BuildLog, *, as_json: bool) -> None:

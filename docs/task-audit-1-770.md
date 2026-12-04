@@ -2218,3 +2218,19 @@ Verified-state commit: `4ef59e201d6a0f99fc0ce0407d7ff16f01d1927d` (`feat(diagnos
 **Status:** `verified`. Exact definition (`Arc.md:8106`): “Add hints and suggestions only when the compiler can justify them safely.” `compiler/stage0/arc0/semantics.py` now suggests a name only for a unique, case-sensitive one-edit candidate in the relevant visible namespace; unknown assignment suggestions exclude immutable bindings. `compiler/stage0/arc0/parser.py` provides grammar-based hints for the obsolete `function` keyword without prescribing `public`, and for nested declarations. The 15-test focused suite, 57-test broader regression slice, and full suite (686 tests in 618.962 seconds) pass. Docs links pass 256/53/0; Stage0, toolchain lock, compileall, and diff checks pass. The final generated audit and board also classify Task124 `verified`. This is temporary Python Stage 0 behavior; no grammar/type-system change, native compilation, or self-hosting completion is claimed.
 
 Verified-state commit: `74f569976486d0d28756a8d567707f36db3a580d` (`feat(diagnostics): add safe name suggestions`).
+
+## Task 125 individual status — 2026-12-04
+
+**Status:** `verified`. Exact definition (`Arc.md:8107`): “Support terminal
+color with a plain-text fallback.” Stage0 CLI colors text diagnostic severity
+only when the destination is a TTY; redirected output, non-empty `NO_COLOR`,
+`TERM=dumb`, and failed TTY detection use plain text. JSON diagnostics remain
+uncolored, and direct `format_diagnostic` calls default to stable plain text.
+Focused Task125 tests pass 9/9; the Task125/Task81/Task123/Task124/CLI slice
+passes 44/44; the complete suite passes 695 tests in 617.318 seconds (`OK`).
+Documentation links pass 259/53/0; the Stage0 manifest and toolchain lock
+checks pass, compileall and `git diff --check` pass. The final audit generator
+exits 0 and writes 770 task records plus a 64-phase/860-card board, both
+classifying Task125 verified. Python remains temporary Stage0; the reference
+evaluator remains separate from compiler/native compilation; no native-output
+or self-hosting claim is made. Task126 is the next global task.

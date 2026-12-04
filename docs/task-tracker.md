@@ -3062,3 +3062,27 @@ Task123 retains its exact definition at `Arc.md:8105`: “Render source snippets
 Task124 retains its exact definition at `Arc.md:8106`: “Add hints and suggestions only when the compiler can justify them safely.” Stage 0 now suggests only a unique case-sensitive one-edit identifier candidate in the relevant visible namespace, filters immutable assignment targets, and gives grammar-grounded hints for obsolete or nested function declarations. Fifteen focused tests cover positive and negative cases, shadowing, built-ins, syntax hints, and deterministic text/JSON output. The focused Task124/Task81/Task122/Task123 slice passes 35/35; the wider Task41/50/70/81/82/85/122/123 regression slice passes 57/57. The full suite passes 686 tests in 618.962 seconds (`OK`). Docs links pass 256/53/0; Stage0 remains `native_output=false`; toolchain lock, compileall, and diff checks pass. Task124 is verified after its generated audit and board both classify it `verified`. The audit contains 770 individual task records; the board contains 64 phases and 860 task cards. Task125 is next globally.
 
 Task124 verified-state commit: `74f569976486d0d28756a8d567707f36db3a580d` (`feat(diagnostics): add safe name suggestions`).
+
+## Global Task 125 verified — 2026-12-04
+
+Task125 retains its exact authoritative definition at `Arc.md:8107`:
+“Support terminal color with a plain-text fallback.” Test-first coverage was
+added before the change; the initial red run exposed missing interactive and
+runtime text colors plus absent evidence records. Stage0 now colors severity
+words only for TTY text diagnostics and selects plain text for redirected
+streams, non-empty `NO_COLOR`, `TERM=dumb`, or unavailable terminal detection.
+The stable formatter default and JSON outputs remain uncolored. The focused
+Task125 suite passes 9/9; the Task125/Task81/Task123/Task124/CLI slice passes
+44/44; and the complete suite passes 695 tests in 617.318 seconds (`OK`).
+Documentation links pass 259/53/0; Stage0 and toolchain checks, compileall,
+and `git diff --check` pass. The first audit-generator attempt failed when an
+inherited incomplete `GIT_CONFIG_*` override caused nested `git init` to fail;
+the sanitized final audit generation then passed and classifies Task125
+`verified` in the generated 770-task audit and 64-phase/860-card board. Task125
+is complete; Task126 is next. Task25 was rechecked against its existing
+verified hosted evidence and public `origin/main` head
+`1ec13172ed921a698d87ef82334f1c0f821701b2`; no hosted mutation or push
+occurred, and `Dev-Akie/CITE-Track` was not touched.
+
+Task126's exact definition at `Arc.md:8108` is “Support JSON diagnostics with
+file, range, code, severity, and message.”
