@@ -79,3 +79,5 @@ Documentation links, Stage 0 manifest, toolchain lock, compileall, and
 `git diff --check` pass.
 
 **Next global task:** Task123, only after Task122 is verified and committed.
+
+Verified-state commit: `14d0302adc21e930e33e927cb3db601b6ad42b4a` (`test(frontend): catalog stable lexer and parser diagnostics`).
