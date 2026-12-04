@@ -2037,4 +2037,4 @@ Independent public clone of `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad` passes 15
 
 ## Global Task 117 verified-state checkpoint — 2026-12-04
 
-Task117's manifest and decision are promoted to `verified` after the local 629-test full suite, focused/regression checks, repository gates, and an independent 158/158 public-clone pass at implementation commit `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad`. Task117 is globally in the 1–770 audit; this file retains only the cross-range note. Generated audit/board synchronization and verified-state commit/push confirmation remain in progress. Task812 remains `completed_out_of_sequence`.
+Task117's manifest, decision, and generated 1–770 audit/board are `verified` after the local 629-test full suite, focused/regression checks, repository gates, and an independent 158/158 public-clone pass at implementation commit `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad`. Verified-state commit `96c5c0d423e2d483013b7a29499f1dcb132e509b` is pushed and public `main` matches it. Task117 is globally in the 1–770 audit; this file retains only the cross-range note. Task812 remains `completed_out_of_sequence`.

@@ -2967,4 +2967,4 @@ The public clean-clone report `docs/task-117-public-clone-report.json` passes 15
 
 ### Task 117 verified-state checkpoint
 
-All local and independent public-clone test gates now pass. The task manifest and decision record are promoted to `verified`; regenerate the 770-task audit and 64-phase/860-task board from the evidence predicate, run the synchronized-state checks, and commit/push the verified state before starting Task118. Implementation/evidence commit: `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad`; public-clone report/evidence commit: `2db7ba1a1659609407d16086ed0a514c5af25f75`.
+All local and independent public-clone test gates pass. The task manifest, decision, generated audit, and board classify Task117 `verified`. Implementation/evidence commit: `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad`; public-clone report/evidence commit: `2db7ba1a1659609407d16086ed0a514c5af25f75`; verified-state commit `96c5c0d423e2d483013b7a29499f1dcb132e509b` is pushed and independently confirmed at public `main`. Task118 is next. GitHub's direct-push bypass of PR-only and required `stage0` is recorded; no hosted CI success is claimed.

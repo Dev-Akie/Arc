@@ -35,8 +35,8 @@
     "focused": "passed: python -m unittest tests.test_task_117_ast_debug_output -v; 9 tests passed.",
     "related_regressions": "passed: Task102/103 AST, compiler, and CLI regression slice; 25 tests passed.",
     "full_suite": "passed: python -m unittest discover -s tests -q; 629 tests in 601.476 seconds; OK, zero skips.",
-    "generated_audit": "passed: scripts/generate_task_audit.py emitted 770 individual tasks; Task117 remains implemented_not_verified pending public-clone evidence.",
-    "project_board": "passed: generated 64 phases and 860 tasks; Task117 remains implemented_not_verified.",
+    "generated_audit": "passed: scripts/generate_task_audit.py emitted 770 individual tasks; Task117 is verified after the public-clone evidence predicate passed.",
+    "project_board": "passed: generated 64 phases and 860 tasks; Task117 is verified.",
     "documentation_links": "passed: 239 Markdown files checked, 53 local links, zero errors.",
     "stage0_build_check": "passed: scripts/build_stage0.py --check; bootstrap_compiler and native_output=false.",
     "toolchain_lock": "passed: lock_valid=true, errors=0; native x86-64 Linux/ELF unavailable on Windows.",
@@ -44,10 +44,10 @@
     "git_diff_check": "passed: git diff --check.",
     "public_clone_report": "docs/task-117-public-clone-report.json",
     "implementation_commit": "805017e4eb4b3bc5489cfa7e15965d1d8814f9ad",
-    "verified_state_commit": "pending",
+    "verified_state_commit": "96c5c0d423e2d483013b7a29499f1dcb132e509b",
     "public_clone_gate": "passed: remote_git_clone; clean_git_clone=true; all_checks_passed=true (158/158); clean_tree_after_checks=true; hidden_local_files=[]; revision=805017e4eb4b3bc5489cfa7e15965d1d8814f9ad.",
-    "public_main_confirmed": "2db7ba1a1659609407d16086ed0a514c5af25f75 (git ls-remote origin refs/heads/main)",
+    "public_main_confirmed": "96c5c0d423e2d483013b7a29499f1dcb132e509b (git ls-remote origin refs/heads/main)",
     "working_tree_clean_after_push": true,
-    "evidence_sync_commit": "2db7ba1a1659609407d16086ed0a514c5af25f75"
+    "evidence_sync_commit": "96c5c0d423e2d483013b7a29499f1dcb132e509b"
   }
 }

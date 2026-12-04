@@ -23,6 +23,7 @@ These production behaviors already existed before Task 117's individual verifica
 - Documentation links: 239 Markdown files checked, 53 local links, zero errors. Stage 0 manifest passes with `native_output=false`; toolchain lock is valid with zero errors while native Linux/ELF remains unavailable on Windows; compileall and `git diff --check` pass.
 - Independent public clone of `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad` passed 158/158 checks with `clean_git_clone=true`, `all_checks_passed=true`, `clean_tree_after_checks=true`, and no hidden files. The clone's Task117 suite passed 9/9 and its complete suite passed 629 tests in 68.992 seconds (`OK`, two expected nested-gate skips). Public `main` was independently confirmed at the tested revision.
 - GitHub reported that the direct push bypassed the pull-request-only and required `stage0` rules. This is not hosted CI evidence. Task117 is promoted only on the local verified-state update after its independent clone report passed; the verified-state commit and final public-head confirmation are recorded in the synchronized evidence below.
+- Verified-state commit `96c5c0d423e2d483013b7a29499f1dcb132e509b` is pushed. `git ls-remote origin refs/heads/main` confirms public `main` at this commit, and the synchronized worktree is clean.
 
 ## Boundaries
 
