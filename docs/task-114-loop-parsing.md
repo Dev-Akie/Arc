@@ -2,7 +2,7 @@
 
 **Authoritative definition:** “Implement `repeat` counting, `repeat each`, `while`, and `do while` parsing.” (`Arc.md:8087`)
 
-**Current status:** `implemented_not_verified`
+**Current status:** `verified`
 
 ## Scope and frozen syntax
 
@@ -45,10 +45,10 @@ These parser tests do not assert loop execution, type checking, or native compil
 - Initial test-first run confirmed the positive parser examples and most negative forms; failures were confined to missing Task 114 records/gate registration, a policy sentence assertion boundary, and a malformed test fixture that accidentally included the terminator. The fixture and assertion were corrected; no production parser gap has been found.
 - Focused parser contract: 10 tests passed.
 - Related Task 54 loops, Task 102/103 AST, Task 111-114 parser, compiler, and CLI regression slice: 77 tests passed.
-- Complete suite: `python -m unittest discover -s tests -q` passed 600 tests in 719.972 seconds (`OK`, zero skips).
-- `python scripts/generate_task_audit.py` emitted 770 individual task records and synchronized the project board at 64 phases / 860 tasks. Both keep Task 114 `implemented_not_verified`; Task 115 is unchanged.
+- Complete suite: an initial local run passed 600 tests in 719.972 seconds; the final run against synchronized verified-state records passed 600 tests in 597.643 seconds (`OK`, zero skips).
+- Before the public clone passed, audit/board generation emitted 770 individual task records and a 64-phase / 860-task board with Task 114 `implemented_not_verified`. After public-clone evidence passed, regeneration changed Task 114 to `verified`; Task 115 is unchanged.
 - Documentation links: 233 checked, 53 local, 0 errors. Stage 0 build check passed with `native_output=false`; the pinned toolchain lock validated with zero errors. Native Linux/ELF remains unavailable on this Windows host and is outside this parser task. `compileall` and `git diff --check` passed.
-- Independent public clean-clone gate: pending.
-- Implementation/evidence and verified-state commits: pending.
+- Independent public clone of implementation commit `de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0`: 155/155 checks passed, `clean_git_clone=true`, `all_checks_passed=true`, `clean_tree_after_checks=true`, and no hidden local files. Task 114 focused contract: 10/10; remote full suite: 600 tests in 73.730 seconds (`OK`, 2 expected nested-gate skips). Report: `docs/task-114-public-clone-report.json`.
+- Public `main` was independently confirmed at implementation commit `de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0`. The verified-state commit and final evidence-sync commit are pending.
 
 Python remains temporary Stage 0. The reference evaluator remains separate from compiler/native compilation, and Arc self-hosting remains mandatory long-term work.

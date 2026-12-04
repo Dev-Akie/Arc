@@ -2,7 +2,7 @@
   "schema": "arc-task-114-loop-parsing-v1",
   "task": 114,
   "definition": "Implement `repeat` counting, `repeat each`, `while`, and `do while` parsing.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "grammar_sources": [
     "spec/Arc.ebnf",
     "spec/control-flow-policy.md"
@@ -44,17 +44,17 @@
     "test_first": "Initial run found no production parser gap; after correcting test fixture/policy assertion, remaining red checks are for missing task-specific records and gate registration.",
     "focused": "10 tests passed",
     "related_regressions": "77 tests passed: Task 54 loops, Task 102/103 AST, Task 111-114 parser boundaries, compiler, and CLI",
-    "full_suite": "passed: python -m unittest discover -s tests -q: 600 tests in 719.972 seconds; OK (zero skips).",
+    "full_suite": "passed: python -m unittest discover -s tests -q: 600 tests in 597.643 seconds against synchronized verified-state records; OK (zero skips). Earlier local run also passed 600 tests in 719.972 seconds.",
     "generated_audit": "passed: scripts/generate_task_audit.py emitted 770 individual task records; its synchronized board contains 64 phases and 860 tasks.",
-    "project_board": "passed: docs/project-board.json and docs/project-board.md regenerated; Task 114 remains implemented_not_verified and Task 115 remains unchanged.",
+    "project_board": "passed: docs/project-board.json and docs/project-board.md regenerated with Task 114 verified; Task 115 remains unchanged.",
     "documentation_links": "passed: 233 Markdown files checked, 53 local links, zero errors.",
     "stage0_build_check": "passed: scripts/build_stage0.py --check; bootstrap_compiler manifest reports native_output=false.",
     "toolchain_lock": "passed: lock_valid=true, errors=0; native Linux/ELF toolchain remains unavailable on this Windows host (outside Task 114 parser scope).",
     "compileall": "passed: python -m compileall -q compiler.",
     "git_diff_check": "passed: git diff --check.",
-    "public_clone_report": "pending",
-    "public_clone_gate": "pending",
-    "implementation_commit": "pending",
+    "public_clone_report": "docs/task-114-public-clone-report.json",
+    "public_clone_gate": "passed: remote_git_clone; clean_git_clone=true; all_checks_passed=true (155/155); clean_tree_after_checks=true; hidden_local_files=[]; revision=de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0.",
+    "implementation_commit": "de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0",
     "verified_state_commit": "pending"
   }
 }

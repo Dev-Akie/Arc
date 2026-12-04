@@ -781,7 +781,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8086`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 114: `implemented_not_verified`
+### Task 114: `verified`
 
 - Definition: Implement `repeat` counting, `repeat each`, `while`, and `do while` parsing.
 - Source: `Arc.md:8087`

@@ -2922,3 +2922,7 @@ Task 114's exact definition at `Arc.md:8087` is “Implement `repeat` counting, 
 ### Task 114 local verification checkpoint
 
 The complete suite passed 600 tests in 719.972 seconds (`OK`, zero skips). Audit generation emitted 770 tasks and synchronized the 64-phase/860-task board; both preserve Task114 `implemented_not_verified` and leave Task115 untouched. Docs: 233 checked / 53 local / 0 errors. Stage0 check passes with `native_output=false`; toolchain lock is valid with zero errors (native Linux/ELF unavailable on this Windows host); compileall and diff check pass. Public clean-clone verification, commits, and public-head confirmation remain required before Task114 can be verified.
+
+### Task 114 verified after public clone; commit synchronization pending
+
+Public clone of implementation commit `de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0` passed 155/155 checks with a clean clone/post-check tree and no hidden files. The Task114 focused contract passed 10/10 and the clone's full suite passed 600 tests in 73.730 seconds (`OK`, 2 expected nested-gate skips). Public `main` matches the tested revision. The manifest, generated audit, and board now say `verified`; the final synchronized-state suite passed 600 tests in 597.643 seconds (`OK`, zero skips). The verified-state commit remains pending. Task115 has not started.

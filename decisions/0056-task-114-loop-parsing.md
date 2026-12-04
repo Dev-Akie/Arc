@@ -2,7 +2,7 @@
 
 **Task:** 114 — “Implement `repeat` counting, `repeat each`, `while`, and `do while` parsing.”
 
-**Status:** `implemented_not_verified`
+**Status:** `verified`
 
 ## Decision
 
@@ -23,9 +23,11 @@ The existing parser methods already implement the required forms; test-first evi
 - Task 54 loop semantics, Task 102/103 AST, Task 111-114 parser, compiler, and CLI regression slice: 77/77.
 - The parser source and frozen grammar/policy remain unchanged because direct syntax tests found no missing production behavior.
 - Complete suite: 600 tests in 719.972 seconds, `OK` (zero skips).
-- Generated audit: 770 records; generated board: 64 phases / 860 tasks. Both classify Task 114 `implemented_not_verified` pending the independent public clone.
+- Final complete suite after the manifest, audit, and board all showed `verified`: 600 tests in 597.643 seconds, `OK` (zero skips).
+- Pre-clone generated audit: 770 records; board: 64 phases / 860 tasks. Both kept Task 114 `implemented_not_verified` pending public-clone evidence; they were regenerated to `verified` after that evidence passed.
 - Repository checks pass: docs 233 checked / 53 local / 0 errors; Stage 0 manifest `native_output=false`; toolchain lock valid with zero errors (native Linux/ELF remains unavailable on Windows); compileall; `git diff --check`.
+- Public clone of implementation commit `de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0` passed 155/155 checks, with a clean clone and post-check tree, zero hidden files, Task 114 focused 10/10, and 600 full-suite tests in 73.730 seconds (`OK`, two expected nested-gate skips). Report: `docs/task-114-public-clone-report.json`.
 
-The independent public clone and commit promotion checks are still pending; Task 114 remains unverified.
+The evidence satisfies Task 114's parser/AST requirements. Public `main` matched the tested implementation commit. The synchronized verified-state and final evidence commits remain pending.
 
 Task 114 verifies parsing/AST only. Python remains temporary Stage 0, the reference evaluator is separate from native compilation, and self-hosting remains mandatory.

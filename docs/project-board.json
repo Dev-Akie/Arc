@@ -862,7 +862,7 @@
         {
           "id": 114,
           "definition": "Implement `repeat` counting, `repeat each`, `while`, and `do while` parsing.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8087
         },
