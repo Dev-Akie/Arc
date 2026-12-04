@@ -2,7 +2,7 @@
   "schema": "arc-task-113-switch-parsing-v1",
   "task": 113,
   "definition": "Implement `switch`, `option`, and `default` parsing.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "grammar_sources": [
     "spec/Arc.ebnf",
     "spec/control-flow-policy.md"
@@ -39,17 +39,17 @@
     "focused": "10 tests passed",
     "related_regressions": "64 tests passed: Task 53 switch policy, Task 102/103 AST, Task 111/112 parser boundaries, compiler, and CLI",
     "roadmap_and_board_gate": "19 tests passed in 264.846 seconds; audit generator, Task 30 clean-copy contributor reproduction, Stage 0 reproducibility, and project-board tests passed",
-    "full_suite": "590 tests passed in 643.400 seconds; OK; no skips",
-    "generated_audit": "770 individual task records; Task 113 implemented_not_verified; Task 114 implemented_not_verified",
-    "project_board": "64 phases; 860 tasks; Task 113 implemented_not_verified; Task 114 implemented_not_verified",
+    "full_suite": "590 tests passed in 674.415 seconds; OK; no skips (final synchronized-state run)",
+    "generated_audit": "770 individual task records; Task 113 verified; Task 114 implemented_not_verified",
+    "project_board": "64 phases; 860 tasks; Task 113 verified; Task 114 implemented_not_verified",
     "documentation_links": "checked=231 local_links=53 errors=0",
     "stage0_build_check": "passed; native_output=false; status=bootstrap_compiler",
     "toolchain_lock": "lock_valid=true; errors=[]; native x86-64 Linux/ELF unavailable on Windows",
     "compileall": "passed for compiler, scripts, and tests",
     "git_diff_check": "passed after final record and generated audit/board updates",
-    "public_clone_report": "pending",
-    "public_clone_gate": "pending",
-    "implementation_commit": "pending",
+    "public_clone_report": "docs/task-113-public-clone-report.json",
+    "public_clone_gate": "remote_git_clone; revision=45d54dfb8f9384b044616bce49c23aeed7c29907; clean_git_clone=true; all_checks_passed=true; clean_tree_after_checks=true; hidden_local_files=[]; 154 checks; Task 113 focused 10/10; complete suite 590 tests in 79.573s; OK (skipped=2)",
+    "implementation_commit": "45d54dfb8f9384b044616bce49c23aeed7c29907",
     "verified_state_commit": "pending"
   }
 }

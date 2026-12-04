@@ -2,7 +2,7 @@
 
 **Authoritative definition:** “Implement `switch`, `option`, and `default` parsing.” (`Arc.md:8086`)
 
-**Current status:** `implemented_not_verified`
+**Current status:** `verified`
 
 ## Scope and frozen syntax
 
@@ -44,12 +44,12 @@ The policy's semantic rules (pattern typing, duplicate pattern values, guards, m
 - Initial test-first run exposed absent Task 113 record and gate registration; syntax/AST examples reached the parser successfully. One truncated-switch negative case was adjusted to require a parse failure without asserting an error code not fixed by the authoritative policy.
 - Focused suite: 10 tests passed.
 - Related Task 53 switch policy, Task 102/103 AST, Task 111/112 parser, compiler, and CLI regression slice: 64 tests passed.
-- Audit/board and clean-copy roadmap gate: 19 tests passed in 264.846 seconds; audit generator emitted 770 records; project board emitted 64 phases/860 tasks; both retain Tasks 113 and 114 as `implemented_not_verified`.
-- Complete suite: `python -m unittest discover -s tests -q` passed 590 tests in 643.400 seconds (`OK`, no skips).
+- Audit/board and clean-copy roadmap gate: 19 tests passed in 264.846 seconds; audit generator emitted 770 records; project board emitted 64 phases/860 tasks. After the public clone passed, both generated records now show Task 113 `verified` and Task 114 `implemented_not_verified`.
+- Final complete suite after audit and board show Task 113 `verified`: `python -m unittest discover -s tests -q` passed 590 tests in 674.415 seconds (`OK`, no skips). This supersedes the earlier 643.400-second pre-promotion run.
 - Documentation links: 231 checked, 53 local links, zero errors. Stage 0 check passed with `native_output=false`; toolchain lock is valid with zero errors, while native x86-64 Linux/ELF remains unavailable on Windows. Compileall passed for compiler/scripts/tests.
 - `git diff --check` passed after the final record and generated audit/board updates.
-- Independent public clean-clone gate: pending; required before promotion.
-- Implementation/evidence commit: pending.
-- Verified-state commit: pending.
+- Independent public clean-clone gate passed for commit `45d54dfb8f9384b044616bce49c23aeed7c29907`: 154/154 checks; clean Git clone and post-check tree; no hidden local files; Task113 focused contract 10/10; complete clone suite 590 tests in 79.573 seconds (`OK`, two expected nested-gate skips). Report: `docs/task-113-public-clone-report.json`.
+- Implementation/evidence commit: `45d54dfb8f9384b044616bce49c23aeed7c29907`, pushed to public `main`.
+- Verified-state commit: pending; the final synchronized-state complete suite passed 590 tests in 674.415 seconds.
 
 Python remains only the temporary Stage 0 bootstrap. The reference evaluator remains separate from compiler/native compilation, and Arc self-hosting remains mandatory long-term work.

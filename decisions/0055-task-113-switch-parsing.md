@@ -2,7 +2,7 @@
 
 **Task:** 113 — “Implement `switch`, `option`, and `default` parsing.”
 
-**Status:** `implemented_not_verified`
+**Status:** `verified`
 
 ## Decision
 
@@ -22,10 +22,10 @@ The existing parser already implements the required switch, option, and default 
 - Focused parser contract: 10/10.
 - Task 53/102/103/111/112/compiler/CLI regression slice: 64/64.
 - Roadmap, generated-board, audit, and clean-copy gate: 19 tests passed in 264.846 seconds.
-- Complete direct suite: 590 tests passed in 643.400 seconds (`OK`, no skips).
+- Complete direct suite before promotion: 590 tests passed in 643.400 seconds (`OK`, no skips). Final complete suite after audit/board promotion: 590 tests passed in 674.415 seconds (`OK`, no skips).
 - Documentation links 231/53/0; Stage 0 passed with `native_output=false`; toolchain lock valid with zero errors and native x86-64 Linux/ELF unavailable; compileall passed.
-- Generated audit has 770 records and board 64 phases/860 tasks; both keep Task 113 and Task 114 `implemented_not_verified`.
+- Generated audit has 770 records and board 64 phases/860 tasks; both show Task 113 `verified` and Task 114 `implemented_not_verified`.
 
-The final local diff check has passed. The implementation/evidence commit and independent public remote-clone evidence are still pending; therefore Task 113 remains unverified.
+The independent public clone of implementation/evidence commit `45d54dfb8f9384b044616bce49c23aeed7c29907` passed 154/154 checks with a clean clone and post-check tree, no hidden local files, Task113 focused tests 10/10, and complete suite 590 tests in 79.573 seconds (`OK`, two expected nested-gate skips). Report: `docs/task-113-public-clone-report.json`. The implementation/evidence commit is pushed to public `main`; generated audit and board now classify Task113 `verified` and Task114 `implemented_not_verified`. The final local complete suite passed 590 tests in 674.415 seconds (`OK`, no skips); only the verified-state commit and public-head parity remain.
 
 Task 113 remains unverified until all evidence is present and the gates pass. Python is the temporary Stage 0 bootstrap; the reference evaluator stays separate from native compilation; Arc self-hosting remains mandatory.

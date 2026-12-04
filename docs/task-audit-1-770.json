@@ -913,9 +913,9 @@
       "task": 113,
       "definition": "Implement `switch`, `option`, and `default` parsing.",
       "spec_source": "Arc.md:8086",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_switch already builds SwitchStmt and ordered SwitchOption AST nodes for switch expressions, option patterns/guards/blocks, optional default, and the complete semicolon. docs/task-113-switch-parsing.md, docs/task-113-switch-parsing.json, decisions/0055-task-113-switch-parsing.md, and tests/test_task_113_switch_parsing.py define and exercise the exact Arc.md:8086 / Task 53 / spec/Arc.ebnf parser contract.",
-      "limitation": "Focused and related parser regressions, the complete suite, audit/board and clean-copy gates, documentation, Stage 0, toolchain, compileall, and diff checks pass. Task 113 remains incomplete pending the independent public remote-clone gate and synchronized verified-state commit."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_switch builds SwitchStmt and ordered SwitchOption AST nodes for the frozen switch expression, zero-or-more options, comma-separated patterns, optional guards, optional final default, recursive blocks, and complete semicolon. docs/task-113-switch-parsing.md, docs/task-113-switch-parsing.json, decisions/0055-task-113-switch-parsing.md, and tests/test_task_113_switch_parsing.py verify the exact Arc.md:8086 syntax contract and Task 53 / spec/Arc.ebnf boundary. The focused contract runs in CI and independent clean-clone contributor reproduction passed it and the full suite.",
+      "limitation": "This verifies switch parser/AST construction only. Task 53 remains authoritative for matching, typing, duplicate patterns, guards, and no-fallthrough semantics; no native compilation or self-hosting claim is made."
     },
     {
       "task": 114,

@@ -775,7 +775,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8085`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 113: `implemented_not_verified`
+### Task 113: `verified`
 
 - Definition: Implement `switch`, `option`, and `default` parsing.
 - Source: `Arc.md:8086`
