@@ -2034,3 +2034,7 @@ The full suite passes 629 tests in 601.476 seconds (`OK`, zero skips). The gener
 ### Task 117 public clone checkpoint
 
 Independent public clone of `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad` passes 158/158 checks with a clean clone/tree, zero hidden files, focused Task117 tests 9/9, and remote suite 629 tests in 68.992 seconds (`OK`, two expected nested-gate skips). Public `main` matches the implementation revision. The direct push bypassed PR-only and required `stage0` protections per GitHub; this is not hosted CI evidence. Task117 remains `implemented_not_verified` until final status synchronization and commit confirmation.
+
+## Global Task 117 verified-state checkpoint — 2026-12-04
+
+Task117's manifest and decision are promoted to `verified` after the local 629-test full suite, focused/regression checks, repository gates, and an independent 158/158 public-clone pass at implementation commit `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad`. Task117 is globally in the 1–770 audit; this file retains only the cross-range note. Generated audit/board synchronization and verified-state commit/push confirmation remain in progress. Task812 remains `completed_out_of_sequence`.

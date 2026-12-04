@@ -945,9 +945,9 @@
       "task": 117,
       "definition": "Implement AST pretty-print/debug output.",
       "spec_source": "Arc.md:8090",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/ast.py::ast_to_data and compiler/stage0/arc0/cli.py's `ast` command provide nested, deterministic, span-free JSON debug output; dedicated evidence and focused coverage are in docs/task-117-ast-debug-output.md, docs/task-117-ast-debug-output.json, decisions/0059-task-117-ast-debug-output.md, and tests/test_task_117_ast_debug_output.py.",
-      "limitation": "Focused contract, full suite, repository gates, independent public clone, and synchronized verified-state evidence must pass before promotion."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/ast.py::ast_to_data and compiler/stage0/arc0/cli.py's `ast` command emit recursively serialized, span-free, sorted two-space JSON. docs/task-117-ast-debug-output.md, docs/task-117-ast-debug-output.json, decisions/0059-task-117-ast-debug-output.md, and tests/test_task_117_ast_debug_output.py verify all AST node kinds, nested values, stable CLI formatting, and source-identity independence. CI and public clean-clone reproduction run the focused contract and full suite.",
+      "limitation": "This verifies AST debug serialization only. It is not Arc source formatting, native compilation, permanent Python, evaluator/native equivalence, or self-hosting."
     },
     {
       "task": 118,

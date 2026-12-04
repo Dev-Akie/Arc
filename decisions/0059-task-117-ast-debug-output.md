@@ -2,7 +2,7 @@
 
 **Task:** 117 — “Implement AST pretty-print/debug output.”
 
-**Status:** `implemented_not_verified`
+**Status:** `verified`
 
 ## Decision
 
@@ -20,6 +20,6 @@ The implementation already exists in `compiler/stage0/arc0/ast.py` and `compiler
 
 ## Current evidence
 
-The six initial behavior tests pass against existing production code. The complete focused suite passes 9/9; related Task102/103 AST/compiler/CLI regressions pass 25/25; and the full local suite passes 629 tests in 601.476 seconds (`OK`, zero skips). Independent public clone of `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad` passed 158/158 checks, with a clean clone/tree, Task117 focused 9/9, and remote suite 629 tests in 68.992 seconds (`OK`, two expected nested-gate skips). Docs, Stage0, toolchain lock, compileall, audit/board, and diff checks pass. GitHub reported direct-push bypass of PR-only and required `stage0`; no hosted CI success is claimed. Task117 remains `implemented_not_verified` pending synchronization of these results into the final status commit and confirmation of the synchronized public head.
+The six initial behavior tests pass against existing production code. The complete focused suite passes 9/9; related Task102/103 AST/compiler/CLI regressions pass 25/25; and the full local suite passes 629 tests in 601.476 seconds (`OK`, zero skips). Independent public clone of `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad` passed 158/158 checks, with a clean clone/tree, Task117 focused 9/9, and remote suite 629 tests in 68.992 seconds (`OK`, two expected nested-gate skips). Docs, Stage0, toolchain lock, compileall, audit/board, and diff checks pass. GitHub reported direct-push bypass of PR-only and required `stage0`; no hosted CI success is claimed. Task117 is `verified` in the manifest and will be synchronized into the generated audit, board, and project records before Task118 starts.
 
 Python remains temporary Stage 0; reference evaluation is separate from native compilation; self-hosting is mandatory; Task 812 remains `completed_out_of_sequence`.

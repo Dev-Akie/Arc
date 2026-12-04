@@ -2,7 +2,7 @@
   "schema": "arc-task-117-ast-debug-output-v1",
   "task": 117,
   "definition": "Implement AST pretty-print/debug output.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "implementation": {
     "files": [
       "compiler/stage0/arc0/ast.py",
@@ -46,8 +46,8 @@
     "implementation_commit": "805017e4eb4b3bc5489cfa7e15965d1d8814f9ad",
     "verified_state_commit": "pending",
     "public_clone_gate": "passed: remote_git_clone; clean_git_clone=true; all_checks_passed=true (158/158); clean_tree_after_checks=true; hidden_local_files=[]; revision=805017e4eb4b3bc5489cfa7e15965d1d8814f9ad.",
-    "public_main_confirmed": "805017e4eb4b3bc5489cfa7e15965d1d8814f9ad (git ls-remote origin refs/heads/main)",
+    "public_main_confirmed": "2db7ba1a1659609407d16086ed0a514c5af25f75 (git ls-remote origin refs/heads/main)",
     "working_tree_clean_after_push": true,
-    "evidence_sync_commit": "pending"
+    "evidence_sync_commit": "2db7ba1a1659609407d16086ed0a514c5af25f75"
   }
 }

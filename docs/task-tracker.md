@@ -2964,3 +2964,7 @@ The complete suite passes 629 tests in 601.476 seconds (`OK`, zero skips). Audit
 ### Task 117 public clone and evidence commit
 
 The public clean-clone report `docs/task-117-public-clone-report.json` passes 158/158 checks at implementation commit `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad`: clean clone/tree, zero hidden files, Task117 focused 9/9, and remote suite 629 tests in 68.992 seconds (`OK`, two expected nested-gate skips). Public `main` matches the tested implementation commit. GitHub reported the direct push bypassed PR-only and required `stage0` settings, so no hosted CI success is claimed. Task117 remains `implemented_not_verified` until the clone evidence is committed and synchronized; Task118 has not started.
+
+### Task 117 verified-state checkpoint
+
+All local and independent public-clone test gates now pass. The task manifest and decision record are promoted to `verified`; regenerate the 770-task audit and 64-phase/860-task board from the evidence predicate, run the synchronized-state checks, and commit/push the verified state before starting Task118. Implementation/evidence commit: `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad`; public-clone report/evidence commit: `2db7ba1a1659609407d16086ed0a514c5af25f75`.

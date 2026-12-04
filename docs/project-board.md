@@ -799,7 +799,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8089`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 117: `implemented_not_verified`
+### Task 117: `verified`
 
 - Definition: Implement AST pretty-print/debug output.
 - Source: `Arc.md:8090`
