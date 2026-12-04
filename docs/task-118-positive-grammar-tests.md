@@ -44,7 +44,7 @@ parser, or evaluator behavior changed.
 - Focused corpus: 4/4 tests, all 88/88 productions, 93 positive examples,
   including both repeat-each alternatives.
 - Related Task 54/61/72/73/114 parser and grammar regression slice: 40/40.
-- Complete repository suite: `python -m unittest`, 638 tests in 668.025
+- Complete repository suite: `python -m unittest discover -s tests -q`, 638 tests in 668.025
   seconds, `OK`.
 - Audit generation: 770 tasks and 64 phases/860 tasks; Task118 verified and
   Task119 partially implemented.
@@ -56,3 +56,7 @@ parser, or evaluator behavior changed.
 
 The evidence proves parser acceptance coverage, not semantic execution of
 every production, native compilation, or Arc self-hosting.
+
+## Verified-state commit — 2026-12-04
+
+Task 118 is verified and committed as `0962355ca5d297006948c3a99955fba2ad479dcc` (`test(parser): verify all grammar productions`). The worktree was clean after the commit. Task 119 is the next eligible global task; its exact definition remains at `Arc.md:8092`.

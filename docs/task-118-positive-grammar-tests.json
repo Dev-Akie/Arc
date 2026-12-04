@@ -112,7 +112,7 @@
     "grammar_inventory": "88 named productions in spec/Arc.ebnf; every production has one or more positive parser examples.",
     "focused_tests": "4 tests passed; 88/88 productions and 93 positive parser examples passed, including both repeat-each forms.",
     "related_regressions": "40 tests passed across Task54, Task61, Task72, Task73, and Task114.",
-    "full_suite": "passed: python -m unittest; 638 tests in 668.025 seconds; OK, zero skips.",
+    "full_suite": "passed: python -m unittest discover -s tests -q; 638 tests in 668.025 seconds; OK, zero skips.",
     "audit": "passed: scripts/generate_task_audit.py emitted 770 individual tasks and a 64-phase/860-task board; Task118 is verified and Task119 remains partially_implemented.",
     "documentation_links": "passed: checked=242 local_links=53 errors=0.",
     "edition_freeze": "passed: 18 authoritative files verified; first full conformance suite remains not_yet_passed.",
@@ -120,7 +120,8 @@
     "toolchain_lock": "passed: lock_valid=true; native assembler/linker path remains blocked on this Windows host.",
     "compileall": "passed: python -m compileall -q compiler.",
     "git_diff_check": "passed",
-    "next_global_task": 119
+    "next_global_task": 119,
+    "verified_state_commit": "0962355ca5d297006948c3a99955fba2ad479dcc"
   },
   "sequencing": {
     "task_119_existing_audit_status": "partially_implemented",
