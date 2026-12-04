@@ -2060,4 +2060,6 @@ Task118 verified-state commit `0962355ca5d297006948c3a99955fba2ad479dcc` is reco
 ## Global Task 119 verified; Task 120 next — 2026-12-04
 
 The Task119 evidence in the 1–770 individual audit now marks it `verified`: five focused tests cover 15 malformed inputs across all five required categories with exact diagnostic spans; the related parser regression slice passes 85/85; and the complete suite passes 643 tests in 618.395 seconds (`OK`). The audit generator emitted 770 task records and a 64-phase/860-task board, and the final repository gates passed. Task120 is the next global task after Task119's commit. Task812 remains `completed_out_of_sequence` and does not alter global order.
+
+Task119 verified-state commit: `02b36320309bd168b43b23b5acbfaa70568d0808`.
 Global Task119 has started after Task118 verified-state commit `0962355ca5d297006948c3a99955fba2ad479dcc` and record-sync commit `7e784db66105bccb2d1ef65350e1efb005165505`. Task119 remains `implemented_not_verified` pending its complete suite and final gates; Task120 has not started. Task812 remains `completed_out_of_sequence`.

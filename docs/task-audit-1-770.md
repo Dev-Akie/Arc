@@ -2182,3 +2182,5 @@ Task118's tests, manifest, decision resolution, generated 770-task audit, and pr
 ## Task 119 verified status — 2026-12-04
 
 **Status:** `verified`. The exact authoritative definition at `Arc.md:8092` is preserved and covered by 15 direct negative parser inputs in all five required categories. The focused matrix passes 5/5, related Task108–116 parser regressions pass 85/85, and the full suite passes 643 tests in 618.395 seconds (`OK`). The final generated audit contains 770 task records and marks Task119 `verified`; the project board contains 64 phases and 860 tasks. Documentation links pass 243/53/0, Stage0 reports `native_output=false`, the toolchain lock validates, compileall passes, and `git diff --check` passes. No production parser source changed. Task120 is next; Task56 remains deferred under its authoritative roadmap clause.
+
+Verified-state commit: `02b36320309bd168b43b23b5acbfaa70568d0808` (`test(parser): verify negative syntax categories`).

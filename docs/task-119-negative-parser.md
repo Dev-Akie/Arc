@@ -42,5 +42,5 @@ The focused contract passes 5/5 tests and 15/15 malformed inputs, including exac
 - `git diff --check`: passed.
 - No production parser code changed. Python remains the temporary Stage 0 bootstrap; the reference evaluator is separate from native compilation; native code generation and Arc self-hosting are not claimed complete.
 
-**Verified-state commit:** pending.
+**Verified-state commit:** `02b36320309bd168b43b23b5acbfaa70568d0808` (`test(parser): verify negative syntax categories`).
 **Next global task:** Task 120 — “Add parser fuzzing and enforce recursion/depth limits for hostile source input.”
