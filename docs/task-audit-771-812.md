@@ -2072,4 +2072,6 @@ Task120's bounded parser fuzz (260 cases, zero failures), focused suite (7/7), p
 ## Global Task 120 verified; Task 121 next — 2026-12-04
 
 The final 1–770 audit and project board both mark Task120 `verified`. Evidence: 260/260 bounded byte/Unicode/hostile parser cases, 7/7 focused tests, 97/97 parser regression tests, and 650 full-suite tests in 614.326 seconds (`OK`); docs, Stage0, toolchain, compileall, and diff gates pass. Task121 becomes eligible after Task120 is committed. Task812 remains `completed_out_of_sequence` and does not alter global ordering.
+
+Task120 verified-state commit: `dee9ae1bec7465ea8a289e2e966226d32400c2da`.
 Global Task119 has started after Task118 verified-state commit `0962355ca5d297006948c3a99955fba2ad479dcc` and record-sync commit `7e784db66105bccb2d1ef65350e1efb005165505`. Task119 remains `implemented_not_verified` pending its complete suite and final gates; Task120 has not started. Task812 remains `completed_out_of_sequence`.

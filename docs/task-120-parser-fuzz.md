@@ -75,3 +75,5 @@ stack guarantees, permanent Python, evaluator/native equivalence, or Arc
 self-hosting.
 
 **Next global task:** Task 121 — verify parser determinism and AST equivalence across repeated runs.
+
+**Verified-state commit:** `dee9ae1bec7465ea8a289e2e966226d32400c2da` (`feat(parser): bound nesting and fuzz hostile inputs`).

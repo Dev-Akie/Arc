@@ -2192,3 +2192,5 @@ Verified-state commit: `02b36320309bd168b43b23b5acbfaa70568d0808` (`test(parser)
 ### Updated Task 120 verification evidence — 2026-12-04
 
 The full suite passes 650 tests in 614.326 seconds (`OK`); focused Task120 tests pass 7/7; parser regression slice Tasks108–116 and Tasks119–120 passes 97/97. Fuzz report: 260/260 cases with zero failures. The final generated audit and board each contain 770 tasks and 64 phases/860 cards and classify Task120 `verified`; repository gates pass (docs 245/53/0, Stage0, toolchain lock, compileall, and diff check). Verified-state commit pending.
+
+Verified-state commit: `dee9ae1bec7465ea8a289e2e966226d32400c2da` (`feat(parser): bound nesting and fuzz hostile inputs`).
