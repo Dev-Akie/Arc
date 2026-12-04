@@ -2,7 +2,7 @@
 
 **Task:** 118 — “Add positive parser tests for every grammar production.”
 
-**Decision status:** `pending_owner_resolution`
+**Decision status:** `resolved_by_task_61_decision_0061`
 
 ## Evidence
 
@@ -14,3 +14,13 @@
 ## Hold
 
 Do not rewrite either authoritative syntax source, change parser behavior, or mark Task118 verified until the project owner resolves which form is canonical. Once resolved, add the exhaustive positive test matrix for all 88 named EBNF productions. Task119's existing audit status is `partially_implemented` from pre-existing parser tests and compile-fail fixtures; global sequencing keeps it ineligible until Task118 is verified. No new Task119 work was started during this investigation.
+
+## Resolution — 2026-12-04
+
+The hold above is historical and has been superseded by reviewed Decision
+0061. Task 54 froze the item-only and indexed two-identifier bindings before
+Task 61 introduced the EBNF. Decision 0061 aligned `RepeatEachStatement` to
+that existing syntax, and Task 61 passed its complete verification gate. The
+parser and language behavior did not change. Task 118 may now test both valid
+forms in its positive production matrix; Task 119 remains ineligible until
+Task 118 is verified.

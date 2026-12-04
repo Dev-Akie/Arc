@@ -16429,3 +16429,32 @@ No current authenticated GitHub API is configured in this environment (`gh` is u
 Task 61 retains its exact definition at `Arc.md:8007`: “Write `spec/Arc.ebnf` for the complete Arc 0.1 grammar.” The EBNF correction aligns `RepeatEachStatement` with verified Task 54 syntax; it does not change parser behavior or add syntax. Decision 0061, compile-pass/compile-fail fixtures, and Task 73 manifest hashes record the correction. Focused Task 54/61/72/73 tests pass 26/26; Task 114 parser regressions pass 10/10; the complete suite passes 633 tests in 611.501 seconds (`OK`). The edition checker verifies 18 files, Stage 0 remains `bootstrap_compiler` with `native_output=false`, and the toolchain lock is valid while the native assembler/linker path remains blocked on this Windows host. Audit generation emitted 770 tasks and the board contains 64 phases/860 tasks.
 
 Task 118's exact definition at `Arc.md:8091` is unchanged: “Add positive parser tests for every grammar production.” The repeat-each discrepancy is resolved by the verified Task 61 grammar correction. Task 118 remains partially implemented and is the next global task after Task 61's commit. Task 119 remains partially implemented and must wait for Task 118 verification. Task 25's authorized repository already exists and its hosted requirements remain supported by recorded evidence; no new hosted write or push occurred in this recheck. Task 812 remains `completed_out_of_sequence` and does not justify skipping earlier global tasks. Python remains temporary Stage 0; the evaluator is separate from native compilation; native code generation and Arc self-hosting remain required future work.
+
+### Task 61 verified-state commit — 2026-12-04
+
+Task 61's reviewed grammar correction, positive/negative evidence, manifest, audit, and project records are committed as `28c6c412d2275cc62eaf0ce6b45e1c78cb879d3d`. The working tree was clean at the close. The earlier Task 25 hosted-state recheck note is committed separately as `d50849853494e25c80bc8c015a6535fc6f054bda`. Global Task 118 is now the next incomplete task; its exact definition is unchanged at Arc.md:8091.
+
+## Global Task 118 implementation in progress — 2026-12-04
+
+Task 118's authoritative definition remains “Add positive parser tests for every grammar production.” The focused production matrix covers 88/88 named productions with 93 valid Arc examples, including both `repeat each` forms frozen by Task54. The syntax mismatch is resolved by verified Task61 / Decision 0061 without changing parser behavior. Focused Task118 tests pass 4/4. The generated audit contains 770 task records and the board 64 phases/860 tasks; Task118 is `implemented_not_verified`, Task119 remains `partially_implemented`. The complete suite is still required before Task118 verification. Task812 remains `completed_out_of_sequence`; Python remains temporary Stage0, reference evaluation remains separate from native compilation, and Arc self-hosting remains required.
+
+## Global Task 118 verified; Task 119 next — 2026-12-04
+
+Task118's exact Arc.md definition is unchanged: “Add positive parser tests for every grammar production.” The positive matrix maps 93 examples across all 88 named EBNF productions; all parse successfully through the existing lexer and parser, including both repeat-each bindings. Decision 0060's prior hold is superseded by Task61 Decision0061, which aligned the EBNF to verified Task54 syntax without changing parser behavior. Focused corpus 4/4, related parser/grammar regressions 40/40, complete suite 638 tests in 668.025 seconds (`OK`), audit 770 records, project board 64 phases/860 tasks, docs 242/53/0, edition freeze 18 files, Stage0 `native_output=false`, toolchain lock valid, compileall and diff checks all pass. Task118 is `verified`; Task119 remains `partially_implemented` and is next after the Task118 commit. Python remains temporary Stage0; reference evaluation is separate from native compilation; native codegen and Arc self-hosting remain required future work.
+
+
+## Global Task 25 hosted-state recheck — 2026-12-04
+
+Task 25 remains `verified` against its unchanged definition at `Arc.md:7951`.
+Read-only GitHub REST checks confirm public repository `Dev-Akie/Arc`, default
+branch `main`, branch SHA `1ec13172ed921a698d87ef82334f1c0f821701b2` with
+`protected=true`, active ruleset `28332066` for `refs/tags/v*`, the `* @Dev-Akie`
+CODEOWNERS entry, and all three issue-template files. The unauthenticated
+branch-protection-detail endpoint returned HTTP 401; the earlier authenticated
+settings-page evidence remains authoritative for required-review controls and
+administrator/push capability. No hosted write or push occurred in this
+recheck. Task 25 tests passed 11/11; the current complete suite passed 638
+in 668.025 seconds (`OK`); generated audit/board, docs links 242/53/0,
+toolchain lock, and diff check passed. Task 25 remains verified; the current
+sequential work is Task 118 closeout followed by Task 119. Task 56 remains
+explicitly `deferred`; Task 812 remains `completed_out_of_sequence`.

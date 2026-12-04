@@ -2,33 +2,57 @@
 
 **Authoritative definition:** “Add positive parser tests for every grammar production.” (`Arc.md:8091`)
 
-**Current status:** `partially_implemented`; completion is blocked by a syntax specification conflict requiring project-owner resolution.
+**Current status:** `verified`
 
 ## Audit
 
-The normative grammar at `spec/Arc.ebnf` has 88 named production definitions. Existing tests for Tasks 102–117 exercise substantial positive parser coverage, but no dedicated exhaustive matrix currently maps positive parser inputs to all 88 definitions.
+The normative grammar at `spec/Arc.ebnf` has 88 named production definitions.
+The dedicated matrix in `tests/test_task_118_positive_grammar.py` now maps all
+88 productions to 93 valid positive parser examples.
 
-## Blocking conflict: `RepeatEachStatement`
+## Complete positive production matrix
 
-`spec/Arc.ebnf` defines `RepeatEachStatement` as `repeat each`, followed by an optional parenthesized pair of identifiers, followed by a required identifier, then `in`. Taken literally, the indexed form is `repeat each (index, item) value in values { ... };`.
+`tests/test_task_118_positive_grammar.py` maps every one of the 88 named
+productions in `spec/Arc.ebnf` to one or more valid Arc source examples. The
+matrix contains 93 examples. Every example is sent through the existing lexer
+and parser and must produce no diagnostics.
 
-The verified Global Task 54 policy in `spec/control-flow-policy.md` instead freezes these forms:
+The `RepeatEachStatement` cases exercise both forms frozen by verified Task
+54 and encoded by the reviewed Task 61 correction:
 
 - `repeat each item in collection { ... };`
 - `repeat each (index, item) in collection { ... };`
 
-A direct lexer/parser probe confirms that the parser accepts the Task 54 indexed form. The literal EBNF expansion with the extra identifier is rejected with `ARC239`, “expected `in` in a repeat-each loop.”
-
-Both documents carry authoritative syntax: the EBNF identifies itself as normative, while Task 54's verified policy freezes exact boundary syntax. No documented precedence rule resolves the discrepancy. Task118 cannot honestly claim a positive parser test for every production until the owner decides which form is canonical. The roadmap definition and either syntax document have not been edited, and parser source has not been changed.
+Decision 0060's prior hold is superseded by Decision 0061. Task 61 aligned the
+later EBNF artifact with Task 54's already-frozen syntax; no Arc syntax,
+parser, or evaluator behavior changed.
 
 ## Verification state
 
 - Exact Task118 definition read from `Arc.md:8091`.
-- Grammar inventory: 88 named productions.
-- Confirmed behavior: Task54 form accepted; literal EBNF expansion rejected with `ARC239`.
-- No Task118 tests have been added and no complete suite has been attributed to this task.
-- Task118 remains `partially_implemented`. Task119's existing generated-audit status is `partially_implemented` based on pre-existing parser tests and compile-fail fixtures. Task119 is not eligible while Task118 remains incomplete; no new Task119 work was started in this review.
+- Grammar inventory and test matrix: all 88 productions mapped to 93
+  positive parser examples; both repeat-each alternatives are included.
+- Focused corpus passes 4/4 tests and covers all 88/88 productions with 93 positive examples. The generated audit contains 770 tasks and a 64-phase, 860-task board; it classifies Task 118 `verified` and Task 119 `partially_implemented`.
+- Task118 is verified after the full suite, generated audit, documentation,
+  Stage 0/toolchain, and final integrity gates passed. Task119 remains
+  `partially_implemented` and is now the next global task after this commit.
 
-## Resolution needed
+## Verification plan
 
-Choose whether the repeat-each syntax is the verified Task54 form or the literal EBNF expansion. Once resolved, update only the authorized authoritative specification/implementation, then add positive tests for all 88 grammar productions and continue Task118 verification.
+## Verification record — 2026-12-04
+
+- Focused corpus: 4/4 tests, all 88/88 productions, 93 positive examples,
+  including both repeat-each alternatives.
+- Related Task 54/61/72/73/114 parser and grammar regression slice: 40/40.
+- Complete repository suite: `python -m unittest`, 638 tests in 668.025
+  seconds, `OK`.
+- Audit generation: 770 tasks and 64 phases/860 tasks; Task118 verified and
+  Task119 partially implemented.
+- Documentation links: checked 242, local links 53, errors 0.
+- Edition freeze: all 18 manifest files verified. Stage 0 reports
+  `bootstrap_compiler` and `native_output=false`; toolchain lock is valid,
+  while the native assembler/linker path remains blocked on this Windows host.
+- Compileall and `git diff --check` passed.
+
+The evidence proves parser acceptance coverage, not semantic execution of
+every production, native compilation, or Arc self-hosting.

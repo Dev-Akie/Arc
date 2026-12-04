@@ -2144,3 +2144,27 @@ Task25 remains `verified`. Public GitHub metadata confirms `Dev-Akie/Arc` is pub
 Global Task 61's exact definition remains “Write `spec/Arc.ebnf` for the complete Arc 0.1 grammar.” Task 61 is `verified` after the reviewed correction aligned `RepeatEachStatement` to Task 54's already-frozen item-only and `(index, item)` bindings. Evidence: Decision 0061; positive and negative grammar fixtures; Task 54/61/72/73 focused tests 26/26; Task 114 parser regression 10/10; complete suite 633 tests in 611.501 seconds (`OK`); edition-freeze checker 18 files; Stage 0 `native_output=false`; toolchain lock valid with native toolchain blocked on this host; generated audit 770 tasks and board 64 phases/860 tasks. The Task 72 report was regenerated for the corrected grammar.
 
 Task 118 remains `partially_implemented`; its former syntax blocker is resolved by Task 61. Do not use Task 812's `completed_out_of_sequence` status to skip any global prerequisite. Task 25 remains verified from its hosted evidence: the dedicated repository exists, `main` is protected, the active `v*` ruleset and `@Dev-Akie` CODEOWNERS are public. The 2026-12-04 dry-run was not a push and does not establish current administrator capability; earlier authenticated evidence remains recorded. Next global work after the Task 61 evidence commit is Task 118.
+
+Task 61 verified-state commit: `28c6c412d2275cc62eaf0ce6b45e1c78cb879d3d`; its worktree was clean after commit. Task 118 is now the next incomplete global task. Task 812 remains `completed_out_of_sequence`.
+
+## Global Task 118 current implementation status — 2026-12-04
+
+Task118 retains its exact definition: “Add positive parser tests for every grammar production.” The test matrix now maps all 88/88 EBNF productions to 93 positive Arc examples, including item-only and indexed repeat-each forms. Its focused tests pass 4/4. The prior syntax blocker is resolved by Task 61 / Decision 0061, with no parser change. The manifest and generated audit classify Task118 `implemented_not_verified`; Task119 remains `partially_implemented`. Audit generation produced 770 records and a 64-phase/860-task board. The complete repository suite and final repository gates remain pending, so Task118 remains the active global task and Task119 has not started.
+
+## Global Task 118 verified — 2026-12-04
+
+Task118's exact definition is “Add positive parser tests for every grammar production.” Its 93 positive examples parse across all 88/88 EBNF productions, including both repeat-each forms; the syntax discrepancy was resolved by Task61 Decision0061. Focused tests pass 4/4; related Task54/61/72/73/114 regressions pass 40/40; the full suite passes 638 tests in 668.025 seconds (`OK`). The generated audit has 770 task records and the board 64 phases/860 tasks; it classifies Task118 `verified` and Task119 `partially_implemented`. Docs links pass 242/53/0; edition freeze verifies 18 files; Stage 0 remains `native_output=false`; toolchain lock is valid; compileall and diff checks pass. Task119 is the next incomplete global task after the Task118 evidence commit.
+
+
+## Task 25 status revalidated — 2026-12-04
+
+**Status:** `verified`. Read-only public GitHub REST evidence confirms public
+`Dev-Akie/Arc`, default `main`, protected main at
+`1ec13172ed921a698d87ef82334f1c0f821701b2`, active `v*` ruleset `28332066`,
+`* @Dev-Akie` CODEOWNERS, and three issue-template files. The unauthenticated
+branch-protection detail endpoint returned 401; prior authenticated UI/push
+evidence remains the evidence for approval controls and admin capability. No
+hosted mutation or push occurred during this recheck. Task25 tests passed
+11/11; the repository full suite passed 638 tests (`OK`); audit/board
+regeneration, docs links, toolchain lock, and `git diff --check` passed. See
+`docs/task-025-hosting-access-inspection.md` for details.

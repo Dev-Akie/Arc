@@ -2986,3 +2986,29 @@ There is no authenticated GitHub CLI/token in the current environment, and the b
 Task 61 is verified against the exact Task 61 definition in `Arc.md` and its Task 54 grammar prerequisite. The EBNF now uses the frozen item-only or `(index, item)` binding, with passing positive and `ARC239` negative fixtures. Verification: Task 54/61/72/73 focused slice 26/26; Task 114 parser regression 10/10; complete suite 633 tests in 611.501 seconds (`OK`); Task 73 edition checker 18 files; audit 770 tasks; project board 64 phases/860 tasks; Stage 0 `native_output=false`; toolchain lock valid with native backend still blocked on this host. Task 118 is the next global task after Task 61's evidence commit; its syntax-conflict blocker is resolved. Task 119 remains `partially_implemented` and stays behind Task 118.
 
 Task 25 remains `verified` from the original authenticated setup and independent hosted evidence. The dedicated `Dev-Akie/Arc` repository exists; no duplicate or `Dev-Akie/CITE-Track` changes were made. Current public checks and the read-only push dry-run are recorded in `docs/task-025-hosting-access-inspection.md`; the dry-run was not a push and no fresh authenticated admin inspection is claimed. Task 812 remains `completed_out_of_sequence` and does not affect global ordering.
+
+Task 61 verified-state commit: `28c6c412d2275cc62eaf0ce6b45e1c78cb879d3d`. The worktree was clean after commit. Task 25's additional read-only hosting recheck record is committed as `d50849853494e25c80bc8c015a6535fc6f054bda`; it contains no hosted write. Task 118 is now active after Task 61 closure.
+
+## Task 118 progress — 2026-12-04
+
+Task118's exact Arc.md definition is “Add positive parser tests for every grammar production.” `tests/test_task_118_positive_grammar.py` now maps all 88 named EBNF productions to 93 positive source examples and parses every example with no diagnostics. Both Task54 repeat-each forms are included; Decision 0060's old hold is resolved by Task 61 Decision 0061. Focused corpus: 4/4. Generated audit: 770 tasks and board 64 phases/860 tasks; Task118 is `implemented_not_verified` and Task119 remains `partially_implemented`. The full suite and final integrity gates are pending. Task118 remains the active task; do not start Task119 yet.
+
+## Global Task 118 verified; Task 119 selected next — 2026-12-04
+
+Task118 is verified against its exact definition at `Arc.md:8091`. `tests/test_task_118_positive_grammar.py` maps and parses 93 positive examples across all 88/88 named EBNF productions, including both Task54 repeat-each alternatives. Decision0061 resolves the prior syntax discrepancy without parser changes. Focused corpus 4/4; related Task54/61/72/73/114 regressions 40/40; full suite 638 tests in 668.025 seconds (`OK`); audit 770 tasks; board 64 phases/860 tasks; docs links 242/53/0; edition freeze 18 files; Stage0 `native_output=false`; toolchain lock valid; compileall and `git diff --check` pass. Task119 is next after the Task118 verified-state commit; no Task119 work has started. Task812 remains `completed_out_of_sequence` and does not justify skipping earlier global tasks.
+
+
+## Task 25 public hosted-state recheck — 2026-12-04
+
+Task25 remains `verified`; no duplicate repository, hosted write, or push was
+made. Public REST confirms `Dev-Akie/Arc` is public, default `main`, protected
+main SHA `1ec13172ed921a698d87ef82334f1c0f821701b2`, active tag ruleset
+`28332066` for `refs/tags/v*`, `* @Dev-Akie` CODEOWNERS, and the bug/feature/
+config issue templates. Anonymous branch-protection detail returned HTTP 401;
+prior authenticated settings evidence remains the support for required review
+controls and admin/push capability. Task25 focused tests: 11/11. Latest full
+suite: 638 tests in 668.025 seconds (`OK`). Audit: 770 tasks and 64 phases /
+860 board cards. Docs links 242/53/0; toolchain lock valid; `git diff --check`
+passed. Task118 is verified in the audit and awaits its commit; Task119 is next
+eligible after that commit. Task56 remains `deferred`; Task812 remains
+`completed_out_of_sequence`.

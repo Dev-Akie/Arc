@@ -168,10 +168,13 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(records[23]["status"], "verified")
         self.assertIn(".gitignore", records[23]["evidence"])
         self.assertEqual(records[24]["status"], "verified")
-        self.assertIn("protected main rule", records[24]["evidence"])
+        self.assertIn("GET /branches/main reports protected=true", records[24]["evidence"])
         self.assertIn("Current hosted-state recheck 2026-12-04", records[24]["evidence"])
         self.assertIn("28332066", records[24]["evidence"])
-        self.assertIn("Task 111", records[24]["evidence"])
+        self.assertIn("1ec13172ed921a698d87ef82334f1c0f821701b2", records[24]["evidence"])
+        self.assertIn("638 tests in 668.025 seconds", records[24]["evidence"])
+        self.assertIn("Task 119", records[24]["evidence"])
+        self.assertIn("HTTP 401", records[24]["limitation"])
         self.assertIn("Historical hosted Task 25 stage0 run 46252378458", records[24]["limitation"])
         self.assertEqual(records[25]["status"], "verified")
         self.assertIn("46253632805", records[25]["evidence"])
@@ -790,6 +793,18 @@ class RoadmapAuditTests(unittest.TestCase):
             self.assertTrue(record["spec_source"].startswith("Arc.md:"))
             self.assertIn(record["status"], document["status_vocabulary"])
             self.assertTrue(record["evidence"])
+
+    def test_task_118_audit_status_matches_its_evidence_manifest(self):
+        audit = json.loads((ROOT / "docs" / "task-audit-1-770.json").read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT / "docs" / "task-118-positive-grammar-tests.json").read_text(encoding="utf-8"))
+        task = audit["records"][117]
+        self.assertEqual(task["task"], 118)
+        self.assertEqual(task["definition"], "Add positive parser tests for every grammar production.")
+        self.assertEqual(task["status"], manifest["status"])
+        if manifest["status"] == "verified":
+            self.assertEqual(manifest["implementation"]["covered_production_count"], 88)
+            self.assertEqual(manifest["implementation"]["pending_productions"], [])
+            self.assertIn("passed", manifest["verification"]["full_suite"])
 
     def test_part_xl_audit_preserves_the_out_of_sequence_cfg_status(self):
         text = (ROOT / "docs" / "task-audit-771-812.md").read_text(encoding="utf-8")

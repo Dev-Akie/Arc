@@ -805,7 +805,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8090`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 118: `partially_implemented`
+### Task 118: `verified`
 
 - Definition: Add positive parser tests for every grammar production.
 - Source: `Arc.md:8091`

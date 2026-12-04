@@ -3329,6 +3329,69 @@ def apply_range(records, first: int, last: int, status: str, evidence: str, limi
         records[task].update({"status": status, "evidence": evidence, "limitation": limitation})
 
 
+TASK_118_MANIFEST = ROOT / "docs" / "task-118-positive-grammar-tests.json"
+TASK_118_RECORD = ROOT / "docs" / "task-118-positive-grammar-tests.md"
+
+
+def task_118_declared_status() -> str:
+    """Read Task 118's explicit status without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_118_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "partially_implemented"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_118_focused_tests() -> None:
+    """Require the complete positive production matrix to parse successfully."""
+    required = (
+        TASK_118_MANIFEST,
+        TASK_118_RECORD,
+        ROOT / "decisions" / "0060-task-118-repeat-each-grammar-conflict.md",
+        ROOT / "tests" / "test_task_118_positive_grammar.py",
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task 118 requires its manifest, record, resolved decision, and focused tests")
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_118_positive_grammar", "-q"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task 118 positive grammar contract failed\n" + details)
+
+
+def task_118_manifest_is_verified() -> bool:
+    """Require complete 88-production evidence and a recorded passing full suite."""
+    try:
+        manifest = json.loads(TASK_118_MANIFEST.read_text(encoding="utf-8"))
+        record = TASK_118_RECORD.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    implementation = manifest.get("implementation", {})
+    verification = manifest.get("verification", {})
+    return (
+        manifest.get("schema") == "arc-task-118-positive-grammar-tests-v1"
+        and manifest.get("task") == 118
+        and manifest.get("definition") == "Add positive parser tests for every grammar production."
+        and manifest.get("status") == "verified"
+        and implementation.get("covered_production_count") == 88
+        and len(implementation.get("covered_productions", [])) == 88
+        and implementation.get("positive_example_count") == 93
+        and implementation.get("pending_productions") == []
+        and "88/88" in verification.get("focused_tests", "")
+        and "passed" in verification.get("full_suite", "")
+        and verification.get("git_diff_check") == "passed"
+        and any(line.strip() == "**Current status:** `verified`" for line in record.splitlines())
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -3591,7 +3654,7 @@ def classify(
             25,
             25,
             "verified",
-            "The exact Task 25 definition is preserved in Arc.md and its repository artifacts are present: .github/pull_request_template.md, .github/CODEOWNERS with * @Dev-Akie, all three .github/ISSUE_TEMPLATE files, docs/task-025-governance-configuration.md, docs/task-025-hosting-access-inspection.md, and docs/release-tagging-policy.md. Current hosted-state recheck 2026-12-04: the public repository metadata API confirms Dev-Akie/Arc is public with default_branch=main; the protected main rule reports main.protected=true at baseline commit a68bcaa118e1c9d0641a0db724c282370eb08325. The authenticated settings page identifies the signed-in account as repository owner and its main rule visibly requires a pull request, one approval, stale-review dismissal, Code Owner review, stage0, up-to-date branches, and conversation resolution. Ruleset id=28332066, Arc v* release tags, is active for refs/tags/v* with deletion, non-fast-forward, and update protections and no bypass actor. Public repository contents confirm CODEOWNERS and the issue templates. Task 25 focused tests pass 11/11; the complete suite passes 557 tests in 563.479 seconds. Stage 0 manifest check and toolchain-lock validation pass; audit generation emits 770 task records and git diff --check passes. Task 26 is verified; Task 56 remains deferred under its explicit clause and Task 111 is the next active task.",
+            "The exact Task 25 definition is preserved in Arc.md and its repository artifacts are present: .github/pull_request_template.md, .github/CODEOWNERS with * @Dev-Akie, all three .github/ISSUE_TEMPLATE files, docs/task-025-governance-configuration.md, docs/task-025-hosting-access-inspection.md, and docs/release-tagging-policy.md. Current hosted-state recheck 2026-12-04: the public repository metadata API confirms Dev-Akie/Arc is public with default_branch=main; GET /branches/main reports protected=true at current SHA 1ec13172ed921a698d87ef82334f1c0f821701b2. The prior authenticated settings page identifies the signed-in account as repository owner and records a required pull request, one approval, stale-review dismissal, Code Owner review, stage0, up-to-date branches, and conversation resolution; the latest unauthenticated branch-protection-detail request returned HTTP 401. Public ruleset id=28332066, Arc v* release tags, is active for refs/tags/v* with deletion, non-fast-forward, and update protections; the API reports bypass_actors=null. Public repository contents confirm CODEOWNERS and the issue templates. Task 25 focused tests pass 11/11; the latest complete suite passes 638 tests in 668.025 seconds. Stage 0 manifest check and toolchain-lock validation pass; audit generation emits 770 task records and git diff --check passes. Task 26 remains verified; Task 56 is explicitly deferred under its authoritative clause, and Task 119 is next eligible after verified Task 118.",
             "Historical hosted Task 25 stage0 run 46252378458 for baseline a71327b concluded failure; this dated observation is not a Task 25 hosted-CI success claim. Task 26's later CI correction and successful hosted runs are verified separately. The unauthenticated branch-protection detail API returned HTTP 401, so exact branch settings are attributed to the authenticated settings page. Task 25 does not claim native compilation, permanent Python, an evaluator-as-compiler, or Arc self-hosting.",
         )
     elif task_25_verified is False:
@@ -4930,7 +4993,36 @@ def classify(
             "compiler/stage0/arc0/ast.py::ast_to_data and compiler/stage0/arc0/cli.py's `ast` command provide nested, deterministic, span-free JSON debug output; dedicated evidence and focused coverage are in docs/task-117-ast-debug-output.md, docs/task-117-ast-debug-output.json, decisions/0059-task-117-ast-debug-output.md, and tests/test_task_117_ast_debug_output.py.",
             "Focused contract, full suite, repository gates, independent public clone, and synchronized verified-state evidence must pass before promotion.",
         )
-    apply_range(records, 118, 119, "partially_implemented", "Parser tests and compile-fail fixtures cover core syntax.", "There are not positive/negative tests for every grammar production.")
+    if task_118_manifest_is_verified():
+        apply_range(
+            records,
+            118,
+            118,
+            "verified",
+            "docs/task-118-positive-grammar-tests.md and tests/test_task_118_positive_grammar.py map all 88 named spec/Arc.ebnf productions to 93 valid Arc 0.1 parser examples, including both Task 54 repeat-each bindings; the focused corpus, complete suite, and integrity evidence pass.",
+            "This verifies parser acceptance coverage only; it does not claim that every selected syntax form is semantically executable, natively compiled, or self-hosted.",
+        )
+    else:
+        status = task_118_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        try:
+            task_118_manifest = json.loads(TASK_118_MANIFEST.read_text(encoding="utf-8"))
+            implementation = task_118_manifest.get("implementation", {})
+            covered_count = implementation.get("covered_production_count", 0)
+            example_count = implementation.get("positive_example_count", 0)
+        except (OSError, json.JSONDecodeError):
+            covered_count = 0
+            example_count = 0
+        apply_range(
+            records,
+            118,
+            118,
+            status,
+            f"docs/task-118-positive-grammar-tests.md and tests/test_task_118_positive_grammar.py map {covered_count}/88 EBNF productions to {example_count} positive parser examples.",
+            "Task 118 remains unverified until all 88 grammar productions pass and the complete repository suite and final integrity gates are recorded.",
+        )
+    apply_range(records, 119, 119, "partially_implemented", "Parser tests and compile-fail fixtures cover core syntax.", "Task 119 remains incomplete and must follow verified Task 118 in global order.")
     apply_range(records, 120, 120, "not_started", "No parser fuzz harness is present.")
     apply_range(records, 121, 121, "implemented_not_verified", "Repeated compile/AST tests demonstrate deterministic output.", "The complete parser corpus and formal determinism gate are incomplete.")
 
@@ -5094,6 +5186,7 @@ def main() -> int:
     verify_task_115_focused_tests()
     verify_task_116_focused_tests()
     verify_task_117_focused_tests()
+    verify_task_118_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

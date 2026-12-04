@@ -210,7 +210,7 @@
       "definition": "Configure branch protection, pull-request review, code ownership, issue templates, and release tagging policy.",
       "spec_source": "Arc.md:7951",
       "status": "verified",
-      "evidence": "The exact Task 25 definition is preserved in Arc.md and its repository artifacts are present: .github/pull_request_template.md, .github/CODEOWNERS with * @Dev-Akie, all three .github/ISSUE_TEMPLATE files, docs/task-025-governance-configuration.md, docs/task-025-hosting-access-inspection.md, and docs/release-tagging-policy.md. Current hosted-state recheck 2026-12-04: the public repository metadata API confirms Dev-Akie/Arc is public with default_branch=main; the protected main rule reports main.protected=true at baseline commit a68bcaa118e1c9d0641a0db724c282370eb08325. The authenticated settings page identifies the signed-in account as repository owner and its main rule visibly requires a pull request, one approval, stale-review dismissal, Code Owner review, stage0, up-to-date branches, and conversation resolution. Ruleset id=28332066, Arc v* release tags, is active for refs/tags/v* with deletion, non-fast-forward, and update protections and no bypass actor. Public repository contents confirm CODEOWNERS and the issue templates. Task 25 focused tests pass 11/11; the complete suite passes 557 tests in 563.479 seconds. Stage 0 manifest check and toolchain-lock validation pass; audit generation emits 770 task records and git diff --check passes. Task 26 is verified; Task 56 remains deferred under its explicit clause and Task 111 is the next active task.",
+      "evidence": "The exact Task 25 definition is preserved in Arc.md and its repository artifacts are present: .github/pull_request_template.md, .github/CODEOWNERS with * @Dev-Akie, all three .github/ISSUE_TEMPLATE files, docs/task-025-governance-configuration.md, docs/task-025-hosting-access-inspection.md, and docs/release-tagging-policy.md. Current hosted-state recheck 2026-12-04: the public repository metadata API confirms Dev-Akie/Arc is public with default_branch=main; GET /branches/main reports protected=true at current SHA 1ec13172ed921a698d87ef82334f1c0f821701b2. The prior authenticated settings page identifies the signed-in account as repository owner and records a required pull request, one approval, stale-review dismissal, Code Owner review, stage0, up-to-date branches, and conversation resolution; the latest unauthenticated branch-protection-detail request returned HTTP 401. Public ruleset id=28332066, Arc v* release tags, is active for refs/tags/v* with deletion, non-fast-forward, and update protections; the API reports bypass_actors=null. Public repository contents confirm CODEOWNERS and the issue templates. Task 25 focused tests pass 11/11; the latest complete suite passes 638 tests in 668.025 seconds. Stage 0 manifest check and toolchain-lock validation pass; audit generation emits 770 task records and git diff --check passes. Task 26 remains verified; Task 56 is explicitly deferred under its authoritative clause, and Task 119 is next eligible after verified Task 118.",
       "limitation": "Historical hosted Task 25 stage0 run 46252378458 for baseline a71327b concluded failure; this dated observation is not a Task 25 hosted-CI success claim. Task 26's later CI correction and successful hosted runs are verified separately. The unauthenticated branch-protection detail API returned HTTP 401, so exact branch settings are attributed to the authenticated settings page. Task 25 does not claim native compilation, permanent Python, an evaluator-as-compiler, or Arc self-hosting."
     },
     {
@@ -953,9 +953,9 @@
       "task": 118,
       "definition": "Add positive parser tests for every grammar production.",
       "spec_source": "Arc.md:8091",
-      "status": "partially_implemented",
-      "evidence": "Parser tests and compile-fail fixtures cover core syntax.",
-      "limitation": "There are not positive/negative tests for every grammar production."
+      "status": "verified",
+      "evidence": "docs/task-118-positive-grammar-tests.md and tests/test_task_118_positive_grammar.py map all 88 named spec/Arc.ebnf productions to 93 valid Arc 0.1 parser examples, including both Task 54 repeat-each bindings; the focused corpus, complete suite, and integrity evidence pass.",
+      "limitation": "This verifies parser acceptance coverage only; it does not claim that every selected syntax form is semantically executable, natively compiled, or self-hosted."
     },
     {
       "task": 119,
@@ -963,7 +963,7 @@
       "spec_source": "Arc.md:8092",
       "status": "partially_implemented",
       "evidence": "Parser tests and compile-fail fixtures cover core syntax.",
-      "limitation": "There are not positive/negative tests for every grammar production."
+      "limitation": "Task 119 remains incomplete and must follow verified Task 118 in global order."
     },
     {
       "task": 120,

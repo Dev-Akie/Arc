@@ -2044,3 +2044,13 @@ Task117's manifest, decision, and generated 1–770 audit/board are `verified` a
 The latest correction to the global 1–770 audit is Task 61: its grammar artifact is now verified against the previously frozen Task 54 repeat-each syntax after 26/26 focused Task 54/61/72/73 tests, 10/10 Task 114 regressions, and a complete 633-test pass. Task 118 is the next global incomplete task after Task 61 is committed. Tasks 791–811 are not skipped, and Task 812 remains explicitly `completed_out_of_sequence`; its completion does not satisfy earlier work.
 
 Task 25's dedicated public repository and hosted governance remain verified from recorded evidence. The current recheck found no reason to create a repository or alter hosted configuration; the dry-run push was not an actual push and did not independently prove administrator rights.
+
+Task 61 closure commit: `28c6c412d2275cc62eaf0ce6b45e1c78cb879d3d`. Its worktree was clean after commit. Task 118 is now active; Task 812 remains `completed_out_of_sequence` and does not affect that selection.
+
+## Task 118 global progress — 2026-12-04
+
+Task118 remains `implemented_not_verified` while its complete suite and final gates are pending. The focused positive corpus covers 88/88 grammar productions with 93 examples; its former syntax blocker was resolved by Task61 / Decision0061. Task119 remains `partially_implemented` and is sequenced behind Task118. Task812 remains `completed_out_of_sequence` and does not change the global sequence.
+
+## Task 118 verified; Task 119 next — 2026-12-04
+
+The current 1–770 audit verifies Task118 after 88/88 productions and 93 positive examples, the 638-test full suite, focused/regression tests, and repository gates pass. Task119 is now the next incomplete global task and remains `partially_implemented` until its own requirements pass. Task812 remains `completed_out_of_sequence` and has no sequencing effect.

@@ -277,3 +277,27 @@ an authenticated GitHub API/CLI connection, so fresh administrator permission
 inspection is unavailable; historical authenticated creation and pushes plus
 the signed-in settings-page evidence remain on record. Task25 remains verified
 on that evidence, without treating the dry run as an actual push.
+
+
+## Public GitHub API recheck — 2026-12-04
+
+Read-only GitHub REST responses confirmed `Dev-Akie/Arc` is public with
+`main` as its default branch. `GET /branches/main` returned SHA
+`1ec13172ed921a698d87ef82334f1c0f821701b2` and `protected=true`. Public
+ruleset `28332066` is `Arc v* release tags`, `target=tag`, `enforcement=active`,
+and matches `refs/tags/v*`; it protects deletion, non-fast-forward, and update,
+with no bypass actors. The public contents API returned `.github/CODEOWNERS`
+containing `* @Dev-Akie` and the issue templates `bug_report.md`,
+`feature_request.md`, and `config.yml`.
+
+The unauthenticated branch-protection-detail endpoint returned HTTP 401. This
+read-only recheck did not freshly authenticate an account or re-inspect review
+controls. Prior authenticated creation, push, owner identity, and settings-page
+evidence above remains the evidence for push/admin capability and required
+reviews. No repository write, push, or settings change was made in this recheck.
+
+Verification: Task 25 focused tests passed 11/11; the current repository-wide
+suite passed 638 tests in 668.025 seconds (`OK`); audit generation emitted 770
+individual tasks and a 64-phase/860-task board; documentation links passed
+242 checked / 53 local / 0 errors; toolchain lock validation passed with
+`lock_valid=true` and no errors; `git diff --check` passed.

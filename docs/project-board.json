@@ -890,7 +890,7 @@
         {
           "id": 118,
           "definition": "Add positive parser tests for every grammar production.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8091
         },
