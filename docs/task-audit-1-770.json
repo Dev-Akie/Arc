@@ -993,9 +993,9 @@
       "task": 123,
       "definition": "Render source snippets with line/column indicators and underline spans.",
       "spec_source": "Arc.md:8105",
-      "status": "implemented_not_verified",
-      "evidence": "Source-span and snippet rendering exist for the implemented subset.",
-      "limitation": "Complete source-snippet and underline-span behavior for lexer/parser diagnostics remains separately unverified under Task 123."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/diagnostics.py renders numbered source lines and carets across full single-line and multi-line spans; tests/test_task_123_diagnostic_snippets.py covers points, gutters, Unicode/tabs, absent spans, and CLI text/JSON behavior.",
+      "limitation": "This verifies human-readable diagnostics in temporary Python Stage 0 only; JSON remains structured, diagnostic codes are unchanged, and it makes no native-compilation or self-hosting claim."
     },
     {
       "task": 124,

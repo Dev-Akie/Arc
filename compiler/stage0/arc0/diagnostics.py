@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from enum import Enum
 
@@ -256,17 +257,64 @@ class DiagnosticBag:
         )
 
 
+def _terminal_width(text: str, initial_column: int = 0) -> int:
+    """Return the terminal-cell width using eight-column tab stops."""
+
+    column = initial_column
+    for character in text:
+        if character == "\t":
+            column += 8 - (column % 8)
+        elif unicodedata.category(character) in {"Mn", "Me", "Cf"}:
+            continue
+        elif unicodedata.east_asian_width(character) in {"W", "F"}:
+            column += 2
+        else:
+            column += 1
+    return column - initial_column
+
+
+def _render_source_snippet(span: SourceSpan) -> str:
+    """Render numbered source lines with carets for the complete source span."""
+
+    source = span.source
+    start_line, start_column = source.line_column_at(span.start)
+    end_line, end_column = source.line_column_at(span.end)
+    lines = source.text.split("\n")
+    if not (1 <= start_line <= end_line <= len(lines)):
+        return ""
+
+    gutter_width = len(str(end_line))
+    rendered: list[str] = []
+    for line_number in range(start_line, end_line + 1):
+        line = lines[line_number - 1]
+        if line.endswith("\r"):
+            line = line[:-1]
+        display_line = line.expandtabs(8)
+
+        from_index = start_column - 1 if line_number == start_line else 0
+        to_index = end_column - 1 if line_number == end_line else len(line)
+        from_index = min(max(from_index, 0), len(line))
+        to_index = min(max(to_index, from_index), len(line))
+
+        caret_column = _terminal_width(line[:from_index])
+        caret_width = _terminal_width(line[from_index:to_index], caret_column)
+        if caret_width == 0:
+            caret_width = 1
+
+        rendered.append(f"    {line_number:>{gutter_width}} | {display_line}")
+        rendered.append(
+            f"    {' ' * gutter_width} | {' ' * caret_column}{'^' * caret_width}"
+        )
+    return "\n" + "\n".join(rendered)
+
+
 def format_diagnostic(diagnostic: Diagnostic) -> str:
     location = "<unknown>"
     excerpt = ""
     if diagnostic.span:
         span = diagnostic.span
         location = span.short()
-        lines = span.source.text.splitlines()
-        if 1 <= span.line <= len(lines):
-            line_text = lines[span.line - 1]
-            caret_column = max(0, span.column - 1)
-            excerpt = f"\n    {line_text}\n    {' ' * caret_column}^"
+        excerpt = _render_source_snippet(span)
     suffix = f"\n  hint: {diagnostic.hint}" if diagnostic.hint else ""
     return f"{location}: {diagnostic.severity.value} {diagnostic.code}: {diagnostic.message}{excerpt}{suffix}"
 

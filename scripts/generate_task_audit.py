@@ -3738,6 +3738,95 @@ def task_122_manifest_is_verified() -> bool:
         and any(line.strip() == "**Status:** `verified`" for line in record.splitlines())
     )
 
+
+TASK_123_MANIFEST = ROOT / "docs" / "task-123-diagnostic-snippets.json"
+TASK_123_RECORD = ROOT / "docs" / "task-123-diagnostic-snippets.md"
+TASK_123_SPEC = ROOT / "spec" / "diagnostic-snippets.md"
+TASK_123_DEFINITION = "Render source snippets with line/column indicators and underline spans."
+
+
+def task_123_declared_status() -> str:
+    """Read Task 123's explicit status without promoting it."""
+    try:
+        manifest = json.loads(TASK_123_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_123_focused_tests() -> None:
+    """Run the source-snippet and span-rendering acceptance tests."""
+    required = (
+        TASK_123_MANIFEST,
+        TASK_123_RECORD,
+        TASK_123_SPEC,
+        ROOT / "decisions" / "0065-task-123-diagnostic-snippets.md",
+        ROOT / "tests" / "test_task_123_diagnostic_snippets.py",
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task 123 requires its policy, manifest, task record, decision, and focused tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_123_diagnostic_snippets", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task 123 source snippet contract failed\n" + details)
+
+
+def task_123_manifest_is_verified() -> bool:
+    """Require every snippet-rendering behavior and verification gate."""
+    try:
+        manifest = json.loads(TASK_123_MANIFEST.read_text(encoding="utf-8"))
+        record = TASK_123_RECORD.read_text(encoding="utf-8")
+        policy = TASK_123_SPEC.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-123-diagnostic-snippets-v1"
+        and manifest.get("task") == 123
+        and manifest.get("definition") == TASK_123_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(requirements.get(key) is True for key in (
+            "one_based_numbered_source_lines",
+            "full_single_line_span_underlines",
+            "per_line_multiline_underlines",
+            "zero_width_span_marker",
+            "tab_and_unicode_display_alignment",
+            "no_fabricated_excerpt_without_source_span",
+            "json_shape_unchanged",
+        ))
+        and all("passed" in verification.get(key, "") for key in (
+            "focused_tests",
+            "task_81_format_compatibility",
+            "cli_text_and_json_integration",
+            "related_regressions",
+            "full_suite",
+            "audit_generation",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+        ))
+        and verification.get("git_diff_check") == "passed"
+        and "one-based line number" in policy
+        and "eight-column" in policy
+        and "JSON output" in policy
+        and any(line.strip() == "**Status:** `verified`" for line in record.splitlines())
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -5461,7 +5550,27 @@ def classify(
             "The stable diagnostic code catalogue and focused source-site tests are present." if status != "not_started" else "No complete stable lexer/parser diagnostic code catalogue is present.",
             "Task 122 remains unverified until the full source inventory, focused tests, complete suite, generated audit, documentation, and integrity gates pass.",
         )
-    apply_range(records, 123, 123, "implemented_not_verified", "Source-span and snippet rendering exist for the implemented subset.", "Complete source-snippet and underline-span behavior for lexer/parser diagnostics remains separately unverified under Task 123.")
+    if task_123_manifest_is_verified():
+        apply_range(
+            records,
+            123,
+            123,
+            "verified",
+            "compiler/stage0/arc0/diagnostics.py renders numbered source lines and carets across full single-line and multi-line spans; tests/test_task_123_diagnostic_snippets.py covers points, gutters, Unicode/tabs, absent spans, and CLI text/JSON behavior.",
+            "This verifies human-readable diagnostics in temporary Python Stage 0 only; JSON remains structured, diagnostic codes are unchanged, and it makes no native-compilation or self-hosting claim.",
+        )
+    else:
+        status = task_123_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            123,
+            123,
+            status,
+            "Source-span and numbered snippet rendering exist for the implemented subset." if status != "not_started" else "No complete source-snippet renderer is present.",
+            "Task 123 remains unverified until single-line and multi-line span rendering, CLI behavior, the full suite, generated audit, documentation, and integrity gates pass.",
+        )
     apply_range(records, 124, 125, "not_started", "No justified suggestion system or terminal-color implementation exists.")
     apply_range(records, 126, 126, "verified", "JSON diagnostics include file/range/code/severity/message and are covered by CLI tests.")
     apply_range(records, 127, 131, "implemented_not_verified", "Formatter, idempotence, reparsing, and fmt CLI coverage exist.", "Full semantic round-trip and diagnostic regression coverage is incomplete.")
@@ -5626,6 +5735,7 @@ def main() -> int:
     verify_task_120_focused_tests()
     verify_task_121_focused_tests()
     verify_task_122_focused_tests()
+    verify_task_123_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

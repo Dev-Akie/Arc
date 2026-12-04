@@ -839,7 +839,7 @@ Source: Part XXXI, `Arc.md:8100`. Task cards 122–132; 11 cards.
 - Source: `Arc.md:8104`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 123: `implemented_not_verified`
+### Task 123: `verified`
 
 - Definition: Render source snippets with line/column indicators and underline spans.
 - Source: `Arc.md:8105`

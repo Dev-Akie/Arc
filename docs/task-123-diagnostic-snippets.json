@@ -1,0 +1,51 @@
+{
+  "schema": "arc-task-123-diagnostic-snippets-v1",
+  "task": 123,
+  "definition": "Render source snippets with line/column indicators and underline spans.",
+  "spec_source": "Arc.md:8105",
+  "status": "verified",
+  "implementation_boundary": "Human-readable diagnostics in the temporary Python Stage 0 compiler; JSON diagnostics remain structured and separate.",
+  "requirements": {
+    "one_based_numbered_source_lines": true,
+    "full_single_line_span_underlines": true,
+    "per_line_multiline_underlines": true,
+    "zero_width_span_marker": true,
+    "tab_and_unicode_display_alignment": true,
+    "no_fabricated_excerpt_without_source_span": true,
+    "json_shape_unchanged": true
+  },
+  "implementation": {
+    "source": "compiler/stage0/arc0/diagnostics.py",
+    "formatter": "format_diagnostic",
+    "snippet_renderer": "_render_source_snippet",
+    "tab_stop_cells": 8,
+    "source_columns": "one-based Unicode scalar positions from SourceFile",
+    "display_width": "combining/enclosing marks and format controls are zero width; East Asian wide/full-width characters are two cells"
+  },
+  "evidence": {
+    "task_record": "docs/task-123-diagnostic-snippets.md",
+    "policy": "spec/diagnostic-snippets.md",
+    "decision": "decisions/0065-task-123-diagnostic-snippets.md",
+    "focused_tests": "tests/test_task_123_diagnostic_snippets.py",
+    "compatibility_test": "tests/test_task_81_diagnostics.py"
+  },
+  "verification": {
+    "focused_tests": "passed: 11/11 Task123 acceptance tests",
+    "task_81_format_compatibility": "passed: 4/4 stable diagnostic formatting tests with the numbered-gutter golden updated",
+    "cli_text_and_json_integration": "passed: 2/2 Task123 CLI tests cover compile-time text/JSON and runtime text snippets",
+    "related_regressions": "passed: 42/42 across Task123, Tasks59/80/81/85/122, and CLI diagnostics",
+    "full_suite": "passed: 671 tests in 611.731 seconds (OK)",
+    "audit_generation": "passed final generation: 770 individual task records and a 64-phase/860-task board; Task123 is verified in both generated artifacts",
+    "documentation_links": "passed: 253 Markdown files checked, 53 local links, 0 errors",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; native_output=false",
+    "toolchain_lock": "passed: lock_valid=true; native Linux/ELF assembler-linker unavailable on this Windows host",
+    "compileall": "passed: python -m compileall -q compiler scripts tests",
+    "git_diff_check": "passed"
+  },
+  "boundaries": [
+    "Does not change the stable ARC diagnostic-code inventory from Task 122.",
+    "Does not change Arc syntax or type-system specifications.",
+    "Does not describe the reference evaluator as a compiler or interpreter output as native compilation.",
+    "Python remains temporary Stage 0; native code generation and genuine Arc self-hosting remain required."
+  ]
+}

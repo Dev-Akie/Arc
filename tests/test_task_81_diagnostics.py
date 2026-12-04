@@ -83,8 +83,8 @@ class Task81DiagnosticsTests(unittest.TestCase):
         )
         expected_text = (
             "stable.Arc:1:1: error ARC324: unknown name `é`\n"
-            "    print(\"é\");\n"
-            "    ^\n"
+            "    1 | print(\"é\");\n"
+            "      | ^^^^^^^^^^\n"
             "  hint: Declare the name before use"
         )
 

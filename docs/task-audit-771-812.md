@@ -2091,3 +2091,7 @@ Task121 implementation/evidence commit is `d4f9da09c1a18847e55326f16115834117d22
 Task122 belongs to the authoritative 1–770 range and is `verified` in its generated individual audit and project board; this 771–812 cross-range record does not alter any Part XL task status. Evidence includes the complete 75-code source-site inventory, focused tests 5/5, 14 additional emission probes, diagnostic/lexer/parser regressions 57/57, and full suite 660 tests in 602.585 seconds (`OK`). Task123 is next globally. Task812 remains `completed_out_of_sequence` and has no sequencing effect.
 
 Task122 verified-state commit: `14d0302adc21e930e33e927cb3db601b6ad42b4a`.
+
+## Global Task 123 verified — cross-range sequence update — 2026-12-04
+
+Task123 belongs to the authoritative 1–770 global sequence, not Part XL. It is `verified` in the generated 1–770 audit and board after 11/11 focused tests, 4/4 Task81 compatibility tests, 42/42 related regressions, and 671 full-suite tests in 611.731 seconds (`OK`). Task124 is next globally. This cross-range note does not change Task812's `completed_out_of_sequence` status or any other Part XL status.

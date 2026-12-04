@@ -78,6 +78,11 @@ REQUIRED_PATHS = (
     "docs/task-122-diagnostic-codes.json",
     "decisions/0064-task-122-diagnostic-codes.md",
     "tests/test_task_122_diagnostic_codes.py",
+    "spec/diagnostic-snippets.md",
+    "docs/task-123-diagnostic-snippets.md",
+    "docs/task-123-diagnostic-snippets.json",
+    "decisions/0065-task-123-diagnostic-snippets.md",
+    "tests/test_task_123_diagnostic_snippets.py",
     "compiler/stage0/arc0",
     "tests",
 )
@@ -353,6 +358,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         (
             "stable lexer and parser diagnostic code contract",
             [sys.executable, "-m", "unittest", "tests.test_task_122_diagnostic_codes", "-q"],
+        ),
+        (
+            "diagnostic source snippets and span underlining contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_123_diagnostic_snippets", "-q"],
         ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),
