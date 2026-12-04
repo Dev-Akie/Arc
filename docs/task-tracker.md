@@ -3086,3 +3086,6 @@ occurred, and `Dev-Akie/CITE-Track` was not touched.
 
 Task126's exact definition at `Arc.md:8108` is “Support JSON diagnostics with
 file, range, code, severity, and message.”
+
+Task125 verified-state implementation commit:
+`a44c82dd90e5faff282fc0add191e80eb09d3e2a` (`feat(diagnostics): add terminal color fallback`).

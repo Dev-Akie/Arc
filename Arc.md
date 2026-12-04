@@ -16548,3 +16548,5 @@ temporary Stage0, the reference evaluator remains separate from native
 compilation, and the Arc-written self-hosted compiler remains mandatory.
 Task126 is next; its exact definition at `Arc.md:8108` is “Support JSON
 diagnostics with file, range, code, severity, and message.”
+
+Task125 implementation commit: `a44c82dd90e5faff282fc0add191e80eb09d3e2a` (`feat(diagnostics): add terminal color fallback`).

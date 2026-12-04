@@ -58,3 +58,5 @@ compiler/native path, and native code generation and Arc self-hosting remain
 future requirements.
 
 **Next global task:** Task 126, only after Task125 is fully verified and committed.
+
+Verified-state implementation commit: `a44c82dd90e5faff282fc0add191e80eb09d3e2a` (`feat(diagnostics): add terminal color fallback`).

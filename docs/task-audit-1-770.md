@@ -2234,3 +2234,6 @@ exits 0 and writes 770 task records plus a 64-phase/860-card board, both
 classifying Task125 verified. Python remains temporary Stage0; the reference
 evaluator remains separate from compiler/native compilation; no native-output
 or self-hosting claim is made. Task126 is the next global task.
+
+Task125 verified-state implementation commit:
+`a44c82dd90e5faff282fc0add191e80eb09d3e2a` (`feat(diagnostics): add terminal color fallback`).

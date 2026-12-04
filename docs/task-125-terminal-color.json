@@ -45,5 +45,9 @@
     "Python remains temporary Stage 0.",
     "The reference evaluator remains separate from compiler and native compilation.",
     "No native-compilation or self-hosting completion is claimed."
-  ]
+  ],
+  "implementation_commit": {
+    "hash": "a44c82dd90e5faff282fc0add191e80eb09d3e2a",
+    "subject": "feat(diagnostics): add terminal color fallback"
+  }
 }
