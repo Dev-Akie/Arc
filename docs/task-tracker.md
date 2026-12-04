@@ -2925,4 +2925,8 @@ The complete suite passed 600 tests in 719.972 seconds (`OK`, zero skips). Audit
 
 ### Task 114 verified after public clone; commit synchronization pending
 
-Public clone of implementation commit `de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0` passed 155/155 checks with a clean clone/post-check tree and no hidden files. The Task114 focused contract passed 10/10 and the clone's full suite passed 600 tests in 73.730 seconds (`OK`, 2 expected nested-gate skips). Public `main` matches the tested revision. The manifest, generated audit, and board say `verified`; the final synchronized-state suite passed 600 tests in 597.643 seconds (`OK`, zero skips). Verified-state commit `e00b4e9f528fa41245a6a12d7c2e86f5f78080c4` is pushed; the follow-up metadata sync is in progress. Task115 has not started.
+Public clone of implementation commit `de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0` passed 155/155 checks with a clean clone/post-check tree and no hidden files. The Task114 focused contract passed 10/10 and the clone's full suite passed 600 tests in 73.730 seconds (`OK`, 2 expected nested-gate skips). Public `main` matches the tested revision. The manifest, generated audit, and board say `verified`; the final synchronized-state suite passed 600 tests in 597.643 seconds (`OK`, zero skips). Verified-state commit `e00b4e9f528fa41245a6a12d7c2e86f5f78080c4` and metadata-sync commit `e822ee70b26a5e3fe40c3c270ce97b91c7fc7f26` are pushed; public `main` matches the latter and the tree was clean. Task 115 is next.
+
+## Global Task 115 started
+
+Exact definition (`Arc.md:8088`): “Implement `break`, `continue`, and `return` parsing.” Current generated status is `implemented_not_verified`, pending an individual requirements/evidence audit. No Task115 implementation changes have been made. First inspect authoritative grammar/policy and existing parser, AST, diagnostics, and tests; preserve the Task114 result and work sequentially.

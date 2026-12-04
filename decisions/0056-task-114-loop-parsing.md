@@ -28,6 +28,6 @@ The existing parser methods already implement the required forms; test-first evi
 - Repository checks pass: docs 233 checked / 53 local / 0 errors; Stage 0 manifest `native_output=false`; toolchain lock valid with zero errors (native Linux/ELF remains unavailable on Windows); compileall; `git diff --check`.
 - Public clone of implementation commit `de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0` passed 155/155 checks, with a clean clone and post-check tree, zero hidden files, Task 114 focused 10/10, and 600 full-suite tests in 73.730 seconds (`OK`, two expected nested-gate skips). Report: `docs/task-114-public-clone-report.json`.
 
-The evidence satisfies Task 114's parser/AST requirements. Verified-state commit `e00b4e9f528fa41245a6a12d7c2e86f5f78080c4` is pushed, and public `main` matches it. This commit records its hash in the task manifest; the final evidence-sync push is in progress.
+The evidence satisfies Task 114's parser/AST requirements. Verified-state commit `e00b4e9f528fa41245a6a12d7c2e86f5f78080c4` and metadata-sync commit `e822ee70b26a5e3fe40c3c270ce97b91c7fc7f26` are pushed; public `main` matches the latter and the working tree is clean. Task 115 is next.
 
 Task 114 verifies parsing/AST only. Python remains temporary Stage 0, the reference evaluator is separate from native compilation, and self-hosting remains mandatory.
