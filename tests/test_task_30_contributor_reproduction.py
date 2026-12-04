@@ -80,6 +80,11 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "tests.test_task_113_switch_parsing",
             "tests.test_task_114_loop_parsing",
             "tests.test_task_115_control_transfer_parsing",
+            "tests.test_task_116_parser_error_recovery",
+            "docs/task-116-parser-error-recovery.md",
+            "docs/task-116-parser-error-recovery.json",
+            "decisions/0058-task-116-parser-error-recovery.md",
+            "tests/test_task_116_parser_error_recovery.py",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

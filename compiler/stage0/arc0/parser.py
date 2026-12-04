@@ -200,11 +200,17 @@ class Parser:
         while not self.at_end() and not self.check("}"):
             documentation = self.take_documentation_comments()
             statement_start = self.peek().span
+            before_statement = self.index
             try:
                 statement = self.parse_statement()
                 statements.append(self.attach_documentation(statement, documentation, statement_start))
             except ParseError:
                 self.synchronize({";", "}"})
+                # Keep block recovery finite even if synchronization cannot
+                # consume a token. A closing brace belongs to this block and
+                # must remain for the loop condition and closing-brace parser.
+                if self.index == before_statement and not self.at_end() and not self.check("}"):
+                    self.advance()
         closing = self.expect("}", "ARC222", "expected `}` to close the block")
         return Block(statements, self.span_from(opening.span, closing.span))
 

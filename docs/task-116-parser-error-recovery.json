@@ -1,0 +1,48 @@
+{
+  "schema": "arc-task-116-parser-error-recovery-v1",
+  "task": 116,
+  "definition": "Implement syntax error recovery at semicolons and block boundaries without infinite loops.",
+  "status": "implemented_not_verified",
+  "implementation": {
+    "file": "compiler/stage0/arc0/parser.py",
+    "entry_points": [
+      "Parser.parse",
+      "Parser.parse_block",
+      "Parser.synchronize"
+    ],
+    "behavior": "Top-level and block parsing synchronize at semicolons and closing braces. Top-level recovery advances when synchronization makes no progress; block recovery now also advances on a non-EOF, non-closing-brace token when synchronization leaves the cursor unchanged. A closing brace remains available to close its owning block.",
+    "production_change": "Added an explicit block-level progress guard after ParseError recovery; no grammar or diagnostic policy changed."
+  },
+  "tests": {
+    "file": "tests/test_task_116_parser_error_recovery.py",
+    "focused_tests": 10,
+    "coverage": [
+      "exact authoritative Task 116 definition",
+      "block semicolon recovery followed by a valid statement",
+      "block-boundary preservation and resumed outer parsing",
+      "multiple independent syntax errors in one block",
+      "top-level semicolon recovery followed by a valid declaration",
+      "top-level unmatched closing brace progress",
+      "bounded malformed-input corpus in an isolated process",
+      "block progress guard when synchronization does not advance",
+      "test, evidence, CI, contributor-reproduction, and audit-gate registration",
+      "manifest, generated audit, and project-board status agreement"
+    ]
+  },
+  "verification": {
+    "test_first": "The seven original behavior tests passed against normal recovery. A test-first no-op-synchronizer subprocess timed out after five seconds on the old Parser.parse_block, proving it could repeat forever when synchronization made no progress. After adding a guard that advances one token only when the cursor is unchanged and the token is neither EOF nor the owning closing brace, the complete focused suite passes.",
+    "focused": "10 tests passed",
+    "related_regressions": "93 tests passed across Tasks 54/55, Tasks 111–116, compiler, and CLI.",
+    "full_suite": "passed: python -m unittest discover -s tests -q: 620 tests in 622.891 seconds; OK, zero skips.",
+    "generated_audit": "passed: scripts/generate_task_audit.py with ARC_CONTRIBUTOR_GATE=1 emitted 770 individual records; Task 115 verified, Task 116 implemented_not_verified, Task 117 implemented_not_verified.",
+    "project_board": "passed: regenerated 64 phases/860 tasks with Task 115 verified and Tasks 116–117 implemented_not_verified.",
+    "documentation_links": "passed: 237 Markdown files checked, 53 local links, zero errors.",
+    "stage0_build_check": "passed: scripts/build_stage0.py --check; bootstrap_compiler and native_output=false.",
+    "toolchain_lock": "passed: lock_valid=true, errors=0; native x86-64 Linux/ELF unavailable on Windows.",
+    "compileall": "passed: python -m compileall -q compiler.",
+    "git_diff_check": "passed: git diff --check.",
+    "public_clone_report": "pending",
+    "implementation_commit": "pending",
+    "verified_state_commit": "pending"
+  }
+}
