@@ -79,6 +79,7 @@ class Task30ContributorReproductionTests(unittest.TestCase):
             "tests.test_task_112_conditionals",
             "tests.test_task_113_switch_parsing",
             "tests.test_task_114_loop_parsing",
+            "tests.test_task_115_control_transfer_parsing",
             "clean_tree_after_checks",
         ):
             self.assertIn(marker, text)

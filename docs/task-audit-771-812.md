@@ -2000,3 +2000,7 @@ Public clone of `de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0` passed 155/155 checks
 ## Global Task 115 cross-range start
 
 Task 115 (“Implement `break`, `continue`, and `return` parsing,” `Arc.md:8088`) is outside this 771–812 audit range. The generated 1–770 audit currently says `implemented_not_verified`; this existing broad status requires individual verification. Task114 is verified. No Task115 work has been performed yet; its exact frozen grammar, control-flow rules, parser/AST, and tests must be audited before making changes.
+
+### Task 115 initial parser evidence
+
+Task 115's dedicated parser/AST contract passes 10/10; related Task54/55/102/103/111/114/115/compiler/CLI regressions pass 71/71; complete suite passes 610 tests in 618.577 seconds (`OK`, zero skips). The frozen EBNF and Task54/55 policies are unchanged; existing `Parser.parse_statement` satisfies these focused forms, so no compiler source change was needed. Audit generation emitted 770 records and board generation emitted 64 phases/860 tasks; Task114 is verified, Task115 remains `implemented_not_verified`, and Task116 is unchanged. Docs links 235/53/0, Stage0 (`native_output=false`), toolchain lock, compileall, and diff check pass. The public clone remains pending. Task114 remains verified and Task116 remains untouched.

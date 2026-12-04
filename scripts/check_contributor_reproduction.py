@@ -42,6 +42,10 @@ REQUIRED_PATHS = (
     "docs/task-114-loop-parsing.json",
     "decisions/0056-task-114-loop-parsing.md",
     "tests/test_task_114_loop_parsing.py",
+    "docs/task-115-control-transfer-parsing.md",
+    "docs/task-115-control-transfer-parsing.json",
+    "decisions/0057-task-115-control-transfer-parsing.md",
+    "tests/test_task_115_control_transfer_parsing.py",
     "compiler/stage0/arc0",
     "tests",
 )
@@ -285,6 +289,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         (
             "loop parser contract",
             [sys.executable, "-m", "unittest", "tests.test_task_114_loop_parsing", "-q"],
+        ),
+        (
+            "control transfer parser contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_115_control_transfer_parsing", "-q"],
         ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),

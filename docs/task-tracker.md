@@ -2930,3 +2930,7 @@ Public clone of implementation commit `de1fc62ee1f6ee38aff0dca70ea07f2e4ad0c9b0`
 ## Global Task 115 started
 
 Exact definition (`Arc.md:8088`): “Implement `break`, `continue`, and `return` parsing.” Current generated status is `implemented_not_verified`, pending an individual requirements/evidence audit. No Task115 implementation changes have been made. First inspect authoritative grammar/policy and existing parser, AST, diagnostics, and tests; preserve the Task114 result and work sequentially.
+
+### Task 115 initial parser evidence
+
+The frozen EBNF plus Task54/55 policies were read; `Parser.parse_statement` and the three AST nodes already implement the tested syntax. Dedicated focused contract passes 10/10; related Task54/55/102/103/111/114/115/compiler/CLI regressions pass 71/71; complete suite passes 610 tests in 618.577 seconds (`OK`, zero skips). Audit generation emitted 770 tasks and board generation emitted 64 phases/860 tasks; both keep Task115 `implemented_not_verified`. Docs links 235/53/0, Stage0 check, toolchain lock, compileall, and diff check pass. No parser production change was warranted. Public clone remains pending.
