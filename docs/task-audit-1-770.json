@@ -977,9 +977,9 @@
       "task": 121,
       "definition": "Verify parser determinism and AST equivalence across repeated runs.",
       "spec_source": "Arc.md:8094",
-      "status": "implemented_not_verified",
-      "evidence": "Repeated compile/AST tests demonstrate deterministic output.",
-      "limitation": "The complete parser corpus and formal determinism gate are incomplete."
+      "status": "verified",
+      "evidence": "docs/task-121-parser-determinism.md, its manifest and generated report, and tests/test_task_121_parser_determinism.py compare canonical ASTs, complete recursive spans, diagnostics, and expected parse outcomes across the 108 verified Task 118/119 inputs in independent Python processes with hash seeds 0 and 120121.",
+      "limitation": "This verifies the temporary Python Stage 0 parser corpus only; it is not an exhaustive proof, native compilation, evaluator equivalence, or self-hosting claim."
     },
     {
       "task": 122,

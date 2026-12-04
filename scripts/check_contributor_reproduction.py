@@ -67,6 +67,12 @@ REQUIRED_PATHS = (
     "decisions/0062-task-120-parser-depth-limit.md",
     "tests/fuzz/parser_fuzz.py",
     "tests/test_task_120_parser_fuzz.py",
+    "docs/task-121-parser-determinism.md",
+    "docs/task-121-parser-determinism.json",
+    "docs/task-121-parser-determinism-report.json",
+    "decisions/0063-task-121-parser-determinism.md",
+    "scripts/check_parser_determinism.py",
+    "tests/test_task_121_parser_determinism.py",
     "compiler/stage0/arc0",
     "tests",
 )
@@ -334,6 +340,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         (
             "parser fuzz and hostile nesting contract",
             [sys.executable, "-m", "unittest", "tests.test_task_120_parser_fuzz", "-q"],
+        ),
+        (
+            "parser determinism and AST equivalence contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_121_parser_determinism", "-q"],
         ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),

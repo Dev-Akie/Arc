@@ -911,7 +911,7 @@
         {
           "id": 121,
           "definition": "Verify parser determinism and AST equivalence across repeated runs.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8094
         }

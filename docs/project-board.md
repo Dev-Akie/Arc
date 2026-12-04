@@ -823,7 +823,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8093`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 121: `implemented_not_verified`
+### Task 121: `verified`
 
 - Definition: Verify parser determinism and AST equivalence across repeated runs.
 - Source: `Arc.md:8094`

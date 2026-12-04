@@ -1,0 +1,47 @@
+{
+  "schema": "arc-task-121-parser-determinism-v1",
+  "task": 121,
+  "definition": "Verify parser determinism and AST equivalence across repeated runs.",
+  "spec_source": "Arc.md:8094",
+  "status": "verified",
+  "implementation_boundary": "Temporary Python Stage 0 lexer/parser; the reference evaluator is not invoked and this is not native compilation.",
+  "corpus": {
+    "positive_production_count": 88,
+    "positive_example_count": 93,
+    "negative_category_count": 5,
+    "negative_example_count": 15,
+    "total_case_count": 108,
+    "source": "Verified Task 118 positive production matrix and Task 119 negative parser matrix"
+  },
+  "independent_runs": {
+    "process_count": 2,
+    "python_hash_seeds": [0, 120121],
+    "compared_outputs": [
+      "canonical AST structure excluding spans",
+      "complete recursive AST source-span tree",
+      "diagnostic data and observed parse outcome"
+    ]
+  },
+  "evidence": {
+    "runner": "scripts/check_parser_determinism.py",
+    "report": "docs/task-121-parser-determinism-report.json",
+    "focused_tests": "tests/test_task_121_parser_determinism.py",
+    "decision": "decisions/0063-task-121-parser-determinism.md"
+  },
+  "verification": {
+    "determinism_campaign": "108 cases across two fresh Python processes with PYTHONHASHSEED 0 and 120121; 0 mismatches and 0 failures; all AST, span, diagnostic, and expected-outcome comparisons passed.",
+    "focused_tests": "passed: 5/5 Task121 tests",
+    "related_parser_regressions": "passed: 25/25 Task72 and Task118-121 parser tests",
+    "full_suite": "passed: python -m unittest discover -s tests -q; 655 tests in 599.006 seconds (OK)",
+    "audit_generation": "passed: python scripts/generate_task_audit.py emitted 770 individual records and a 64-phase/860-card board; Task121 is verified in both generated artifacts",
+    "documentation_links": "passed: 247 checked, 53 local links, 0 errors",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; native_output=false",
+    "toolchain_lock": "passed: lock_valid=true; native assembler/linker unavailable on this Windows host",
+    "compileall": "passed: python -m compileall -q compiler scripts tests",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "The comparison establishes determinism for the verified Stage 0 parser corpus and two interpreter processes; it is not an exhaustive proof for all source texts.",
+    "The work does not test native parser behavior, evaluator equivalence, or Arc self-hosting."
+  ]
+}

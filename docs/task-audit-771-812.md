@@ -2075,3 +2075,11 @@ The final 1–770 audit and project board both mark Task120 `verified`. Evidence
 
 Task120 verified-state commit: `dee9ae1bec7465ea8a289e2e966226d32400c2da`.
 Global Task119 has started after Task118 verified-state commit `0962355ca5d297006948c3a99955fba2ad479dcc` and record-sync commit `7e784db66105bccb2d1ef65350e1efb005165505`. Task119 remains `implemented_not_verified` pending its complete suite and final gates; Task120 has not started. Task812 remains `completed_out_of_sequence`.
+
+## Cross-range sequence note — Global Task 121 active — 2026-12-04
+
+Task121 belongs to the 1–770 global audit, not Part XL. Its exact definition is at `Arc.md:8094`; it remains `implemented_not_verified` while its full-suite and final repository gates are pending. The Task118/119 parser corpora now run through a two-process determinism check; the focused suite passes 5/5 and the Task72/118–121 regression slice passes 25/25. This cross-range note preserves Task812 as `completed_out_of_sequence` and does not change any Part XL task status. Task25 and Task26 are already verified; a renewed Task25 authorization request does not reset global order.
+
+## Global Task 121 verified — cross-range sequence update — 2026-12-04
+
+Task121 is verified in the generated 1–770 audit and project board. The 108-case independent-process AST/span/diagnostic comparison has 0 mismatches and failures; focused tests pass 5/5, related parser regression tests pass 25/25, and the full suite passes 655 tests in 599.006 seconds (`OK`). Audit generation and repository gates pass. Task122 is now the next global task; no Part XL status changed. Task812 remains `completed_out_of_sequence` and does not satisfy or reorder earlier roadmap tasks.

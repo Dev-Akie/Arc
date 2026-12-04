@@ -301,3 +301,38 @@ suite passed 638 tests in 668.025 seconds (`OK`); audit generation emitted 770
 individual tasks and a 64-phase/860-task board; documentation links passed
 242 checked / 53 local / 0 errors; toolchain lock validation passed with
 `lock_valid=true` and no errors; `git diff --check` passed.
+
+## Recheck after renewed repository authorization request — 2026-12-04
+
+The authorized repository already exists at `Dev-Akie/Arc`; `origin` still points to `https://github.com/Dev-Akie/Arc.git`, and `git ls-remote origin refs/heads/main` returned `1ec13172ed921a698d87ef82334f1c0f821701b2`. This checkout is the Task 118 continuation branch at `d4f50d4` with Task 121 work in progress, so no Task25 push was attempted and repository history was not changed.
+
+This runtime does not have `gh`, and plugin discovery reports the GitHub connector as available but not installed. Therefore this recheck cannot freshly authenticate GitHub, inspect current administrator/push permissions, or reopen the signed-in branch-protection settings page. It does not replace the earlier authenticated Task25 evidence above. Previously recorded public `main`/ruleset/CODEOWNERS and issue-template observations remain read-only hosted evidence; no fresh review-control payload is claimed.
+
+Task25 remains `verified` on its original authenticated creation, push, and settings-page evidence. Task26 is also already `verified`. The global sequence has advanced to Task121; this repeated Task25 request caused no repository creation, duplicate history, hosted mutation, or jump back to Task26.
+
+## Independent public API recheck — 2026-12-04
+
+A fresh unauthenticated REST read of the authorized repository returned:
+
+- Repository `Dev-Akie/Arc`, owner `Dev-Akie`, `visibility=public`, default
+  branch `main`.
+- `main` at `1ec13172ed921a698d87ef82334f1c0f821701b2`, with
+  `protected=true`; `git ls-remote origin refs/heads/main` returned the same
+  SHA.
+- Active repository ruleset `28332066`, `Arc v* release tags`, target `tag`,
+  inclusion `refs/tags/v*`, with deletion, non-fast-forward, and update rules.
+- `.github/CODEOWNERS` at blob SHA
+  `bcbc03dbae7d4e5e340e08449a500999bf1e29fc`, containing `* @Dev-Akie`.
+- `.github/ISSUE_TEMPLATE/bug_report.md`, `config.yml`, and
+  `feature_request.md` present; `docs/release-tagging-policy.md` at blob SHA
+  `ab4b825063267f6375231da9c2eb5f6e69532c64`.
+
+The unauthenticated `GET /branches/main/protection` returned HTTP 401. Thus
+this recheck confirms public repository metadata, the protected boolean,
+active release-tag ruleset, and public file contents, but not the per-control
+branch rule payload or current signed-in administrator identity. Those remain
+supported by the earlier authenticated creation/push and settings-page
+observations recorded above. `gh` is unavailable and the GitHub connector is
+not installed in this runtime. No push or hosted setting mutation was needed:
+Task25 was already completed, and the Task121 continuation branch must not be
+pushed to protected `main` as part of this read-only recheck.
