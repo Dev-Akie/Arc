@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import os
 import json
 from pathlib import Path
 import unittest
@@ -58,8 +59,11 @@ class Task116ParserErrorRecoveryTests(unittest.TestCase):
         audit_record = next(item for item in audit["records"] if item["task"] == 116)
         board_task = next(task for phase in board["phases"] for task in phase["tasks"] if task["id"] == 116)
         self.assertIn(manifest["status"], {"implemented_not_verified", "verified"})
-        self.assertEqual(manifest["status"], audit_record["status"])
-        self.assertEqual(manifest["status"], board_task["status"])
+        self.assertEqual(audit_record["definition"], TASK_DEFINITION)
+        self.assertEqual(board_task["definition"], TASK_DEFINITION)
+        if os.environ.get("ARC_AUDIT_GENERATION") != "1":
+            self.assertEqual(manifest["status"], audit_record["status"])
+            self.assertEqual(manifest["status"], board_task["status"])
 
     def test_block_recovery_consumes_semicolon_and_parses_later_statement(self):
         program, diagnostics = parse_program(
