@@ -33,11 +33,11 @@ Initial test-first run: parser behavior tests passed while the new evidence-reco
 
 - Focused Task 112 parser contract: 13/13.
 - Related Task 52, Task 102/103 AST, compiler, and CLI regressions: 44/44.
-- Post-fix complete suite: 580 tests in 595.221 seconds, `OK`, no skips.
-- Roadmap-audit suite: 4/4; generated audit has 770 records and leaves Task 112 `implemented_not_verified`; generated board has 64 phases/860 tasks and agrees.
+- Final complete suite after manifest/audit/board synchronization: 580 tests in 626.520 seconds, `OK`, no skips.
+- Roadmap-audit suite: 4/4; generated audit has 770 records and marks Task 112 `verified`; generated board has 64 phases/860 tasks and agrees.
 - Documentation links: 229 checked, 53 local, zero errors.
 - Stage 0 manifest: passed with `native_output=false`. Toolchain lock: valid with zero errors; native Linux/ELF remains unavailable on Windows. `compileall` and `git diff --check` passed.
 - Independent public remote-clone gate: revision `606ed66516f1ee9ea5432f633925bda5fa0b0989`; 153/153 checks passed, clean clone/tree, zero hidden files. Task 112 focused test 13/13; remote complete suite 580 tests in 76.825 seconds (`OK`, two expected nested-gate skips). Full report: `docs/task-112-public-clone-report.json`.
-- Implementation/evidence commit: `606ed66516f1ee9ea5432f633925bda5fa0b0989`, pushed to public `main`; verified-state promotion commit pending.
+- Implementation/evidence commit: `606ed66516f1ee9ea5432f633925bda5fa0b0989`. Verified-state commit: `451d35e0d4c5dbfc15b5374f72d9a17aa6d2db8c`, pushed to public `main`; final evidence-sync commit is being prepared.
 
-The manifest, generated audit, and project board now all classify Task 112 `verified`. The complete suite is being rerun against this synchronized verified state; the verified-state commit and public-head confirmation must pass before Task 113 begins.
+The manifest, generated audit, and project board all classify Task 112 `verified`. The synchronized verified-state commit `451d35e0d4c5dbfc15b5374f72d9a17aa6d2db8c` is pushed and currently matches public `main`. The final evidence-sync commit and public-head confirmation must pass before Task 113 begins.
