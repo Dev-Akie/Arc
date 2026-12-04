@@ -1,0 +1,5 @@
+{
+  "schema": "arc-compile-fail-v1",
+  "diagnostic_code": "ARC239",
+  "reason": "The indexed repeat-each binding already contains both index and item; an additional identifier before `in` is not part of the frozen Task 54 syntax."
+}

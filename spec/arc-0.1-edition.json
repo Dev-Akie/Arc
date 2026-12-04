@@ -6,7 +6,7 @@
   "freeze_state": "frozen_until_first_conformance_suite_passes",
   "review_record": "decisions/0016-task-073-arc-0-1-edition-freeze.md",
   "authoritative_files": {
-    "spec/Arc.ebnf": "6daade89af83b751b0e0c2ec6c53bad70d26d13a0d33370415cd2e29a256d270",
+    "spec/Arc.ebnf": "818afd9747581a6f8a12aff1d782f3698080b848f9d8f1c34e67f4dfccf48122",
     "spec/lexical-rules.md": "b4b7bec48d50798fc7b242ac8a0c76ab258c7fcd443e287d813ce37d3967b6fe",
     "spec/type-system.md": "23a74d445c8cb6e40d8d425df33954fac4baf3dc954e57791bc1d9f37f5ef8c4",
     "spec/evaluation-order.md": "3b692ab4978957df1c1aa7e0c34f751e1bd807cc2a04f9c631d4b4cb3c6a49f9",
@@ -21,7 +21,9 @@
     "spec/binding-policy.md": "25ac5c0ac1ffc7e08589331c6797a498f4c1914e9b8c3664a4b4df7709630d3d",
     "spec/function-policy.md": "879626e545dc020e7daed1c87a75fb092e2b9c82c22264b64f3f6e568c604329",
     "decisions/0003-arc-0.1-language-subset.md": "def4001149589afa8bac6a1f0b1961e63635180d5bce6b019d54f5888b75bbce",
-    "decisions/0012-language-edition.md": "cb28745d0299177e1b5f361309d2450815da85a82c1d192bf94a35c49aca90c0"
+    "decisions/0012-language-edition.md": "cb28745d0299177e1b5f361309d2450815da85a82c1d192bf94a35c49aca90c0",
+    "spec/control-flow-policy.md": "6987b1efc3c3a498bbcb70f28f891d6df391d0260ff15d8a326f44f425f53d83",
+    "decisions/0061-task-061-grammar-policy-alignment.md": "267db7a09f453834ddd271252e1aef4c05c283f0f62fa0926e364aaa2e56514d"
   },
   "deferred_syntax": [
     "import",

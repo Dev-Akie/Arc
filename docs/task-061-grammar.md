@@ -114,3 +114,47 @@ expected skips in 23.185 seconds and audit generation emitted 770 records.
 This record still does not claim native compilation, permanent Python,
 evaluator/native equivalence, or Arc self-hosting.
 
+## Reviewed correction to `RepeatEachStatement` — 2026-12-04
+
+The Task 61 EBNF originally required a third identifier in the indexed
+`repeat each` form. This contradicted the verified Task 54 syntax and the
+preceding-policy alignment described in this Task 61 record. Decision 0061
+records the correction: the binding is one identifier or the indexed
+two-identifier pair, followed by `in`. The parser's accepted behavior is
+unchanged.
+
+`tests/test_task_61_grammar.py` now checks both accepted forms and the frozen
+`ARC239` rejection for the extra-identifier spelling. The conformance examples
+are `tests/compile-pass/repeat_each_binding.Arc` and
+`tests/compile-fail/repeat_each_extra_identifier.Arc`, with the diagnostic
+sidecar `tests/compile-fail/repeat_each_extra_identifier.json`. Task 73's
+reviewed manifest now hashes the Task 54 policy and Decision 0061 as well as
+the EBNF. The focused correction tests pass; the final complete-suite,
+generated-audit, edition-freeze, repository, and commit gates were pending at
+the time of this interim note and are recorded below.
+
+## Final reviewed-correction verification — 2026-12-04
+
+The Task 61 correction is verified against its exact Arc.md definition. The
+focused Task 54/61/72/73 slice passed 26/26 tests in 0.262 seconds, and the
+Task 114 loop-parser regression contract passed 10/10 tests in 0.024 seconds.
+The complete repository suite passed 633 tests in 611.501 seconds (`OK`).
+`scripts/check_edition_freeze.py` verified all 18 manifest files; Stage 0
+reported `bootstrap_compiler` with `native_output=false`; toolchain validation
+reported `lock_valid=true` and the native assembler/linker path remains
+blocked on this Windows host. The Task 72 grammar-determinism report was
+regenerated for the corrected grammar and retains 88 productions and 14
+determinism cases. The complete suite includes the clean-copy and contributor
+reproduction gates. No parser or evaluator implementation changed.
+
+This verifies an Arc-owned grammar artifact and the existing temporary Python
+Stage 0 parser boundary. It does not claim native compilation, permanent
+Python, evaluator/native equivalence, or Arc self-hosting.
+
+The audit generator completed successfully with 770 individual task records;
+the project board contains 64 phases and 860 tasks. `tests.test_roadmap_audit`
+passed 4/4 in 306.477 seconds, the combined Task 61/54/72/73/114/25 focused
+slice passed 47/47, and documentation links passed `checked=242
+local_links=53 errors=0`. `python -m compileall -q compiler`, Stage 0 manifest
+validation, toolchain-lock validation, and `git diff --check` passed.
+

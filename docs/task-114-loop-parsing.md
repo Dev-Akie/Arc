@@ -13,11 +13,16 @@ RepeatStatement       = RepeatRangeStatement | RepeatEachStatement ;
 RepeatRangeStatement  = "repeat" Identifier "from" Expression "to" Expression
                         [ "step" Expression ] Block ";" ;
 RepeatEachStatement   = "repeat" "each"
-                        [ "(" Identifier "," Identifier ")" ]
-                        Identifier "in" Expression Block ";" ;
+                        ( Identifier
+                        | "(" Identifier "," Identifier ")" )
+                        "in" Expression Block ";" ;
 WhileStatement        = "while" "(" Expression ")" Block ";" ;
 DoWhileStatement      = "do" Block "while" "(" Expression ")" ";" ;
 ```
+
+This excerpt follows the reviewed Task 61 grammar correction recorded in
+Decision 0061. It reflects the Task 54 item-only and `(index, item)` forms;
+Task 114's parser behavior and AST are unchanged.
 
 The existing `Parser.parse_repeat`, `parse_while`, and `parse_do_while` construct `RepeatRangeStmt`, `RepeatEachStmt`, `WhileStmt`, and `DoWhileStmt`. They parse complete expressions in range endpoints, optional steps, iterable expressions and conditions; support both repeat-each binding forms; recursively parse nested loop blocks; and consume each form's required trailing semicolon.
 

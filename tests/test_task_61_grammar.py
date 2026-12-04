@@ -5,17 +5,30 @@
 from __future__ import annotations
 
 import re
+import json
 import unittest
 from pathlib import Path
 
+from compiler.stage0.arc0.diagnostics import DiagnosticBag
+from compiler.stage0.arc0.lexer import Lexer
 from compiler.stage0.arc0.operator_policy import ARC_01_SELECTED_OPERATORS
-from compiler.stage0.arc0.parser import TYPE_NAMES
+from compiler.stage0.arc0.parser import Parser, TYPE_NAMES
 from compiler.stage0.arc0.pipeline import compile_source
+from compiler.stage0.arc0.source import SourceFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
 GRAMMAR = ROOT / "spec" / "Arc.ebnf"
 RECORD = ROOT / "docs" / "task-061-grammar.md"
+EDITION_MANIFEST = ROOT / "spec" / "arc-0.1-edition.json"
+
+
+def parse_only(source_text: str):
+    diagnostics = DiagnosticBag()
+    source = SourceFile("Task061RepeatEach.Arc", source_text)
+    tokens = Lexer(source, diagnostics).tokenize()
+    program = Parser(tokens, diagnostics).parse()
+    return program, diagnostics
 
 
 def grammar_without_comments(text: str) -> str:
@@ -124,6 +137,53 @@ class Task61GrammarTests(unittest.TestCase):
         for index, source in enumerate(sources):
             result = compile_source(source, f"Task061Example{index}.Arc")
             self.assertTrue(result.ok, [item.message for item in result.diagnostics.items])
+
+    def test_repeat_each_grammar_preserves_the_preceding_task_54_binding_policy(self):
+        grammar = grammar_without_comments(GRAMMAR.read_text(encoding="utf-8"))
+        normalized = " ".join(grammar.split())
+        self.assertIn(
+            'RepeatEachStatement = "repeat" "each" ( Identifier | "(" Identifier "," Identifier ")" ) "in" Expression Block ";" ;',
+            normalized,
+        )
+        for source in (
+            "public int main() { int[] values = [1]; repeat each item in values {}; return 0; };",
+            "public int main() { int[] values = [1]; repeat each (index, item) in values {}; return 0; };",
+        ):
+            with self.subTest(source=source):
+                _, diagnostics = parse_only(source)
+                self.assertFalse(diagnostics.has_errors, [item.to_dict() for item in diagnostics.items])
+
+    def test_repeat_each_extra_identifier_form_is_rejected_with_frozen_diagnostic(self):
+        source = (
+            "public int main() { int[] values = [1]; "
+            "repeat each (index, item) value in values {}; return 0; };"
+        )
+        _, diagnostics = parse_only(source)
+        self.assertIn("ARC239", {item.code for item in diagnostics.items})
+
+    def test_repeat_each_conformance_fixtures_pass_or_report_the_expected_error(self):
+        positive_path = ROOT / "tests" / "compile-pass" / "repeat_each_binding.Arc"
+        positive = compile_source(positive_path.read_text(encoding="utf-8"), str(positive_path))
+        self.assertTrue(positive.ok, [item.to_dict() for item in positive.diagnostics.items])
+
+        negative_path = ROOT / "tests" / "compile-fail" / "repeat_each_extra_identifier.Arc"
+        negative = compile_source(negative_path.read_text(encoding="utf-8"), str(negative_path))
+        expected = json.loads(
+            (ROOT / "tests" / "compile-fail" / "repeat_each_extra_identifier.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertFalse(negative.ok)
+        self.assertEqual(expected["diagnostic_code"], "ARC239")
+        self.assertIn(expected["diagnostic_code"], {item.code for item in negative.diagnostics.items})
+
+    def test_task_73_manifest_reviews_the_task_54_policy_alignment_decision(self):
+        manifest = json.loads(EDITION_MANIFEST.read_text(encoding="utf-8"))
+        self.assertIn("spec/control-flow-policy.md", manifest["authoritative_files"])
+        self.assertIn(
+            "decisions/0061-task-061-grammar-policy-alignment.md",
+            manifest["authoritative_files"],
+        )
 
 
 if __name__ == "__main__":

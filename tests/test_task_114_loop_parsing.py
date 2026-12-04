@@ -52,11 +52,15 @@ class Task114LoopParsingTests(unittest.TestCase):
             'RepeatRangeStatement  = "repeat" Identifier "from" Expression "to" Expression',
             '[ "step" Expression ] Block ";" ;',
             'RepeatEachStatement   = "repeat" "each"',
-            '[ "(" Identifier "," Identifier ")" ]',
             'WhileStatement        = "while" "(" Expression ")" Block ";" ;',
             'DoWhileStatement      = "do" Block "while" "(" Expression ")" ";" ;',
         ):
             self.assertIn(production, grammar)
+        normalized_grammar = " ".join(grammar.split())
+        self.assertIn(
+            'RepeatEachStatement = "repeat" "each" ( Identifier | "(" Identifier "," Identifier ")" ) "in" Expression Block ";" ;',
+            normalized_grammar,
+        )
         normalized_policy = " ".join(policy.split())
         for required in (
             "Both endpoints are inclusive.",

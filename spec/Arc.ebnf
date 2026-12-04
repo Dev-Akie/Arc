@@ -65,8 +65,9 @@ RepeatStatement       = RepeatRangeStatement | RepeatEachStatement ;
 RepeatRangeStatement  = "repeat" Identifier "from" Expression "to" Expression
                         [ "step" Expression ] Block ";" ;
 RepeatEachStatement   = "repeat" "each"
-                        [ "(" Identifier "," Identifier ")" ]
-                        Identifier "in" Expression Block ";" ;
+                        ( Identifier
+                        | "(" Identifier "," Identifier ")" )
+                        "in" Expression Block ";" ;
 WhileStatement        = "while" "(" Expression ")" Block ";" ;
 DoWhileStatement      = "do" Block "while" "(" Expression ")" ";" ;
 

@@ -126,3 +126,19 @@ status wording in the frozen `spec/operator-policy.md` and
 the smaller executable Stage 0 subset. Their reviewed digests were refreshed
 in `spec/arc-0.1-edition.json`; ADR 0048 records the task decision and
 `unreviewed_additions` remains empty.
+
+## Reviewed Task 61 grammar-artifact correction — 2026-12-04
+
+Decision 0061 aligns the Task 61 `RepeatEachStatement` production with the
+verified Task 54 syntax already accepted by the parser. It removes an
+accidental extra required identifier from the EBNF; it does not change the
+language accepted by Stage 0. The reviewed manifest now includes the Task 54
+policy source and the correction decision. Positive, negative, diagnostic,
+and compile-pass/compile-fail fixture coverage is recorded in Task 61.
+`unreviewed_additions` remains empty, and the first full conformance suite
+remains explicitly `not_yet_passed`.
+
+The reviewed correction passed the Task 73 edition-freeze tests. The manifest
+contains 18 authoritative-file hashes, including `spec/control-flow-policy.md`
+and Decision 0061. The complete repository suite passed 633 tests; this does
+not promote Stage 0 tests to the future full Arc 0.1 conformance suite.

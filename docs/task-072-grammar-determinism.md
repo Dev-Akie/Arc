@@ -153,3 +153,14 @@ This is a structural ambiguity review plus a bounded deterministic-parser
 verification for the current Arc 0.1 grammar and Stage 0 parser boundary. It
 is not a complete conformance proof for every future edition, a native backend
 test, or a self-hosting milestone. Task 73's edition freeze remains separate.
+
+## Reviewed Task 61 grammar correction sync — 2026-12-04
+
+The Task 61 correction aligned the EBNF repeat-each binding with the already
+frozen Task 54 policy; parser behavior did not change. The structural report
+was regenerated from that EBNF and remains `verified` with 88 productions, no
+unresolved structural conflicts, and 14 deterministic parser cases. Its
+canonical grammar SHA-256 is
+`818afd9747581a6f8a12aff1d782f3698080b848f9d8f1c34e67f4dfccf48122`.
+The Task 72 tests passed within the 26/26 Task 54/61/72/73 focused slice and
+the complete 633-test repository suite passed.

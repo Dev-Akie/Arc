@@ -2,6 +2,6 @@
 
 # Compile-pass tests
 
-This directory is reserved for valid Arc programs that must pass compilation.
-The current Stage 0 examples and tests remain the active evidence until this
-canonical corpus is populated.
+Valid Arc programs in this directory must pass the Stage 0 compiler checks.
+`repeat_each_binding.Arc` is the Task 61 conformance example for both item-only
+and `(index, item)` bindings frozen by Global Task 54.

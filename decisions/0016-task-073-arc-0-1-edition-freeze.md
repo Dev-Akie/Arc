@@ -36,6 +36,17 @@ review state.
 
 No unreviewed syntax additions are present in the current frozen manifest.
 
+## Reviewed Task 61 grammar-artifact correction — 2026-12-04
+
+Decision 0061 corrects `RepeatEachStatement` in the Task 61 EBNF so it matches
+the already-frozen Global Task 54 binding forms. No accepted parser syntax is
+added or changed. The reviewed manifest now hashes the EBNF, the Task 54
+`spec/control-flow-policy.md`, and
+`decisions/0061-task-061-grammar-policy-alignment.md`. The positive and
+negative fixtures verify the accepted pair/item forms and the `ARC239`
+rejection for an extra identifier. The first complete Arc 0.1 conformance
+suite remains `not_yet_passed`.
+
 ## Reviewed implementation-boundary update — 2026-12-03
 
 Task 105 adds parser/AST recognition for prefix `~`, which was already present

@@ -2038,3 +2038,9 @@ Independent public clone of `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad` passes 15
 ## Global Task 117 verified-state checkpoint — 2026-12-04
 
 Task117's manifest, decision, and generated 1–770 audit/board are `verified` after the local 629-test full suite, focused/regression checks, repository gates, and an independent 158/158 public-clone pass at implementation commit `805017e4eb4b3bc5489cfa7e15965d1d8814f9ad`. Verified-state commit `96c5c0d423e2d483013b7a29499f1dcb132e509b` is pushed and public `main` matches it. Task117 is globally in the 1–770 audit; this file retains only the cross-range note. Task812 remains `completed_out_of_sequence`.
+
+## Current cross-range sequencing after Task 61 — 2026-12-04
+
+The latest correction to the global 1–770 audit is Task 61: its grammar artifact is now verified against the previously frozen Task 54 repeat-each syntax after 26/26 focused Task 54/61/72/73 tests, 10/10 Task 114 regressions, and a complete 633-test pass. Task 118 is the next global incomplete task after Task 61 is committed. Tasks 791–811 are not skipped, and Task 812 remains explicitly `completed_out_of_sequence`; its completion does not satisfy earlier work.
+
+Task 25's dedicated public repository and hosted governance remain verified from recorded evidence. The current recheck found no reason to create a repository or alter hosted configuration; the dry-run push was not an actual push and did not independently prove administrator rights.

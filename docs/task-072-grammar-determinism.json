@@ -4,7 +4,7 @@
   "definition": "Review the grammar for ambiguity and verify that the parser can implement it deterministically.",
   "status": "verified",
   "grammar": "spec/Arc.ebnf",
-  "grammar_sha256": "6daade89af83b751b0e0c2ec6c53bad70d26d13a0d33370415cd2e29a256d270",
+  "grammar_sha256": "818afd9747581a6f8a12aff1d782f3698080b848f9d8f1c34e67f4dfccf48122",
   "parser": "compiler/stage0/arc0/parser.py",
   "analysis": {
     "production_count": 88,

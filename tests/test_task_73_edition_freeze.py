@@ -53,6 +53,11 @@ class Task73EditionFreezeTests(unittest.TestCase):
                 self.assertRegex(digest, r"^[0-9a-f]{64}$")
         for required in ("spec/Arc.ebnf", "spec/lexical-rules.md", "spec/type-system.md", "spec/runtime-semantics.md"):
             self.assertIn(required, data["authoritative_files"])
+        for reviewed_alignment_source in (
+            "spec/control-flow-policy.md",
+            "decisions/0061-task-061-grammar-policy-alignment.md",
+        ):
+            self.assertIn(reviewed_alignment_source, data["authoritative_files"])
         for deferred in ("import", "class", "record", "trait", "interface", "generic", "async", "ownership"):
             self.assertIn(deferred, data["deferred_syntax"])
 

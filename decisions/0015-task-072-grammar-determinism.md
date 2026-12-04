@@ -40,3 +40,12 @@ not claim native output, permanent Python, evaluator/native equivalence, or
 Arc self-hosting. Task 73's edition freeze is separate.
 
 No later task is used to satisfy Task 72.
+
+## Reviewed grammar artifact refresh — 2026-12-04
+
+Decision 0061 corrected the Task 61 EBNF to match the syntax already frozen
+by Task 54. The grammar was reanalyzed without changing parser behavior; the
+determinism report remains verified at 88 productions and 14 cases. The
+refreshed canonical grammar hash is
+`818afd9747581a6f8a12aff1d782f3698080b848f9d8f1c34e67f4dfccf48122`.
+The focused Task 72 tests and complete repository suite pass.
