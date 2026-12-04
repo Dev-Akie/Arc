@@ -1,6 +1,6 @@
 # Global Task 112 — conditional statement parsing
 
-**Status:** `implemented_not_verified`
+**Status:** `verified`
 
 **Authoritative definition:** “Implement `if`, `else if`, and `else` parsing, including nested conditionals.” (`Arc.md:8085`)
 
@@ -37,6 +37,7 @@ Initial test-first run: parser behavior tests passed while the new evidence-reco
 - Roadmap-audit suite: 4/4; generated audit has 770 records and leaves Task 112 `implemented_not_verified`; generated board has 64 phases/860 tasks and agrees.
 - Documentation links: 229 checked, 53 local, zero errors.
 - Stage 0 manifest: passed with `native_output=false`. Toolchain lock: valid with zero errors; native Linux/ELF remains unavailable on Windows. `compileall` and `git diff --check` passed.
-- Independent public remote-clone report, implementation/evidence commit, and verified-state commit: pending.
+- Independent public remote-clone gate: revision `606ed66516f1ee9ea5432f633925bda5fa0b0989`; 153/153 checks passed, clean clone/tree, zero hidden files. Task 112 focused test 13/13; remote complete suite 580 tests in 76.825 seconds (`OK`, two expected nested-gate skips). Full report: `docs/task-112-public-clone-report.json`.
+- Implementation/evidence commit: `606ed66516f1ee9ea5432f633925bda5fa0b0989`, pushed to public `main`; verified-state promotion commit pending.
 
-Task 112 remains `implemented_not_verified` until the independent clean public-clone report, generated verified-state records, and commit/push checks pass. Task 113 must wait.
+The manifest, generated audit, and project board now all classify Task 112 `verified`. The complete suite is being rerun against this synchronized verified state; the verified-state commit and public-head confirmation must pass before Task 113 begins.

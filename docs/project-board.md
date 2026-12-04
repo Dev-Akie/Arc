@@ -769,7 +769,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8084`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 112: `implemented_not_verified`
+### Task 112: `verified`
 
 - Definition: Implement `if`, `else if`, and `else` parsing, including nested conditionals.
 - Source: `Arc.md:8085`

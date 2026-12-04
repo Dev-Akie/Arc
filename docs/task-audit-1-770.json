@@ -905,9 +905,9 @@
       "task": 112,
       "definition": "Implement `if`, `else if`, and `else` parsing, including nested conditionals.",
       "spec_source": "Arc.md:8085",
-      "status": "implemented_not_verified",
-      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_if builds the exact frozen if / zero-or-more else-if / optional-final-else grammar into source-ordered IfStmt branches, parses nested conditionals, consumes the complete-conditional semicolon, and now reports frozen ARC224 for `else (` with an omitted `if` keyword. docs/task-112-conditional-parsing.md, docs/task-112-conditional-parsing.json, decisions/0054-task-112-conditional-parsing.md, and tests/test_task_112_conditionals.py verify the exact Arc.md:8085 / Task 52 / spec/Arc.ebnf boundaries.",
-      "limitation": "The post-fix focused, related, complete-suite, audit, documentation, Stage 0, toolchain, compileall, and diff checks pass. Task 112 remains incomplete pending an independently verified public clone and synchronized verified-state commit."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_if builds the frozen if / zero-or-more else-if / optional-final-else grammar into a source-ordered IfStmt, parses nested conditionals in each Task 51 block, diagnoses missing delimiters and a missing complete-conditional semicolon, and preserves the full source span. docs/task-112-conditional-parsing.md, docs/task-112-conditional-parsing.json, decisions/0054-task-112-conditional-parsing.md, and tests/test_task_112_conditionals.py verify the exact Arc.md:8085 definition and Task 52 / spec/Arc.ebnf boundaries. The focused contract is registered in CI and contributor reproduction. Independent public clone of the implementation/evidence commit passed the Task 112 parser contract and complete suite with a clean clone/tree and no hidden files.",
+      "limitation": "This verifies conditional parser/AST construction only. Task 52 remains authoritative for condition typing, branch execution, and scope; no native compilation or self-hosting claim is made."
     },
     {
       "task": 113,

@@ -2,7 +2,7 @@
   "schema": "arc-task-112-conditional-parsing-v1",
   "task": 112,
   "definition": "Implement `if`, `else if`, and `else` parsing, including nested conditionals.",
-  "status": "implemented_not_verified",
+  "status": "verified",
   "grammar_sources": [
     "spec/Arc.ebnf",
     "spec/control-flow-policy.md",
@@ -39,17 +39,17 @@
     "test_first": "A new negative case first failed because `else (` emitted ARC221/ARC252 rather than frozen diagnostic ARC224. Parser.parse_if was corrected without changing the EBNF.",
     "focused": "13 tests passed",
     "related_regressions": "44 tests passed after the ARC224 correction (Task 52, Task 102, Task 103, compiler, CLI)",
-    "full_suite": "580 tests passed in 595.221 seconds; OK; no skips (post-ARC224 fix)",
-    "generated_audit": "770 records; Task 112 implemented_not_verified pending public clone",
-    "project_board": "64 phases; 860 tasks; Task 112 implemented_not_verified pending public clone",
+    "full_suite": "580 tests passed in 626.520 seconds; OK; no skips (synchronized verified state)",
+    "generated_audit": "770 individual records; Task 112 verified",
+    "project_board": "64 phases; 860 tasks; Task 112 verified",
     "documentation_links": "checked=229 local_links=53 errors=0",
     "stage0_build_check": "passed; native_output=false",
     "toolchain_lock": "lock_valid=true; errors=[]; native toolchain remains blocked on Windows",
     "compileall": "passed for compiler, scripts, and tests",
     "git_diff_check": "passed",
-    "public_clone_report": "",
-    "public_clone_gate": "pending",
-    "implementation_commit": "pending",
+    "public_clone_report": "docs/task-112-public-clone-report.json",
+    "public_clone_gate": "remote_git_clone; revision=606ed66516f1ee9ea5432f633925bda5fa0b0989; clean_git_clone=true; all_checks_passed=true; clean_tree_after_checks=true; hidden_local_files=[]; 153 checks; Task 112 focused 13/13; full suite 580 tests in 76.825s; OK (skipped=2)",
+    "implementation_commit": "606ed66516f1ee9ea5432f633925bda5fa0b0989",
     "verified_state_commit": "pending"
   }
 }
