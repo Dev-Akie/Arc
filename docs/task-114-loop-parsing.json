@@ -1,0 +1,60 @@
+{
+  "schema": "arc-task-114-loop-parsing-v1",
+  "task": 114,
+  "definition": "Implement `repeat` counting, `repeat each`, `while`, and `do while` parsing.",
+  "status": "implemented_not_verified",
+  "grammar_sources": [
+    "spec/Arc.ebnf",
+    "spec/control-flow-policy.md"
+  ],
+  "implementation": {
+    "file": "compiler/stage0/arc0/parser.py",
+    "entry_points": [
+      "Parser.parse_repeat",
+      "Parser.parse_while",
+      "Parser.parse_do_while"
+    ],
+    "ast_types": [
+      "RepeatRangeStmt",
+      "RepeatEachStmt",
+      "WhileStmt",
+      "DoWhileStmt"
+    ],
+    "behavior": "Parses counting repeat with optional step, both repeat-each binding forms, while and do-while statements, nested loop blocks, and required trailing semicolons.",
+    "production_source_changed_for_task": false,
+    "reason": "Test-first direct parser checks found the existing grammar implementation satisfies Task 114; no source change is justified."
+  },
+  "tests": {
+    "file": "tests/test_task_114_loop_parsing.py",
+    "focused_tests": 10,
+    "coverage": [
+      "exact authoritative definition and frozen grammar/policy",
+      "task record, decision, CI, and contributor-gate registration",
+      "counting repeat with complete endpoint expressions and optional step",
+      "repeat each item-only and index/item bindings",
+      "while and do-while AST shape and serialization",
+      "recursive nested loop forms",
+      "semicolon-inclusive source spans",
+      "malformed loop headers and required blocks",
+      "frozen trailing-semicolon diagnostics for all four forms",
+      "generated audit and project-board status agreement"
+    ]
+  },
+  "verification": {
+    "test_first": "Initial run found no production parser gap; after correcting test fixture/policy assertion, remaining red checks are for missing task-specific records and gate registration.",
+    "focused": "10 tests passed",
+    "related_regressions": "77 tests passed: Task 54 loops, Task 102/103 AST, Task 111-114 parser boundaries, compiler, and CLI",
+    "full_suite": "passed: python -m unittest discover -s tests -q: 600 tests in 719.972 seconds; OK (zero skips).",
+    "generated_audit": "passed: scripts/generate_task_audit.py emitted 770 individual task records; its synchronized board contains 64 phases and 860 tasks.",
+    "project_board": "passed: docs/project-board.json and docs/project-board.md regenerated; Task 114 remains implemented_not_verified and Task 115 remains unchanged.",
+    "documentation_links": "passed: 233 Markdown files checked, 53 local links, zero errors.",
+    "stage0_build_check": "passed: scripts/build_stage0.py --check; bootstrap_compiler manifest reports native_output=false.",
+    "toolchain_lock": "passed: lock_valid=true, errors=0; native Linux/ELF toolchain remains unavailable on this Windows host (outside Task 114 parser scope).",
+    "compileall": "passed: python -m compileall -q compiler.",
+    "git_diff_check": "passed: git diff --check.",
+    "public_clone_report": "pending",
+    "public_clone_gate": "pending",
+    "implementation_commit": "pending",
+    "verified_state_commit": "pending"
+  }
+}

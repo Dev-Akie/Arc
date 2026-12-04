@@ -38,6 +38,10 @@ REQUIRED_PATHS = (
     "docs/task-113-switch-parsing.json",
     "decisions/0055-task-113-switch-parsing.md",
     "tests/test_task_113_switch_parsing.py",
+    "docs/task-114-loop-parsing.md",
+    "docs/task-114-loop-parsing.json",
+    "decisions/0056-task-114-loop-parsing.md",
+    "tests/test_task_114_loop_parsing.py",
     "compiler/stage0/arc0",
     "tests",
 )
@@ -277,6 +281,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         (
             "switch parser contract",
             [sys.executable, "-m", "unittest", "tests.test_task_113_switch_parsing", "-q"],
+        ),
+        (
+            "loop parser contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_114_loop_parsing", "-q"],
         ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),

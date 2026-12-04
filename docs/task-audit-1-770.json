@@ -922,8 +922,8 @@
       "definition": "Implement `repeat` counting, `repeat each`, `while`, and `do while` parsing.",
       "spec_source": "Arc.md:8087",
       "status": "implemented_not_verified",
-      "evidence": "ast.py/parser.py implement the initial control-flow syntax, recovery, and deterministic AST output.",
-      "limitation": "Each task still needs its exact individual requirements and complete task-specific verification."
+      "evidence": "compiler/stage0/arc0/parser.py::Parser.parse_repeat, Parser.parse_while, and Parser.parse_do_while already construct the four frozen loop AST node types with both repeat-each binding forms, optional step, recursive blocks, and semicolon. docs/task-114-loop-parsing.md, docs/task-114-loop-parsing.json, decisions/0056-task-114-loop-parsing.md, and tests/test_task_114_loop_parsing.py define and exercise the exact Arc.md:8087 / Task 54 / spec/Arc.ebnf parser contract.",
+      "limitation": "Focused and related parser regressions, the complete suite, audit/board and clean-copy gates, documentation, Stage 0, toolchain, compileall, and diff checks pass. Task 114 remains incomplete pending the independent public remote-clone gate and synchronized verified-state commit."
     },
     {
       "task": 115,
