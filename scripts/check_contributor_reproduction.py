@@ -50,6 +50,10 @@ REQUIRED_PATHS = (
     "docs/task-116-parser-error-recovery.json",
     "decisions/0058-task-116-parser-error-recovery.md",
     "tests/test_task_116_parser_error_recovery.py",
+    "docs/task-117-ast-debug-output.md",
+    "docs/task-117-ast-debug-output.json",
+    "decisions/0059-task-117-ast-debug-output.md",
+    "tests/test_task_117_ast_debug_output.py",
     "compiler/stage0/arc0",
     "tests",
 )
@@ -301,6 +305,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         (
             "parser error recovery contract",
             [sys.executable, "-m", "unittest", "tests.test_task_116_parser_error_recovery", "-q"],
+        ),
+        (
+            "AST pretty-print and debug output contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_117_ast_debug_output", "-q"],
         ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),

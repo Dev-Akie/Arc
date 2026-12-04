@@ -2022,3 +2022,11 @@ Task117 exact definition at Arc.md:8090: Implement AST pretty-print/debug output
 Task116 verified-state commit 4103ad5582af4a1992241b5a95ff2ef74cdf9481 and evidence-sync commit c8bfed331b9161753801951c558e9aab2634022d are pushed. Independent git ls-remote confirms public main at c8bfed3; the working tree was clean. Exact clone report for tested code/test revision 92ba4832e3bfd84c6f1a1e93867d26fd3b59a52c passed 157/157 checks. GitHub reported direct-push bypass of PR-only and expected stage0 rules; no hosted CI success is claimed.
 
 Task117 exact definition at Arc.md:8090: Implement AST pretty-print/debug output. Task117 is now active. Inspect canonical AST serialization and CLI output; add tests for deterministic human-readable AST output before changing source. Do not start Task118.
+
+## Global Task 117 cross-range progress — 2026-12-04
+
+Task 117 belongs to the authoritative 1–770 range, so its generated per-task status remains in `docs/task-audit-1-770.json`; this 771–812 artifact records only the sequencing cross-reference. The exact definition at `Arc.md:8090` is unchanged. Existing AST JSON serialization and the `ast` CLI output were audited; focused tests pass 9/9 and related AST/compiler/CLI regressions pass 25/25. Status is `implemented_not_verified` pending complete and public-clone verification. Task118 has not started. Task812 remains `completed_out_of_sequence`.
+
+### Task 117 local verification checkpoint
+
+The full suite passes 629 tests in 601.476 seconds (`OK`, zero skips). The generated 770-task audit and 64-phase/860-task board both retain Task117 `implemented_not_verified`; docs links pass 239/53/0; Stage0, toolchain lock, compileall, and diff checks pass. Public clone and synchronized commits remain required before Task118.

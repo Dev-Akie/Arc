@@ -1,0 +1,53 @@
+{
+  "schema": "arc-task-117-ast-debug-output-v1",
+  "task": 117,
+  "definition": "Implement AST pretty-print/debug output.",
+  "status": "implemented_not_verified",
+  "implementation": {
+    "files": [
+      "compiler/stage0/arc0/ast.py",
+      "compiler/stage0/arc0/cli.py"
+    ],
+    "entry_points": [
+      "ast_to_data",
+      "arc-seed ast <source.Arc>"
+    ],
+    "behavior": "AST nodes are rendered as nested JSON objects with explicit node names, recursively serialized child values, two-space indentation, and sorted keys. Source spans are omitted so the debug representation is stable across source-file identities.",
+    "production_source_change": "No production edit was needed: the existing serializer and CLI already implement this behavior. This task adds direct contract tests, documentation, and repository gates for the previously under-verified behavior."
+  },
+  "tests": {
+    "file": "tests/test_task_117_ast_debug_output.py",
+    "focused_tests": 9,
+    "coverage": [
+      "exact authoritative Task 117 definition and evidence artifacts",
+      "pretty serialization reaches every registered AST node type",
+      "source spans are omitted recursively",
+      "tuple-backed conditional branches become nested JSON arrays",
+      "serialization leaves AST ownership and contents valid and unchanged",
+      "CLI output is readable sorted JSON with no extra diagnostics for valid source",
+      "CLI debug output is deterministic across repeated invocation and source filenames",
+      "focused contract is registered in CI and contributor reproduction",
+      "manifest, generated audit, and project-board status agreement"
+    ]
+  },
+  "verification": {
+    "test_first": "The focused behavioral checks were added before modifying any compiler source. The six behavior tests passed against the existing ast_to_data and ast CLI behavior; the initial full contract was red because Task117 artifacts and gate registrations did not yet exist.",
+    "focused": "passed: python -m unittest tests.test_task_117_ast_debug_output -v; 9 tests passed.",
+    "related_regressions": "passed: Task102/103 AST, compiler, and CLI regression slice; 25 tests passed.",
+    "full_suite": "passed: python -m unittest discover -s tests -q; 629 tests in 601.476 seconds; OK, zero skips.",
+    "generated_audit": "passed: scripts/generate_task_audit.py emitted 770 individual tasks; Task117 remains implemented_not_verified pending public-clone evidence.",
+    "project_board": "passed: generated 64 phases and 860 tasks; Task117 remains implemented_not_verified.",
+    "documentation_links": "passed: 239 Markdown files checked, 53 local links, zero errors.",
+    "stage0_build_check": "passed: scripts/build_stage0.py --check; bootstrap_compiler and native_output=false.",
+    "toolchain_lock": "passed: lock_valid=true, errors=0; native x86-64 Linux/ELF unavailable on Windows.",
+    "compileall": "passed: python -m compileall -q compiler.",
+    "git_diff_check": "passed: git diff --check.",
+    "public_clone_report": "pending",
+    "implementation_commit": "pending",
+    "verified_state_commit": "pending",
+    "public_clone_gate": "pending",
+    "public_main_confirmed": "pending",
+    "working_tree_clean_after_push": false,
+    "evidence_sync_commit": "pending"
+  }
+}

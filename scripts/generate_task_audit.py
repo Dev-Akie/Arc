@@ -3185,6 +3185,83 @@ def task_116_record_is_verified() -> bool:
     )
 
 
+def verify_task_117_focused_tests() -> None:
+    """Require Task 117 evidence and its focused AST debug-output contract."""
+    required = (
+        ROOT / "docs" / "task-117-ast-debug-output.md",
+        ROOT / "docs" / "task-117-ast-debug-output.json",
+        ROOT / "decisions" / "0059-task-117-ast-debug-output.md",
+        ROOT / "tests" / "test_task_117_ast_debug_output.py",
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task 117 requires its evidence, decision, and focused test artifacts")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_117_ast_debug_output", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task 117 AST debug-output contract failed\n" + details)
+
+
+def task_117_record_is_verified() -> bool:
+    """Require complete Task 117 evidence and an independent public clone."""
+    record_path = ROOT / "docs" / "task-117-ast-debug-output.md"
+    manifest_path = ROOT / "docs" / "task-117-ast-debug-output.json"
+    try:
+        record = record_path.read_text(encoding="utf-8")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    relative_report = verification.get("public_clone_report")
+    if not isinstance(relative_report, str) or not relative_report:
+        return False
+    try:
+        report = json.loads((ROOT / relative_report).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    implementation_commit = verification.get("implementation_commit", "")
+    public_clone = verification.get("public_clone_gate", "")
+    named_checks = {
+        item.get("name"): item
+        for item in report.get("checks", [])
+        if isinstance(item, dict)
+    }
+    return (
+        manifest.get("schema") == "arc-task-117-ast-debug-output-v1"
+        and manifest.get("task") == 117
+        and manifest.get("definition") == "Implement AST pretty-print/debug output."
+        and manifest.get("status") == "verified"
+        and manifest.get("tests", {}).get("focused_tests") == 9
+        and any(line.strip() == "**Current status:** `verified`" for line in record.splitlines())
+        and bool(implementation_commit)
+        and implementation_commit in public_clone
+        and "remote_git_clone" in public_clone
+        and "clean_git_clone=true" in public_clone
+        and "all_checks_passed=true" in public_clone
+        and "clean_tree_after_checks=true" in public_clone
+        and report.get("schema") == "arc-contributor-reproduction-report-v1"
+        and report.get("revision") == implementation_commit
+        and report.get("clone_mode") == "remote_git_clone"
+        and report.get("clean_git_clone") is True
+        and report.get("all_checks_passed") is True
+        and report.get("clean_tree_after_checks") is True
+        and report.get("hidden_local_files") == []
+        and named_checks.get("AST pretty-print and debug output contract", {}).get("passed") is True
+        and named_checks.get("complete test suite", {}).get("passed") is True
+        and "9 tests passed" in verification.get("focused", "")
+        and "passed" in verification.get("full_suite", "")
+        and "passed" in verification.get("git_diff_check", "")
+    )
+
+
 def task_30_remote_report_is_verified() -> bool:
     """Return true only after an actual public remote clone report is present."""
     if not TASK_30_REPORT.is_file():
@@ -4835,7 +4912,24 @@ def classify(
             "compiler/stage0/arc0/parser.py::Parser.parse and Parser.parse_block contain semicolon/block-boundary synchronization; the Task 116 progress guard and focused verification are recorded in docs/task-116-parser-error-recovery.md and tests/test_task_116_parser_error_recovery.py.",
             "Full focused, suite, generated-record, repository, public-clone, and synchronized-commit evidence is incomplete.",
         )
-    apply_range(records, 117, 117, "implemented_not_verified", "ast.py provides deterministic AST serialization/debug output.", "The complete AST pretty-print/debug output contract remains incomplete.")
+    if task_117_record_is_verified():
+        apply_range(
+            records,
+            117,
+            117,
+            "verified",
+            "compiler/stage0/arc0/ast.py::ast_to_data and compiler/stage0/arc0/cli.py's `ast` command emit recursively serialized, span-free, sorted two-space JSON. docs/task-117-ast-debug-output.md, docs/task-117-ast-debug-output.json, decisions/0059-task-117-ast-debug-output.md, and tests/test_task_117_ast_debug_output.py verify all AST node kinds, nested values, stable CLI formatting, and source-identity independence. CI and public clean-clone reproduction run the focused contract and full suite.",
+            "This verifies AST debug serialization only. It is not Arc source formatting, native compilation, permanent Python, evaluator/native equivalence, or self-hosting.",
+        )
+    else:
+        apply_range(
+            records,
+            117,
+            117,
+            "implemented_not_verified",
+            "compiler/stage0/arc0/ast.py::ast_to_data and compiler/stage0/arc0/cli.py's `ast` command provide nested, deterministic, span-free JSON debug output; dedicated evidence and focused coverage are in docs/task-117-ast-debug-output.md, docs/task-117-ast-debug-output.json, decisions/0059-task-117-ast-debug-output.md, and tests/test_task_117_ast_debug_output.py.",
+            "Focused contract, full suite, repository gates, independent public clone, and synchronized verified-state evidence must pass before promotion.",
+        )
     apply_range(records, 118, 119, "partially_implemented", "Parser tests and compile-fail fixtures cover core syntax.", "There are not positive/negative tests for every grammar production.")
     apply_range(records, 120, 120, "not_started", "No parser fuzz harness is present.")
     apply_range(records, 121, 121, "implemented_not_verified", "Repeated compile/AST tests demonstrate deterministic output.", "The complete parser corpus and formal determinism gate are incomplete.")
@@ -4999,6 +5093,7 @@ def main() -> int:
     verify_task_114_focused_tests()
     verify_task_115_focused_tests()
     verify_task_116_focused_tests()
+    verify_task_117_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

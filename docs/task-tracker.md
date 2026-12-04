@@ -2952,3 +2952,11 @@ Task117 exact definition at Arc.md:8090: Implement AST pretty-print/debug output
 Task116 verified-state commit 4103ad5582af4a1992241b5a95ff2ef74cdf9481 and evidence-sync commit c8bfed331b9161753801951c558e9aab2634022d are pushed. Independent git ls-remote confirms public main at c8bfed3; the working tree was clean. Exact clone report for tested code/test revision 92ba4832e3bfd84c6f1a1e93867d26fd3b59a52c passed 157/157 checks. GitHub reported direct-push bypass of PR-only and expected stage0 rules; no hosted CI success is claimed.
 
 Task117 exact definition at Arc.md:8090: Implement AST pretty-print/debug output. Task117 is now active. Inspect canonical AST serialization and CLI output; add tests for deterministic human-readable AST output before changing source. Do not start Task118.
+
+## Global Task 117 — active, implementation and focused contract
+
+The exact official definition is “Implement AST pretty-print/debug output.” (`Arc.md:8090`). `compiler/stage0/arc0/ast.py::ast_to_data` and the `ast` CLI command already provide nested JSON debug output with explicit node names, sorted keys, indentation, and recursive source-span omission. Test-first coverage confirms all registered AST node types, nested tuple/list values, AST non-mutation, stable CLI output, and independence from source filename. No production-code edit was needed. `tests/test_task_117_ast_debug_output.py` passes 9/9; the Task102/103 AST, compiler, and CLI regression slice passes 25/25. Task 117 is `implemented_not_verified` while full-suite, generated-record, repository-gate, public-clone, and synchronized-commit evidence is pending. Task 118 has not started. Python remains temporary Stage 0; reference evaluation is separate from native compilation; native output and self-hosting are not claimed; Task 812 remains `completed_out_of_sequence`.
+
+### Task 117 local verification checkpoint
+
+The complete suite passes 629 tests in 601.476 seconds (`OK`, zero skips). Audit generation reports 770 individual tasks and the board has 64 phases/860 tasks; Task117 remains `implemented_not_verified`. Documentation links pass 239/53/0; Stage0, toolchain-lock, compileall, and `git diff --check` gates pass. The independent public clone and synchronized status/commit gates are still pending; do not begin Task118 before they pass.

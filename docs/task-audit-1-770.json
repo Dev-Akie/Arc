@@ -946,8 +946,8 @@
       "definition": "Implement AST pretty-print/debug output.",
       "spec_source": "Arc.md:8090",
       "status": "implemented_not_verified",
-      "evidence": "ast.py provides deterministic AST serialization/debug output.",
-      "limitation": "The complete AST pretty-print/debug output contract remains incomplete."
+      "evidence": "compiler/stage0/arc0/ast.py::ast_to_data and compiler/stage0/arc0/cli.py's `ast` command provide nested, deterministic, span-free JSON debug output; dedicated evidence and focused coverage are in docs/task-117-ast-debug-output.md, docs/task-117-ast-debug-output.json, decisions/0059-task-117-ast-debug-output.md, and tests/test_task_117_ast_debug_output.py.",
+      "limitation": "Focused contract, full suite, repository gates, independent public clone, and synchronized verified-state evidence must pass before promotion."
     },
     {
       "task": 118,

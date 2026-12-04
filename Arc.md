@@ -16395,3 +16395,13 @@ Task117 exact definition at Arc.md:8090: Implement AST pretty-print/debug output
 Task116 verified-state commit 4103ad5582af4a1992241b5a95ff2ef74cdf9481 and evidence-sync commit c8bfed331b9161753801951c558e9aab2634022d are pushed. Independent git ls-remote confirms public main at c8bfed3; the working tree was clean. Exact clone report for tested code/test revision 92ba4832e3bfd84c6f1a1e93867d26fd3b59a52c passed 157/157 checks. GitHub reported direct-push bypass of PR-only and expected stage0 rules; no hosted CI success is claimed.
 
 Task117 exact definition at Arc.md:8090: Implement AST pretty-print/debug output. Task117 is now active. Inspect canonical AST serialization and CLI output; add tests for deterministic human-readable AST output before changing source. Do not start Task118.
+
+## Global Task 117 implementation progress — 2026-12-04
+
+The authoritative Task 117 definition remains unchanged: “Implement AST pretty-print/debug output.” Existing `ast_to_data` in `compiler/stage0/arc0/ast.py` and the `ast` command in `compiler/stage0/arc0/cli.py` emit structured, indented, sorted JSON with AST node names and omit source spans. The canonical AST and frozen Arc syntax/type-system specifications remain unchanged. No production source change was justified by the focused behavior contract.
+
+Added `tests/test_task_117_ast_debug_output.py` and task evidence/decision records. The initial behavior slice passes 6/6; after registering the artifacts and workflow/reproduction gates, the focused contract passes 9/9 and the Task102/103 AST, compiler, and CLI regression slice passes 25/25. The first full-contract red run was due to missing records/gates and a semantically invalid CLI fixture; the CLI checks now use valid Arc input. Task 117 remains `implemented_not_verified` pending full suite, audit, repository gates, public clone, synchronized status, and commits. Do not start Task 118 until Task 117 is verified.
+
+### Task 117 local verification checkpoint — 2026-12-04
+
+The full suite passed 629 tests in 601.476 seconds (`OK`, zero skips). Audit generation emitted 770 task records and a 64-phase/860-task board; both retain Task117 `implemented_not_verified`. Documentation links passed 239 files / 53 local links / 0 errors; Stage0 remains `native_output=false`; the toolchain lock is valid with zero errors, though native x86-64 Linux/ELF remains unavailable on Windows; compileall and diff check pass. Public clone and commit synchronization remain pending.
