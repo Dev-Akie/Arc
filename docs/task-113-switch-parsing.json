@@ -1,0 +1,55 @@
+{
+  "schema": "arc-task-113-switch-parsing-v1",
+  "task": 113,
+  "definition": "Implement `switch`, `option`, and `default` parsing.",
+  "status": "implemented_not_verified",
+  "grammar_sources": [
+    "spec/Arc.ebnf",
+    "spec/control-flow-policy.md"
+  ],
+  "implementation": {
+    "file": "compiler/stage0/arc0/parser.py",
+    "entry_point": "Parser.parse_switch",
+    "ast_types": [
+      "SwitchStmt",
+      "SwitchOption"
+    ],
+    "behavior": "Parses a switch expression, zero or more ordered option clauses, comma-separated patterns, optional guards and blocks, an optional final default block, and the required complete-switch semicolon. Nested switch statements parse recursively.",
+    "production_source_changed_for_task": false,
+    "reason": "Test-first checks exercise the existing implementation against the frozen Task 53 grammar and diagnostic boundaries; no missing parser behavior was found."
+  },
+  "tests": {
+    "file": "tests/test_task_113_switch_parsing.py",
+    "focused_tests": 10,
+    "coverage": [
+      "exact authoritative definition and frozen grammar/policy",
+      "task record, decision, CI, and contributor-gate registration",
+      "zero option clauses and optional default",
+      "source order, comma-separated patterns, guards, and option blocks",
+      "default AST and serialization",
+      "nested switch statements",
+      "complete semicolon-inclusive source span",
+      "missing delimiters and missing clause blocks",
+      "invalid clause order, duplicate default, malformed clause, and missing terminator",
+      "generated audit and project-board status agreement"
+    ]
+  },
+  "verification": {
+    "test_first": "Initial run found missing Task 113 records/gate registration and an unspecified malformed-EOF diagnostic; the latter assertion now checks rejection without inventing a frozen code.",
+    "focused": "10 tests passed",
+    "related_regressions": "64 tests passed: Task 53 switch policy, Task 102/103 AST, Task 111/112 parser boundaries, compiler, and CLI",
+    "roadmap_and_board_gate": "19 tests passed in 264.846 seconds; audit generator, Task 30 clean-copy contributor reproduction, Stage 0 reproducibility, and project-board tests passed",
+    "full_suite": "590 tests passed in 643.400 seconds; OK; no skips",
+    "generated_audit": "770 individual task records; Task 113 implemented_not_verified; Task 114 implemented_not_verified",
+    "project_board": "64 phases; 860 tasks; Task 113 implemented_not_verified; Task 114 implemented_not_verified",
+    "documentation_links": "checked=231 local_links=53 errors=0",
+    "stage0_build_check": "passed; native_output=false; status=bootstrap_compiler",
+    "toolchain_lock": "lock_valid=true; errors=[]; native x86-64 Linux/ELF unavailable on Windows",
+    "compileall": "passed for compiler, scripts, and tests",
+    "git_diff_check": "passed after final record and generated audit/board updates",
+    "public_clone_report": "pending",
+    "public_clone_gate": "pending",
+    "implementation_commit": "pending",
+    "verified_state_commit": "pending"
+  }
+}
