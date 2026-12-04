@@ -1,0 +1,17 @@
+{
+  "all_cases_passed": true,
+  "byte_cases": 128,
+  "diagnostics_observed": 37927,
+  "failures": [],
+  "hostile_cases": 4,
+  "max_parser_nesting_depth": 64,
+  "max_source_length": 512,
+  "parsed_cases": 260,
+  "schema": "arc-task-120-parser-fuzz-report-v1",
+  "seeds": {
+    "bytes": 120120,
+    "unicode": 120121
+  },
+  "tokens_observed": 6057,
+  "unicode_cases": 128
+}

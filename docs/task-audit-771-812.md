@@ -2062,4 +2062,14 @@ Task118 verified-state commit `0962355ca5d297006948c3a99955fba2ad479dcc` is reco
 The Task119 evidence in the 1–770 individual audit now marks it `verified`: five focused tests cover 15 malformed inputs across all five required categories with exact diagnostic spans; the related parser regression slice passes 85/85; and the complete suite passes 643 tests in 618.395 seconds (`OK`). The audit generator emitted 770 task records and a 64-phase/860-task board, and the final repository gates passed. Task120 is the next global task after Task119's commit. Task812 remains `completed_out_of_sequence` and does not alter global order.
 
 Task119 verified-state commit: `02b36320309bd168b43b23b5acbfaa70568d0808`.
+
+Task120 is now the next globally sequenced task after verified Task119. Its exact requirement is parser fuzzing plus parser recursion/depth limits. The implementation remains `implemented_not_verified` until its 260-case bounded campaign, full suite, generated audit, and final gates pass. Task812 remains `completed_out_of_sequence` and has no sequencing effect.
+
+## Task 120 test results — 2026-12-04
+
+Task120's bounded parser fuzz (260 cases, zero failures), focused suite (7/7), parser regression slice (97/97), and full repository suite (650 tests in 614.326 seconds, `OK`) pass. Audit, documentation links, Stage0/toolchain checks, compileall, and diff check pass. The task remains `implemented_not_verified` until verified-status audit regeneration and commit; Task812 remains `completed_out_of_sequence`.
+
+## Global Task 120 verified; Task 121 next — 2026-12-04
+
+The final 1–770 audit and project board both mark Task120 `verified`. Evidence: 260/260 bounded byte/Unicode/hostile parser cases, 7/7 focused tests, 97/97 parser regression tests, and 650 full-suite tests in 614.326 seconds (`OK`); docs, Stage0, toolchain, compileall, and diff gates pass. Task121 becomes eligible after Task120 is committed. Task812 remains `completed_out_of_sequence` and does not alter global ordering.
 Global Task119 has started after Task118 verified-state commit `0962355ca5d297006948c3a99955fba2ad479dcc` and record-sync commit `7e784db66105bccb2d1ef65350e1efb005165505`. Task119 remains `implemented_not_verified` pending its complete suite and final gates; Task120 has not started. Task812 remains `completed_out_of_sequence`.

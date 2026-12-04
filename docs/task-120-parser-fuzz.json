@@ -1,0 +1,49 @@
+{
+  "schema": "arc-task-120-parser-fuzz-v1",
+  "task": 120,
+  "definition": "Add parser fuzzing and enforce recursion/depth limits for hostile source input.",
+  "status": "verified",
+  "seeds": {
+    "bytes": 120120,
+    "unicode": 120121
+  },
+  "bounds": {
+    "byte_case_count": 128,
+    "unicode_case_count": 128,
+    "max_source_length": 512,
+    "max_parser_nesting_depth": 64,
+    "hostile_depth": 80
+  },
+  "adversarial_shapes": {
+    "parentheses": "80 nested grouping parentheses",
+    "unary": "80 nested unary operators",
+    "assignment": "80 right-associative assignments",
+    "blocks": "80 nested statement blocks"
+  },
+  "validation": {
+    "seam": "SourceFile -> Lexer -> Parser",
+    "span_units": [
+      "characters",
+      "utf8_bytes"
+    ],
+    "failure_policy": "any_unexpected_exception_is_failure",
+    "campaign_is_deterministic": true
+  },
+  "implementation": {
+    "runner": "tests/fuzz/parser_fuzz.py",
+    "focused_tests": "tests/test_task_120_parser_fuzz.py",
+    "parser_limit_diagnostic": "ARC264"
+  },
+  "verification": {
+    "focused_tests": "passed: tests.test_task_120_parser_fuzz; 7 tests passed for exact task definition, bounds, report/status registration, 64-level limit, four hostile shapes, and 24-level acceptance.",
+    "fuzz_campaign": "passed: docs/task-120-parser-fuzz-report.json; 260 cases (128 bytes, 128 Unicode, four hostile), 6,057 tokens, 37,927 diagnostics, zero failures.",
+    "full_suite": "passed: python -m unittest discover -s tests -q; 650 tests in 614.326s; OK.",
+    "audit": "passed: final generator emitted 770 task records and board 64 phases/860 tasks; manifest, audit, and board all classify Task120 verified.",
+    "documentation_links": "passed: checked=245; local_links=53; errors=0.",
+    "stage0": "passed: python scripts/build_stage0.py --check; bootstrap_compiler; native_output=false.",
+    "toolchain_lock": "passed: lock_valid=true; errors=0; native Linux/ELF assembler-linker blocked on Windows.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "git_diff_check": "passed",
+    "next_global_task": 121
+  }
+}

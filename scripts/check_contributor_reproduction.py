@@ -61,6 +61,12 @@ REQUIRED_PATHS = (
     "docs/task-119-negative-parser.md",
     "docs/task-119-negative-parser.json",
     "tests/test_task_119_negative_parser.py",
+    "docs/task-120-parser-fuzz.md",
+    "docs/task-120-parser-fuzz.json",
+    "docs/task-120-parser-fuzz-report.json",
+    "decisions/0062-task-120-parser-depth-limit.md",
+    "tests/fuzz/parser_fuzz.py",
+    "tests/test_task_120_parser_fuzz.py",
     "compiler/stage0/arc0",
     "tests",
 )
@@ -324,6 +330,10 @@ def run_available_checks(root: Path) -> tuple[list[dict[str, Any]], bool, bool]:
         (
             "negative parser syntax categories",
             [sys.executable, "-m", "unittest", "tests.test_task_119_negative_parser", "-q"],
+        ),
+        (
+            "parser fuzz and hostile nesting contract",
+            [sys.executable, "-m", "unittest", "tests.test_task_120_parser_fuzz", "-q"],
         ),
         ("generated task audit", [sys.executable, "scripts/generate_task_audit.py"]),
         ("generated project board", [sys.executable, "scripts/generate_project_board.py"]),

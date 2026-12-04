@@ -904,7 +904,7 @@
         {
           "id": 120,
           "definition": "Add parser fuzzing and enforce recursion/depth limits for hostile source input.",
-          "status": "not_started",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8093
         },

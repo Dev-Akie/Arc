@@ -969,9 +969,9 @@
       "task": 120,
       "definition": "Add parser fuzzing and enforce recursion/depth limits for hostile source input.",
       "spec_source": "Arc.md:8093",
-      "status": "not_started",
-      "evidence": "No parser fuzz harness is present.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "docs/task-120-parser-fuzz.md, docs/task-120-parser-fuzz.json, docs/task-120-parser-fuzz-report.json, tests/fuzz/parser_fuzz.py, and tests/test_task_120_parser_fuzz.py verify 128 arbitrary-byte, 128 Unicode, and four hostile-nesting cases; the Stage 0 parser emits ARC264 at its guarded 64-entry recursion limit.",
+      "limitation": "The bounded campaign verifies only the temporary Python Stage 0 parser and does not claim exhaustive fuzzing or native stack behavior."
     },
     {
       "task": 121,

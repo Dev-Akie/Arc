@@ -3468,6 +3468,91 @@ def task_119_manifest_is_verified() -> bool:
         and any(line.strip() == "**Current status:** `verified`" for line in record.splitlines())
     )
 
+
+TASK_120_MANIFEST = ROOT / "docs" / "task-120-parser-fuzz.json"
+TASK_120_RECORD = ROOT / "docs" / "task-120-parser-fuzz.md"
+TASK_120_REPORT = ROOT / "docs" / "task-120-parser-fuzz-report.json"
+TASK_120_DEFINITION = "Add parser fuzzing and enforce recursion/depth limits for hostile source input."
+TASK_120_SHAPES = {"parentheses", "unary", "assignment", "blocks"}
+
+
+def task_120_declared_status() -> str:
+    """Read Task 120's explicit evidence status without promoting it."""
+    try:
+        manifest = json.loads(TASK_120_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_120_focused_tests() -> None:
+    """Require the Task 120 parser fuzz and nesting contract to pass."""
+    required = (
+        TASK_120_MANIFEST,
+        TASK_120_RECORD,
+        TASK_120_REPORT,
+        ROOT / "tests" / "fuzz" / "parser_fuzz.py",
+        ROOT / "tests" / "test_task_120_parser_fuzz.py",
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task 120 requires its evidence, fuzz report, runner, and focused tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_120_parser_fuzz", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task 120 parser fuzz/depth contract failed\n" + details)
+
+
+def task_120_manifest_is_verified() -> bool:
+    """Require a complete passing parser fuzz/depth record and report."""
+    try:
+        manifest = json.loads(TASK_120_MANIFEST.read_text(encoding="utf-8"))
+        report = json.loads(TASK_120_REPORT.read_text(encoding="utf-8"))
+        record = TASK_120_RECORD.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    bounds = manifest.get("bounds", {})
+    verification = manifest.get("verification", {})
+    return (
+        manifest.get("schema") == "arc-task-120-parser-fuzz-v1"
+        and manifest.get("task") == 120
+        and manifest.get("definition") == TASK_120_DEFINITION
+        and manifest.get("status") == "verified"
+        and bounds.get("byte_case_count") == 128
+        and bounds.get("unicode_case_count") == 128
+        and bounds.get("max_source_length") == 512
+        and bounds.get("max_parser_nesting_depth") == 64
+        and set(manifest.get("adversarial_shapes", {})) == TASK_120_SHAPES
+        and report.get("schema") == "arc-task-120-parser-fuzz-report-v1"
+        and report.get("all_cases_passed") is True
+        and report.get("byte_cases") == 128
+        and report.get("unicode_cases") == 128
+        and report.get("hostile_cases") == 4
+        and report.get("max_parser_nesting_depth") == 64
+        and report.get("failures") == []
+        and "7 tests passed" in verification.get("focused_tests", "")
+        and "260 cases" in verification.get("fuzz_campaign", "")
+        and "passed" in verification.get("full_suite", "")
+        and "passed" in verification.get("audit", "")
+        and "passed" in verification.get("documentation_links", "")
+        and "passed" in verification.get("stage0", "")
+        and "passed" in verification.get("toolchain_lock", "")
+        and "passed" in verification.get("compileall", "")
+        and verification.get("git_diff_check") == "passed"
+        and any(line.strip() == "**Status:** `verified`" for line in record.splitlines())
+    )
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -5127,7 +5212,27 @@ def classify(
             f"docs/task-119-negative-parser.md and tests/test_task_119_negative_parser.py cover {category_count}/5 required negative categories with {case_count} cases.",
             "Task 119 remains unverified until the complete suite, generated audit, documentation, and final integrity gates pass.",
         )
-    apply_range(records, 120, 120, "not_started", "No parser fuzz harness is present.")
+    if task_120_manifest_is_verified():
+        apply_range(
+            records,
+            120,
+            120,
+            "verified",
+            "docs/task-120-parser-fuzz.md, docs/task-120-parser-fuzz.json, docs/task-120-parser-fuzz-report.json, tests/fuzz/parser_fuzz.py, and tests/test_task_120_parser_fuzz.py verify 128 arbitrary-byte, 128 Unicode, and four hostile-nesting cases; the Stage 0 parser emits ARC264 at its guarded 64-entry recursion limit.",
+            "The bounded campaign verifies only the temporary Python Stage 0 parser and does not claim exhaustive fuzzing or native stack behavior.",
+        )
+    else:
+        status = task_120_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            120,
+            120,
+            status,
+            "Task 120 parser fuzzing/depth evidence is present but complete verification is pending." if status != "not_started" else "No parser fuzz harness is present.",
+            "Task 120 remains unverified until the bounded campaign, depth tests, complete suite, generated audit, and repository gates pass.",
+        )
     apply_range(records, 121, 121, "implemented_not_verified", "Repeated compile/AST tests demonstrate deterministic output.", "The complete parser corpus and formal determinism gate are incomplete.")
 
     apply_range(records, 122, 123, "implemented_not_verified", "Stable diagnostic codes and source-span/snippet rendering exist for the subset.", "The complete lexer/parser diagnostic catalogue is incomplete.")
@@ -5292,6 +5397,7 @@ def main() -> int:
     verify_task_117_focused_tests()
     verify_task_118_focused_tests()
     verify_task_119_focused_tests()
+    verify_task_120_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

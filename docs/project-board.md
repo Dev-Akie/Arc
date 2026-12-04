@@ -817,7 +817,7 @@ Source: Part XXXI, `Arc.md:8071`. Task cards 102–121; 20 cards.
 - Source: `Arc.md:8092`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 120: `not_started`
+### Task 120: `verified`
 
 - Definition: Add parser fuzzing and enforce recursion/depth limits for hostile source input.
 - Source: `Arc.md:8093`

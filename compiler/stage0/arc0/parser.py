@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from contextlib import contextmanager
+from dataclasses import dataclass, field, replace
 import re
+from typing import Iterator
 
 from .ast import (
     ArrayLiteral,
@@ -58,6 +60,7 @@ ASSIGNMENT_OPERATORS = STAGE0_ASSIGNMENT_OPERATORS
 # policy checks. Binary parsing itself consults the complete frozen Arc syntax
 # table below so parse coverage cannot be confused with executable support.
 PRECEDENCE = STAGE0_BINARY_PRECEDENCE
+MAX_PARSER_NESTING_DEPTH = 64
 
 
 class ParseError(CompilerFailure):
@@ -69,6 +72,22 @@ class Parser:
     tokens: list[Token]
     diagnostics: DiagnosticBag
     index: int = 0
+    _parse_depth: int = field(default=0, init=False, repr=False)
+
+    @contextmanager
+    def _nested(self) -> Iterator[None]:
+        if self._parse_depth >= MAX_PARSER_NESTING_DEPTH:
+            self.fail(
+                self.peek(),
+                "ARC264",
+                f"maximum parser nesting depth of {MAX_PARSER_NESTING_DEPTH} exceeded",
+                "Reduce nested expressions or blocks.",
+            )
+        self._parse_depth += 1
+        try:
+            yield
+        finally:
+            self._parse_depth -= 1
 
     def parse(self) -> Program:
         declarations: list[object] = []
@@ -195,6 +214,10 @@ class Parser:
         return ExprStmt(expression, self.span_from(expression.span, self.previous().span))
 
     def parse_block(self) -> Block:
+        with self._nested():
+            return self._parse_block()
+
+    def _parse_block(self) -> Block:
         opening = self.expect("{", "ARC221", "expected `{` to start a block")
         statements: list[object] = []
         while not self.at_end() and not self.check("}"):
@@ -352,7 +375,8 @@ class Parser:
         expression = self.parse_binary(1)
         if self.peek().lexeme in ASSIGNMENT_OPERATORS:
             operator = self.advance()
-            value = self.parse_assignment()
+            with self._nested():
+                value = self.parse_assignment()
             if not isinstance(expression, (Name, Index, Member)):
                 self.fail(operator, "ARC254", "the left side of an assignment must be a variable, index, or member")
             return Assign(expression, operator.lexeme, value, self.span_from(expression.span, value.span))
@@ -367,14 +391,16 @@ class Parser:
                 break
             self.advance()
             next_minimum = precedence + (1 if ARC_01_BINARY_ASSOCIATIVITY[operator] == "left" else 0)
-            right = self.parse_binary(next_minimum)
+            with self._nested():
+                right = self.parse_binary(next_minimum)
             left = Binary(operator, left, right, self.span_from(left.span, right.span))
         return left
 
     def parse_unary(self) -> object:
         if self.peek().lexeme in ARC_01_UNARY_OPERATORS:
             operator = self.advance()
-            operand = self.parse_unary()
+            with self._nested():
+                operand = self.parse_unary()
             return Unary(operator.lexeme, operand, self.span_from(operator.span, operand.span))
         return self.parse_postfix()
 
@@ -385,13 +411,15 @@ class Parser:
                 arguments: list[object] = []
                 if not self.check(")"):
                     while True:
-                        arguments.append(self.parse_expression())
+                        with self._nested():
+                            arguments.append(self.parse_expression())
                         if not self.match(","):
                             break
                 closing = self.expect(")", "ARC255", "expected `)` after arguments")
                 expression = Call(expression, arguments, self.span_from(expression.span, closing.span))
             elif self.match("["):
-                index = self.parse_expression()
+                with self._nested():
+                    index = self.parse_expression()
                 closing = self.expect("]", "ARC256", "expected `]` after the index")
                 expression = Index(expression, index, self.span_from(expression.span, closing.span))
             elif self.match("."):
@@ -427,7 +455,8 @@ class Parser:
             return Name(token.lexeme, token.span)
         if self.match("("):
             opening = self.previous()
-            expression = self.parse_expression()
+            with self._nested():
+                expression = self.parse_expression()
             closing = self.expect(")", "ARC258", "expected `)` after the expression")
             return replace(
                 expression,
@@ -437,7 +466,8 @@ class Parser:
             items: list[object] = []
             if not self.check("]"):
                 while True:
-                    items.append(self.parse_expression())
+                    with self._nested():
+                        items.append(self.parse_expression())
                     if not self.match(","):
                         break
             closing = self.expect("]", "ARC259", "expected `]` after the array literal")
