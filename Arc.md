@@ -16550,3 +16550,30 @@ Task126 is next; its exact definition at `Arc.md:8108` is “Support JSON
 diagnostics with file, range, code, severity, and message.”
 
 Task125 implementation commit: `a44c82dd90e5faff282fc0add191e80eb09d3e2a` (`feat(diagnostics): add terminal color fallback`).
+
+## Task 25 authorized repository push recheck — 2026-12-04
+
+The exact Task25 definition above remains unchanged. With explicit user
+authorization, the existing local history was pushed by fast-forward to the
+already-authorized `Dev-Akie/Arc` `main`: fetched remote history was an
+ancestor (`origin/main...HEAD` count `0 19`), and GitHub advanced
+`1ec13172ed921a698d87ef82334f1c0f821701b2` to
+`f3b97ead7392dba32791bfeb5e89af9576c7fd68`. Post-push `git ls-remote`
+matched local `HEAD`; no force push or history replacement occurred.
+
+GitHub reported that this push bypassed the required pull-request and expected
+`stage0` rules. This is evidence of the authorized push and this operation's
+bypass capability, not a reviewed merge, CI success, or proof of the account's
+general administrator role. The branch rule still requires PR/review/status
+checks for actors without bypass permission; “do not allow bypass” was not
+enabled. Previous independent hosted inspections remain the evidence for
+individual review controls, the `@Dev-Akie` CODEOWNERS assignment, issue
+templates, and active `v*` tag protections; the latest unauthenticated
+ruleset/contents requests were rate-limited. `Dev-Akie/CITE-Track` was not
+used or modified. The Task25 recheck passes 12/12 focused tests and 13/13 in
+the Task25 plus individual-audit regression; the complete root test suite
+passes 696 tests in 618.622 seconds (`OK`). Direct audit generation exits 0
+with 770 task records and a 64-phase/860-card board. Documentation links pass
+259/53/0; Stage0 reports `native_output=false`; the toolchain lock, compileall,
+and diff gates pass. Task25 remains `verified`; Task126 is next after verified
+Task125.

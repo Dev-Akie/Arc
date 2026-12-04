@@ -189,6 +189,48 @@ own CI requirements. Task 56 remains explicitly deferred
 under `Arc.md:7999`; Task 111 is the next active task after verified Tasks
 57–110.
 
+## Authorized main push — 2026-12-04
+
+The user explicitly authorized pushing the existing Arc history to the
+dedicated public repository `Dev-Akie/Arc`. Before pushing, `git fetch origin
+main` confirmed that remote `main` was an ancestor of the local record-sync
+commit; the divergence count was `0 19` (no remote-only commits and 19
+fast-forward commits locally). A push dry run succeeded, followed by:
+
+```text
+git push origin HEAD:refs/heads/main
+1ec1317..f3b97ea  HEAD -> main
+```
+
+GitHub's push response explicitly reported:
+
+```text
+Bypassed rule violations for refs/heads/main:
+Changes must be made through a pull request
+Required status check "stage0" is expected
+```
+
+This is evidence that the authorized push reached the destination and that the
+actor could bypass those branch-rule checks for this push. It is not evidence
+of a pull-request review, a successful `stage0` run, or a clean enforcement
+path for an actor without bypass rights. The branch protection itself remains
+configured as described above; the rule's administrator/bypass exclusion was
+not enabled. No rule was weakened as part of this push.
+
+After pushing, `git ls-remote origin refs/heads/main` returned
+`f3b97ead7392dba32791bfeb5e89af9576c7fd68`, matching local `HEAD`. A fresh
+public repository/branch metadata read confirmed `Dev-Akie/Arc`, public
+visibility, default branch `main`, and `main.protected=true` at that SHA.
+GitHub's unauthenticated ruleset/contents requests were rate-limited during
+this latest check, so the `v*` ruleset and file contents are supported by the
+prior independent public API inspection recorded above, not newly re-fetched
+in this check. The earlier authenticated settings-page inspection remains the
+source for individual pull-request and Code Owner review controls.
+
+The repository's configured `origin` was the explicitly authorized Arc
+destination. `Dev-Akie/CITE-Track` was not used, read, or modified. The push
+preserved every existing commit and did not use force or ref rewriting.
+
 ## Architecture boundaries
 
 Arc-owned documents use Apache License, Version 2.0. Python remains only the
@@ -232,3 +274,23 @@ bypass exclusion or hosted CI success is claimed. This recheck preserves Task
 25 as `verified`; Task 26 is independently `verified`, Task 56 is the globally
 earliest incomplete task under its explicit `deferred` clause, and Task 111 is
 the next active task.
+
+## Final post-push verification — 2026-12-05
+
+This final recheck supersedes the older Task 25 test totals, stale hosted-head
+SHA references, and old “next task” statements retained above as historical
+records. The authoritative Task 25 definition remains unchanged.
+
+- Task 25 governance tests: 12/12 passed.
+- Task 25 plus the 1–770 exact-definition audit regression: 13/13 passed.
+- Complete root test suite: 696 tests in 618.622 seconds, `OK`.
+- `python scripts/generate_task_audit.py`: exit 0; generated 770 task records,
+  plus a 64-phase/860-task board. Task 25 is `verified` in the generated
+  individual audit.
+- Documentation links: 259 checked, 53 local links, 0 errors.
+- Stage 0 check: passed, Python 3.13.17, `native_output=false`.
+- Toolchain lock: valid, no errors; native x86-64 Linux/ELF tools remain
+  unavailable on this Windows host.
+- `compileall` and `git diff --check`: passed.
+
+The Task 25 evidence records the authorized push to `f3b97ead7392dba32791bfeb5e89af9576c7fd68` and GitHub's explicit bypass message. This was not a reviewed pull request or a hosted CI success. Earlier authenticated branch-settings evidence and prior independent public inspection continue to support the required review controls, CODEOWNERS, issue templates, and active `v*` tag rule; the latest unauthenticated ruleset/content requests were rate-limited. No compiler implementation source changed in this Task 25 recheck. Task 25 remains `verified`; Task 126 is next in the global sequence after the already verified Task 125.

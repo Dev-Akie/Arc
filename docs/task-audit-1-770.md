@@ -205,7 +205,7 @@ tests prove only that subset.
 | 22 | `verified` | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, and `CHANGELOG.md` exist with workflow, conduct, security, support, and release-history guidance. `tests/test_task_22_governance_docs.py` passes and `scripts/generate_task_audit.py` gates the verified status on that focused test. |
 | 23 | `verified` | The complete Section 196 directory structure exists, including the decisions, specification, compiler, runtime, stdlib, tools, tests, examples, docs, scripts, and release paths. Each listed subsystem directory contains a short `README.md`. `tests/test_task_23_repository_structure.py` passes four focused checks, and `scripts/generate_task_audit.py` gates the generated `verified` status on that test. Implementation commit `80b0362`. |
 | 24 | `implemented` / `verified` | `.gitignore` exists and is tracked. |
-| 25 | `verified` | The exact Task 25 definition is preserved in `Arc.md`. Current hosted-state recheck (2026-12-04) confirms the public `Dev-Akie/Arc` repository with default branch `main` and `main.protected: true`; the authenticated settings page shows required pull requests, one approval, stale-review dismissal, Code Owner review, `stage0`, up-to-date branches, and conversation resolution. Active ruleset `28332066` protects `refs/tags/v*` from deletion, non-fast-forward, and update operations with no bypass actor. Public files include `* @Dev-Akie`, all issue templates, and the release-tagging policy. Task 26 remains independently `verified`; Task 56 remains deferred by its explicit clause and Task 111 is next active. Task 25 focused tests pass 11/11; the complete suite passes 557 tests in 563.479 seconds, audit generation emits 770 records, Stage 0 and toolchain checks pass, and `git diff --check` passes. The historic Task 25 `stage0` run `46252378458` failed; this is not represented as Task 25 CI success. |
+| 25 | `verified` | The exact definition is preserved in `Arc.md`; local governance artifacts include the PR template, `* @Dev-Akie` CODEOWNERS, all issue templates, the governance/hosting records, and release-tagging policy. Authorized fast-forward push preserved history (`origin/main...HEAD` was `0 19`) and advanced `main` to `f3b97ead7392dba32791bfeb5e89af9576c7fd68`; `git ls-remote` confirmed that head. Public metadata/branch response confirms public `Dev-Akie/Arc`, default `main`, and `main.protected=true`. GitHub explicitly reported bypass of PR and expected `stage0` rules for that push; this is not evidence of a reviewed merge or hosted CI success. Earlier authenticated settings inspection and independent public API inspection support the required reviews/Code Owner enforcement, issue templates, and active `refs/tags/v*` rules; latest unauthenticated ruleset/content requests were rate-limited. Task25 tests pass 12/12; the Task25/audit regression passes 13/13; full suite passes 696 tests in 618.622 seconds (`OK`). Audit generation exits 0 and emits 770 records plus a 64-phase/860-card board; docs links pass 259/53/0; Stage0, toolchain lock, compileall, and diff checks pass. Task126 is next after verified Task125. `Dev-Akie/CITE-Track` was not used or modified. |
 | 26 | `verified` | `.github/workflows/arc-bootstrap.yml` declares formatting, documentation-link, repository-structure, deterministic Stage 0, complete-suite, valid-example, and invalid-fixture gates. `scripts/check_documentation_links.py`, `docs/task-026-ci-skeleton.md`, `tests/test_task_26_ci_skeleton.py`, the cross-platform Task 18 test boundary, and the formatter's leading-SPDX preservation fix are locally verified. The first hosted run at `a71327b` (`46252378458`) failed in the old host-specific suite checks; corrected run `46253167866` exposed the dropped SPDX header; hosted run `46253632805` for implementation commit `5bc4d05` and final synchronized run `46254155276` for evidence commit `29108d1` both completed successfully in the `stage0` job. The complete local suite passed 142 tests and the focused Task 26/compiler slice passed 14 tests. |
 | 27 | `verified` | `docs/task-027-architecture-decisions.md` maps all six required scopes. `decisions/0001-bootstrap-strategy.md` and `0007-self-hosting-policy.md` cover the temporary bootstrap, `0002-first-target.md` covers the initial target, `0011-compiler-architecture.md` covers the compiler pipeline and ownership boundary, `0012-language-edition.md` records the Arc 1.6 authority and Arc 0.1 subset boundary, `0005-license-status.md` records the approved Apache-2.0 decision, and `0013-package-trust-model.md` records signed metadata, digests, lockfiles, trust tiers, and capability-gated builds. `tests/test_task_27_architecture_decisions.py` passes four focused checks; the complete suite passes 146 tests; the generator emits the verified 770-record audit; and native/self-hosting/package-registry implementation is not claimed. |
 | 28 | `verified` | `docs/task-028-project-board.md` preserves the exact requirement and boundary. `docs/project-board.json` and `docs/project-board.md` are generated from `Arc.md` and contain all 64 roadmap phases and all 860 global task IDs as separate task cards. `tests/test_task_28_project_board.py` passes five focused checks, the roadmap-audit suite passes four tests, the complete suite passes 151 tests, the documentation-link gate reports `checked=95 local_links=51 errors=0`, the Stage 0/toolchain gates pass with native status `blocked`, and `git diff --check` passes. The generator emits the verified record. This is a repository-controlled board; no external GitHub Projects board is claimed. |
@@ -2237,3 +2237,33 @@ or self-hosting claim is made. Task126 is the next global task.
 
 Task125 verified-state implementation commit:
 `a44c82dd90e5faff282fc0add191e80eb09d3e2a` (`feat(diagnostics): add terminal color fallback`).
+
+## Task 25 hosted push recheck — 2026-12-04
+
+Authorized fast-forward push to the existing `Dev-Akie/Arc` remote advanced
+`main` from `1ec13172ed921a698d87ef82334f1c0f821701b2` to
+`f3b97ead7392dba32791bfeb5e89af9576c7fd68`; the fetched remote tip was an
+ancestor (`0 19` divergence), and post-push `git ls-remote` matched local
+`HEAD`. GitHub explicitly reported bypass of required PR and expected
+`stage0` rules. This records operation-specific push/bypass evidence only; it
+does not claim PR review or hosted CI success. Earlier authenticated settings
+inspection and independent public API results remain the evidence for branch
+review controls, CODEOWNERS, issue templates, and the active `v*` tag ruleset;
+latest unauthenticated ruleset/content rechecks were rate-limited. Task25
+remains `verified`; Task126 is next globally. `Dev-Akie/CITE-Track` was not
+used or changed. Final test and generated-audit results follow after recheck.
+
+## Task 25 final evidence — 2026-12-05
+
+**Status: `verified`.** Focused tests pass 12/12; the Task 25 plus individual
+audit regression passes 13/13; the complete suite passes 696 tests in
+618.622 seconds (`OK`). Direct audit generation exits 0, emits 770 global
+task records, and synchronizes 64 phases / 860 cards. Documentation links pass
+259/53/0; Stage 0 has `native_output=false`; toolchain lock, compileall, and
+diff checks pass. The authorized push fast-forwarded `main` to
+`f3b97ead7392dba32791bfeb5e89af9576c7fd68`. GitHub reported bypass of the
+required PR and expected `stage0` rules for that push, so no reviewed-merge or
+hosted-CI success is claimed. Earlier authenticated branch settings and
+independent public inspection establish the configured governance controls;
+latest ruleset/content API rechecks were rate-limited. Task126 is the next
+global task. `Dev-Akie/CITE-Track` was not used or modified.

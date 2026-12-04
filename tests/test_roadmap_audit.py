@@ -168,12 +168,16 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertEqual(records[23]["status"], "verified")
         self.assertIn(".gitignore", records[23]["evidence"])
         self.assertEqual(records[24]["status"], "verified")
-        self.assertIn("GET /branches/main reports protected=true", records[24]["evidence"])
-        self.assertIn("Current hosted-state recheck 2026-12-04", records[24]["evidence"])
+        self.assertIn(
+            "GET /branches/main response reports protected=true at current SHA f3b97ead7392dba32791bfeb5e89af9576c7fd68",
+            records[24]["evidence"],
+        )
+        self.assertIn("authorized fast-forward push", records[24]["evidence"])
         self.assertIn("28332066", records[24]["evidence"])
         self.assertIn("1ec13172ed921a698d87ef82334f1c0f821701b2", records[24]["evidence"])
-        self.assertIn("638 tests in 668.025 seconds", records[24]["evidence"])
-        self.assertIn("Task 119", records[24]["evidence"])
+        self.assertIn("Task 25 focused tests pass 12/12", records[24]["evidence"])
+        self.assertIn("full suite passes 696 tests in 618.622 seconds", records[24]["evidence"])
+        self.assertIn("Task 126 is the next global task", records[24]["evidence"])
         self.assertIn("HTTP 401", records[24]["limitation"])
         self.assertIn("Historical hosted Task 25 stage0 run 46252378458", records[24]["limitation"])
         self.assertEqual(records[25]["status"], "verified")

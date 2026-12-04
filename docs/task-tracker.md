@@ -3089,3 +3089,42 @@ file, range, code, severity, and message.”
 
 Task125 verified-state implementation commit:
 `a44c82dd90e5faff282fc0add191e80eb09d3e2a` (`feat(diagnostics): add terminal color fallback`).
+
+## Task 25 authorized remote push recheck — 2026-12-04
+
+The user authorized the dedicated public destination `Dev-Akie/Arc`. Before
+the push, the fetched `origin/main` was an ancestor of local `HEAD`, with
+`git rev-list --left-right --count origin/main...HEAD` reporting `0 19`.
+`git push origin HEAD:refs/heads/main` fast-forwarded `main` from
+`1ec13172ed921a698d87ef82334f1c0f821701b2` to
+`f3b97ead7392dba32791bfeb5e89af9576c7fd68`; subsequent `git ls-remote`
+matched local `HEAD`.
+
+GitHub reported that this push bypassed the pull-request rule and expected
+`stage0` status check. The response proves the push and bypass capability for
+this operation. It does not prove a reviewed pull request, a passing hosted
+workflow, or the account's general administrator role. The previously
+independently inspected rules remain in force for actors without bypass
+rights; the administrator/bypass exclusion is not enabled. Latest unauthenticated
+ruleset/contents requests were rate-limited, so the prior independent evidence
+for the `v*` ruleset, CODEOWNERS, and issue templates remains cited in the Task
+25 record. `Dev-Akie/CITE-Track` was not accessed or changed. Task25 remains
+`verified` against its unchanged official requirements; Task126 is the next
+global task after Task125. Updated focused/full-suite and audit results are
+recorded in the final Task25 recheck below.
+
+## Task 25 recheck complete — 2026-12-05
+
+Task 25 remains `verified`. Its focused tests pass 12/12; the Task 25 and
+individual 1–770 audit regression passes 13/13; the complete suite passes 696
+tests in 618.622 seconds (`OK`); and direct audit generation exits 0 with 770
+task records plus a 64-phase/860-card board. Documentation links pass 259/53/0;
+Stage 0 (`native_output=false`), toolchain validation, compileall, and
+diff-check pass. The authenticated fast-forward push is at
+`f3b97ead7392dba32791bfeb5e89af9576c7fd68`. GitHub explicitly reported that
+this operation bypassed required PR and expected `stage0` rules; it is not
+reported as PR approval or CI success. The `v*` rule and public repository
+artifacts remain supported by the prior independent inspection. Task126 is the
+next global task after verified Task125. Python remains temporary Stage0, the
+reference evaluator remains separate, native compilation is not claimed, and
+Arc self-hosting remains required.

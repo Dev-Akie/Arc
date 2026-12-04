@@ -2,7 +2,7 @@
   "schema": "arc-task-121-parser-determinism-report-v1",
   "task": 121,
   "definition": "Verify parser determinism and AST equivalence across repeated runs.",
-  "generated_on": "2026-12-04",
+  "generated_on": "2026-12-05",
   "scope": "Temporary Python Stage 0 lexer/parser only; no evaluator or native compilation is invoked.",
   "hash_seeds": [
     0,

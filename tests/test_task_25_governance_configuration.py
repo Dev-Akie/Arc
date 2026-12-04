@@ -106,8 +106,8 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
         self.assertNotIn("remain blocked by the absent git remote", release)
 
     def test_current_hosted_recheck_records_observed_settings(self) -> None:
-        governance = self.documents["docs/task-025-governance-configuration.md"].lower()
-        inspection = self.documents["docs/task-025-hosting-access-inspection.md"].lower()
+        governance = " ".join(self.documents["docs/task-025-governance-configuration.md"].lower().split())
+        inspection = " ".join(self.documents["docs/task-025-hosting-access-inspection.md"].lower().split())
         for text, phrases in (
             (
                 governance,
@@ -144,17 +144,46 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
                 with self.subTest(phrase=phrase):
                     self.assertIn(phrase, text)
 
+    def test_authorized_main_push_and_bypass_are_recorded_without_ci_claim(self) -> None:
+        governance = " ".join(self.documents["docs/task-025-governance-configuration.md"].lower().split())
+        inspection = " ".join(self.documents["docs/task-025-hosting-access-inspection.md"].lower().split())
+        for phrase in (
+            "authorized main push",
+            "0 19",
+            "1ec1317..f3b97ea",
+            "f3b97ead7392dba32791bfeb5e89af9576c7fd68",
+            'required status check "stage0" is expected',
+            "it is not evidence of a pull-request review",
+            "not evidence of a pull-request review, a successful `stage0` run",
+            "main.protected=true",
+            "rate-limited",
+        ):
+            self.assertIn(phrase, governance)
+        for phrase in (
+            "authorized push and post-push inspection",
+            "git push --dry-run origin head:refs/heads/main",
+            "bypassed the rules",
+            "not establish a reviewed pull request",
+            "git ls-remote origin refs/heads/main",
+            "protected=true",
+            "not used or modified",
+        ):
+            self.assertIn(phrase, inspection)
+
     def test_saved_verification_results_and_next_task_are_current(self) -> None:
         tracker = (ROOT / "docs/task-tracker.md").read_text(encoding="utf-8").lower()
         audit = (ROOT / "docs/task-audit-1-770.md").read_text(encoding="utf-8").lower()
         for text in (tracker, audit):
             flat = " ".join(text.split())
-            self.assertTrue("11/11" in text, "Task 25 focused-test result missing")
-            self.assertTrue("557 tests in 563.479 seconds" in flat, "full-suite result missing")
-            self.assertTrue("task 111" in text, "next global task missing")
+            self.assertIn("f3b97ead7392dba32791bfeb5e89af9576c7fd68", flat)
+            self.assertTrue("task126" in flat or "task 126" in flat, "next global task missing")
+            self.assertIn("bypass", flat, "GitHub's push response is missing")
+            self.assertIn("696 tests in 618.622 seconds", flat)
+            self.assertIn("12/12", flat)
 
-        arc = self.arc.lower()
-        self.assertIn("557 tests in 563.479 seconds", arc)
+        arc = " ".join(self.arc.lower().split())
+        self.assertIn("f3b97ead7392dba32791bfeb5e89af9576c7fd68", arc)
+        self.assertIn("696 tests in 618.622 seconds", arc)
         self.assertIn("native_output=false", arc)
         self.assertIn("lock_valid=true", arc)
 

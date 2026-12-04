@@ -336,3 +336,70 @@ observations recorded above. `gh` is unavailable and the GitHub connector is
 not installed in this runtime. No push or hosted setting mutation was needed:
 Task25 was already completed, and the Task121 continuation branch must not be
 pushed to protected `main` as part of this read-only recheck.
+
+## Authorized push and post-push inspection — 2026-12-04
+
+The user explicitly authorized pushing the local Arc history to the existing
+`Dev-Akie/Arc` repository. The destination was checked before mutation:
+
+```text
+origin https://github.com/Dev-Akie/Arc.git
+git fetch origin main
+git rev-list --left-right --count origin/main...HEAD
+0 19
+git push --dry-run origin HEAD:refs/heads/main
+```
+
+The remote tip was an ancestor of local `HEAD`; the dry run reported a
+fast-forward. The actual push succeeded:
+
+```text
+1ec1317..f3b97ea  HEAD -> main
+```
+
+GitHub also reported that this push bypassed the rules “Changes must be made
+through a pull request” and “Required status check `stage0` is expected.” This
+confirms push authorization and bypass capability for this operation. It does
+not establish a reviewed pull request or a passing hosted workflow. The
+configured rule still requires those controls for actors who cannot bypass it;
+the administrator/bypass exclusion was not configured.
+
+Independent post-push confirmation:
+
+- `git ls-remote origin refs/heads/main` returned
+  `f3b97ead7392dba32791bfeb5e89af9576c7fd68`.
+- Local `HEAD` is the same commit; the push was a fast-forward and preserved
+  the existing local and remote history.
+- The public repository and branch metadata response identifies
+  `Dev-Akie/Arc`, owner `Dev-Akie`, public visibility, default branch `main`,
+  current SHA `f3b97ead7392dba32791bfeb5e89af9576c7fd68`, and
+  `protected=true`.
+- Public API rechecks for rulesets and contents were rate-limited after the
+  push. Therefore this pass does not claim those endpoints independently
+  reconfirmed the active `v*` ruleset, issue-template files, or CODEOWNERS;
+  the previous independent public inspection and authenticated settings-page
+  evidence above remain the evidence for those settings.
+- The actual GitHub push response is fresh evidence of destination access and
+  this operation's bypass, not proof of the account's general administrator
+  role or of pull-request review/CI completion.
+
+The configured destination remained `https://github.com/Dev-Akie/Arc.git`.
+`Dev-Akie/CITE-Track` was not used or modified.
+
+## Final verification results — 2026-12-05
+
+Task 25 focused tests pass 12/12; the Task 25 plus exact 1–770 audit-row
+regression passes 13/13; and the complete root test suite passes 696 tests in
+618.622 seconds (`OK`). The direct audit-generation command exits 0, writes
+770 global task records, and synchronizes the 64-phase/860-card board. The
+updated JSON task record preserves `verified` status for Task 25 and its exact
+current hosted evidence. Documentation links pass 259 checked / 53 local / 0
+errors; Stage 0 reports Python 3.13.17 with `native_output=false`; the
+bootstrap toolchain lock validates with no errors and native Linux/ELF tools
+blocked on this Windows host; compileall and `git diff --check` pass.
+
+The `main` push and its bypass warning are separately recorded above. They do
+not represent a reviewed PR or hosted CI success. Task 25's official
+configuration requirements remain satisfied by the earlier authenticated UI
+inspection and independent public evidence; the most recent API limiter
+prevented a fresh ruleset/content read. Task 126 is the next global task.
