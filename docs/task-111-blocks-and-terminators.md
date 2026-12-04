@@ -58,7 +58,8 @@ two expected nested-gate skips. The exact report is saved in
   unavailable on this Windows host.
 - `compileall` and `git diff --check`: passed.
 
-The generated audit and project board now use the verified status after the
-focused, full-suite, toolchain, and public-clone checks above. The verified-
-state evidence commit and public-head confirmation are recorded after commit
-and push.
+The generated audit and project board use the verified status after the
+focused, full-suite, toolchain, and public-clone checks above. Verified-state
+commit `866fff40ca67be3c71547bd0702fbf41d7b83876` is pushed to public
+`Dev-Akie/Arc/main`; `git ls-remote` confirmed the public head matches, and the
+local working tree was clean after the push. No Git history was rewritten.
