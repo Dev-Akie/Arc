@@ -258,3 +258,22 @@ plus a 64-phase/860-task board; `python -m unittest discover -s tests -q`
 passed 629 tests in 570.511 seconds (`OK`). The final documentation-only
 correction to Task119's existing status was followed by a fresh
 `git diff --check`.
+
+## Authorized repository request recheck — 2026-12-04
+
+`git remote -v` confirms `origin` still targets `https://github.com/Dev-Akie/Arc.git`.
+`git ls-remote --heads origin main` returned
+`1ec13172ed921a698d87ef82334f1c0f821701b2`. A read-only
+`git push --dry-run origin HEAD:refs/heads/main` reported a possible
+fast-forward from `1ec1317` to local checkpoint `92e1ac4`; it did not write
+to GitHub and does not prove protected-branch acceptance or current admin
+rights. The dedicated repository, public visibility, default/protected `main`,
+active `v*` ruleset, issue templates, and `* @Dev-Akie` CODEOWNERS remain
+supported by the previously recorded hosted evidence and public recheck.
+
+No repository was created because `Dev-Akie/Arc` already exists. No duplicate,
+push, or hosted setting mutation was made. The latest environment still lacks
+an authenticated GitHub API/CLI connection, so fresh administrator permission
+inspection is unavailable; historical authenticated creation and pushes plus
+the signed-in settings-page evidence remain on record. Task25 remains verified
+on that evidence, without treating the dry run as an actual push.
