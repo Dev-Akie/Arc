@@ -1065,9 +1065,9 @@
       "task": 132,
       "definition": "Add a diagnostic regression corpus and prevent message changes from hiding diagnostic categories.",
       "spec_source": "Arc.md:8114",
-      "status": "not_started",
-      "evidence": "No complete diagnostic regression corpus exists.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "The Task132 manifest freezes code, category, severity, and source range for all 100 invalid fixtures; CLI JSON cases cover source, lexical, syntax, semantic, runtime, and compiler diagnostics, with an explicit internal-category serialization probe.",
+      "limitation": "The runtime case uses the separate reference evaluator; Stage0 build continues to report that native code generation is unavailable. Python remains temporary Stage0 and self-hosting remains incomplete."
     },
     {
       "task": 133,

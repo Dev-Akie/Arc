@@ -893,7 +893,7 @@ Source: Part XXXI, `Arc.md:8100`. Task cards 122–132; 11 cards.
 - Source: `Arc.md:8113`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 132: `not_started`
+### Task 132: `verified`
 
 - Definition: Add a diagnostic regression corpus and prevent message changes from hiding diagnostic categories.
 - Source: `Arc.md:8114`

@@ -999,7 +999,7 @@
         {
           "id": 132,
           "definition": "Add a diagnostic regression corpus and prevent message changes from hiding diagnostic categories.",
-          "status": "not_started",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8114
         }

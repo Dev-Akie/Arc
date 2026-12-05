@@ -4557,6 +4557,97 @@ def task_131_manifest_is_verified() -> bool:
     )
 
 
+TASK_132_MANIFEST = ROOT / "docs" / "task-132-diagnostic-regressions.json"
+TASK_132_RECORD = ROOT / "docs" / "task-132-diagnostic-regressions.md"
+TASK_132_SPEC = ROOT / "spec" / "diagnostic-regression-corpus.md"
+TASK_132_TESTS = ROOT / "tests" / "test_task_132_diagnostic_regressions.py"
+TASK_132_DIAGNOSTICS = ROOT / "compiler" / "stage0" / "arc0" / "diagnostics.py"
+TASK_132_DEFINITION = "Add a diagnostic regression corpus and prevent message changes from hiding diagnostic categories."
+
+
+def task_132_declared_status() -> str:
+    """Read Task132's declared state without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_132_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_132_focused_tests() -> None:
+    """Run the diagnostic corpus acceptance tests before generating audit output."""
+    required = (TASK_132_MANIFEST, TASK_132_RECORD, TASK_132_SPEC, TASK_132_TESTS, TASK_132_DIAGNOSTICS)
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task132 requires its frozen corpus, policy, evidence record, implementation, and tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_132_diagnostic_regressions", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task132 diagnostic regression tests failed\n" + details)
+
+
+def task_132_manifest_is_verified() -> bool:
+    """Require all frozen diagnostic categories and Task132 completion gates."""
+    try:
+        manifest = json.loads(TASK_132_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_132_RECORD.read_text(encoding="utf-8").split())
+        specification = " ".join(TASK_132_SPEC.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_132_TESTS.read_text(encoding="utf-8")
+        diagnostics = TASK_132_DIAGNOSTICS.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-132-diagnostic-regressions-v1"
+        and manifest.get("task") == 132
+        and manifest.get("definition") == TASK_132_DEFINITION
+        and manifest.get("status") == "verified"
+        and manifest.get("fixture_corpus_count") == 100
+        and len(manifest.get("fixture_cases", [])) == 100
+        and all(requirements.get(key) is True for key in (
+            "all_task_68_invalid_fixtures_have_frozen_code_category_severity_and_range",
+            "category_assertions_do_not_infer_from_message_text",
+            "message_only_changes_do_not_change_category",
+            "cli_json_covers_source_lexical_syntax_semantic_runtime_and_compiler_categories",
+            "internal_category_is_explicitly_covered_at_serialization_model_seam",
+            "reference_evaluator_is_not_misrepresented_as_native_compilation",
+        ))
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red",
+            "focused_tests",
+            "related_regressions",
+            "full_suite",
+            "audit_generation",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_132_DEFINITION in record
+        and "category expectations are independent of message text" in manifest.get("stability_rule", "")
+        and "all 100 invalid arc source fixtures from task68" in specification
+        and "reference evaluator" in specification
+        and "EXPECTED_RANGE_CATEGORIES" in tests
+        and "test_category_is_code_based_when_message_wording_changes" in tests
+        and "test_cli_json_categories_are_independent_of_diagnostic_messages" in tests
+        and "category = metadata.category" in diagnostics
+        and all(case.get("diagnostic", {}).get("category") for case in manifest.get("fixture_cases", []))
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -6469,7 +6560,27 @@ def classify(
             "Task131's Stage0 formatter CLI, policy, tests, and evidence manifest are present." if status != "not_started" else "No dedicated Task131 formatter CLI evidence is recorded.",
             "Task131 remains unverified until its CLI acceptance suite and all full verification gates pass.",
         )
-    apply_range(records, 132, 132, "not_started", "No complete diagnostic regression corpus exists.")
+    if task_132_manifest_is_verified():
+        apply_range(
+            records,
+            132,
+            132,
+            "verified",
+            "The Task132 manifest freezes code, category, severity, and source range for all 100 invalid fixtures; CLI JSON cases cover source, lexical, syntax, semantic, runtime, and compiler diagnostics, with an explicit internal-category serialization probe.",
+            "The runtime case uses the separate reference evaluator; Stage0 build continues to report that native code generation is unavailable. Python remains temporary Stage0 and self-hosting remains incomplete.",
+        )
+    else:
+        status = task_132_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            132,
+            132,
+            status,
+            "Task132 diagnostic corpus, policy, and tests are present." if status != "not_started" else "No complete diagnostic regression corpus exists.",
+            "Task132 remains unverified until all 100 fixture categories, message-independent category behavior, JSON boundary cases, full suite, generated audit, documentation, toolchain, and integrity gates pass.",
+        )
 
     apply_range(records, 133, 133, "implemented_not_verified", "semantics.py contains lexical scopes and symbol tables for the initial subset.", "Full module-level registration is not present.")
     apply_range(records, 134, 134, "partially_implemented", "Function/global registration exists.", "Module identity/import registration is deferred.")
@@ -6639,6 +6750,7 @@ def main() -> int:
     verify_task_129_focused_tests()
     verify_task_130_focused_tests()
     verify_task_131_focused_tests()
+    verify_task_132_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

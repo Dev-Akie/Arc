@@ -1,0 +1,1899 @@
+{
+  "schema": "arc-task-132-diagnostic-regressions-v1",
+  "task": 132,
+  "definition": "Add a diagnostic regression corpus and prevent message changes from hiding diagnostic categories.",
+  "status": "verified",
+  "fixture_corpus_source": "docs/task-068-invalid-fixtures.json",
+  "fixture_corpus_count": 100,
+  "stability_rule": "category expectations are independent of message text; ARCnnn identifiers determine category",
+  "requirements": {
+    "all_task_68_invalid_fixtures_have_frozen_code_category_severity_and_range": true,
+    "category_assertions_do_not_infer_from_message_text": true,
+    "message_only_changes_do_not_change_category": true,
+    "cli_json_covers_source_lexical_syntax_semantic_runtime_and_compiler_categories": true,
+    "internal_category_is_explicitly_covered_at_serialization_model_seam": true,
+    "reference_evaluator_is_not_misrepresented_as_native_compilation": true
+  },
+  "category_cli_cases": [
+    {
+      "name": "source-loading",
+      "code": "ARC002",
+      "category": "source",
+      "severity": "error",
+      "command": "check",
+      "input": "missing-path"
+    },
+    {
+      "name": "lexical",
+      "code": "ARC100",
+      "category": "lexical",
+      "severity": "error",
+      "command": "check",
+      "input": "fixtures/invalid/001-unexpected-at.Arc"
+    },
+    {
+      "name": "syntax",
+      "code": "ARC212",
+      "category": "syntax",
+      "severity": "error",
+      "command": "check",
+      "input": "fixtures/invalid/051-empty-statement-main.Arc"
+    },
+    {
+      "name": "semantic",
+      "code": "ARC324",
+      "category": "semantic",
+      "severity": "error",
+      "command": "check",
+      "input": "fixtures/invalid/066-unknown-name-alpha.Arc"
+    },
+    {
+      "name": "runtime",
+      "code": "ARC423",
+      "category": "runtime",
+      "severity": "error",
+      "command": "run",
+      "input": "temporary-division-by-zero-source"
+    },
+    {
+      "name": "compiler",
+      "code": "ARC517",
+      "category": "compiler",
+      "severity": "error",
+      "command": "build",
+      "input": "examples/control_flow/Main.Arc"
+    }
+  ],
+  "internal_model_probe": {
+    "code": "ARC600",
+    "category": "internal",
+    "severity": "error"
+  },
+  "fixture_cases": [
+    {
+      "path": "fixtures/invalid/001-unexpected-at.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/002-unexpected-hash.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/003-unexpected-dollar.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/004-unexpected-copyright.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/005-unexpected-backslash.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/006-unexpected-euro.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/007-unexpected-section.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/008-unexpected-cjk.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/009-unexpected-emoji.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/010-unexpected-inverted-question.Arc",
+      "diagnostic": {
+        "code": "ARC100",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/011-unterminated-comment-alpha.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 4,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/012-unterminated-comment-beta.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 4,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/013-unterminated-comment-gamma.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 4,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/014-unterminated-comment-delta.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 4,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/015-unterminated-comment-epsilon.Arc",
+      "diagnostic": {
+        "code": "ARC101",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 4,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/016-invalid-unicode-empty.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/017-invalid-unicode-hex.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/018-invalid-unicode-range.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 20
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/019-invalid-unicode-surrogate.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 18
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/020-invalid-unicode-missing-close.Arc",
+      "diagnostic": {
+        "code": "ARC103",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 17
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/021-invalid-escape-q.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/022-invalid-escape-x.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/023-invalid-escape-v.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/024-invalid-escape-a.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/025-invalid-escape-zero.Arc",
+      "diagnostic": {
+        "code": "ARC104",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/026-unbalanced-interpolation-open.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/027-unbalanced-interpolation-close.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/028-empty-interpolation.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/029-unbalanced-interpolation-prefix.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 24
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/030-unbalanced-interpolation-suffix.Arc",
+      "diagnostic": {
+        "code": "ARC108",
+        "category": "lexical",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 11
+          },
+          "end": {
+            "line": 3,
+            "column": 20
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/031-obsolete-function-old.Arc",
+      "diagnostic": {
+        "code": "ARC219",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/032-obsolete-function-legacy.Arc",
+      "diagnostic": {
+        "code": "ARC219",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/033-obsolete-function-helper.Arc",
+      "diagnostic": {
+        "code": "ARC219",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/034-obsolete-function-worker.Arc",
+      "diagnostic": {
+        "code": "ARC219",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/035-obsolete-function-temp.Arc",
+      "diagnostic": {
+        "code": "ARC219",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/036-import-network.Arc",
+      "diagnostic": {
+        "code": "ARC201",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "line": 2,
+            "column": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/037-import-io.Arc",
+      "diagnostic": {
+        "code": "ARC201",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "line": 2,
+            "column": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/038-import-math.Arc",
+      "diagnostic": {
+        "code": "ARC201",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "line": 2,
+            "column": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/039-import-user.Arc",
+      "diagnostic": {
+        "code": "ARC201",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "line": 2,
+            "column": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/040-import-runtime.Arc",
+      "diagnostic": {
+        "code": "ARC201",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "line": 2,
+            "column": 7
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/041-public-variable-answer.Arc",
+      "diagnostic": {
+        "code": "ARC203",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 12
+          },
+          "end": {
+            "line": 2,
+            "column": 18
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/042-public-variable-count.Arc",
+      "diagnostic": {
+        "code": "ARC203",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 12
+          },
+          "end": {
+            "line": 2,
+            "column": 17
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/043-public-variable-ready.Arc",
+      "diagnostic": {
+        "code": "ARC203",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 13
+          },
+          "end": {
+            "line": 2,
+            "column": 18
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/044-public-variable-title.Arc",
+      "diagnostic": {
+        "code": "ARC203",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 15
+          },
+          "end": {
+            "line": 2,
+            "column": 20
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/045-public-variable-letter.Arc",
+      "diagnostic": {
+        "code": "ARC203",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 13
+          },
+          "end": {
+            "line": 2,
+            "column": 19
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/046-uninitialized-int.Arc",
+      "diagnostic": {
+        "code": "ARC204",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 12
+          },
+          "end": {
+            "line": 2,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/047-uninitialized-bool.Arc",
+      "diagnostic": {
+        "code": "ARC204",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 10
+          },
+          "end": {
+            "line": 2,
+            "column": 11
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/048-uninitialized-string.Arc",
+      "diagnostic": {
+        "code": "ARC204",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 12
+          },
+          "end": {
+            "line": 2,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/049-uninitialized-array.Arc",
+      "diagnostic": {
+        "code": "ARC204",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 13
+          },
+          "end": {
+            "line": 2,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/050-uninitialized-char.Arc",
+      "diagnostic": {
+        "code": "ARC204",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 2,
+            "column": 12
+          },
+          "end": {
+            "line": 2,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/051-empty-statement-main.Arc",
+      "diagnostic": {
+        "code": "ARC212",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/052-empty-statement-leading.Arc",
+      "diagnostic": {
+        "code": "ARC212",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/053-empty-statement-spaced.Arc",
+      "diagnostic": {
+        "code": "ARC212",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/054-empty-statement-after-call.Arc",
+      "diagnostic": {
+        "code": "ARC212",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/055-empty-statement-before-close.Arc",
+      "diagnostic": {
+        "code": "ARC212",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/056-assignment-literal-sum.Arc",
+      "diagnostic": {
+        "code": "ARC254",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 13
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/057-assignment-literal-product.Arc",
+      "diagnostic": {
+        "code": "ARC254",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 13
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/058-assignment-boolean.Arc",
+      "diagnostic": {
+        "code": "ARC254",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 12
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/059-assignment-equality.Arc",
+      "diagnostic": {
+        "code": "ARC254",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 14
+          },
+          "end": {
+            "line": 3,
+            "column": 15
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/060-assignment-ordering.Arc",
+      "diagnostic": {
+        "code": "ARC254",
+        "category": "syntax",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 13
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/061-break-outside-loop.Arc",
+      "diagnostic": {
+        "code": "ARC316",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 11
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/062-continue-outside-loop.Arc",
+      "diagnostic": {
+        "code": "ARC316",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/063-break-with-comment.Arc",
+      "diagnostic": {
+        "code": "ARC316",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 11
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/064-continue-with-comment.Arc",
+      "diagnostic": {
+        "code": "ARC316",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/065-break-after-print.Arc",
+      "diagnostic": {
+        "code": "ARC316",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 11
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/066-unknown-name-alpha.Arc",
+      "diagnostic": {
+        "code": "ARC324",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/067-unknown-name-beta.Arc",
+      "diagnostic": {
+        "code": "ARC324",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/068-unknown-name-gamma.Arc",
+      "diagnostic": {
+        "code": "ARC324",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/069-unknown-name-delta.Arc",
+      "diagnostic": {
+        "code": "ARC324",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/070-unknown-name-epsilon.Arc",
+      "diagnostic": {
+        "code": "ARC324",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/071-array-items-bool.Arc",
+      "diagnostic": {
+        "code": "ARC326",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 24
+          },
+          "end": {
+            "line": 3,
+            "column": 28
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/072-array-items-string.Arc",
+      "diagnostic": {
+        "code": "ARC326",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 24
+          },
+          "end": {
+            "line": 3,
+            "column": 29
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/073-array-items-reversed.Arc",
+      "diagnostic": {
+        "code": "ARC326",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 25
+          },
+          "end": {
+            "line": 3,
+            "column": 26
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/074-array-items-float.Arc",
+      "diagnostic": {
+        "code": "ARC326",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 24
+          },
+          "end": {
+            "line": 3,
+            "column": 27
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/075-array-items-char.Arc",
+      "diagnostic": {
+        "code": "ARC326",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 24
+          },
+          "end": {
+            "line": 3,
+            "column": 27
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/076-binary-plus-bool.Arc",
+      "diagnostic": {
+        "code": "ARC328",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/077-binary-minus-bool.Arc",
+      "diagnostic": {
+        "code": "ARC328",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/078-binary-string-multiply.Arc",
+      "diagnostic": {
+        "code": "ARC328",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/079-binary-bool-divide.Arc",
+      "diagnostic": {
+        "code": "ARC328",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 13
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/080-binary-int-string-remainder.Arc",
+      "diagnostic": {
+        "code": "ARC328",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/081-conversion-bool-int.Arc",
+      "diagnostic": {
+        "code": "ARC335",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/082-conversion-bool-float.Arc",
+      "diagnostic": {
+        "code": "ARC335",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 19
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/083-conversion-int-bool.Arc",
+      "diagnostic": {
+        "code": "ARC335",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/084-conversion-float-char.Arc",
+      "diagnostic": {
+        "code": "ARC335",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/085-conversion-bool-void.Arc",
+      "diagnostic": {
+        "code": "ARC335",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 17
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/086-print-no-arguments.Arc",
+      "diagnostic": {
+        "code": "ARC337",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/087-print-two-integers.Arc",
+      "diagnostic": {
+        "code": "ARC337",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 16
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/088-print-two-strings.Arc",
+      "diagnostic": {
+        "code": "ARC337",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 20
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/089-print-two-booleans.Arc",
+      "diagnostic": {
+        "code": "ARC337",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 23
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/090-print-three-values.Arc",
+      "diagnostic": {
+        "code": "ARC337",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 5
+          },
+          "end": {
+            "line": 3,
+            "column": 19
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/091-immutable-int.Arc",
+      "diagnostic": {
+        "code": "ARC345",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 6
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/092-immutable-string.Arc",
+      "diagnostic": {
+        "code": "ARC345",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 10
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/093-immutable-bool.Arc",
+      "diagnostic": {
+        "code": "ARC345",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 10
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/094-immutable-float.Arc",
+      "diagnostic": {
+        "code": "ARC345",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 10
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/095-immutable-char.Arc",
+      "diagnostic": {
+        "code": "ARC345",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 4,
+            "column": 5
+          },
+          "end": {
+            "line": 4,
+            "column": 11
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/096-if-integer-condition.Arc",
+      "diagnostic": {
+        "code": "ARC348",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 9
+          },
+          "end": {
+            "line": 3,
+            "column": 10
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/097-if-string-condition.Arc",
+      "diagnostic": {
+        "code": "ARC348",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 9
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/098-if-float-condition.Arc",
+      "diagnostic": {
+        "code": "ARC348",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 9
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/099-if-char-condition.Arc",
+      "diagnostic": {
+        "code": "ARC348",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 9
+          },
+          "end": {
+            "line": 3,
+            "column": 12
+          }
+        }
+      }
+    },
+    {
+      "path": "fixtures/invalid/100-if-arithmetic-condition.Arc",
+      "diagnostic": {
+        "code": "ARC348",
+        "category": "semantic",
+        "severity": "error",
+        "range": {
+          "start": {
+            "line": 3,
+            "column": 9
+          },
+          "end": {
+            "line": 3,
+            "column": 14
+          }
+        }
+      }
+    }
+  ],
+  "implementation": {
+    "policy": "spec/diagnostic-regression-corpus.md",
+    "record": "docs/task-132-diagnostic-regressions.md",
+    "tests": "tests/test_task_132_diagnostic_regressions.py",
+    "diagnostics_model": "compiler/stage0/arc0/diagnostics.py",
+    "cli": "compiler/stage0/arc0/cli.py"
+  },
+  "verification": {
+    "test_first_red": "passed: the first focused evidence test failed because the Task132 frozen-corpus manifest did not exist. Audit-gate testing also caught a plural/singular wording mismatch in a policy assertion; the assertion was aligned to the specification and the suite passed.",
+    "focused_tests": "passed: python -m unittest tests.test_task_132_diagnostic_regressions -v; 5 tests in 1.000 seconds, OK.",
+    "related_regressions": "passed: python -m unittest tests.test_task_68_invalid_fixtures tests.test_task_81_diagnostics tests.test_task_122_diagnostic_codes tests.test_task_123_diagnostic_snippets tests.test_task_126_json_diagnostics tests.test_task_132_diagnostic_regressions tests.test_task_59_error_reporting tests.test_task_79_source_file_loading -q; 45 tests in 3.763 seconds, OK. An earlier invocation used incorrect leading-zero module names and failed imports; the corrected command passed.",
+    "full_suite": "passed: after removing inherited GIT_CONFIG_* variables only from the test process, python -m unittest discover -s tests -q ran 730 tests in 694.266 seconds (OK). The first unguarded attempt ran 730 tests and failed 4 clean-clone/reproducibility checks; its trace showed Git rejecting an inherited incomplete GIT_CONFIG_VALUE_0.",
+    "audit_generation": "passed: ARC_CONTRIBUTOR_GATE=1 python scripts/generate_task_audit.py exited 0 after Task132 was synchronized as verified; generated 770 individual task records and the 64-phase/860-card project board with Task131 verified, Task132 verified, and Task133 implemented_not_verified.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py; checked=273 local_links=54 errors=0.",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; Python 3.13.17, status=bootstrap_compiler, native_output=false.",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py; lock_valid=true, errors=0; native x86-64 Linux/ELF assembler and linker remain unavailable on Windows.",
+    "compileall": "passed: python -m compileall -q compiler tests scripts; exit 0.",
+    "git_diff_check": "passed: git diff --check; exit 0."
+  },
+  "boundaries": [
+    "The Stage0 implementation is the temporary Python bootstrap, not the permanent compiler.",
+    "The run diagnostic case uses the separate reference evaluator.",
+    "The build diagnostic reports that native code generation is not implemented in Stage0.",
+    "Native compilation and Arc self-hosting are not claimed complete."
+  ]
+}
