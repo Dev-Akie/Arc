@@ -1,0 +1,40 @@
+{
+  "schema": "arc-task-133-symbol-tables-v1",
+  "task": 133,
+  "definition": "Implement symbol tables and lexical scope stacks.",
+  "status": "verified",
+  "implementation": {
+    "semantics": "compiler/stage0/arc0/semantics.py",
+    "tests": "tests/test_task_133_symbol_tables.py",
+    "record": "docs/task-133-symbol-tables.md",
+    "normative_policy": "spec/binding-policy.md"
+  },
+  "requirements": {
+    "each_scope_owns_a_symbol_map_and_optional_parent": true,
+    "lookup_walks_nearest_scope_to_outer_scopes": true,
+    "function_body_and_nested_blocks_use_child_scopes": true,
+    "sibling_and_nested_shadowing_preserve_outer_bindings": true,
+    "shadow_initializer_resolves_existing_outer_symbol": true,
+    "repeat_each_bindings_are_body_visible_and_do_not_leak": true,
+    "existing_binding_policy_remains_authoritative": true
+  },
+  "verification": {
+    "test_first_red": "passed: the first evidence test failed because the Task133 record did not exist. Subsequent wording assertions were aligned to the already-authoritative Task41/50 policy without editing that policy; behavior tests passed against the existing semantic analyzer.",
+    "focused_tests": "passed: python -m unittest tests.test_task_133_symbol_tables -q; 4 tests in 0.016 seconds, OK.",
+    "related_regressions": "passed: Task41/49/50/53/54/55 binding, scope, switch, loop, function, plus compiler and Task133 slice; 48 tests in 0.061 seconds, OK.",
+    "full_suite": "passed: after the Task132 evidence-path correction, python -m unittest discover -s tests -q passed 734 tests in 694.776 seconds (OK). The first Task133 promoted-state audit test exposed an omitted Task133 test path; after correcting it, the complete suite passed 734 tests in 692.351 seconds (OK), with inherited GIT_CONFIG_* variables removed only from the test process.",
+    "audit_generation": "passed: after correcting Task133 generated evidence to name tests/test_task_133_symbol_tables.py, the final ARC_CONTRIBUTOR_GATE=1 python scripts/generate_task_audit.py exited 0 and emitted 770 task records plus the 64-phase/860-card board with Task133 verified. The promoted-state roadmap-audit acceptance test passed 1/1 in 318.116 seconds (OK). Earlier verified-state attempts exposed missing Task132 and Task133 evidence paths; both generated evidence strings are now covered and the final test passes.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py; checked=274 local_links=54 errors=0.",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; Python 3.13.17, status=bootstrap_compiler, native_output=false.",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py; lock_valid=true, errors=0; native x86-64 Linux/ELF assembler and linker remain unavailable on Windows.",
+    "compileall": "passed: python -m compileall -q compiler tests scripts; exit 0.",
+    "git_diff_check": "passed: git diff --check; exit 0."
+  },
+  "boundaries": [
+    "Global Task134 module/function declaration registration remains separate.",
+    "Global Task135 duplicate declaration diagnostics remain separately tracked.",
+    "Global Task136 unknown-name diagnostics remain separately tracked.",
+    "Python remains temporary Stage0; no native compilation or self-hosting is claimed.",
+    "The reference evaluator is separate and is used only as an execution oracle for valid examples."
+  ]
+}

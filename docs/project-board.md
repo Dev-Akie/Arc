@@ -903,7 +903,7 @@ Source: Part XXXI, `Arc.md:8100`. Task cards 122–132; 11 cards.
 
 Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 
-### Task 133: `implemented_not_verified`
+### Task 133: `verified`
 
 - Definition: Implement symbol tables and lexical scope stacks.
 - Source: `Arc.md:8124`

@@ -4648,6 +4648,102 @@ def task_132_manifest_is_verified() -> bool:
     )
 
 
+TASK_133_MANIFEST = ROOT / "docs" / "task-133-symbol-tables.json"
+TASK_133_RECORD = ROOT / "docs" / "task-133-symbol-tables.md"
+TASK_133_TESTS = ROOT / "tests" / "test_task_133_symbol_tables.py"
+TASK_133_SEMANTICS = ROOT / "compiler" / "stage0" / "arc0" / "semantics.py"
+TASK_133_SCOPE_POLICY = ROOT / "spec" / "binding-policy.md"
+TASK_133_DEFINITION = "Implement symbol tables and lexical scope stacks."
+
+
+def task_133_declared_status() -> str:
+    """Read Task133's declared state without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_133_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_133_focused_tests() -> None:
+    """Run Task133's public-seam scope tests before generating audit output."""
+    required = (TASK_133_MANIFEST, TASK_133_RECORD, TASK_133_TESTS, TASK_133_SEMANTICS, TASK_133_SCOPE_POLICY)
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task133 requires its scope evidence, semantic implementation, policy, and focused tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_133_symbol_tables", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task133 symbol-table tests failed\n" + details)
+
+
+def task_133_manifest_is_verified() -> bool:
+    """Require behavioral scope evidence and all Task133 completion gates."""
+    try:
+        manifest = json.loads(TASK_133_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_133_RECORD.read_text(encoding="utf-8").split()).lower()
+        semantics = TASK_133_SEMANTICS.read_text(encoding="utf-8")
+        policy = " ".join(TASK_133_SCOPE_POLICY.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_133_TESTS.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-133-symbol-tables-v1"
+        and manifest.get("task") == 133
+        and manifest.get("definition") == TASK_133_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(requirements.get(key) is True for key in (
+            "each_scope_owns_a_symbol_map_and_optional_parent",
+            "lookup_walks_nearest_scope_to_outer_scopes",
+            "function_body_and_nested_blocks_use_child_scopes",
+            "sibling_and_nested_shadowing_preserve_outer_bindings",
+            "shadow_initializer_resolves_existing_outer_symbol",
+            "repeat_each_bindings_are_body_visible_and_do_not_leak",
+            "existing_binding_policy_remains_authoritative",
+        ))
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red",
+            "focused_tests",
+            "related_regressions",
+            "full_suite",
+            "audit_generation",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_133_DEFINITION.lower() in record
+        and all(item in semantics for item in (
+            "class Symbol:",
+            "class Scope:",
+            "self.parent = parent",
+            "self.values: dict[str, Symbol] = {}",
+            "def declare(self, symbol: Symbol)",
+            "def lookup(self, name: str)",
+        ))
+        and "each block creates a child scope" in policy
+        and "nearest binding wins" in policy
+        and "test_nested_and_sibling_scopes_resolve_nearest_binding_without_leaking" in tests
+        and "test_function_parameter_is_visible_to_body_scope_shadow_initializer" in tests
+        and "test_repeat_each_symbols_are_visible_in_body_and_not_after_loop" in tests
+        and all(f"task{number}" in record for number in (134, 135, 136))
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -6566,7 +6662,7 @@ def classify(
             132,
             132,
             "verified",
-            "The Task132 manifest freezes code, category, severity, and source range for all 100 invalid fixtures; CLI JSON cases cover source, lexical, syntax, semantic, runtime, and compiler diagnostics, with an explicit internal-category serialization probe.",
+            "The Task132 manifest freezes code, category, severity, and source range for all 100 invalid fixtures; tests/test_task_132_diagnostic_regressions.py checks the corpus and CLI JSON cases cover source, lexical, syntax, semantic, runtime, and compiler diagnostics, with an explicit internal-category serialization probe.",
             "The runtime case uses the separate reference evaluator; Stage0 build continues to report that native code generation is unavailable. Python remains temporary Stage0 and self-hosting remains incomplete.",
         )
     else:
@@ -6582,7 +6678,27 @@ def classify(
             "Task132 remains unverified until all 100 fixture categories, message-independent category behavior, JSON boundary cases, full suite, generated audit, documentation, toolchain, and integrity gates pass.",
         )
 
-    apply_range(records, 133, 133, "implemented_not_verified", "semantics.py contains lexical scopes and symbol tables for the initial subset.", "Full module-level registration is not present.")
+    if task_133_manifest_is_verified():
+        apply_range(
+            records,
+            133,
+            133,
+            "verified",
+            "The Stage0 semantic analyzer uses per-scope symbol maps linked by parent scopes; tests/test_task_133_symbol_tables.py verifies nearest-first nested/sibling shadowing, parameter shadow initialization, and repeat-each binding lifetime against the existing Task41/50 policy.",
+            "Module/function declaration registration remains Task134; duplicate-declaration diagnostics remain Task135; unknown-name diagnostics remain Task136. This verifies temporary Python Stage0 only and does not claim native compilation or self-hosting.",
+        )
+    else:
+        status = task_133_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            133,
+            133,
+            status,
+            "The Stage0 semantic analyzer contains `Symbol` and parent-linked `Scope` objects for the current subset." if status != "not_started" else "No Task133 symbol-table or scope-stack evidence is recorded.",
+            "Task133 remains unverified until nearest-first lexical lookup, nested/sibling shadowing, parameter/body scope, loop binding lifetime, complete-suite, audit, documentation, toolchain, and integrity checks pass. Module registration remains Task134.",
+        )
     apply_range(records, 134, 134, "partially_implemented", "Function/global registration exists.", "Module identity/import registration is deferred.")
     apply_range(records, 135, 136, "verified", "Duplicate declarations, unknown names, and unknown calls are covered by semantics and tests.")
     apply_range(records, 137, 137, "partially_implemented", "Declaration/name checks exist for the subset.", "The complete declaration-before-use policy is not formalized.")
@@ -6751,6 +6867,7 @@ def main() -> int:
     verify_task_130_focused_tests()
     verify_task_131_focused_tests()
     verify_task_132_focused_tests()
+    verify_task_133_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

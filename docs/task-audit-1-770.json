@@ -1066,16 +1066,16 @@
       "definition": "Add a diagnostic regression corpus and prevent message changes from hiding diagnostic categories.",
       "spec_source": "Arc.md:8114",
       "status": "verified",
-      "evidence": "The Task132 manifest freezes code, category, severity, and source range for all 100 invalid fixtures; CLI JSON cases cover source, lexical, syntax, semantic, runtime, and compiler diagnostics, with an explicit internal-category serialization probe.",
+      "evidence": "The Task132 manifest freezes code, category, severity, and source range for all 100 invalid fixtures; tests/test_task_132_diagnostic_regressions.py checks the corpus and CLI JSON cases cover source, lexical, syntax, semantic, runtime, and compiler diagnostics, with an explicit internal-category serialization probe.",
       "limitation": "The runtime case uses the separate reference evaluator; Stage0 build continues to report that native code generation is unavailable. Python remains temporary Stage0 and self-hosting remains incomplete."
     },
     {
       "task": 133,
       "definition": "Implement symbol tables and lexical scope stacks.",
       "spec_source": "Arc.md:8124",
-      "status": "implemented_not_verified",
-      "evidence": "semantics.py contains lexical scopes and symbol tables for the initial subset.",
-      "limitation": "Full module-level registration is not present."
+      "status": "verified",
+      "evidence": "The Stage0 semantic analyzer uses per-scope symbol maps linked by parent scopes; tests/test_task_133_symbol_tables.py verifies nearest-first nested/sibling shadowing, parameter shadow initialization, and repeat-each binding lifetime against the existing Task41/50 policy.",
+      "limitation": "Module/function declaration registration remains Task134; duplicate-declaration diagnostics remain Task135; unknown-name diagnostics remain Task136. This verifies temporary Python Stage0 only and does not claim native compilation or self-hosting."
     },
     {
       "task": 134,

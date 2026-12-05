@@ -1017,7 +1017,7 @@
         {
           "id": 133,
           "definition": "Implement symbol tables and lexical scope stacks.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8124
         },
