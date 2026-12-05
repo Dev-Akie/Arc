@@ -1,0 +1,50 @@
+{
+  "schema": "arc-task-144-return-validation-v1",
+  "task": 144,
+  "definition": "Validate `return` only inside function bodies and match the declared return type.",
+  "status": "verified",
+  "implementation": {
+    "checker": "compiler/stage0/arc0/semantics.py",
+    "parser": "compiler/stage0/arc0/parser.py",
+    "functionPolicy": "spec/function-policy.md",
+    "tests": "tests/test_task_144_return_validation.py",
+    "record": "docs/task-144-return-validation.md"
+  },
+  "requirements": {
+    "return_outside_active_function_reports_arc309": true,
+    "module_level_return_is_rejected_by_declaration_grammar": true,
+    "bare_return_is_restricted_to_void_functions": true,
+    "void_functions_reject_return_values": true,
+    "return_expression_must_match_declared_function_type": true,
+    "nested_returns_use_enclosing_function_signature": true,
+    "matching_int_string_and_void_returns_are_accepted": true,
+    "task55_function_policy_remains_authoritative": true,
+    "task140_return_path_and_task143_transfer_rules_remain_separate": true,
+    "python_stage0_reference_evaluator_and_self_hosting_boundaries_preserved": true
+  },
+  "tests": {
+    "file": "tests/test_task_144_return_validation.py",
+    "focused_count": 9,
+    "relatedModules": [
+      "tests.test_task_55_functions",
+      "tests.test_task_115_control_transfer_parsing",
+      "tests.test_task_140_return_paths",
+      "tests.test_task_142_unreachable_control_flow",
+      "tests.test_task_143_loop_only_transfers"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed: seven behavioral cases passed against current checker/parser; evidence and manifest checks failed before Task144 records existed.",
+    "focused_tests": "passed: 9/9 Task144 acceptance tests in 0.043s; final manifest/audit consistency rerun passed within the 10-test audit regression batch.",
+    "related_regressions": "passed: Task144 plus Tasks55/115/140/142/143 tests, 54/54 in 0.338s.",
+    "full_suite": "passed: sanitized python -m unittest discover -s tests -q ran all 801 tests in 1173.096s with no failures or skips; included Task30 clean-clone/reproducibility checks.",
+    "audit_generation_initial_attempt": "failed: the first unsanitized python scripts/generate_task_audit.py run exited 1 in Task30's nested clean-clone gate while GIT_CONFIG_COUNT and ten GIT_CONFIG_KEY/VALUE pairs were inherited; the sanitized full suite then passed and includes the clean-clone path.",
+    "audit_generation": "passed: after the full suite's Task30 clean-clone gate, ARC_CONTRIBUTOR_GATE=1 python scripts/generate_task_audit.py emitted 770 task records and a synchronized 64-phase/860-card board; the recursion guard prevented a redundant nested clean-clone run.",
+    "documentation_links": "passed: scripts/check_documentation_links.py checked 284 Markdown files and 55 local links with 0 errors.",
+    "stage0_manifest": "passed: scripts/build_stage0.py --check reproduced Python 3.13.17 Stage0 manifest with native_output=false.",
+    "toolchain_lock": "passed: scripts/validate_toolchain_lock.py reported lock_valid=true and errors=[]; native x86-64 Linux/ELF remains blocked on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "edition_freeze": "passed: scripts/check_edition_freeze.py verified Arc 0.1 and all 18 frozen files; conformance remains not_yet_passed.",
+    "git_diff_check": "passed: git diff --check returned exit code 0 after Task144 evidence and audit generation."
+  }
+}

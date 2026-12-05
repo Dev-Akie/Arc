@@ -1091,6 +1091,18 @@ class RoadmapAuditTests(unittest.TestCase):
         else:
             self.assertEqual(task143_record["status"], task143_manifest["status"])
             self.assertIn("remains unverified", task143_record["limitation"])
+        self.assertEqual(document["records"][143]["task"], 144)
+        self.assertEqual(document["records"][143]["definition"], "Validate `return` only inside function bodies and match the declared return type.")
+        task144_manifest = json.loads((ROOT / "docs" / "task-144-return-validation.json").read_text(encoding="utf-8"))
+        task144_record = document["records"][143]
+        if task144_manifest["status"] == "verified":
+            self.assertEqual(task144_record["status"], "verified")
+            self.assertIn("tests/test_task_144_return_validation.py", task144_record["evidence"])
+            self.assertIn("ARC309", task144_record["evidence"])
+            self.assertIn("ARC310–ARC312", task144_record["evidence"])
+        else:
+            self.assertEqual(task144_record["status"], task144_manifest["status"])
+            self.assertIn("remains unverified", task144_record["limitation"])
         self.assertEqual(document["records"][15]["status"], "verified")
         self.assertEqual(document["records"][16]["status"], "verified")
         self.assertEqual(document["records"][17]["status"], "verified")

@@ -3298,3 +3298,12 @@ Exact authoritative definition (`Arc.md:8132`): “Implement definite initializa
 - Scope: preserve Task142 `ARC360`; Tasks144 and 145 remain separate.
 - Verification: focused 8/8; related Task143/54/53/115/142/140 slice 53/53; complete sanitized suite 792/792 in 1036.523s with no skips; canonical audit 770 records and 64-phase/860-card board, promoted-row test 1/1; documentation links 283/55/0; Stage0 Python 3.13.17 (`native_output=false`); toolchain lock valid, zero errors, native Linux/ELF blocked on Windows; compileall, Task73 edition-freeze, and `git diff --check` pass.
 - Next: Task144, exact definition “Validate `return` only inside function bodies and match the declared return type.” Tasks144/145 remain separate.
+
+## Global Task 144 verified — 2026-12-05
+
+- Exact definition: Validate `return` only inside function bodies and match the declared return type. (`Arc.md:8135`)
+- Status: `verified` in the manifest-backed 770-task audit.
+- Evidence: Stage0 parser confines statement parsing to function bodies; `Checker.check_statement` reports `ARC309` when there is no active function and validates bare/value returns against the declared signature with `ARC310`–`ARC312`. `spec/function-policy.md` remains the frozen Task55 authority. `tests/test_task_144_return_validation.py` has nine direct acceptance tests. Task140 complete-return-path rules remain separately enforced by `ARC308`; Task145 switch validation is not included.
+- Verification: focused 9/9; related Task144/55/115/140/142/143 slice 54/54; complete sanitized suite 801/801 in 1173.096s with no failures or skips, including Task30 clean-clone/reproducibility; canonical audit 770 records and 64-phase/860-card board, promoted row regression 1/1; documentation links 284/55/0; Stage0 Python 3.13.17 (`native_output=false`); toolchain lock valid, zero errors, native Linux/ELF blocked on Windows; compileall, Task73 edition-freeze, and `git diff --check` pass.
+- Scope: no compiler semantic rewrite was needed because the existing checker/parser already satisfy these checks; this task adds standalone coverage and a verified evidence gate. Python remains temporary Stage0, reference evaluation is not native compilation, and Arc-written self-hosting remains incomplete. Task812 remains `completed_out_of_sequence`.
+- Next: Task145, exact definition “Validate switch options, duplicates, default count, and option value compatibility.”

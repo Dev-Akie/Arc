@@ -1161,16 +1161,16 @@
       "task": 144,
       "definition": "Validate `return` only inside function bodies and match the declared return type.",
       "spec_source": "Arc.md:8135",
-      "status": "implemented_not_verified",
-      "evidence": "return and switch validation exists for the subset.",
-      "limitation": "Full rule and fixture coverage is incomplete."
+      "status": "verified",
+      "evidence": "Checker.check_statement rejects returns without an active function using ARC309 and checks bare/value returns against the declared return type using ARC310–ARC312; Task144 acceptance tests exercise parser context, valid int/string/void returns, nested function-body returns, and each mismatch diagnostic.",
+      "limitation": "Task144 verifies function return context and declared result types; Task145 switch-option validation remains separate."
     },
     {
       "task": 145,
       "definition": "Validate switch options, duplicates, default count, and option value compatibility.",
       "spec_source": "Arc.md:8136",
       "status": "implemented_not_verified",
-      "evidence": "return and switch validation exists for the subset.",
+      "evidence": "switch validation exists for the subset.",
       "limitation": "Full rule and fixture coverage is incomplete."
     },
     {

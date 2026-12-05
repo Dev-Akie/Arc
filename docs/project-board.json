@@ -1094,7 +1094,7 @@
         {
           "id": 144,
           "definition": "Validate `return` only inside function bodies and match the declared return type.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8135
         },
