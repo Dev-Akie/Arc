@@ -206,6 +206,14 @@ class FunctionSignature:
     declaration: FunctionDecl
 
 
+@dataclass(frozen=True)
+class ReturnFlow:
+    falls_through: bool = True
+    returns: bool = False
+    breaks: bool = False
+    continues: bool = False
+
+
 class Checker:
     def __init__(self, diagnostics: DiagnosticBag | None = None) -> None:
         self.diagnostics = diagnostics or DiagnosticBag()
@@ -256,10 +264,96 @@ class Checker:
         for parameter, parameter_type in zip(declaration.parameters, signature.parameters):
             if not scope.declare(Symbol(parameter.name, parameter_type, True, parameter.span)):
                 self.diagnostics.add("ARC307", f"duplicate parameter `{parameter.name}`", parameter.span)
-        always_returns = self.check_block(declaration.body, scope)
-        if not same_type(signature.return_type, VOID) and not always_returns:
+        self.check_block(declaration.body, scope)
+        return_flow = self.return_flow_block(declaration.body)
+        if not same_type(signature.return_type, VOID) and return_flow.falls_through:
             self.diagnostics.add("ARC308", f"function `{declaration.name}` may finish without returning `{signature.return_type.display()}`", declaration.span)
         self.current_function = previous
+
+    @staticmethod
+    def merge_return_flows(flows: list[ReturnFlow]) -> ReturnFlow:
+        if not flows:
+            return ReturnFlow()
+        return ReturnFlow(
+            falls_through=any(flow.falls_through for flow in flows),
+            returns=any(flow.returns for flow in flows),
+            breaks=any(flow.breaks for flow in flows),
+            continues=any(flow.continues for flow in flows),
+        )
+
+    def return_flow_block(self, block: Block) -> ReturnFlow:
+        flow = ReturnFlow()
+        for statement in block.statements:
+            if not flow.falls_through:
+                break
+            next_flow = self.return_flow_statement(statement)
+            flow = ReturnFlow(
+                falls_through=next_flow.falls_through,
+                returns=flow.returns or next_flow.returns,
+                breaks=flow.breaks or next_flow.breaks,
+                continues=flow.continues or next_flow.continues,
+            )
+        return flow
+
+    def return_flow_statement(self, statement: object) -> ReturnFlow:
+        if isinstance(statement, ReturnStmt):
+            return ReturnFlow(falls_through=False, returns=True)
+        if isinstance(statement, BreakStmt):
+            return ReturnFlow(falls_through=False, breaks=True)
+        if isinstance(statement, ContinueStmt):
+            return ReturnFlow(falls_through=False, continues=True)
+        if isinstance(statement, Block):
+            return self.return_flow_block(statement)
+        if isinstance(statement, IfStmt):
+            branches = [self.return_flow_block(body) for _, body in statement.branches]
+            if statement.else_block is None:
+                branches.append(ReturnFlow())
+            else:
+                branches.append(self.return_flow_block(statement.else_block))
+            return self.merge_return_flows(branches)
+        if isinstance(statement, SwitchStmt):
+            branches = [self.return_flow_block(option.body) for option in statement.options]
+            if statement.default_block is None:
+                branches.append(ReturnFlow())
+            else:
+                branches.append(self.return_flow_block(statement.default_block))
+            return self.merge_return_flows(branches)
+        if isinstance(statement, WhileStmt):
+            body_flow = self.return_flow_block(statement.body)
+            if (
+                isinstance(statement.condition, Literal)
+                and statement.condition.kind == "bool"
+                and statement.condition.value is True
+            ):
+                # A literal-true loop cannot reach its end except by break.
+                return ReturnFlow(falls_through=body_flow.breaks, returns=body_flow.returns)
+            # Other pre-test loops can execute zero times; consume transfers.
+            return ReturnFlow(falls_through=True, returns=body_flow.returns)
+        if isinstance(statement, RepeatEachStmt):
+            body_flow = self.return_flow_block(statement.body)
+            # The collection may be empty, so the body cannot establish a return.
+            return ReturnFlow(falls_through=True, returns=body_flow.returns)
+        if isinstance(statement, (DoWhileStmt, RepeatRangeStmt)):
+            body_flow = self.return_flow_block(statement.body)
+            # do-while and inclusive repeat-range execute at least once. A
+            # normal exit, break, or continue can still reach the loop end.
+            if (
+                isinstance(statement, DoWhileStmt)
+                and isinstance(statement.condition, Literal)
+                and statement.condition.kind == "bool"
+                and statement.condition.value is True
+            ):
+                can_exit_without_return = body_flow.breaks
+            else:
+                can_exit_without_return = (
+                    body_flow.falls_through or body_flow.breaks or body_flow.continues
+                )
+            return ReturnFlow(
+                falls_through=can_exit_without_return,
+                returns=body_flow.returns,
+            )
+        # Declarations and expression statements complete normally.
+        return ReturnFlow()
 
     def check_block(self, block: Block, parent: Scope) -> bool:
         scope = Scope(parent)

@@ -1,0 +1,65 @@
+{
+  "schema": "arc-task-140-return-path-analysis-v1",
+  "task": 140,
+  "definition": "Implement return-path analysis for non-unit functions.",
+  "status": "verified",
+  "implementation": {
+    "semantics": "compiler/stage0/arc0/semantics.py",
+    "tests": "tests/test_task_140_return_paths.py",
+    "record": "docs/task-140-return-path-analysis.md",
+    "function_policy": "spec/function-policy.md",
+    "conditional_policy": "spec/control-flow-policy.md"
+  },
+  "requirements": {
+    "nonvoid_fallthrough_reports_arc308": true,
+    "direct_return_satisfies_nonvoid_path": true,
+    "every_if_else_if_else_branch_must_return": true,
+    "a_later_return_completes_a_partial_conditional": true,
+    "switch_without_default_may_fall_through": true,
+    "switch_with_default_requires_all_paths_to_return": true,
+    "guarded_switch_fallback_is_accounted_for": true,
+    "while_and_repeat_each_may_execute_zero_times": true,
+    "do_while_body_executes_at_least_once": true,
+    "inclusive_repeat_range_body_executes_at_least_once": true,
+    "break_and_continue_are_not_misclassified_as_returns": true,
+    "literal_true_loop_falls_through_only_through_break": true,
+    "void_functions_may_fall_through": true,
+    "task52_to_task55_control_and_function_policies_remain_authoritative": true,
+    "task141_and_task142_remain_separate": true,
+    "python_remains_temporary_stage0_and_evaluator_is_not_compilation": true
+  },
+  "tests": {
+    "file": "tests/test_task_140_return_paths.py",
+    "focused_count": 12,
+    "coverage": [
+      "direct non-unit returns and void fallthrough",
+      "conditional branch completeness",
+      "switch default and option completeness",
+      "pre-test and collection-loop may-skip behavior",
+      "do-while guaranteed first execution",
+      "break and continue exit paths",
+      "inclusive repeat-range first execution",
+      "literal-true loop end reachability"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed: initial tests exposed ARC308 on return-only do-while and inclusive repeat-range bodies; the evidence test failed while Task140 artifacts were absent. The literal-true while acceptance case also failed with ARC308 before its flow rule was added.",
+    "focused_tests": "passed: 12 Task140 acceptance tests in 0.025s.",
+    "related_regressions": "passed: the combined Task140, Task49/50/53/54/55, Task112/113/114/115, and Task137/138/139 control, function, binding, and scope slice ran 103 tests in 0.204s; a later Task140-focused plus related rerun passed 12 and 91 tests respectively.",
+    "full_suite": "passed: sanitized python -m unittest discover -s tests -q ran all 769 tests in 973.729s with no failures or skips. This includes the Task30 contributor clean-clone and reproducibility gate; a preceding gate attempt reported one transient nested-suite failure and was resolved by the passing complete rerun.",
+    "audit_generation": "passed: promoted-state scripts/generate_task_audit.py emitted 770 individual global task records and a 64-phase/860-task board with Task140 verified; tests.test_roadmap_audit.RoadmapAuditTests.test_individual_tasks_1_to_770_are_present_with_exact_definitions passes 1/1 and confirms the Task140 verified row.",
+    "documentation_links": "passed: scripts/check_documentation_links.py checked 279 Markdown files and 55 local links with 0 errors.",
+    "stage0_manifest": "passed: scripts/build_stage0.py --check reproduced the Stage0 manifest; Python 3.13.17 remains the temporary bootstrap and native_output=false.",
+    "toolchain_lock": "passed: scripts/validate_toolchain_lock.py returned lock_valid=true and errors=[]; native Linux/ELF remains blocked on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "git_diff_check": "passed: after all source and synchronized record changes, git diff --check returned exit code 0 on 2026-12-05; repeated once after this final manifest update, also exit code 0."
+  },
+  "boundaries": [
+    "Task55 function policy remains authoritative for ARC308 and void fallthrough.",
+    "Tasks52–54 define branch, switch, and loop execution used by the return-flow summary.",
+    "Task139 parameter binding, Task141 definite initialization, and Task142 unreachable-code analysis remain separate.",
+    "The structured flow summary does not prove general loop termination or switch exhaustiveness without default.",
+    "The reference evaluator is not native compilation; Python remains temporary Stage0.",
+    "No native compilation or Arc compiler self-hosting is claimed complete."
+  ]
+}

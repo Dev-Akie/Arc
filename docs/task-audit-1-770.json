@@ -1129,9 +1129,9 @@
       "task": 140,
       "definition": "Implement return-path analysis for non-unit functions.",
       "spec_source": "Arc.md:8131",
-      "status": "implemented_not_verified",
-      "evidence": "Stage0 checks return paths for the current non-unit function subset.",
-      "limitation": "Task140's complete return-path analysis corpus and verification remain incomplete; it cannot be promoted with Task138."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/semantics.py summarizes fallthrough, return, break, and continue paths; tests/test_task_140_return_paths.py verifies ARC308 across branch, switch, and loop forms.",
+      "limitation": "Python remains temporary Stage0; the reference evaluator is separate from native compilation, and Task140 does not claim general termination proof or self-hosting."
     },
     {
       "task": 141,

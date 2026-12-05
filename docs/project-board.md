@@ -945,7 +945,7 @@ Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 - Source: `Arc.md:8130`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 140: `implemented_not_verified`
+### Task 140: `verified`
 
 - Definition: Implement return-path analysis for non-unit functions.
 - Source: `Arc.md:8131`

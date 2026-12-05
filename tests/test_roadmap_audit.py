@@ -1045,7 +1045,16 @@ class RoadmapAuditTests(unittest.TestCase):
             self.assertIn("remains unverified", task139_record["limitation"])
         self.assertEqual(document["records"][139]["task"], 140)
         self.assertEqual(document["records"][139]["definition"], "Implement return-path analysis for non-unit functions.")
-        self.assertEqual(document["records"][139]["status"], "implemented_not_verified")
+        task140_manifest = json.loads((ROOT / "docs" / "task-140-return-path-analysis.json").read_text(encoding="utf-8"))
+        task140_record = document["records"][139]
+        if task140_manifest["status"] == "verified":
+            self.assertEqual(task140_record["status"], "verified")
+            self.assertIn("tests/test_task_140_return_paths.py", task140_record["evidence"])
+            self.assertIn("ARC308", task140_record["evidence"])
+            self.assertIn("break", task140_record["evidence"])
+        else:
+            self.assertEqual(task140_record["status"], task140_manifest["status"])
+            self.assertIn("remains unverified", task140_record["limitation"])
         self.assertEqual(document["records"][15]["status"], "verified")
         self.assertEqual(document["records"][16]["status"], "verified")
         self.assertEqual(document["records"][17]["status"], "verified")
