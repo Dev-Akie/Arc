@@ -881,7 +881,7 @@ Source: Part XXXI, `Arc.md:8100`. Task cards 122–132; 11 cards.
 - Source: `Arc.md:8111`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 130: `implemented_not_verified`
+### Task 130: `verified`
 
 - Definition: Add formatter round-trip tests: formatting and reparsing preserves the AST.
 - Source: `Arc.md:8112`

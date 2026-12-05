@@ -64,6 +64,10 @@ def format_program(program: Program) -> str:
 
 
 def format_declaration(declaration, level: int) -> list[str]:
+    return _format_documentation(declaration, level) + _format_declaration_body(declaration, level)
+
+
+def _format_declaration_body(declaration, level: int) -> list[str]:
     indent = "    " * level
     if isinstance(declaration, FunctionDecl):
         visibility = "" if declaration.visibility == "internal" else declaration.visibility + " "
@@ -85,6 +89,10 @@ def format_block_contents(block: Block, level: int) -> list[str]:
 
 
 def format_statement(statement, level: int) -> list[str]:
+    return _format_documentation(statement, level) + _format_statement_body(statement, level)
+
+
+def _format_statement_body(statement, level: int) -> list[str]:
     indent = "    " * level
     if isinstance(statement, Block):
         lines = [indent + "{"]
@@ -154,11 +162,25 @@ def format_statement(statement, level: int) -> list[str]:
     return [indent + f"/* unsupported {type(statement).__name__} */"]
 
 
+def _format_documentation(node, level: int) -> list[str]:
+    """Serialize attached documentation so formatting preserves AST metadata."""
+    indent = "    " * level
+    return [
+        indent + "///" + (" " + text if text else "")
+        for text in getattr(node, "documentation", ())
+    ]
+
+
 def format_var(declaration: VarDecl) -> str:
-    keyword = "const" if declaration.is_const else "var"
-    if declaration.type_ref is None:
-        return f"{keyword} {declaration.name} = {format_expression(declaration.initializer)}"
-    return f"{format_type(declaration.type_ref)} {declaration.name} = {format_expression(declaration.initializer)}"
+    if declaration.is_const:
+        prefix = f"const {declaration.name}"
+        if declaration.type_ref is not None:
+            prefix += f": {format_type(declaration.type_ref)}"
+    elif declaration.type_ref is not None:
+        prefix = f"{format_type(declaration.type_ref)} {declaration.name}"
+    else:
+        prefix = f"var {declaration.name}"
+    return f"{prefix} = {format_expression(declaration.initializer)}"
 
 
 def format_type(type_ref: TypeRef) -> str:

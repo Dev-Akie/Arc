@@ -1,6 +1,6 @@
 # Arc global implementation task tracker
 
-Date: 2026-11-30
+Date: 2026-12-05
 
 This tracker follows the latest supplied [`Arc.md`](../Arc.md). Global task
 numbers never restart. Part XXXI preserves Tasks 1–529, Parts XXXVI–XXXVIII
@@ -3205,3 +3205,25 @@ Python remains the temporary Stage0 bootstrap only. The reference evaluator is s
 Exact requirement (`Arc.md:8111`): “Add formatter idempotence tests: formatting an already formatted file changes nothing.” Status is `verified`. The dedicated tests load every current `.Arc` example under `examples/` (currently three) through `load_source_file`, format the canonical text twice, and compare exact UTF-8 bytes. Control-flow/nesting and normal/raw/interpolated/Unicode/character-literal inputs supplement the example corpus. Task129 focused tests pass 4/4; related Task127–129, compiler, source-loader/Task32, CI, and Tasks36–37 regressions pass 54/54; the complete suite passes 714 tests in 667.073 seconds (`OK`, no skips). The verified-state audit regression passes 1/1 in 54.364 seconds and classifies Task129 `verified`, Task130 `implemented_not_verified`, in the 770-record audit and 64-phase/860-card board. Docs links pass 267/54/0; Stage0, toolchain validation, compileall, and final diff checks pass. The initial raw-CRLF harness produced ARC100 and was corrected to use Task32's loader; no formatter source change was required. Task130 is next. Task25 remains verified from previous hosted evidence; no GitHub write or push was made in this turn.
 
 Task129's final audit and integrity gates pass. The separate `implemented_not_verified` entry above was superseded when the verified-state audit regression passed 1/1; the generated audit now classifies Task129 `verified` and Task130 `implemented_not_verified`.
+
+## Global Task 130 verified — 2026-12-05
+
+Exact requirement (`Arc.md:8112`): “Add formatter round-trip tests:
+formatting and reparsing preserves the AST.” Task130 is `verified` in the
+individual manifest and the generated 770-task audit. The dedicated suite
+compiles each input, formats with `format_source`, recompiles it, and compares
+`ast_to_data` projections that exclude source spans only. It discovers all
+three current reference examples through the canonical loader and covers
+documentation, typed const metadata, control flow, arrays, expressions,
+conversions, numeric bases, strings, interpolation, Unicode, and characters.
+
+Test-first failures found dropped documentation and typed-const mutability;
+both were corrected in `compiler/stage0/arc0/formatter.py`. Focused tests pass
+4/4; the related formatter/source/type/control-flow slice passes 55/55; the
+complete sanitized suite passes 718 tests in 743.524 seconds (`OK`, no skips).
+The sanitized audit regression passes 1/1 in 388.019 seconds. Final audit
+generation exits 0, producing 770 individual records and a 64-phase/860-task
+board with Task130 `verified` and Task131 `implemented_not_verified`.
+Documentation links pass 269/54/0; Stage0, toolchain validation, compileall,
+and final diff checks pass. Task131 is the next global task. Task56 remains
+`deferred`; Task812 remains `completed_out_of_sequence`.

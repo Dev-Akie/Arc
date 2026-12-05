@@ -1,0 +1,42 @@
+{
+  "schema": "arc-task-130-formatter-round-trip-v1",
+  "task": 130,
+  "definition": "Add formatter round-trip tests: formatting and reparsing preserves the AST.",
+  "status": "verified",
+  "requirements": {
+    "dedicated_ast_round_trip_acceptance_tests_exist": true,
+    "every_current_arc_reference_example_is_discovered": true,
+    "round_trip_compares_all_ast_fields_except_source_spans": true,
+    "reparsed_formatted_sources_have_no_errors": true,
+    "documentation_metadata_is_preserved": true,
+    "control_flow_expressions_and_literals_are_covered": true,
+    "examples_use_the_canonical_source_loader": true,
+    "task_129_idempotence_and_task_131_cli_scope_remain_separate": true
+  },
+  "implementation": {
+    "policy": "spec/formatter-round-trip.md",
+    "record": "docs/task-130-formatter-round-trip.md",
+    "tests": "tests/test_task_130_formatter_round_trip.py",
+    "formatter": "compiler/stage0/arc0/formatter.py",
+    "examples_glob": "examples/**/*.Arc",
+    "examples_current_count": 3,
+    "ast_projection": "compiler.stage0.arc0.ast.ast_to_data"
+  },
+  "verification": {
+    "test_first_red": "passed: current examples and numeric/conversion cases round-tripped, while the comprehensive AST comparison first found lost function/local documentation and then found typed const declarations changing is_const to false; both defects were fixed in formatter.py.",
+    "focused_tests": "passed: python -m unittest tests.test_task_130_formatter_round_trip -v; 4/4",
+    "related_regressions": "passed: Task127–130 formatter, Task33 lexical policy, Task42 type annotations, Tasks52–54 control flow, and Task109 variable declarations; 55 tests in 0.128s",
+    "full_suite": "passed: sanitized python -m unittest discover -s tests -q; 718 tests in 743.524s; OK with no skips",
+    "audit_generation": "passed: final ARC_CONTRIBUTOR_GATE=1 python scripts/generate_task_audit.py exited 0 with the evidence gate true; generated all 770 task records and the 64-phase/860-task board, classifying Task130 verified and Task131 implemented_not_verified. A source-line-wrap false negative in the first verified-state attempt was fixed by normalizing specification whitespace.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py; checked=269 local_links=54 errors=0",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; Python 3.13.17, status=bootstrap_compiler, native_output=false",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py; lock_valid=true errors=0; native x86-64 Linux/ELF assembler-linker unavailable on this Windows host",
+    "compileall": "passed: python -m compileall -q compiler scripts tests",
+    "git_diff_check": "passed: git diff --check and git diff --cached --check exited 0 after staging all 13 Task130 source, test, audit, tracker, and Arc.md files, including the final manifest evidence update"
+  },
+  "boundaries": [
+    "AST comparison excludes source spans only because formatting changes source positions.",
+    "Second-pass byte idempotence remains Task129; the arc fmt CLI contract remains Task131.",
+    "Python remains temporary Stage0; this task is not native compilation or Arc self-hosting."
+  ]
+}

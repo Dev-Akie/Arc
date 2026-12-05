@@ -1049,9 +1049,9 @@
       "task": 130,
       "definition": "Add formatter round-trip tests: formatting and reparsing preserves the AST.",
       "spec_source": "Arc.md:8112",
-      "status": "implemented_not_verified",
-      "evidence": "Formatter outputs are reparsed in existing feature tests.",
-      "limitation": "Task 130's AST-preserving round-trip contract remains a later, unverified task."
+      "status": "verified",
+      "evidence": "tests/test_task_130_formatter_round_trip.py compiles each source, formats it through format_source, recompiles it, and compares ast_to_data projections that omit source spans only. The suite discovers all current examples through load_source_file and covers documentation, control flow, expressions, arrays, conversions, numeric bases, strings, interpolation, Unicode, and character values; compiler/stage0/arc0/formatter.py now serializes attached /// documentation.",
+      "limitation": "This verifies AST structure and metadata round-trips for the current Stage 0 accepted example corpus and explicit supported-syntax cases. Task129 byte idempotence and Task131 CLI behavior remain separate; native compilation and self-hosting are not claimed."
     },
     {
       "task": 131,

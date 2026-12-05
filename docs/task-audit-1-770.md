@@ -1,6 +1,6 @@
 # Arc global roadmap audit: Tasks 1–770
 
-Date: 2026-11-30
+Date: 2026-12-05
 
 This audit is based on the latest supplied specification, now copied to
 [`Arc.md`](../Arc.md), the repository history, the source tree, the automated
@@ -2316,3 +2316,33 @@ Verified-state audit generation classifies Task128 `verified` and Task129 `imple
 **Status: `verified`.** Exact definition (`Arc.md:8111`): “Add formatter idempotence tests: formatting an already formatted file changes nothing.” Dedicated tests recursively cover all three current `.Arc` examples below `examples/`, loading through `load_source_file`, and assert equality of first/second UTF-8 output bytes. Additional coverage includes control flow, nesting, string modes, interpolation, Unicode, and escaped characters. Focused tests pass 4/4; related formatter/compiler/source-loader/CI regressions pass 54/54; the complete suite passes 714 tests in 667.073 seconds (`OK`, no skips). The verified-state audit regression passes 1/1 in 54.364 seconds; the generated audit records 770 tasks and the 64-phase/860-task board, classifying Task129 `verified` and Task130 `implemented_not_verified`. Docs links pass 267/54/0; Stage0, toolchain lock, compileall, and final diff checks pass. The raw-CRLF harness error was corrected to use the canonical loader; no formatter implementation code changed. Task130 is next globally. Task25 remains verified from prior hosted evidence; no new GitHub write or push occurred.
 
 The final audit now classifies Task129 `verified`. This supersedes the earlier preliminary-audit progress note in this section; Task130 remains `implemented_not_verified` and is the next global task.
+
+## Global Task 130 verified — 2026-12-05
+
+**Status: `verified`.** Exact definition (`Arc.md:8112`): “Add formatter
+round-trip tests: formatting and reparsing preserves the AST.” The dedicated
+tests compile each original input, format through `format_source`, recompile,
+and compare `ast_to_data` projections that omit source spans only. They
+dynamically discover all three current `.Arc` examples through
+`load_source_file`, and cover documentation metadata, typed const status,
+control flow, arrays, expressions, conversions, numeric bases, string forms,
+Unicode, and characters. The formatter now retains attached `///` comments
+and serializes typed const declarations without changing their mutability.
+
+Focused Task130 tests pass 4/4; related Task127–130, Task33, Task42, Tasks52–54,
+and Task109 regressions pass 55/55; the complete sanitized suite passes 718
+tests in 743.524 seconds (`OK`, no skips). The sanitized audit regression
+passes 1/1 in 388.019 seconds; the final verified-state generator exits 0 and
+emits all 770 task records and the 64-phase/860-task board, classifying
+Task130 `verified` and Task131 `implemented_not_verified`. Documentation links
+pass 269 checked / 54 local / 0 errors. Stage0 remains the temporary Python
+bootstrap (`native_output=false`); the toolchain lock validates, while native
+x86-64 Linux/ELF assembler/linker tools remain unavailable on Windows.
+`compileall` and final diff checks pass. This closes Task130 only; Task129's
+byte-idempotence requirement and Task131's `arc fmt` CLI contract remain
+separate. Task131 is next globally. Task56 remains `deferred`, and Task812
+remains `completed_out_of_sequence`.
+
+The preceding Task129 section is historical and describes the audit state at
+that milestone. The current generated audit and tracker classify Task130
+`verified`.
