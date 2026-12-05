@@ -1045,7 +1045,7 @@
         {
           "id": 137,
           "definition": "Enforce declaration-before-use if that is the frozen language rule.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8128
         },

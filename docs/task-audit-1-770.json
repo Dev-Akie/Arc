@@ -1105,9 +1105,9 @@
       "task": 137,
       "definition": "Enforce declaration-before-use if that is the frozen language rule.",
       "spec_source": "Arc.md:8128",
-      "status": "partially_implemented",
-      "evidence": "Declaration/name checks exist for the subset.",
-      "limitation": "The complete declaration-before-use policy is not formalized."
+      "status": "verified",
+      "evidence": "The verified Task50 binding policy freezes source-order visibility for local and module values; tests/test_task_137_declaration_before_use.py verifies ARC324 before declaration, distinct ARC353 self-initialization, and valid pre-registered function forward calls.",
+      "limitation": "Python remains temporary Stage0 and the evaluator is separate; Task137 makes no native-compilation or self-hosting claim."
     },
     {
       "task": 138,

@@ -1,0 +1,42 @@
+{
+  "schema": "arc-task-137-declaration-before-use-v1",
+  "task": 137,
+  "definition": "Enforce declaration-before-use if that is the frozen language rule.",
+  "status": "verified",
+  "implementation": {
+    "semantics": "compiler/stage0/arc0/semantics.py",
+    "tests": "tests/test_task_137_declaration_before_use.py",
+    "record": "docs/task-137-declaration-before-use.md",
+    "binding_policy": "spec/binding-policy.md"
+  },
+  "requirements": {
+    "verified_task50_policy_freezes_sequential_value_declarations": true,
+    "local_value_read_before_declaration_is_rejected": true,
+    "module_value_read_before_declaration_is_rejected": true,
+    "unknown_predeclaration_value_reports_arc324": true,
+    "self_initialization_keeps_arc353_distinct": true,
+    "function_forward_calls_remain_valid": true,
+    "authoritative_syntax_and_binding_policy_are_preserved": true,
+    "python_remains_temporary_stage0_and_evaluator_is_separate": true
+  },
+  "verification": {
+    "test_first_red": "passed: five Task137 acceptance tests ran before the record and manifest existed; four behavior tests passed, and the evidence-presence test failed on the missing Task137 record.",
+    "focused_tests": "passed: python -m unittest tests.test_task_137_declaration_before_use -v; 5 tests in 0.023 seconds, OK.",
+    "related_regressions": "passed: Task137 plus Tasks49/50/133/134 scope and initialization regression slice; 23 tests in 0.050 seconds, OK.",
+    "full_suite": "passed: after removing inherited GIT_CONFIG_* variables only from the test process, python -m unittest discover -s tests -q ran 744 tests in 703.702 seconds (OK).",
+    "audit_generation": "passed: sanitized verified-state python scripts/generate_task_audit.py emitted 770 individual task records and a 64-phase/860-task board with Task137 verified; the focused promoted-state roadmap audit test passed 1/1. The initial unsanitized Task30 nested gate failed from inherited GIT_CONFIG_*; the sanitized retry passed.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py; checked=276 local_links=55 errors=0.",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; Python 3.13.17, status=bootstrap_compiler, native_output=false.",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py; lock_valid=true, errors=0; native x86-64 Linux/ELF assembler/linker unavailable on Windows.",
+    "compileall": "passed: python -m compileall -q compiler tests scripts; exit 0.",
+    "git_diff_check": "passed: git diff --check; exit 0 after normalizing trailing blank lines in the three appended audit/roadmap files."
+  },
+  "boundaries": [
+    "Task 50 is authoritative for sequential local and module-level value declarations.",
+    "Function signatures remain visible before their textual declaration because they use the separate pre-registered function namespace.",
+    "A self-read during initialization remains ARC353; ordinary predeclaration reads report ARC324.",
+    "No syntax, type-system, or language-policy change is made by Task137.",
+    "Python remains temporary Stage 0; the reference evaluator remains separate from compiler/native compilation.",
+    "No native compilation or Arc self-hosting is claimed."
+  ]
+}

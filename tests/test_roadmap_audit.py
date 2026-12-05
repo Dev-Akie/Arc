@@ -997,6 +997,18 @@ class RoadmapAuditTests(unittest.TestCase):
         else:
             self.assertEqual(task134_record["status"], task134_manifest["status"])
             self.assertIn("remains unverified", task134_record["limitation"])
+        self.assertEqual(document["records"][136]["task"], 137)
+        task137_manifest = json.loads((ROOT / "docs" / "task-137-declaration-before-use.json").read_text(encoding="utf-8"))
+        task137_record = document["records"][136]
+        if task137_manifest["status"] == "verified":
+            self.assertEqual(task137_record["status"], "verified")
+            self.assertIn("tests/test_task_137_declaration_before_use.py", task137_record["evidence"])
+            self.assertIn("ARC324", task137_record["evidence"])
+            self.assertIn("ARC353", task137_record["evidence"])
+            self.assertIn("forward calls", task137_record["evidence"])
+        else:
+            self.assertEqual(task137_record["status"], task137_manifest["status"])
+            self.assertIn("remains unverified", task137_record["limitation"])
         self.assertEqual(document["records"][15]["status"], "verified")
         self.assertEqual(document["records"][16]["status"], "verified")
         self.assertEqual(document["records"][17]["status"], "verified")

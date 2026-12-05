@@ -927,7 +927,7 @@ Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 - Source: `Arc.md:8127`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 137: `partially_implemented`
+### Task 137: `verified`
 
 - Definition: Enforce declaration-before-use if that is the frozen language rule.
 - Source: `Arc.md:8128`
