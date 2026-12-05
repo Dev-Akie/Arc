@@ -16597,3 +16597,35 @@ and diff checks pass. This is JSON reporting in the temporary Python Stage0
 bootstrap. It does not claim native compilation; the reference evaluator stays
 separate, and the Arc-written self-hosted compiler remains incomplete. Global
 Task127 is next.
+
+## Repository implementation evidence: Global Task 127
+
+This non-normative implementation record preserves the exact Task127
+requirement above: “Implement a canonical formatter for whitespace,
+indentation, braces, and semicolon placement.” Task127 is `verified` in its
+individual manifest and the generated global audit. The existing formatter
+implementation is in
+`compiler/stage0/arc0/formatter.py`; its canonical layout contract is
+`spec/formatter-style.md`, and exact-output acceptance tests are in
+`tests/test_task_127_canonical_formatter.py`.
+
+The focused Task127 tests pass 3/3; the compiler/formatter and syntax
+regression slice passes 79/79. The final complete unguarded suite passes 705 tests in
+719.956 seconds (`OK`) with no skips. An earlier attempt failed four
+clean-checkout/reproducibility checks because malformed inherited
+`GIT_CONFIG_*` overrides broke temporary Git initialization; the same suite
+passed after removing those process-local overrides, without source changes.
+Documentation links pass 263 checked / 54 local / 0 errors; Stage0 reports
+Python 3.13.17 and `native_output=false`; the toolchain lock is valid with the
+native x86-64 Linux/ELF assembler-linker unavailable on this Windows host; and
+`compileall` passes. Verified-state audit generation exits 0, writes all 770
+task records and the 64-phase/860-task board, and classifies Task127
+`verified`; the staged `git diff --check` passes.
+
+The style contract covers canonical whitespace, four-space indentation,
+brace layout, top-level spacing, final newline, and grammar-specific
+semicolons. Tasks128–131 remain separately classified and are not satisfied
+by this layout evidence. Python remains temporary Stage0, the reference
+evaluator remains separate, and native compilation/self-hosting are not
+claimed. Global Task128 is next; its semantic and string-content requirements
+remain separately unverified.

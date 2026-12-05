@@ -1,0 +1,35 @@
+{
+  "schema": "arc-task-127-canonical-formatter-v1",
+  "task": 127,
+  "definition": "Implement a canonical formatter for whitespace, indentation, braces, and semicolon placement.",
+  "status": "verified",
+  "requirements": {
+    "canonical_whitespace_and_indentation": true,
+    "canonical_brace_layout_for_supported_blocks": true,
+    "canonical_statement_and_compound_semicolon_placement": true,
+    "canonical_top_level_spacing_and_final_newline": true,
+    "golden_output_tests_cover_declarations_and_control_flow": true
+  },
+  "implementation": {
+    "formatter": "compiler/stage0/arc0/formatter.py",
+    "style_policy": "spec/formatter-style.md",
+    "tests": "tests/test_task_127_canonical_formatter.py"
+  },
+  "verification": {
+    "test_first_red": "passed: initial evidence assertion failed because the Task 127 record was missing; after creating it, one run found a wrapped-definition assertion, corrected by normalizing Markdown whitespace",
+    "focused_tests": "passed: 3 Task 127 canonical formatter tests",
+    "related_regressions": "passed: 79 tests across Task 127, compiler, Task 26, Tasks 36–37, Tasks 51–55, and Task 111",
+    "full_suite": "passed: final python -m unittest discover -s tests -q; 705 tests in 719.956 seconds; OK with no skips. An earlier contaminated-environment attempt failed 4 Git clean-checkout/reproducibility checks due inherited malformed GIT_CONFIG_* values; sanitized reruns passed after removing those process-local overrides",
+    "audit_generation": "passed: sanitized ARC_CONTRIBUTOR_GATE=1 python scripts/generate_task_audit.py exited 0, wrote 770 individual task records and the 64-phase/860-task board, and classified Task 127 verified and Task 128 implemented_not_verified; the 8-test Task127 plus roadmap-audit regression also passed",
+    "documentation_links": "passed: checked=263 local_links=54 errors=0",
+    "stage0_manifest": "passed: Python 3.13.17, status=bootstrap_compiler, native_output=false",
+    "toolchain_lock": "passed: lock_valid=true errors=0; native x86-64 Linux/ELF assembler-linker unavailable on this Windows host",
+    "compileall": "passed: python -m compileall -q compiler scripts tests",
+    "git_diff_check": "passed: git diff --cached --check reported no whitespace errors"
+  },
+  "boundaries": [
+    "Formatting coverage is bounded by syntax accepted by the temporary Python Stage 0 front end.",
+    "Task 128 semantics and string-content preservation, Task 129 idempotence, Task 130 AST round-trip, and Task 131 CLI acceptance remain separate.",
+    "Python remains the temporary Stage 0 bootstrap; the reference evaluator remains separate from compiler/native behavior; native compilation and Arc self-hosting are not claimed complete."
+  ]
+}

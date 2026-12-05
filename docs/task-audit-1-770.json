@@ -1025,41 +1025,41 @@
       "task": 127,
       "definition": "Implement a canonical formatter for whitespace, indentation, braces, and semicolon placement.",
       "spec_source": "Arc.md:8109",
-      "status": "implemented_not_verified",
-      "evidence": "Formatter, idempotence, reparsing, and fmt CLI coverage exist.",
-      "limitation": "Full semantic round-trip and diagnostic regression coverage is incomplete."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/formatter.py formats the supported Stage 0 AST with canonical whitespace, four-space block indentation, brace layout, and grammar-specific semicolon placement; spec/formatter-style.md freezes the output style, and tests/test_task_127_canonical_formatter.py asserts exact golden output for declarations, nested blocks, conditionals, switch, and loops.",
+      "limitation": "This verifies canonical layout for programs accepted by the temporary Stage 0 formatter. Semantic and string-content preservation, whole-corpus idempotence, AST round-trip, and fmt CLI contracts remain separate Tasks 128–131."
     },
     {
       "task": 128,
       "definition": "Ensure formatting preserves program semantics and does not silently alter string contents.",
       "spec_source": "Arc.md:8110",
       "status": "implemented_not_verified",
-      "evidence": "Formatter, idempotence, reparsing, and fmt CLI coverage exist.",
-      "limitation": "Full semantic round-trip and diagnostic regression coverage is incomplete."
+      "evidence": "The formatter renders AST expression and literal nodes for the Stage 0 subset.",
+      "limitation": "Task 128's semantic-preservation and string-content acceptance remains unverified."
     },
     {
       "task": 129,
       "definition": "Add formatter idempotence tests: formatting an already formatted file changes nothing.",
       "spec_source": "Arc.md:8111",
       "status": "implemented_not_verified",
-      "evidence": "Formatter, idempotence, reparsing, and fmt CLI coverage exist.",
-      "limitation": "Full semantic round-trip and diagnostic regression coverage is incomplete."
+      "evidence": "A narrow formatter idempotence check exists in tests/test_compiler.py.",
+      "limitation": "Task 129's dedicated acceptance across the required formatter inputs remains unverified and is a later task."
     },
     {
       "task": 130,
       "definition": "Add formatter round-trip tests: formatting and reparsing preserves the AST.",
       "spec_source": "Arc.md:8112",
       "status": "implemented_not_verified",
-      "evidence": "Formatter, idempotence, reparsing, and fmt CLI coverage exist.",
-      "limitation": "Full semantic round-trip and diagnostic regression coverage is incomplete."
+      "evidence": "Formatter outputs are reparsed in existing feature tests.",
+      "limitation": "Task 130's AST-preserving round-trip contract remains a later, unverified task."
     },
     {
       "task": 131,
       "definition": "Add `arc fmt --check` and `arc fmt` commands.",
       "spec_source": "Arc.md:8113",
       "status": "implemented_not_verified",
-      "evidence": "Formatter, idempotence, reparsing, and fmt CLI coverage exist.",
-      "limitation": "Full semantic round-trip and diagnostic regression coverage is incomplete."
+      "evidence": "The Stage 0 CLI contains fmt and --check paths.",
+      "limitation": "Task 131's dedicated command acceptance remains unverified and is a later task."
     },
     {
       "task": 132,

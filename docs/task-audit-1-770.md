@@ -2289,3 +2289,18 @@ and distinguishes it from the earlier protected-branch observation at
 `f3b97ead7392dba32791bfeb5e89af9576c7fd68`. Task127 is next globally. Python
 remains temporary Stage0, the reference evaluator remains separate, and native
 compilation and self-hosting are not claimed complete.
+
+## Current Global Task 127 status — 2026-12-05
+
+The individual record for Task127 is entry 127 in
+[`task-audit-1-770.json`](task-audit-1-770.json). Its exact requirement is
+preserved at `Arc.md:8109`. The existing AST formatter is covered by exact
+golden-output tests and `spec/formatter-style.md`; focused tests pass 3/3 and
+related formatter/compiler/syntax tests pass 79/79. The full unguarded suite
+passes 705 tests in 719.956 seconds (`OK`) after clearing malformed inherited
+Git config overrides that had caused four clean-checkout tests to fail in an
+initial attempt. Docs (263 files, 54 local links, 0 errors), Stage0, toolchain,
+compileall, and staged diff checks pass. Verified-state audit generation exits
+0 and writes 770 records plus the 64-phase/860-card board, classifying
+Task127 `verified` and Task128 `implemented_not_verified`. This does not
+promote Tasks128–131.

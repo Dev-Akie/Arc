@@ -863,7 +863,7 @@ Source: Part XXXI, `Arc.md:8100`. Task cards 122–132; 11 cards.
 - Source: `Arc.md:8108`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 127: `implemented_not_verified`
+### Task 127: `verified`
 
 - Definition: Implement a canonical formatter for whitespace, indentation, braces, and semicolon placement.
 - Source: `Arc.md:8109`

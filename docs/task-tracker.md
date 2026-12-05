@@ -3167,3 +3167,27 @@ specifications are unchanged. Python remains the temporary Stage0 bootstrap,
 the reference evaluator remains separate, and native compilation and Arc
 self-hosting remain incomplete. Task126's verification record is included in
 the task commit; Task127 remains next and has not started.
+
+## Global Task 127 verified — 2026-12-05
+
+Exact requirement (`Arc.md:8109`): “Implement a canonical formatter for
+whitespace, indentation, braces, and semicolon placement.” The existing
+`compiler/stage0/arc0/formatter.py` implementation was preserved. The new
+`spec/formatter-style.md`, Task127 evidence record/manifest, and exact-output
+tests specify and exercise canonical top-level spacing, four-space nested
+indentation, brace layout, and semicolon placement for declarations, nested
+blocks, if/else, switch, repeat, while, and do-while forms.
+
+The focused suite passes 3/3; the compiler/formatter/syntax regression slice
+passes 79/79. The final unguarded complete suite passes 705 tests in 719.956 seconds
+(`OK`) with no skips. Its first attempt had four clean-checkout failures from
+malformed inherited `GIT_CONFIG_*` values; rerunning after removing those
+process-local overrides passed without changing source. Documentation links
+pass 263/54/0; Stage0 remains Python 3.13.17 with `native_output=false`;
+toolchain validation passes while the native Linux/ELF linker path remains
+blocked on Windows; and compileall passes. Task127 is `verified` after
+`ARC_CONTRIBUTOR_GATE=1 python scripts/generate_task_audit.py` exited 0, wrote
+770 individual task records and the 64-phase/860-card board, and classified
+Task127 `verified`; the staged `git diff --check` passes. Task128 is next
+globally and remains `implemented_not_verified`. Task56 remains explicitly
+deferred, and Task812 remains `completed_out_of_sequence`.
