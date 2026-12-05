@@ -1103,6 +1103,19 @@ class RoadmapAuditTests(unittest.TestCase):
         else:
             self.assertEqual(task144_record["status"], task144_manifest["status"])
             self.assertIn("remains unverified", task144_record["limitation"])
+        self.assertEqual(document["records"][144]["task"], 145)
+        self.assertEqual(document["records"][144]["definition"], "Validate switch options, duplicates, default count, and option value compatibility.")
+        task145_manifest = json.loads((ROOT / "docs" / "task-145-switch-validation.json").read_text(encoding="utf-8"))
+        task145_record = document["records"][144]
+        if task145_manifest["status"] == "verified":
+            self.assertEqual(task145_record["status"], "verified")
+            self.assertIn("tests/test_task_145_switch_validation.py", task145_record["evidence"])
+            self.assertIn("ARC230/ARC262", task145_record["evidence"])
+            self.assertIn("ARC313", task145_record["evidence"])
+            self.assertIn("ARC314", task145_record["evidence"])
+        else:
+            self.assertEqual(task145_record["status"], task145_manifest["status"])
+            self.assertIn("remains unverified", task145_record["limitation"])
         self.assertEqual(document["records"][15]["status"], "verified")
         self.assertEqual(document["records"][16]["status"], "verified")
         self.assertEqual(document["records"][17]["status"], "verified")

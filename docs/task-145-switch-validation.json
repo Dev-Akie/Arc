@@ -1,0 +1,51 @@
+{
+  "schema": "arc-task-145-switch-validation-v1",
+  "task": 145,
+  "definition": "Validate switch options, duplicates, default count, and option value compatibility.",
+  "status": "verified",
+  "implementation": {
+    "parser": "compiler/stage0/arc0/parser.py",
+    "checker": "compiler/stage0/arc0/semantics.py",
+    "switchPolicy": "spec/control-flow-policy.md",
+    "grammar": "spec/Arc.ebnf",
+    "tests": "tests/test_task_145_switch_validation.py",
+    "record": "docs/task-145-switch-validation.md"
+  },
+  "requirements": {
+    "compatible_option_values_are_accepted": true,
+    "same_typed_expression_patterns_remain_allowed": true,
+    "zero_or_one_default_is_accepted": true,
+    "duplicate_defaults_report_arc230": true,
+    "options_after_default_report_arc262": true,
+    "duplicate_static_literal_patterns_report_arc314": true,
+    "pattern_types_must_match_switch_expression_arc313": true,
+    "non_boolean_option_guards_report_arc348": true,
+    "frozen_task53_policy_and_arc_grammar_remain_unchanged": true,
+    "task143_and_task144_behavior_remain_separate": true,
+    "python_stage0_and_reference_evaluator_boundaries_preserved": true
+  },
+  "tests": {
+    "file": "tests/test_task_145_switch_validation.py",
+    "focused_count": 10,
+    "relatedModules": [
+      "tests.test_task_53_switch_policy",
+      "tests.test_task_113_switch_parsing",
+      "tests.test_task_143_loop_only_transfers",
+      "tests.test_task_144_return_validation"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed: all eight switch behavior tests passed; evidence tests failed before the Task145 record and manifest existed.",
+    "focused_tests": "passed: 10/10 Task145 acceptance tests in 0.030s.",
+    "related_regressions": "passed: 61/61 Task145, Tasks53/54/113/142/143/144, and the exact 1–770 audit-row regression in 0.125s.",
+    "full_suite": "passed: sanitized python -m unittest discover -s tests -q ran 811 tests in 1331.448s and returned OK, including the Task30 clean-clone/reproducibility gate.",
+    "audit_generation_initial_attempt": "failed: the first complete run had three failures while the nested Task30 reproduction gate checked generated audit evidence. Diagnosis isolated the generated Task144 row missing its explicit tests/test_task_144_return_validation.py path. The generator evidence strings for Tasks144 and145 were corrected; a 12-test direct audit/evidence regression batch passed, and the subsequent complete suite passed 811/811.",
+    "audit_generation": "passed: pre-promotion generation emitted 770 task records and a 64-phase/860-task board with Task145 implemented_not_verified; post-promotion generation emitted 770 records and the same synchronized board with Task145 verified. The promoted-state Task145/audit regression batch passed 12/12 in 494.885s.",
+    "documentation_links": "passed: scripts/check_documentation_links.py checked 285 Markdown files and 55 local links with 0 errors.",
+    "stage0_manifest": "passed: scripts/build_stage0.py --check reports bootstrap_compiler, Python 3.13.17, 19 source files, and native_output=false.",
+    "toolchain_lock": "passed: scripts/validate_toolchain_lock.py reports lock_valid=true and errors=[]; native x86-64 Linux/ELF remains blocked on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "edition_freeze": "passed: scripts/check_edition_freeze.py verifies Arc 0.1 and all 18 frozen files; conformance remains not_yet_passed.",
+    "git_diff_check": "passed: final git diff --check returned exit code 0 after manifest promotion, generated audit/board, Arc.md, and task-tracker updates."
+  }
+}

@@ -5675,6 +5675,117 @@ def task_144_manifest_is_verified() -> bool:
     )
 
 
+TASK_145_MANIFEST = ROOT / "docs" / "task-145-switch-validation.json"
+TASK_145_RECORD = ROOT / "docs" / "task-145-switch-validation.md"
+TASK_145_TESTS = ROOT / "tests" / "test_task_145_switch_validation.py"
+TASK_145_SEMANTICS = ROOT / "compiler" / "stage0" / "arc0" / "semantics.py"
+TASK_145_PARSER = ROOT / "compiler" / "stage0" / "arc0" / "parser.py"
+TASK_145_SWITCH_POLICY = ROOT / "spec" / "control-flow-policy.md"
+TASK_145_DEFINITION = "Validate switch options, duplicates, default count, and option value compatibility."
+
+
+def task_145_declared_status() -> str:
+    """Read Task145's status without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_145_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_145_focused_tests() -> None:
+    """Run Task145's switch option, duplicate, default, and compatibility corpus."""
+    required = (
+        TASK_145_MANIFEST,
+        TASK_145_RECORD,
+        TASK_145_TESTS,
+        TASK_145_SEMANTICS,
+        TASK_145_PARSER,
+        TASK_145_SWITCH_POLICY,
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task145 requires switch validation, frozen policy, acceptance tests, and records")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_145_switch_validation", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task145 switch validation tests failed\n" + details)
+
+
+def task_145_manifest_is_verified() -> bool:
+    """Require direct checker/parser, frozen policy, test, and verification evidence."""
+    try:
+        manifest = json.loads(TASK_145_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_145_RECORD.read_text(encoding="utf-8").split()).lower()
+        semantics = TASK_145_SEMANTICS.read_text(encoding="utf-8")
+        parser = TASK_145_PARSER.read_text(encoding="utf-8")
+        switch_policy = " ".join(TASK_145_SWITCH_POLICY.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_145_TESTS.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-145-switch-validation-v1"
+        and manifest.get("task") == 145
+        and manifest.get("definition") == TASK_145_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(value is True for value in requirements.values())
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red",
+            "focused_tests",
+            "related_regressions",
+            "full_suite",
+            "audit_generation",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+            "edition_freeze",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_145_DEFINITION.lower() in record
+        and all(code.lower() in record for code in ("ARC230", "ARC262", "ARC313", "ARC314", "ARC348"))
+        and 'if not same_type(pattern_type, switch_type):' in semantics
+        and 'self.diagnostics.add("ARC313"' in semantics
+        and 'if key is not None and key in seen:' in semantics
+        and 'self.diagnostics.add("ARC314"' in semantics
+        and "key = self.constant_key(pattern)" in semantics
+        and "if isinstance(expression, Literal):" in semantics
+        and 'self.fail(self.peek(), "ARC262"' in parser
+        and 'self.fail(self.peek(), "ARC230"' in parser
+        and "self.require_bool(guard_type, option.guard.span, \"switch guard\")" in semantics
+        and "option clauses precede the optional single `default` clause" in switch_policy
+        and "static duplicate pattern values report `arc314`" in switch_policy
+        and "duplicate defaults report `arc230`" in switch_policy
+        and "an option after default reports `arc262`" in switch_policy
+        and "incompatible pattern types report `arc313`" in switch_policy
+        and "a non-boolean guard reports `arc348`" in switch_policy
+        and manifest.get("tests", {}).get("focused_count") == 10
+        and all(name in tests for name in (
+            "test_compatible_int_and_string_option_values_are_accepted",
+            "test_same_typed_nonconstant_option_expression_remains_valid",
+            "test_switch_accepts_zero_or_one_default",
+            "test_duplicate_literal_patterns_within_and_across_options_report_arc314",
+            "test_option_pattern_types_must_match_switch_value_type",
+            "test_duplicate_default_is_rejected_with_arc230",
+            "test_option_after_default_is_rejected_with_arc262",
+            "test_non_boolean_option_guard_is_rejected_with_arc348",
+        ))
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -7826,7 +7937,7 @@ def classify(
             144,
             144,
             "verified",
-            "Checker.check_statement rejects returns without an active function using ARC309 and checks bare/value returns against the declared return type using ARC310–ARC312; Task144 acceptance tests exercise parser context, valid int/string/void returns, nested function-body returns, and each mismatch diagnostic.",
+            "Checker.check_statement rejects returns without an active function using ARC309 and checks bare/value returns against the declared return type using ARC310–ARC312; tests/test_task_144_return_validation.py exercises parser context, valid int/string/void returns, nested function-body returns, and each mismatch diagnostic.",
             "Task144 verifies function return context and declared result types; Task145 switch-option validation remains separate.",
         )
     else:
@@ -7843,7 +7954,29 @@ def classify(
             "Stage0 has an active-function guard and stable ARC309–ARC312 return-context/type diagnostics, with direct Task144 acceptance tests.",
             "Task144 remains unverified until its context/type cases and focused, related, full-suite, audit, documentation, Stage0/toolchain, compileall, edition-freeze, and integrity gates pass.",
         )
-    apply_range(records, 145, 145, "implemented_not_verified", "switch validation exists for the subset.", "Full rule and fixture coverage is incomplete.")
+    if task_145_manifest_is_verified():
+        apply_range(
+            records,
+            145,
+            145,
+            "verified",
+            "The parser enforces the single final default clause with ARC230/ARC262; the checker verifies exact option type compatibility with ARC313, static literal duplicates with ARC314, and boolean guards with ARC348. tests/test_task_145_switch_validation.py covers valid zero/one-default switches, compatible literals and a typed dynamic expression, duplicate values within/across clauses, incompatible types, duplicate/order errors, and invalid guards.",
+            "Task145 verifies the frozen Task53 switch contract; Task146's broader semantic fixture matrix remains separate.",
+        )
+    else:
+        status = task_145_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        if status == "not_started":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            145,
+            145,
+            status,
+            "Existing parser/checker paths implement switch order/default, pattern-type, duplicate-literal, and guard checks; Task145-specific acceptance tests cover each behavior.",
+            "Task145 remains unverified until switch validation cases and focused, related, full-suite, audit, documentation, Stage0/toolchain, compileall, edition-freeze, and integrity gates pass.",
+        )
     apply_range(records, 146, 146, "partially_implemented", "Positive/negative semantic fixtures exist.", "There is no fixture for every semantic rule.")
     apply_range(records, 147, 147, "not_started", "No property-based scope/symbol-table test exists.")
 
@@ -8016,6 +8149,7 @@ def main() -> int:
     verify_task_142_focused_tests()
     verify_task_143_focused_tests()
     verify_task_144_focused_tests()
+    verify_task_145_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

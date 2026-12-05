@@ -1162,16 +1162,16 @@
       "definition": "Validate `return` only inside function bodies and match the declared return type.",
       "spec_source": "Arc.md:8135",
       "status": "verified",
-      "evidence": "Checker.check_statement rejects returns without an active function using ARC309 and checks bare/value returns against the declared return type using ARC310–ARC312; Task144 acceptance tests exercise parser context, valid int/string/void returns, nested function-body returns, and each mismatch diagnostic.",
+      "evidence": "Checker.check_statement rejects returns without an active function using ARC309 and checks bare/value returns against the declared return type using ARC310–ARC312; tests/test_task_144_return_validation.py exercises parser context, valid int/string/void returns, nested function-body returns, and each mismatch diagnostic.",
       "limitation": "Task144 verifies function return context and declared result types; Task145 switch-option validation remains separate."
     },
     {
       "task": 145,
       "definition": "Validate switch options, duplicates, default count, and option value compatibility.",
       "spec_source": "Arc.md:8136",
-      "status": "implemented_not_verified",
-      "evidence": "switch validation exists for the subset.",
-      "limitation": "Full rule and fixture coverage is incomplete."
+      "status": "verified",
+      "evidence": "The parser enforces the single final default clause with ARC230/ARC262; the checker verifies exact option type compatibility with ARC313, static literal duplicates with ARC314, and boolean guards with ARC348. tests/test_task_145_switch_validation.py covers valid zero/one-default switches, compatible literals and a typed dynamic expression, duplicate values within/across clauses, incompatible types, duplicate/order errors, and invalid guards.",
+      "limitation": "Task145 verifies the frozen Task53 switch contract; Task146's broader semantic fixture matrix remains separate."
     },
     {
       "task": 146,
