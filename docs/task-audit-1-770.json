@@ -1041,9 +1041,9 @@
       "task": 129,
       "definition": "Add formatter idempotence tests: formatting an already formatted file changes nothing.",
       "spec_source": "Arc.md:8111",
-      "status": "implemented_not_verified",
-      "evidence": "A narrow formatter idempotence check exists in tests/test_compiler.py.",
-      "limitation": "Task 129's dedicated acceptance across the required formatter inputs remains unverified and is a later task."
+      "status": "verified",
+      "evidence": "tests/test_task_129_formatter_idempotence.py dynamically loads every current examples/**/*.Arc file through load_source_file, formats the canonical text twice, and asserts exact UTF-8 byte equality; dedicated inputs cover control flow, nested blocks, strings, Unicode, interpolation, and escaped characters. spec/formatter-idempotence.md and docs/task-129-formatter-idempotence.md define and record the Task129 contract.",
+      "limitation": "This verifies second-pass byte idempotence for the current runnable example corpus and focused syntax/literal inputs. Task130 AST round-trip and Task131 CLI behavior remain separate; native compilation and self-hosting are not claimed."
     },
     {
       "task": 130,

@@ -875,7 +875,7 @@ Source: Part XXXI, `Arc.md:8100`. Task cards 122–132; 11 cards.
 - Source: `Arc.md:8110`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 129: `implemented_not_verified`
+### Task 129: `verified`
 
 - Definition: Add formatter idempotence tests: formatting an already formatted file changes nothing.
 - Source: `Arc.md:8111`

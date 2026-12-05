@@ -1,0 +1,38 @@
+{
+  "schema": "arc-task-129-formatter-idempotence-v1",
+  "task": 129,
+  "definition": "Add formatter idempotence tests: formatting an already formatted file changes nothing.",
+  "status": "verified",
+  "requirements": {
+    "dedicated_idempotence_acceptance_tests_exist": true,
+    "every_current_arc_reference_example_is_discovered": true,
+    "first_and_second_output_utf8_bytes_match": true,
+    "control_flow_and_nested_blocks_are_covered": true,
+    "normal_raw_interpolated_unicode_and_character_literals_are_covered": true,
+    "example_sources_use_the_canonical_source_loader": true
+  },
+  "implementation": {
+    "policy": "spec/formatter-idempotence.md",
+    "record": "docs/task-129-formatter-idempotence.md",
+    "tests": "tests/test_task_129_formatter_idempotence.py",
+    "examples_glob": "examples/**/*.Arc",
+    "examples_current_count": 3
+  },
+  "verification": {
+    "test_first_red": "passed: the initial run failed for missing Task129 evidence and exposed that raw CRLF bytes passed directly to format_source produce ARC100; the test now uses load_source_file per the authoritative source policy. A later evidence assertion was aligned to the exact idempotence/second-time wording in the policy. No formatter implementation change was needed.",
+    "focused_tests": "passed: python -m unittest tests.test_task_129_formatter_idempotence -v; 4/4",
+    "related_regressions": "passed: 54 tests across Tasks 127–129, compiler formatter, source loader/Task 32, Task 26 CI, and Tasks 36–37",
+    "full_suite": "passed: sanitized python -m unittest discover -s tests -q; 714 tests in 667.073s; OK with no skips",
+    "audit_generation": "passed: ARC_CONTRIBUTOR_GATE=1 python -m unittest tests.test_roadmap_audit.RoadmapAuditTests.test_generator_requires_focused_task_16_task_21_and_task_23_tests_before_verified_audit -v; 1/1 in 54.364s. Its generator emitted 770 records plus the 64-phase/860-task board with Task129 verified and Task130 implemented_not_verified.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py; checked=267 local_links=54 errors=0",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; Python 3.13.17, status=bootstrap_compiler, native_output=false",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py; lock_valid=true errors=0; native x86-64 Linux/ELF assembler-linker unavailable on this Windows host",
+    "compileall": "passed: python -m compileall -q compiler scripts tests",
+    "git_diff_check": "passed: final post-audit git diff --check and git diff --cached --check exited 0 after staging all Task129 repository records; no whitespace errors"
+  },
+  "boundaries": [
+    "The tests verify byte-identical formatter output on a second pass; AST round-trip remains Task 130.",
+    "The tests do not define the fmt CLI contract; that remains Task 131.",
+    "Python remains temporary Stage 0 and this is not native compilation or Arc self-hosting."
+  ]
+}

@@ -978,7 +978,7 @@
         {
           "id": 129,
           "definition": "Add formatter idempotence tests: formatting an already formatted file changes nothing.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8111
         },

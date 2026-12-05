@@ -4264,6 +4264,98 @@ def task_128_manifest_is_verified() -> bool:
     )
 
 
+TASK_129_MANIFEST = ROOT / "docs" / "task-129-formatter-idempotence.json"
+TASK_129_RECORD = ROOT / "docs" / "task-129-formatter-idempotence.md"
+TASK_129_SPEC = ROOT / "spec" / "formatter-idempotence.md"
+TASK_129_TESTS = ROOT / "tests" / "test_task_129_formatter_idempotence.py"
+TASK_129_DEFINITION = (
+    "Add formatter idempotence tests: formatting an already formatted file "
+    "changes nothing."
+)
+
+
+def task_129_declared_status() -> str:
+    """Read Task 129's status without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_129_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_129_focused_tests() -> None:
+    """Run Task 129's idempotence corpus before generating audit output."""
+    required = (TASK_129_MANIFEST, TASK_129_RECORD, TASK_129_SPEC, TASK_129_TESTS)
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task 129 requires its idempotence policy, manifest, record, and focused tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_129_formatter_idempotence", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task 129 formatter idempotence tests failed\n" + details)
+
+
+def task_129_manifest_is_verified() -> bool:
+    """Require whole-example byte-idempotence tests and complete Task 129 evidence."""
+    try:
+        manifest = json.loads(TASK_129_MANIFEST.read_text(encoding="utf-8"))
+        record = TASK_129_RECORD.read_text(encoding="utf-8")
+        specification = TASK_129_SPEC.read_text(encoding="utf-8").lower()
+        tests = TASK_129_TESTS.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    try:
+        example_count = len(list((ROOT / "examples").rglob("*.Arc")))
+    except OSError:
+        return False
+    return (
+        manifest.get("schema") == "arc-task-129-formatter-idempotence-v1"
+        and manifest.get("task") == 129
+        and manifest.get("definition") == TASK_129_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(requirements.get(key) is True for key in (
+            "dedicated_idempotence_acceptance_tests_exist",
+            "every_current_arc_reference_example_is_discovered",
+            "first_and_second_output_utf8_bytes_match",
+            "control_flow_and_nested_blocks_are_covered",
+            "normal_raw_interpolated_unicode_and_character_literals_are_covered",
+            "example_sources_use_the_canonical_source_loader",
+        ))
+        and all("passed" in verification.get(key, "") for key in (
+            "focused_tests",
+            "related_regressions",
+            "full_suite",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+        ))
+        and verification.get("git_diff_check", "").startswith("passed")
+        and TASK_129_DEFINITION in " ".join(record.split())
+        and example_count > 0
+        and manifest.get("implementation", {}).get("examples_current_count") == example_count
+        and all(term in specification for term in (
+            "idempotence", "beginner reference example", "utf-8 bytes", "load_source_file"
+        ))
+        and 'rglob("*.Arc")' in tests
+        and "load_source_file(path).text" in tests
+        and 'second.encode("utf-8"), first.encode("utf-8")' in tests
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -6113,7 +6205,27 @@ def classify(
             "The formatter and Task 128 semantic-preservation artifacts/tests exist for the Stage 0 subset." if status != "not_started" else "No Task 128 semantic-preservation evidence is recorded.",
             "Task 128 remains unverified until reference-result/string-content tests, the full suite, generated audit, documentation, Stage 0/toolchain, and integrity gates pass.",
         )
-    apply_range(records, 129, 129, "implemented_not_verified", "A narrow formatter idempotence check exists in tests/test_compiler.py.", "Task 129's dedicated acceptance across the required formatter inputs remains unverified and is a later task.")
+    if task_129_manifest_is_verified():
+        apply_range(
+            records,
+            129,
+            129,
+            "verified",
+            "tests/test_task_129_formatter_idempotence.py dynamically loads every current examples/**/*.Arc file through load_source_file, formats the canonical text twice, and asserts exact UTF-8 byte equality; dedicated inputs cover control flow, nested blocks, strings, Unicode, interpolation, and escaped characters. spec/formatter-idempotence.md and docs/task-129-formatter-idempotence.md define and record the Task129 contract.",
+            "This verifies second-pass byte idempotence for the current runnable example corpus and focused syntax/literal inputs. Task130 AST round-trip and Task131 CLI behavior remain separate; native compilation and self-hosting are not claimed.",
+        )
+    else:
+        status = task_129_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            129,
+            129,
+            status,
+            "Dedicated formatter idempotence tests and evidence exist." if status != "not_started" else "No Task129 formatter idempotence tests are recorded.",
+            "Task129 remains unverified until all current Arc examples, the dedicated syntax/literal cases, complete suite, audit, and integrity gates pass.",
+        )
     apply_range(records, 130, 130, "implemented_not_verified", "Formatter outputs are reparsed in existing feature tests.", "Task 130's AST-preserving round-trip contract remains a later, unverified task.")
     apply_range(records, 131, 131, "implemented_not_verified", "The Stage 0 CLI contains fmt and --check paths.", "Task 131's dedicated command acceptance remains unverified and is a later task.")
     apply_range(records, 132, 132, "not_started", "No complete diagnostic regression corpus exists.")
@@ -6283,6 +6395,7 @@ def main() -> int:
     verify_task_126_focused_tests()
     verify_task_127_focused_tests()
     verify_task_128_focused_tests()
+    verify_task_129_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
