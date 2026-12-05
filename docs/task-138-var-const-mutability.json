@@ -23,7 +23,7 @@
     "test_first_red": "passed: four Task138 acceptance tests ran before its record and manifest existed; three behavior tests passed and the evidence-presence test failed on the missing Task138 record.",
     "focused_tests": "passed: python -m unittest tests.test_task_138_var_const_mutability -v; 4 tests in 0.008 seconds, OK.",
     "related_regressions": "passed: Task138 plus Tasks41/49/54/107 binding, assignment, and loop regressions; 31 tests in 0.040 seconds, OK.",
-    "full_suite": "passed: with inherited GIT_CONFIG_* variables removed only from the test process, python -m unittest discover -s tests -q ran 748 tests in 702.010 seconds (OK).",
+    "full_suite": "passed: with inherited GIT_CONFIG_* variables removed only from the test process, python -m unittest discover -s tests -q ran 749 tests in 701.484 seconds (OK).",
     "audit_generation": "passed: sanitized preliminary python scripts/generate_task_audit.py emitted 770 individual task records and a 64-phase/860-task board while preserving Tasks139 and 140 separately. Final verified-state generation and its promoted-state roadmap-audit test are pending, so Task138 is not verified.",
     "documentation_links": "passed: python scripts/check_documentation_links.py; checked=277 local_links=55 errors=0.",
     "stage0_manifest": "passed: python scripts/build_stage0.py --check; Python 3.13.17, status=bootstrap_compiler, native_output=false.",

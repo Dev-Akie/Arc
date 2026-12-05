@@ -470,3 +470,7 @@ The final content readback returned HTTP 200. CODEOWNERS blob SHA:
 `feature_request.md` `fa84631918847de409a24319067c66c9e4d3168db95adafa56f3a8a5fca060a9`,
 and `config.yml` `055b4997b30e8e5c54d2b41c0228beae84e98f3b495c600c5a87f5e9316a5504`.
 The release-policy blob SHA is `ab4b825063267f6375231da9c2eb5f6e69532c64`.
+
+## Revalidation tests — 2026-12-05
+
+The focused Task25 governance suite passes 13/13 in 0.137 seconds. The exact 1–770 generated audit-row regression passes 1/1 in 0.006 seconds. The latest sanitized complete suite passes 749 tests in 701.484 seconds (`OK`), with inherited `GIT_CONFIG_*` overrides removed only from the test process. Documentation-link checks pass 277 checked / 55 local / 0 errors; Stage0 is Python 3.13.17 with `native_output=false`; the toolchain lock is valid with zero errors, while native Linux/ELF tools remain unavailable on Windows; compileall passes. The canonical final audit-generator run and final diff check remain pending.

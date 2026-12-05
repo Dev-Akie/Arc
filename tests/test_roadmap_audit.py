@@ -187,6 +187,8 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("permissions are admin=true, push=true", records[24]["evidence"])
         self.assertIn("enforce_admins=true", records[24]["evidence"])
         self.assertIn("Task138 is the current global task", records[24]["evidence"])
+        self.assertIn("Task 25 focused governance tests pass 13/13 in 0.137 seconds", records[24]["evidence"])
+        self.assertIn("sanitized complete suite passes 749 tests in 701.484 seconds", records[24]["evidence"])
         self.assertIn("authenticated admin enforcement is now enabled", records[24]["limitation"])
         self.assertIn("HTTP 401", records[24]["limitation"])
         self.assertIn("Historical hosted Task 25 stage0 run 46252378458", records[24]["limitation"])

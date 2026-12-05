@@ -63,8 +63,9 @@ Tasks139/140 remain separately `implemented_not_verified`. Documentation
 links pass 277 checked / 55 local / 0 errors.
 Stage0 validates as Python 3.13.17 with `native_output=false`; the toolchain
 lock is valid with zero errors while native x86-64 Linux/ELF tools remain
-unavailable on Windows. The sanitized complete suite passes 748 tests in
-702.010 seconds (`OK`). Preliminary audit generation passed while Task138
+unavailable on Windows. The earlier sanitized complete suite passed 748 tests
+in 702.010 seconds (`OK`); the latest sanitized complete suite passes 749 tests
+in 701.484 seconds (`OK`). Preliminary audit generation passed while Task138
 remained `implemented_not_verified` and Tasks139/140 remained separate. Final
 verified-state audit generation and the promoted-state roadmap-audit test are
 pending, so Task138 is not verified. No commit or clean-tree result is claimed.

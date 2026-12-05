@@ -366,3 +366,13 @@ independently read back after applying it. Tasks 26–137 are already verified;
 `implemented_not_verified` until its final verified-state audit gate passes.
 The reference evaluator/native-compilation and temporary-Python boundaries
 remain unchanged.
+
+## Revalidation test results — 2026-12-05
+
+- `python -m unittest tests.test_task_25_governance_configuration -v` — 13/13 in 0.137 seconds (`OK`).
+- `python -m unittest tests.test_roadmap_audit.RoadmapAuditTests.test_individual_tasks_1_to_770_are_present_with_exact_definitions -v` — 1 test passed in 0.006 seconds (`OK`).
+- Sanitized `python -m unittest discover -s tests -q` — 749 tests passed in 701.484 seconds (`OK`). `GIT_CONFIG_*` overrides were removed only from the test process for clean-clone gates.
+- Complete suite result: `749 tests in 701.484 seconds` (`OK`).
+- Documentation links: 277 checked / 55 local / 0 errors. Stage0: Python 3.13.17, `native_output=false`. Toolchain lock: valid, zero errors; native x86-64 Linux/ELF tools remain unavailable on Windows. Compileall passed.
+
+The final unmodified audit-generator run and post-generation `git diff --check` remain pending. The previous generator attempt wrote 770 task records and the 64-phase/860-task board but failed Task30's nested test because the new Task25 evidence was appended to Task24 in the generated record. The generator's task-number key is now corrected; Task24 remains unchanged; and the current generated JSON assigns the recheck evidence to Task25. Task25 remains verified from the hosted configuration and completed tests above. The canonical audit-generator gate must pass before this revalidation closeout is committed.

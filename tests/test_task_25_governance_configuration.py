@@ -246,6 +246,8 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
             "bcbc03dbae7d4e5e340e08449a500999bf1e29fc",
             "6f031ae4e6acc9083f9b31e21c7e5a3f8a53751311f7f9bbf0bae89a9d8b8588",
             "ab4b825063267f6375231da9c2eb5f6e69532c64",
+            "13/13 in 0.137 seconds",
+            "749 tests in 701.484 seconds",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, inspection)
