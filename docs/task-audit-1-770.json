@@ -1121,9 +1121,9 @@
       "task": 139,
       "definition": "Implement parameter binding and argument-count checking.",
       "spec_source": "Arc.md:8130",
-      "status": "implemented_not_verified",
-      "evidence": "Stage0 binds function parameters and checks supplied argument counts.",
-      "limitation": "Task139's direct acceptance corpus and complete verification remain incomplete; it cannot be promoted with Task138."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/semantics.py binds ordered typed parameters in function-local scopes; tests/test_task_139_parameter_binding.py verifies positional binding, mutable parameters, isolated scopes, zero/exact/mismatched arity (ARC341), duplicate names (ARC307), and argument types (ARC342).",
+      "limitation": "Task49 parameter mutability, Task50 lexical scope, and Task108 call syntax remain authoritative; this Stage0/evaluator evidence is not native compilation or Arc self-hosting."
     },
     {
       "task": 140,

@@ -939,7 +939,7 @@ Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 - Source: `Arc.md:8129`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 139: `implemented_not_verified`
+### Task 139: `verified`
 
 - Definition: Implement parameter binding and argument-count checking.
 - Source: `Arc.md:8130`

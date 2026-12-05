@@ -3265,3 +3265,8 @@ Task25 remains `verified` against unchanged `Arc.md:7951`. Authenticated GitHub 
 ## Task 25 revalidation test results — 2026-12-05
 
 Task25 focused governance tests pass 13/13 in 0.137s; the exact 1–770 audit-row regression passes 1/1 in 0.006s; the sanitized complete suite passes 749 tests in 701.484s (OK). Documentation links pass 277/55/0; Stage0 is Python 3.13.17 with native_output=false; toolchain lock is valid with zero errors; compileall passes. Canonical audit generation passes with 770 task records and a 64-phase/860-task board, and the final git diff --check passes. Task25 is closed; Task138 is verified and Task139 is the next global task.
+
+
+## Global Task 139 — verified — 2026-12-05
+
+Exact authoritative definition (`Arc.md:8130`): “Implement parameter binding and argument-count checking.” Task138 is verified, making Task139 the next global task at its start. Stage0 binds typed parameters in function-local scopes and checks positional arity (`ARC341`), argument types (`ARC342`), and duplicate names (`ARC307`). Added `tests/test_task_139_parameter_binding.py` test-first. Focused tests pass 8/8; related Tasks49/50/108/110/137/138 regressions pass 41/41. The sanitized complete suite passes 757 tests in 1052.806 seconds (OK). Promoted-state canonical audit generation passes with 770 task rows and a 64-phase/860-task board; the audit-row regression passes 1/1 and marks Task139 verified. Docs links pass 278/55/0; Stage0 Python 3.13.17 with `native_output=false`; toolchain lock valid, zero errors; compileall and `git diff --check` pass. Task140 remains implemented_not_verified and is next.

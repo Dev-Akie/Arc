@@ -1032,7 +1032,17 @@ class RoadmapAuditTests(unittest.TestCase):
             self.assertIn("remains unverified", task138_record["limitation"])
         self.assertEqual(document["records"][138]["task"], 139)
         self.assertEqual(document["records"][138]["definition"], "Implement parameter binding and argument-count checking.")
-        self.assertEqual(document["records"][138]["status"], "implemented_not_verified")
+        task139_manifest = json.loads((ROOT / "docs" / "task-139-parameter-binding.json").read_text(encoding="utf-8"))
+        task139_record = document["records"][138]
+        if task139_manifest["status"] == "verified":
+            self.assertEqual(task139_record["status"], "verified")
+            self.assertIn("tests/test_task_139_parameter_binding.py", task139_record["evidence"])
+            self.assertIn("ARC341", task139_record["evidence"])
+            self.assertIn("ARC307", task139_record["evidence"])
+            self.assertIn("ARC342", task139_record["evidence"])
+        else:
+            self.assertEqual(task139_record["status"], task139_manifest["status"])
+            self.assertIn("remains unverified", task139_record["limitation"])
         self.assertEqual(document["records"][139]["task"], 140)
         self.assertEqual(document["records"][139]["definition"], "Implement return-path analysis for non-unit functions.")
         self.assertEqual(document["records"][139]["status"], "implemented_not_verified")

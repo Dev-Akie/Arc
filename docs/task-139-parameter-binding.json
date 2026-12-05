@@ -1,0 +1,57 @@
+{
+  "schema": "arc-task-139-parameter-binding-v1",
+  "task": 139,
+  "definition": "Implement parameter binding and argument-count checking.",
+  "status": "verified",
+  "implementation": {
+    "checker": "compiler/stage0/arc0/semantics.py",
+    "tests": "tests/test_task_139_parameter_binding.py",
+    "record": "docs/task-139-parameter-binding.md",
+    "binding_policy": "spec/binding-policy.md"
+  },
+  "requirements": {
+    "ordered_arguments_bind_to_corresponding_parameters": true,
+    "parameters_are_bound_with_declared_types": true,
+    "parameter_scope_is_local_to_declaring_function": true,
+    "parameter_mutability_preserves_task49_policy": true,
+    "too_few_and_too_many_arguments_report_arc341": true,
+    "zero_parameter_functions_require_zero_arguments": true,
+    "duplicate_parameter_names_report_arc307": true,
+    "argument_type_mismatches_report_arc342": true,
+    "task50_scope_and_task108_call_syntax_remain_authoritative": true,
+    "python_remains_temporary_stage0_and_evaluator_is_not_compilation": true
+  },
+  "tests": {
+    "file": "tests/test_task_139_parameter_binding.py",
+    "focused_count": 8,
+    "coverage": [
+      "ordered positional binding",
+      "function-local parameter scope",
+      "mutable parameter policy",
+      "too-few and too-many arity diagnostics",
+      "zero-argument function arity",
+      "duplicate parameter rejection",
+      "argument/parameter type checking"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed: seven behavior tests passed against current Stage0; the evidence-presence test failed because Task139 record and manifest were absent.",
+    "focused_tests": "passed: python -m unittest tests.test_task_139_parameter_binding -v; 8 tests in 0.015 seconds, OK.",
+    "related_regressions": "passed: Task139 plus Tasks49/50/108/110/137/138 parameter, scope, calls, declaration visibility, and mutability regressions; 41 tests in 0.080 seconds, OK.",
+    "full_suite": "passed: sanitized python -m unittest discover -s tests -q; 757 tests in 1052.806 seconds (OK). Inherited GIT_CONFIG_* variables were removed only from the test process for clean-clone gates.",
+    "audit_generation": "passed: sanitized canonical python scripts/generate_task_audit.py passed after Task139 promotion, emitting 770 individual task records and the 64-phase/860-task board. The promoted-state audit-row regression passed 1/1; Task139 is verified and Task140 remains separately implemented_not_verified.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py; checked=278 local_links=55 errors=0.",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; Python 3.13.17, status=bootstrap_compiler, native_output=false.",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py; lock_valid=true, errors=0; native x86-64 Linux/ELF assembler/linker unavailable on Windows.",
+    "compileall": "passed: python -m compileall -q compiler tests scripts; exit 0.",
+    "git_diff_check": "passed: git diff --check; exit 0 after final evidence and audit regeneration."
+  },
+  "boundaries": [
+    "Task49 keeps function parameter bindings mutable in Arc 0.1.",
+    "Task50 governs function-local parameter scope and independent function scopes.",
+    "Task108 owns call-expression syntax; Task139 verifies semantic binding and arity.",
+    "Task138 var/const mutability and Task140 return-path analysis remain separate.",
+    "The reference evaluator is not native compilation; Python remains temporary Stage0.",
+    "Native code generation and Arc compiler self-hosting are not claimed complete."
+  ]
+}
