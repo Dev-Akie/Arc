@@ -1073,7 +1073,7 @@
         {
           "id": 141,
           "definition": "Implement definite initialization analysis for local variables.",
-          "status": "not_started",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8132
         },

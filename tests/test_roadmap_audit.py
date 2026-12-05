@@ -1055,6 +1055,20 @@ class RoadmapAuditTests(unittest.TestCase):
         else:
             self.assertEqual(task140_record["status"], task140_manifest["status"])
             self.assertIn("remains unverified", task140_record["limitation"])
+        self.assertEqual(document["records"][140]["task"], 141)
+        self.assertEqual(document["records"][140]["definition"], "Implement definite initialization analysis for local variables.")
+        task141_manifest = json.loads((ROOT / "docs" / "task-141-definite-initialization.json").read_text(encoding="utf-8"))
+        task141_record = document["records"][140]
+        if task141_manifest["status"] == "verified":
+            self.assertEqual(task141_record["status"], "verified")
+            self.assertIn("tests/test_task_141_definite_initialization.py", task141_record["evidence"])
+            self.assertIn("ARC353", task141_record["evidence"])
+            self.assertIn("initializer", task141_record["evidence"])
+        else:
+            self.assertEqual(task141_record["status"], task141_manifest["status"])
+            self.assertIn("remains unverified", task141_record["limitation"])
+        self.assertEqual(document["records"][141]["task"], 142)
+        self.assertEqual(document["records"][141]["status"], "not_started")
         self.assertEqual(document["records"][15]["status"], "verified")
         self.assertEqual(document["records"][16]["status"], "verified")
         self.assertEqual(document["records"][17]["status"], "verified")

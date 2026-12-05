@@ -951,7 +951,7 @@ Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 - Source: `Arc.md:8131`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 141: `not_started`
+### Task 141: `verified`
 
 - Definition: Implement definite initialization analysis for local variables.
 - Source: `Arc.md:8132`

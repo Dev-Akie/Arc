@@ -1,0 +1,56 @@
+{
+  "schema": "arc-task-141-definite-initialization-v1",
+  "task": 141,
+  "definition": "Implement definite initialization analysis for local variables.",
+  "status": "verified",
+  "implementation": {
+    "parser": "compiler/stage0/arc0/parser.py",
+    "semantics": "compiler/stage0/arc0/semantics.py",
+    "binding_policy": "spec/binding-policy.md",
+    "tests": "tests/test_task_141_definite_initialization.py",
+    "record": "docs/task-141-definite-initialization.md"
+  },
+  "requirements": {
+    "var_const_and_type_first_locals_require_initializers": true,
+    "initializer_is_checked_before_binding_installation": true,
+    "self_read_without_initialized_outer_binding_reports_arc353": true,
+    "initialized_outer_shadow_binding_remains_visible_in_initializer": true,
+    "later_declaration_read_remains_arc324": true,
+    "later_assignment_updates_existing_var_not_uninitialized_slot": true,
+    "parameter_value_can_initialize_local": true,
+    "task49_required_initializer_and_task41_shadowing_policies_remain_authoritative": true,
+    "task137_declaration_order_and_task142_unreachable_analysis_remain_separate": true,
+    "python_remains_temporary_stage0_and_evaluator_is_not_compilation": true
+  },
+  "tests": {
+    "file": "tests/test_task_141_definite_initialization.py",
+    "focused_count": 7,
+    "coverage": [
+      "required initializer across var const and type-first declarations",
+      "initialized declaration order and mutable var updates",
+      "ARC353 self-read detection across declaration forms and nested expressions",
+      "initialized outer binding used during nested shadow initialization",
+      "ARC324 for a later declaration rather than ARC353",
+      "function parameter initializes a local before its first read"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed: six behavior tests passed against existing source; the metadata test failed while Task141 evidence files were absent.",
+    "focused_tests": "passed: all 7 Task141 acceptance tests in 0.030s.",
+    "related_regressions": "passed: Task141 plus Tasks41/49/50/137/138/139/140 ran 49 tests in 0.059s.",
+    "full_suite": "passed: sanitized python -m unittest discover -s tests -q ran all 776 tests in 1073.470s with no failures or skips, including the Task30 contributor clean-clone and reproducibility gates.",
+    "audit_generation": "passed: promoted-state canonical generation emitted 770 task records and a 64-phase/860-task board with Task141 verified and Task142 not_started; the promoted 1–770 row regression passes 1/1 and checks the Task141 evidence and ARC353 contract.",
+    "documentation_links": "passed: 280 Markdown files checked, 55 local links, 0 errors.",
+    "stage0_manifest": "passed: scripts/build_stage0.py --check reports Python 3.13.17 and native_output=false.",
+    "toolchain_lock": "passed: lock_valid=true and errors=[]; native Linux/ELF is blocked on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "git_diff_check": "passed: after Task141 source evidence, test, audit, tracker, and record synchronization, git diff --check returned exit code 0 on 2026-12-05; the post-manifest-update rerun also returned exit code 0."
+  },
+  "boundaries": [
+    "Task49 already forbids uninitialized declarations and defines ARC353; no new syntax or implicit default value is introduced.",
+    "Task41 initialized-outer shadowing and Task137 declaration-before-use behavior remain authoritative.",
+    "Task142 unreachable-code analysis remains separate.",
+    "Reference evaluator results are semantic-oracle checks, not native compilation.",
+    "Python remains temporary Stage0; native compilation and Arc compiler self-hosting are not claimed complete."
+  ]
+}

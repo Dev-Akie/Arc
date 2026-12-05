@@ -1137,16 +1137,16 @@
       "task": 141,
       "definition": "Implement definite initialization analysis for local variables.",
       "spec_source": "Arc.md:8132",
-      "status": "not_started",
-      "evidence": "No definite-initialization or unreachable-code analysis pass exists.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "The Task49 policy requires one initializer per local; parser.py rejects missing initializers, and semantics.py checks the initializer before installing the binding while reporting ARC353 for invalid self-reads. tests/test_task_141_definite_initialization.py verifies all local declaration forms and initialized shadow behavior.",
+      "limitation": "The verified Arc 0.1 policy has no uninitialized local storage form; Task141 preserves that rule and does not claim Task142 unreachable-code analysis."
     },
     {
       "task": 142,
       "definition": "Implement unreachable-code warnings and invalid control-flow errors.",
       "spec_source": "Arc.md:8133",
       "status": "not_started",
-      "evidence": "No definite-initialization or unreachable-code analysis pass exists.",
+      "evidence": "No unreachable-code warning pass exists; Task142 remains a separate global task.",
       "limitation": ""
     },
     {
