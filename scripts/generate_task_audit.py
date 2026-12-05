@@ -4451,6 +4451,112 @@ def task_130_manifest_is_verified() -> bool:
     )
 
 
+TASK_131_MANIFEST = ROOT / "docs" / "task-131-formatter-cli.json"
+TASK_131_RECORD = ROOT / "docs" / "task-131-formatter-cli.md"
+TASK_131_SPEC = ROOT / "spec" / "formatter-cli.md"
+TASK_131_TESTS = ROOT / "tests" / "test_task_131_formatter_cli.py"
+TASK_131_CLI = ROOT / "compiler" / "stage0" / "arc0" / "cli.py"
+TASK_131_DEFINITION = "Add `arc fmt --check` and `arc fmt` commands."
+
+
+def task_131_declared_status() -> str:
+    """Read Task 131's declared state without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_131_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_131_focused_tests() -> None:
+    """Run Task 131's real CLI acceptance tests before generating audit output."""
+    required = (TASK_131_MANIFEST, TASK_131_RECORD, TASK_131_SPEC, TASK_131_TESTS, TASK_131_CLI)
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task 131 requires its CLI policy, manifest, record, implementation, and focused tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_131_formatter_cli", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task 131 formatter CLI tests failed\n" + details)
+
+
+def task_131_manifest_is_verified() -> bool:
+    """Require command behavior tests and all Task 131 completion gates."""
+    try:
+        manifest = json.loads(TASK_131_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_131_RECORD.read_text(encoding="utf-8").split())
+        specification = " ".join(TASK_131_SPEC.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_131_TESTS.read_text(encoding="utf-8")
+        cli = TASK_131_CLI.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-131-formatter-cli-v1"
+        and manifest.get("task") == 131
+        and manifest.get("definition") == TASK_131_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(requirements.get(key) is True for key in (
+            "fmt_command_formats_and_writes_source",
+            "check_flag_before_or_after_source_is_accepted",
+            "check_compares_exact_canonical_utf8_bytes",
+            "check_reports_unformatted_source_without_modifying_it",
+            "check_rejects_crlf_and_bom_bytes_without_writing",
+            "git_checkout_preserves_lf_for_arc_sources",
+            "format_writes_canonical_lf_output",
+            "invalid_source_reports_diagnostics_without_overwriting",
+            "missing_source_reports_load_diagnostic_and_does_not_create_file",
+            "stage0_module_entry_is_not_misrepresented_as_native_arc",
+        ))
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "focused_tests",
+            "related_regressions",
+            "full_suite",
+            "audit_generation",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_131_DEFINITION in record
+        and manifest.get("implementation", {}).get("stage0_invocation") == "python -m compiler.stage0.arc0"
+        and all(term in specification for term in (
+            "canonical formatter",
+            "original file bytes",
+            "never modifies",
+            "lf line endings",
+            "missing or unreadable",
+        ))
+        and 'fmt.add_argument("source"' in cli
+        and 'fmt.add_argument("--check"' in cli
+        and "formatted.encode(\"utf-8\") != original_bytes" in cli
+        and 'Path(args.source).write_bytes(formatted.encode("utf-8"))' in cli
+        and "*.Arc text eol=lf" in (ROOT / ".gitattributes").read_text(encoding="utf-8")
+        and 'self.run_cli("fmt", "--check", str(path))' in tests
+        and 'self.run_cli("fmt", str(path), "--check")' in tests
+        and '"UTF8_BOM"' in tests
+        and '"eol", "--", relative' in tests
+        and "assertEqual(path.read_bytes(), original)" in tests
+        and '"ARC324"' in tests
+        and '"ARC002"' in tests
+        and '"ARC004"' in tests
+        and "unreadable.is_dir()" in tests
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -6342,7 +6448,27 @@ def classify(
             "Task 130 round-trip tests and evidence are present." if status != "not_started" else "No dedicated Task 130 AST round-trip evidence is recorded.",
             "Task130 remains unverified until the AST projection comparison, current examples, full suite, generated audit, documentation, Stage0/toolchain, and integrity gates pass.",
         )
-    apply_range(records, 131, 131, "implemented_not_verified", "The Stage 0 CLI contains fmt and --check paths.", "Task 131's dedicated command acceptance remains unverified and is a later task.")
+    if task_131_manifest_is_verified():
+        apply_range(
+            records,
+            131,
+            131,
+            "verified",
+            "tests/test_task_131_formatter_cli.py exercises the Stage 0 fmt command against real temporary files: canonical LF writes, both --check argument positions, exact-byte rejection without mutation, format-then-check success, invalid source preservation, and missing/unreadable input diagnostics. The manifest-backed gate also requires every Task131 test, complete-suite, audit, documentation, Stage0/toolchain, compileall, and diff check to pass.",
+            "This verifies the formatter CLI contract through the temporary Stage 0 entry point; it does not claim a native arc executable, native compilation, or self-hosting.",
+        )
+    else:
+        status = task_131_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            131,
+            131,
+            status,
+            "Task131's Stage0 formatter CLI, policy, tests, and evidence manifest are present." if status != "not_started" else "No dedicated Task131 formatter CLI evidence is recorded.",
+            "Task131 remains unverified until its CLI acceptance suite and all full verification gates pass.",
+        )
     apply_range(records, 132, 132, "not_started", "No complete diagnostic regression corpus exists.")
 
     apply_range(records, 133, 133, "implemented_not_verified", "semantics.py contains lexical scopes and symbol tables for the initial subset.", "Full module-level registration is not present.")
@@ -6512,6 +6638,7 @@ def main() -> int:
     verify_task_128_focused_tests()
     verify_task_129_focused_tests()
     verify_task_130_focused_tests()
+    verify_task_131_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

@@ -992,7 +992,7 @@
         {
           "id": 131,
           "definition": "Add `arc fmt --check` and `arc fmt` commands.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8113
         },

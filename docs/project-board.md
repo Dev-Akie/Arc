@@ -887,7 +887,7 @@ Source: Part XXXI, `Arc.md:8100`. Task cards 122–132; 11 cards.
 - Source: `Arc.md:8112`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 131: `implemented_not_verified`
+### Task 131: `verified`
 
 - Definition: Add `arc fmt --check` and `arc fmt` commands.
 - Source: `Arc.md:8113`

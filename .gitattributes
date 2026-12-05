@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Arc's canonical formatter output uses LF on every host.
+*.Arc text eol=lf

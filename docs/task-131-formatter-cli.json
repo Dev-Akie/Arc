@@ -1,0 +1,42 @@
+{
+  "schema": "arc-task-131-formatter-cli-v1",
+  "task": 131,
+  "definition": "Add `arc fmt --check` and `arc fmt` commands.",
+  "status": "verified",
+  "requirements": {
+    "fmt_command_formats_and_writes_source": true,
+    "check_flag_before_or_after_source_is_accepted": true,
+    "check_compares_exact_canonical_utf8_bytes": true,
+    "check_reports_unformatted_source_without_modifying_it": true,
+    "check_rejects_crlf_and_bom_bytes_without_writing": true,
+    "git_checkout_preserves_lf_for_arc_sources": true,
+    "format_writes_canonical_lf_output": true,
+    "invalid_source_reports_diagnostics_without_overwriting": true,
+    "missing_source_reports_load_diagnostic_and_does_not_create_file": true,
+    "stage0_module_entry_is_not_misrepresented_as_native_arc": true
+  },
+  "implementation": {
+    "policy": "spec/formatter-cli.md",
+    "record": "docs/task-131-formatter-cli.md",
+    "tests": "tests/test_task_131_formatter_cli.py",
+    "cli": "compiler/stage0/arc0/cli.py",
+    "stage0_invocation": "python -m compiler.stage0.arc0"
+  },
+  "verification": {
+    "test_first_red": "passed: byte-exact tests reproduced CRLF check acceptance and Windows newline translation; reference-example fmt checks failed on all three noncanonical examples; the Git attribute test initially showed eol=unspecified, and clean-copy testing exposed a test that incorrectly required the checkout itself to be a Git repository.",
+    "focused_tests": "passed: 7 tests in 2.772 seconds, including both --check positions, LF/BOM rejection without writes, invalid/missing/unreadable diagnostics, canonical example checks, and isolated git check-attr validation.",
+    "related_regressions": "passed: 66 formatter, source-loader, lexical, type, control-flow, and Task109-131 tests in 2.843 seconds.",
+    "full_suite": "passed: python -m unittest discover -s tests -q; 725 tests in 683.406 seconds (OK), no skips.",
+    "audit_generation": "passed: ARC_CONTRIBUTOR_GATE=1 python scripts/generate_task_audit.py exited 0 after Task131 verification, wrote 770 global task records and a 64-phase/860-task board, and classified Task131 verified and Task132 not_started.",
+    "documentation_links": "passed: checked=271 local_links=54 errors=0.",
+    "stage0_manifest": "passed: deterministic Python 3.13.17 bootstrap_compiler manifest; native_output=false.",
+    "toolchain_lock": "passed: lock_valid=true errors=0; native x86-64 Linux/ELF assembler and linker remain unavailable on Windows.",
+    "compileall": "passed: python -m compileall -q compiler; byte-compilation completed with exit 0.",
+    "git_diff_check": "passed: git diff --check exited 0 after synchronizing Task131 source, tests, specification, manifest, Arc.md, tracker, individual audit, generated audit, and project board."
+  },
+  "boundaries": [
+    "Stage0 is invoked through the Python module entry point and is not a native arc executable.",
+    "The formatter CLI does not use the reference evaluator as its parser or compiler.",
+    "Python remains temporary Stage0; native compilation and Arc self-hosting are future requirements."
+  ]
+}

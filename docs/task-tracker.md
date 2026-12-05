@@ -3227,3 +3227,11 @@ board with Task130 `verified` and Task131 `implemented_not_verified`.
 Documentation links pass 269/54/0; Stage0, toolchain validation, compileall,
 and final diff checks pass. Task131 is the next global task. Task56 remains
 `deferred`; Task812 remains `completed_out_of_sequence`.
+
+## Global Task 131 verified — 2026-12-05
+
+**Status: `verified`.** Exact requirement (`Arc.md:8113`): “Add `arc fmt --check` and `arc fmt` commands.” The Stage0 CLI formats valid files to canonical UTF-8/LF, and byte-exact `--check` accepts both argument positions without modifying the file. Invalid, missing, and unreadable inputs have tested diagnostics, exit codes, and no-write behavior. `.gitattributes` forces LF checkout for `*.Arc`; all three reference examples pass check, IR, and source validation. This runs through `python -m compiler.stage0.arc0`, the temporary bootstrap entry point, not a native executable.
+
+Test-first coverage found and fixed CRLF normalization, Windows write newline conversion, noncanonical reference examples, and the Windows Git checkout rule. Task131-focused tests pass 7/7; related Task32/33/42/52–54/109/127–131 tests pass 66/66; the complete unguarded suite passes 725 tests in 683.406 seconds (`OK`) with no skips; clean-copy reproducibility passes 1/1 in 91.521 seconds. Documentation links pass 271/54/0. Stage0, toolchain-lock validation, compileall, final audit generation, and `git diff --check` pass. The generated audit has 770 task records and the project board has 64 phases/860 cards; Task131 is `verified`, Task132 is `not_started`. The Task131 manifest and individual record contain the exact gate results. The Obsidian Project.md progress record records the commit hash.
+
+Task132 is next globally: “Add a diagnostic regression corpus and prevent message changes from hiding diagnostic categories.” Task56 remains deferred and Task812 remains `completed_out_of_sequence`. Python stays temporary Stage0; the reference evaluator is separate from native compilation; native code generation and Arc self-hosting remain future work.

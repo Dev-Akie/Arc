@@ -119,6 +119,21 @@ def read_source(path_text: str | None, diagnostics: DiagnosticBag):
         return None
 
 
+def read_source_bytes(path_text: str | None, diagnostics: DiagnosticBag) -> bytes | None:
+    """Read the original file bytes for byte-exact formatter check mode."""
+    if not path_text:
+        diagnostics.add("ARC001", "a source file path is required")
+        return None
+    try:
+        return Path(path_text).read_bytes()
+    except FileNotFoundError:
+        diagnostics.add("ARC002", f"source file not found: {path_text}", file=path_text)
+    except OSError as error:
+        detail = error.strerror or error.__class__.__name__
+        diagnostics.add("ARC004", f"cannot read source file: {path_text}: {detail}", file=path_text)
+    return None
+
+
 def print_diagnostics(
     diagnostics: DiagnosticBag,
     as_json: bool,
@@ -215,6 +230,17 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "fmt":
         diagnostics = DiagnosticBag()
+        original_bytes = read_source_bytes(args.source, diagnostics) if args.check else None
+        if args.check and original_bytes is None:
+            print_diagnostics(
+                diagnostics,
+                as_json,
+                editor_json=editor_json,
+                command=args.command,
+                source=args.source,
+                configuration=config,
+            )
+            return 2
         text = read_source(args.source, diagnostics)
         if text is None:
             print_diagnostics(
@@ -238,12 +264,17 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 1
         if args.check:
-            if formatted != text:
+            if formatted.encode("utf-8") != original_bytes:
                 print(f"{args.source}: not formatted")
                 return 1
             print(f"{args.source}: formatted")
             return 0
-        Path(args.source).write_text(formatted, encoding="utf-8")
+        try:
+            Path(args.source).write_bytes(formatted.encode("utf-8"))
+        except OSError as error:
+            detail = error.strerror or error.__class__.__name__
+            print(f"arc-seed: cannot write formatted source: {args.source}: {detail}", file=sys.stderr)
+            return 2
         print(f"formatted {args.source}")
         return 0
 

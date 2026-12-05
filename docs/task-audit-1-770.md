@@ -2346,3 +2346,11 @@ remains `completed_out_of_sequence`.
 The preceding Task129 section is historical and describes the audit state at
 that milestone. The current generated audit and tracker classify Task130
 `verified`.
+
+## Global Task 131 verified — 2026-12-05
+
+**Status: `verified`.** Exact requirement (`Arc.md:8113`): “Add `arc fmt --check` and `arc fmt` commands.” The Stage0 command formats to canonical UTF-8/LF and uses exact-byte check-only behavior in either supported flag position. Tests cover valid canonical and noncanonical files, CRLF and BOM rejection without writes, formatting and subsequent check, invalid source preservation, missing/unreadable diagnostics and exit codes, all reference examples, and Git's LF checkout attribute. `.gitattributes` pins `*.Arc` to LF, including on Windows. The CLI remains the temporary Python Stage0 entry point, not a native compiler executable.
+
+Task131 focused tests pass 7/7; related source/lexer/type/control-flow/formatter regressions pass 66/66; the complete unguarded suite passes 725 tests in 683.406 seconds (`OK`, no skips). The clean-copy reproducibility test passes 1/1 in 91.521 seconds. Documentation links pass 271 checked / 54 local / 0 errors; Stage0 manifest, toolchain lock, and compileall checks pass. Final audit generation writes all 770 task records and the 64-phase/860-task board, classifying Task131 `verified` and Task132 `not_started`. Final `git diff --check` passes; the Obsidian Project.md progress record records the Task131 commit hash.
+
+The Task131 implementation changes no authoritative grammar/type rules. Python remains temporary Stage0; the reference evaluator stays separate from compilation; native code generation and Arc self-hosting are not claimed complete. Task56 remains `deferred`; Task812 remains `completed_out_of_sequence`. Task132 is the next global task.

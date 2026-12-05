@@ -1057,9 +1057,9 @@
       "task": 131,
       "definition": "Add `arc fmt --check` and `arc fmt` commands.",
       "spec_source": "Arc.md:8113",
-      "status": "implemented_not_verified",
-      "evidence": "The Stage 0 CLI contains fmt and --check paths.",
-      "limitation": "Task 131's dedicated command acceptance remains unverified and is a later task."
+      "status": "verified",
+      "evidence": "tests/test_task_131_formatter_cli.py exercises the Stage 0 fmt command against real temporary files: canonical LF writes, both --check argument positions, exact-byte rejection without mutation, format-then-check success, invalid source preservation, and missing/unreadable input diagnostics. The manifest-backed gate also requires every Task131 test, complete-suite, audit, documentation, Stage0/toolchain, compileall, and diff check to pass.",
+      "limitation": "This verifies the formatter CLI contract through the temporary Stage 0 entry point; it does not claim a native arc executable, native compilation, or self-hosting."
     },
     {
       "task": 132,
