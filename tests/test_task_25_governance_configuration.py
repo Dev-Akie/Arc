@@ -223,6 +223,42 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
         ):
             self.assertIn(phrase, inspection, phrase)
 
+    def test_latest_authenticated_post_push_settings_are_recorded(self) -> None:
+        inspection = " ".join(self.documents["docs/task-025-hosting-access-inspection.md"].lower().split())
+        governance = " ".join(self.documents["docs/task-025-governance-configuration.md"].lower().split())
+        for phrase in (
+            "authenticated_login=dev-akie",
+            "permissions: admin=true",
+            "default_branch=main",
+            "pre-push divergence=0 10",
+            "dd2646b..ebbbd6a",
+            "main_sha=ebbbd6aa190ef9066214c642e2094a7c9c1aa08c",
+            "enforce_admins=true",
+            "required_approving_review_count=1",
+            "require_code_owner_reviews=true",
+            "required_checks=[\"stage0\"]",
+            "ruleset id=28332066",
+            "refs/tags/v*",
+            "bypass_actors=[]",
+            "bug_report.md",
+            "feature_request.md",
+            "* @dev-akie",
+            "bcbc03dbae7d4e5e340e08449a500999bf1e29fc",
+            "6f031ae4e6acc9083f9b31e21c7e5a3f8a53751311f7f9bbf0bae89a9d8b8588",
+            "ab4b825063267f6375231da9c2eb5f6e69532c64",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, inspection)
+                self.assertIn(phrase, governance)
+
+        for path in ("Arc.md", "docs/task-tracker.md", "docs/task-audit-1-770.md"):
+            text = " ".join((ROOT / path).read_text(encoding="utf-8").lower().split())
+            with self.subTest(path=path):
+                self.assertIn("authenticated hosted revalidation", text)
+                self.assertIn("main_sha=ebbbd6aa190ef9066214c642e2094a7c9c1aa08c", text)
+                self.assertIn("enforce_admins=true", text)
+                self.assertIn("task 138 is the current global task", text)
+
     def test_issue_templates_start_with_github_front_matter(self) -> None:
         for name in (
             ".github/ISSUE_TEMPLATE/bug_report.md",

@@ -1,0 +1,42 @@
+{
+  "schema": "arc-task-138-var-const-mutability-v1",
+  "task": 138,
+  "definition": "Enforce `var` mutability and `const` reassignment restrictions.",
+  "status": "implemented_not_verified",
+  "implementation": {
+    "semantics": "compiler/stage0/arc0/semantics.py",
+    "tests": "tests/test_task_138_var_const_mutability.py",
+    "record": "docs/task-138-var-const-mutability.md",
+    "binding_policy": "spec/binding-policy.md"
+  },
+  "requirements": {
+    "verified_task49_mutability_policy_remains_authoritative": true,
+    "var_bindings_accept_simple_and_compound_reassignment": true,
+    "const_local_simple_reassignment_is_rejected": true,
+    "const_global_simple_reassignment_is_rejected": true,
+    "all_five_const_compound_reassignments_are_rejected": true,
+    "immutable_named_lvalues_report_arc345": true,
+    "tasks139_and140_remain_separate": true,
+    "python_remains_temporary_stage0_and_evaluator_is_separate": true
+  },
+  "verification": {
+    "test_first_red": "passed: four Task138 acceptance tests ran before its record and manifest existed; three behavior tests passed and the evidence-presence test failed on the missing Task138 record.",
+    "focused_tests": "passed: python -m unittest tests.test_task_138_var_const_mutability -v; 4 tests in 0.008 seconds, OK.",
+    "related_regressions": "passed: Task138 plus Tasks41/49/54/107 binding, assignment, and loop regressions; 31 tests in 0.040 seconds, OK.",
+    "full_suite": "passed: with inherited GIT_CONFIG_* variables removed only from the test process, python -m unittest discover -s tests -q ran 748 tests in 702.010 seconds (OK).",
+    "audit_generation": "passed: sanitized preliminary python scripts/generate_task_audit.py emitted 770 individual task records and a 64-phase/860-task board while preserving Tasks139 and 140 separately. Final verified-state generation and its promoted-state roadmap-audit test are pending, so Task138 is not verified.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py; checked=277 local_links=55 errors=0.",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; Python 3.13.17, status=bootstrap_compiler, native_output=false.",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py; lock_valid=true, errors=0; native x86-64 Linux/ELF assembler/linker unavailable on Windows.",
+    "compileall": "passed: python -m compileall -q compiler tests scripts; exit 0.",
+    "git_diff_check": "passed: git diff --check; exit 0 after normalizing trailing blank lines in the appended audit/roadmap files."
+  },
+  "boundaries": [
+    "Task49 remains authoritative for Arc 0.1 mutability and lvalue rules.",
+    "Task138 directly verifies var and const binding reassignment; parameters and repeat-iteration bindings retain their separate existing rules.",
+    "Task139 parameter binding/arity and Task140 return-path analysis remain separate and incomplete.",
+    "No syntax, type-system, or language-policy change is made by Task138.",
+    "Python remains temporary Stage 0; the reference evaluator remains separate from compiler/native compilation.",
+    "No native compilation or Arc self-hosting is claimed."
+  ]
+}

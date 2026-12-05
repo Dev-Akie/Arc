@@ -308,3 +308,61 @@ response reported this evidence push bypassed required PR and `stage0` rules.
 This confirms the push and operation-specific bypass, not PR review or hosted
 CI success. Task 25 remains `verified` under its exact requirements. Task126
 was next after verified Task125 at the time of this recheck.
+
+## Authenticated hosted revalidation — 2026-12-05
+
+The current credential-manager session was used without printing or storing
+its credential. GitHub `/user` returned `authenticated_login=Dev-Akie`; the
+repository API returned `Dev-Akie/Arc`, `private=false`,
+`default_branch=main`, and `permissions: admin=true, push=true, maintain=true`.
+This independently confirms the requested account, repository administration,
+and authenticated push access.
+
+Before the push, remote `main` was `dd2646b9b9dc48eaf6048968a1673c47463e1ede`;
+the pre-push divergence was `pre-push divergence=0 10`, as confirmed by
+`git rev-list --left-right --count origin/main...HEAD`, so the
+remote had no commits missing locally and local history was a fast-forward.
+The authorized push returned `dd2646b..ebbbd6a HEAD -> main`; afterward the
+authenticated commit API and `git ls-remote` both returned
+`main_sha=ebbbd6aa190ef9066214c642e2094a7c9c1aa08c`. No force or history rewrite
+was used. GitHub reported the push bypassed the then-active PR and expected
+`stage0` rules because admin enforcement had been disabled; it was not a PR
+merge or hosted CI success.
+
+The bypass finding was corrected through the authenticated admin API. GitHub
+accepted the documented admin-enforcement action with HTTP 200, and an
+independent subsequent GET returned `enforce_admins=true`. The complete
+post-change branch-protection readback returned HTTP 200 and confirmed:
+
+- Required pull request review, one approval, and stale-approval dismissal.
+- `required_approving_review_count=1`.
+- `require_code_owner_reviews=true` for `.github/CODEOWNERS`.
+- `required_checks=["stage0"]` with strict/up-to-date branches.
+- Conversation resolution required; force pushes and deletions disabled.
+- `enforce_admins=true`, so the review rules apply to repository admins too.
+
+The post-change ruleset read returned HTTP 200: ruleset id=28332066,
+`Arc v* release tags`, target `tag`, enforcement `active`, include
+`refs/tags/v*`, rule types `deletion`, `non_fast_forward`, and `update`, and
+`bypass_actors=[]`. Hosted contents reads returned HTTP 200 for
+`.github/CODEOWNERS` (`* @Dev-Akie`), the three issue-template files
+(`bug_report.md`, `feature_request.md`, and `config.yml`), and
+`docs/release-tagging-policy.md` (annotated semantic-version tags and immutable
+release tags). The final readback returned CODEOWNERS blob
+`bcbc03dbae7d4e5e340e08449a500999bf1e29fc`, issue-template SHA-256 values
+`6f031ae4e6acc9083f9b31e21c7e5a3f8a53751311f7f9bbf0bae89a9d8b8588`
+(`bug_report.md`),
+`fa84631918847de409a24319067c66c9e4d3168db95adafa56f3a8a5fca060a9`
+(`feature_request.md`),
+`055b4997b30e8e5c54d2b41c0228beae84e98f3b495c600c5a87f5e9316a5504`
+(`config.yml`), and release-policy blob
+`ab4b825063267f6375231da9c2eb5f6e69532c64`. The authorized owner is the real
+account `@Dev-Akie`; no team or identity was invented. `Dev-Akie/CITE-Track`
+was not accessed or changed.
+
+Task 25 remains `verified`; the stronger admin-enforced protection was
+independently read back after applying it. Tasks 26–137 are already verified;
+`task 138 is the current global task` and remains
+`implemented_not_verified` until its final verified-state audit gate passes.
+The reference evaluator/native-compilation and temporary-Python boundaries
+remain unchanged.

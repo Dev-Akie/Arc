@@ -4961,6 +4961,109 @@ def task_137_manifest_is_verified() -> bool:
     )
 
 
+TASK_138_MANIFEST = ROOT / "docs" / "task-138-var-const-mutability.json"
+TASK_138_RECORD = ROOT / "docs" / "task-138-var-const-mutability.md"
+TASK_138_TESTS = ROOT / "tests" / "test_task_138_var_const_mutability.py"
+TASK_138_SEMANTICS = ROOT / "compiler" / "stage0" / "arc0" / "semantics.py"
+TASK_138_BINDING_POLICY = ROOT / "spec" / "binding-policy.md"
+TASK_138_DEFINITION = "Enforce `var` mutability and `const` reassignment restrictions."
+
+
+def task_138_declared_status() -> str:
+    """Read Task138's declared state without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_138_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_138_focused_tests() -> None:
+    """Run Task138's mutable/immutable binding acceptance tests before audit generation."""
+    required = (
+        TASK_138_MANIFEST,
+        TASK_138_RECORD,
+        TASK_138_TESTS,
+        TASK_138_SEMANTICS,
+        TASK_138_BINDING_POLICY,
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task138 requires its policy, implementation, acceptance tests, and evidence record")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_138_var_const_mutability", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task138 var/const mutability tests failed\n" + details)
+
+
+def task_138_manifest_is_verified() -> bool:
+    """Require direct reassignment coverage and preserved Task49 policy for Task138."""
+    try:
+        manifest = json.loads(TASK_138_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_138_RECORD.read_text(encoding="utf-8").split()).lower()
+        semantics = TASK_138_SEMANTICS.read_text(encoding="utf-8")
+        binding_policy = " ".join(TASK_138_BINDING_POLICY.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_138_TESTS.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-138-var-const-mutability-v1"
+        and manifest.get("task") == 138
+        and manifest.get("definition") == TASK_138_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(requirements.get(key) is True for key in (
+            "verified_task49_mutability_policy_remains_authoritative",
+            "var_bindings_accept_simple_and_compound_reassignment",
+            "const_local_simple_reassignment_is_rejected",
+            "const_global_simple_reassignment_is_rejected",
+            "all_five_const_compound_reassignments_are_rejected",
+            "immutable_named_lvalues_report_arc345",
+            "tasks139_and140_remain_separate",
+            "python_remains_temporary_stage0_and_evaluator_is_separate",
+        ))
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red",
+            "focused_tests",
+            "related_regressions",
+            "full_suite",
+            "audit_generation",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_138_DEFINITION.lower() in record
+        and "task49" in record
+        and "arc345" in record
+        and "`var` bindings and function parameters are mutable" in binding_policy
+        and "`const` bindings" in binding_policy
+        and "immutable targets use `arc345`" in binding_policy
+        and "scope.declare(symbol(declaration.name, declared, not declaration.is_const".lower() in semantics.lower()
+        and "if not symbol.mutable" in semantics
+        and 'self.diagnostics.add("ARC345"' in semantics
+        and "target_type = self.check_lvalue(expression.target, scope)" in semantics
+        and all(item in tests for item in (
+            "test_var_accepts_simple_and_all_frozen_compound_reassignments",
+            "test_const_simple_reassignment_is_rejected_for_local_and_global_bindings",
+            "test_const_rejects_each_compound_reassignment_with_arc345",
+        ))
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -5230,6 +5333,13 @@ def classify(
         apply_range(records, 25, 25, "partially_implemented", "The repository-controlled Task 25 artifacts exist, but the hosted configuration evidence or focused verification is not complete.", "Actual branch protection, active code ownership, protected release tags, or their independent verification remain incomplete. Task 26 must not be advanced or verified.")
     else:
         apply_range(records, 25, 25, "not_started", "The Task 25 focused local-artifact verification has not passed.")
+    if task_25_verified:
+        records[24]["evidence"] += (
+            " Final authenticated hosted revalidation on 2026-12-05: GitHub /user returned login Dev-Akie; repository permissions are admin=true, push=true, maintain=true; public Dev-Akie/Arc uses default branch main. The authorized fast-forward moved main from dd2646b9b9dc48eaf6048968a1673c47463e1ede to ebbbd6aa190ef9066214c642e2094a7c9c1aa08c after pre-push divergence 0 10; authenticated commit GET and git ls-remote agree at the new SHA. The complete authenticated branch GET confirms enforce_admins=true, required pull request reviews with one approval, stale-review dismissal, Code Owner reviews, strict stage0, conversation resolution, and disabled force pushes/deletions. Ruleset 28332066 is active for refs/tags/v* with deletion, non-fast-forward, and update rules and no bypass actors. Authenticated hosted reads confirm * @Dev-Akie, all three issue templates, and the release-tagging policy. Dev-Akie/CITE-Track was not accessed or changed. Task 26 through Task 137 are verified; Task138 is the current global task and remains implemented_not_verified pending its final verified-state audit gate."
+        )
+        records[24]["limitation"] += (
+            " The earlier admin-bypass-disabled setting and anonymous HTTP 401/rate-limit observations are historical and were superseded on 2026-12-05: authenticated admin enforcement is now enabled and independently verified. The push before that change bypassed the then-current PR/stage0 rules; this is not a reviewed PR or hosted CI success."
+        )
     if task_26_verified:
         apply_range(records, 26, 26, "verified", ".github/workflows/arc-bootstrap.yml runs git diff --check, scripts/check_documentation_links.py, tests.test_repository_layout, deterministic Stage 0 validation, compileall, the complete unittest suite, valid-example check/IR/fmt gates, and invalid-fixture rejection. scripts/check_documentation_links.py, docs/task-026-ci-skeleton.md, tests/test_task_26_ci_skeleton.py, the platform-aware Task 18 test boundary, and the formatter's leading-SPDX preservation fix are present and locally passing. GitHub Actions run 46253632805 for implementation commit 5bc4d05 and final synchronized run 46254155276 for evidence commit 29108d1 both completed successfully in the stage0 job, independently verifying the corrected workflow.", "Task 26 verification covers the CI skeleton and its current bootstrap/compiler-test seams only; it does not claim native compilation, permanent Python, evaluator/native equivalence, or self-hosting.")
     else:
@@ -6961,7 +7071,45 @@ def classify(
             "The Stage0 checker and verified Task50 policy contain source-order value visibility rules.",
             "Task137 remains unverified until direct tests prove local and module declaration-before-use, ARC324 versus ARC353, valid forward function calls, and all focused, related, full-suite, audit, documentation, Stage0/toolchain, and integrity checks.",
         )
-    apply_range(records, 138, 140, "implemented_not_verified", "var/const checks, parameter binding, argument counts, and return-path checks exist.", "Full semantic corpus and path analysis are incomplete.")
+    if task_138_manifest_is_verified():
+        apply_range(
+            records,
+            138,
+            138,
+            "verified",
+            "The verified Task49 policy makes var bindings mutable and const bindings immutable; tests/test_task_138_var_const_mutability.py verifies local/global var reassignment and ARC345 for local/global const simple and all five compound reassignments.",
+            "Python remains temporary Stage0 and the evaluator is separate; Task138 makes no native-compilation or self-hosting claim.",
+        )
+    else:
+        status = task_138_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        if status == "not_started":
+            status = "partially_implemented"
+        apply_range(
+            records,
+            138,
+            138,
+            status,
+            "The Stage0 checker records binding mutability and emits ARC345 for immutable named assignment targets.",
+            "Task138 remains unverified until local/global var reassignment and local/global const rejection are covered for simple and compound assignments, with focused, related, complete-suite, audit, documentation, Stage0/toolchain, and integrity checks.",
+        )
+    apply_range(
+        records,
+        139,
+        139,
+        "implemented_not_verified",
+        "Stage0 binds function parameters and checks supplied argument counts.",
+        "Task139's direct acceptance corpus and complete verification remain incomplete; it cannot be promoted with Task138.",
+    )
+    apply_range(
+        records,
+        140,
+        140,
+        "implemented_not_verified",
+        "Stage0 checks return paths for the current non-unit function subset.",
+        "Task140's complete return-path analysis corpus and verification remain incomplete; it cannot be promoted with Task138.",
+    )
     apply_range(records, 141, 142, "not_started", "No definite-initialization or unreachable-code analysis pass exists.")
     apply_range(records, 143, 145, "implemented_not_verified", "break/continue/return/switch validation exists for the subset.", "Full rule and fixture coverage is incomplete.")
     apply_range(records, 146, 146, "partially_implemented", "Positive/negative semantic fixtures exist.", "There is no fixture for every semantic rule.")
@@ -7129,6 +7277,7 @@ def main() -> int:
     verify_task_133_focused_tests()
     verify_task_134_focused_tests()
     verify_task_137_focused_tests()
+    verify_task_138_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

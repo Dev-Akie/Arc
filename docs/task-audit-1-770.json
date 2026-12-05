@@ -202,8 +202,8 @@
       "definition": "Add `.gitignore` rules for generated binaries, build caches, local IDE state, temporary files, downloaded packages, and secrets.",
       "spec_source": "Arc.md:7950",
       "status": "verified",
-      "evidence": ".gitignore is present and tracked in the repository.",
-      "limitation": ""
+      "evidence": ".gitignore is present and tracked in the repository. Final authenticated hosted revalidation on 2026-12-05: GitHub /user returned login Dev-Akie; repository permissions are admin=true, push=true, maintain=true; public Dev-Akie/Arc uses default branch main. The authorized fast-forward moved main from dd2646b9b9dc48eaf6048968a1673c47463e1ede to ebbbd6aa190ef9066214c642e2094a7c9c1aa08c after pre-push divergence 0 10; authenticated commit GET and git ls-remote agree at the new SHA. The complete authenticated branch GET confirms enforce_admins=true, required pull request reviews with one approval, stale-review dismissal, Code Owner reviews, strict stage0, conversation resolution, and disabled force pushes/deletions. Ruleset 28332066 is active for refs/tags/v* with deletion, non-fast-forward, and update rules and no bypass actors. Authenticated hosted reads confirm * @Dev-Akie, all three issue templates, and the release-tagging policy. Dev-Akie/CITE-Track was not accessed or changed. Task 26 through Task 137 are verified; Task138 is the current global task and remains implemented_not_verified pending its final verified-state audit gate.",
+      "limitation": " The earlier admin-bypass-disabled setting and anonymous HTTP 401/rate-limit observations are historical and were superseded on 2026-12-05: authenticated admin enforcement is now enabled and independently verified. The push before that change bypassed the then-current PR/stage0 rules; this is not a reviewed PR or hosted CI success."
     },
     {
       "task": 25,
@@ -1114,24 +1114,24 @@
       "definition": "Enforce `var` mutability and `const` reassignment restrictions.",
       "spec_source": "Arc.md:8129",
       "status": "implemented_not_verified",
-      "evidence": "var/const checks, parameter binding, argument counts, and return-path checks exist.",
-      "limitation": "Full semantic corpus and path analysis are incomplete."
+      "evidence": "The Stage0 checker records binding mutability and emits ARC345 for immutable named assignment targets.",
+      "limitation": "Task138 remains unverified until local/global var reassignment and local/global const rejection are covered for simple and compound assignments, with focused, related, complete-suite, audit, documentation, Stage0/toolchain, and integrity checks."
     },
     {
       "task": 139,
       "definition": "Implement parameter binding and argument-count checking.",
       "spec_source": "Arc.md:8130",
       "status": "implemented_not_verified",
-      "evidence": "var/const checks, parameter binding, argument counts, and return-path checks exist.",
-      "limitation": "Full semantic corpus and path analysis are incomplete."
+      "evidence": "Stage0 binds function parameters and checks supplied argument counts.",
+      "limitation": "Task139's direct acceptance corpus and complete verification remain incomplete; it cannot be promoted with Task138."
     },
     {
       "task": 140,
       "definition": "Implement return-path analysis for non-unit functions.",
       "spec_source": "Arc.md:8131",
       "status": "implemented_not_verified",
-      "evidence": "var/const checks, parameter binding, argument counts, and return-path checks exist.",
-      "limitation": "Full semantic corpus and path analysis are incomplete."
+      "evidence": "Stage0 checks return paths for the current non-unit function subset.",
+      "limitation": "Task140's complete return-path analysis corpus and verification remain incomplete; it cannot be promoted with Task138."
     },
     {
       "task": 141,

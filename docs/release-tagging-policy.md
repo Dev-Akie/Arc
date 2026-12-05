@@ -20,3 +20,10 @@ enforcement: `active` for `refs/tags/v*`. The independently queried ruleset cont
 non-fast-forward, and update protections, with no bypass actor listed. This
 confirms the hosted enforcement for the policy; it does not claim that Arc has
 published a release or created a version tag.
+
+## Authenticated post-change readback — 2026-12-05
+
+An authenticated GET of ruleset `28332066` returned `enforcement=active`,
+`refs/tags/v*`, rules `deletion`, `non_fast_forward`, and `update`, and an empty
+bypass-actor list. This independently confirms that the hosted tag protection
+remained active after the branch-protection update. No release tag is claimed.

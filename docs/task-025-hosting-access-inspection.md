@@ -417,3 +417,56 @@ GitHub explicitly reported that the evidence push bypassed PR and expected
 `stage0` requirements; that is operation-specific and not a claim of PR review
 or hosted CI success. Task25 remains `verified`; the global sequence advanced
 to Task126 after Task125.
+
+## Authenticated hosted revalidation — 2026-12-05
+
+The local Git credential manager supplied an authenticated GitHub API session;
+the credential itself was neither printed nor saved. `/user` returned
+`authenticated_login=Dev-Akie`; repository metadata returned owner/name
+`Dev-Akie/Arc`, public visibility, `default_branch=main`, and
+`permissions: admin=true, push=true, maintain=true`.
+
+Immediately before the authorized fast-forward push, remote `main` was
+`dd2646b9b9dc48eaf6048968a1673c47463e1ede` and the divergence was
+`pre-push divergence=0 10` (no remote-only commit, ten local commits ahead).
+GitHub accepted `git push origin HEAD:refs/heads/main` and reported
+`dd2646b..ebbbd6a HEAD -> main`. The authenticated commit GET and a separate
+`git ls-remote origin refs/heads/main` both returned
+`main_sha=ebbbd6aa190ef9066214c642e2094a7c9c1aa08c`. This preserved all local
+commits and the existing remote ancestry without force or rewrite.
+
+The push response said the operation bypassed the then-current PR and expected
+`stage0` rules. The authenticated branch-protection GET showed why:
+`enforce_admins=false`. With the user's authorization and the verified admin
+permission, the documented admin-enforcement API action was applied (HTTP
+200). Independent post-change GETs then returned HTTP 200 and confirmed
+`enforce_admins=true`, `required_approving_review_count=1`,
+`dismiss_stale_reviews=true`, `require_code_owner_reviews=true`,
+`required_checks=["stage0"]`, strict/up-to-date checks,
+`required_conversation_resolution=true`, and disabled force pushes/deletions.
+Thus the current branch protection now applies to admins as well.
+
+Independent post-change hosted reads also returned:
+
+- Ruleset id=28332066, `Arc v* release tags`: target `tag`, enforcement
+  `active`, include `refs/tags/v*`, rule types `deletion`,
+  `non_fast_forward`, `update`, and `bypass_actors=[]`.
+- Hosted `.github/CODEOWNERS`: `* @Dev-Akie`.
+- Hosted issue-template directory: `bug_report.md`, `feature_request.md`,
+  and `config.yml`.
+- Hosted `docs/release-tagging-policy.md`: annotated `v<major>.<minor>.<patch>`
+  release tags, exact release commit and changelog evidence, and immutable tags.
+
+The authenticated account has repository `admin=true` and `push=true`; the
+direct successful push demonstrates authenticated write access. No Actions
+success or reviewed PR is inferred from that push. `Dev-Akie/CITE-Track` was
+not used or modified. Task 25 remains `verified`. Task 26 remains verified,
+and `task 138 is the current global task`; Tasks139 and 140 remain separate
+and unverified until their prerequisites are met.
+
+The final content readback returned HTTP 200. CODEOWNERS blob SHA:
+`bcbc03dbae7d4e5e340e08449a500999bf1e29fc`. Issue-template SHA-256 values:
+`bug_report.md` `6f031ae4e6acc9083f9b31e21c7e5a3f8a53751311f7f9bbf0bae89a9d8b8588`,
+`feature_request.md` `fa84631918847de409a24319067c66c9e4d3168db95adafa56f3a8a5fca060a9`,
+and `config.yml` `055b4997b30e8e5c54d2b41c0228beae84e98f3b495c600c5a87f5e9316a5504`.
+The release-policy blob SHA is `ab4b825063267f6375231da9c2eb5f6e69532c64`.
