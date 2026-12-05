@@ -1,0 +1,108 @@
+{
+  "schema": "arc-task-147-scope-properties-v1",
+  "task": 147,
+  "definition": "Add property-based tests for scope and symbol-table invariants.",
+  "status": "verified",
+  "test_module": "tests/test_task_147_scope_properties.py",
+  "property_method_count": 3,
+  "tests": {
+    "test_count": 5,
+    "method_names": [
+      "test_authoritative_definition_and_property_evidence_exist",
+      "test_generated_operation_sequences_match_reference_scope_model",
+      "test_generated_scope_chains_preserve_parent_shadow_and_sibling_isolation",
+      "test_generated_value_and_function_names_share_no_symbol_table",
+      "test_generated_audit_and_board_match_task_manifest"
+    ]
+  },
+  "generators": [
+    {
+      "id": "P147_scope_operation_sequences",
+      "method": "test_generated_operation_sequences_match_reference_scope_model",
+      "seed_range": [
+        0,
+        47
+      ],
+      "cases": 48,
+      "operations_per_case": 96,
+      "operations": [
+        "declare",
+        "lookup",
+        "enter child scope",
+        "leave child scope"
+      ],
+      "properties": [
+        "declaration succeeds exactly once per name per scope",
+        "duplicate declaration leaves the original symbol object unchanged",
+        "lookup returns the nearest ancestor binding or null",
+        "visible-symbol projection equals the independent nearest-binding model",
+        "child declarations and shadowing do not mutate the parent model"
+      ]
+    },
+    {
+      "id": "P147_scope_chain_and_siblings",
+      "method": "test_generated_scope_chains_preserve_parent_shadow_and_sibling_isolation",
+      "seed_range": [
+        64,
+        127
+      ],
+      "cases": 64,
+      "depth_range": [
+        2,
+        10
+      ],
+      "declarations_per_scope_range": [
+        1,
+        8
+      ],
+      "properties": [
+        "nearest binding wins for each generated name",
+        "the visible-symbol map contains exactly one nearest binding per name",
+        "a sibling sees its parent chain but cannot see sibling or descendant declarations",
+        "duplicate declaration does not replace the original binding"
+      ]
+    },
+    {
+      "id": "P147_function_value_namespace_collisions",
+      "method": "test_generated_value_and_function_names_share_no_symbol_table",
+      "seed": 147,
+      "cases": 48,
+      "properties": [
+        "a generated value binding and function may use the same source spelling",
+        "the checker accepts each generated program",
+        "the separate reference evaluator returns the sum of the value and function result"
+      ]
+    }
+  ],
+  "requirements": {
+    "exact_task_147_definition_preserved": true,
+    "scope_operation_sequences_are_generated_reproducibly": true,
+    "generated_results_are_checked_against_an_independent_reference_model": true,
+    "same_scope_duplicate_declarations_do_not_replace_bindings": true,
+    "nearest_scope_binding_shadows_ancestors": true,
+    "parent_and_sibling_scope_isolation_is_checked": true,
+    "visible_symbol_projection_matches_scope_lookup": true,
+    "value_and_function_namespaces_are_checked_with_generated_arc_programs": true,
+    "accepted_programs_use_only_the_separate_reference_evaluator": true,
+    "no_external_test_dependency_or_compiler_semantic_change_is_required": true,
+    "audit_and_project_board_status_are_checked": true
+  },
+  "decisions": [
+    "Use Python standard-library random.Random with fixed seeds so generated cases are repeatable and no property-testing package becomes a new dependency.",
+    "Compare the implementation with an independently maintained list-of-dictionaries model rather than reusing Scope.lookup to compute expected bindings.",
+    "Exercise value and function spelling collisions through generated Arc programs; use the reference evaluator only as a semantic oracle, not as native compilation."
+  ],
+  "verification": {
+    "test_first_red": "passed as expected: before the Task147 learning/evidence record and manifest existed, all three generated behavioral properties passed and the evidence-presence test failed on the missing docs/task-147-scope-properties.md; a generated audit/board synchronization check was then added.",
+    "focused_tests": "passed: tests.test_task_147_scope_properties ran 5/5 in 0.163s; includes 4,608 generated scope operations, 64 generated chains, and 48 Arc namespace cases.",
+    "related_regressions": "passed: Task147, Tasks133/134/137/138/139/146, Task50 scope visibility, Task54 loop scopes, and Task41 binding-policy regressions ran 55/55 in 0.260s.",
+    "full_suite": "passed: sanitized unguarded python -m unittest discover -s tests -q ran 822 tests in 731.935s and returned OK with no skips; this includes the clean-clone contributor and Stage0 reproducibility checks.",
+    "audit_generation": "passed: after correcting the evidence predicate, scripts/generate_task_audit.py emitted 770 individual task rows and a synchronized 64-phase/860-task board with Task147 verified; the post-generation Task147 suite passed 5/5 and confirms the manifest, audit row, and board card agree.",
+    "documentation_links": "passed: scripts/check_documentation_links.py checked 287 Markdown files and 55 local links with 0 errors.",
+    "stage0_manifest": "passed: scripts/build_stage0.py --check reports bootstrap_compiler on Python 3.13.17, 19 Stage0 files, and native_output=false.",
+    "toolchain_lock": "passed: scripts/validate_toolchain_lock.py reports lock_valid=true and errors=[]; native x86-64 Linux/ELF is blocked on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "edition_freeze": "passed: scripts/check_edition_freeze.py verifies Arc 0.1 and 18 frozen files; conformance remains not_yet_passed.",
+    "git_diff_check": "passed: git diff --check returned exit code 0; Git emitted only an autocrlf line-ending notice for docs/task-audit-1-770.md."
+  }
+}

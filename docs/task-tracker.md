@@ -3333,3 +3333,16 @@ Exact authoritative definition (`Arc.md:8132`): “Implement definite initializa
 - Other gates: docs links 286/55/0; Stage0 Python 3.13.17, 19 source files, `native_output=false`; toolchain lock valid with zero errors and native x86-64 Linux/ELF unavailable on Windows; compileall passes; Arc 0.1 edition freeze verifies 18 frozen files while conformance remains `not_yet_passed`; `git diff --check` returns 0.
 - Scope: no compiler source or authoritative syntax/type policy changed. Python remains temporary Stage0; the evaluator remains separate from native compilation; Arc self-hosting remains incomplete; Task812 remains `completed_out_of_sequence`.
 - Next global task: Task147, “Add property-based tests for scope and symbol-table invariants.” (`Arc.md:8138`)
+
+## Global Task 147 — verified — 2026-12-05
+
+- Exact definition: Add property-based tests for scope and symbol-table invariants. (`Arc.md:8138`)
+- Scope: deterministic standard-library generated tests for `Scope.declare`, nearest-binding lookup, shadowing, parent/sibling isolation, `_visible_symbols`, and separate value/function namespaces. No compiler semantics or syntax/type policy changed.
+- Design: fixed-seed `random.Random` generators (Hypothesis is not present in the project environment); expected lookup results come from an independent list-of-dictionaries model. Accepted generated Arc programs are compared using the separate reference evaluator, not native compilation.
+- Evidence: `docs/task-147-scope-properties.json`, `docs/task-147-scope-properties.md`, and `tests/test_task_147_scope_properties.py`.
+- Test-first: three generated behavior properties passed before the record/manifest existed; the evidence-presence test failed as expected. Focused tests pass 5/5 in 0.163s; related Task41/50/54/133/134/137/138/139/146 regressions pass 55/55 in 0.260s.
+- Full suite: final sanitized unguarded run passes 822/822 in 731.935s (`OK`, no skips), including clean-clone contributor and Stage0 reproducibility checks after the audit-gate correction.
+- Audit: canonical generation after promotion emits 770 task rows and a synchronized 64-phase/860-task board; Task147 is `verified` in both. The post-generation focused Task147 test passes 5/5.
+- Other gates: documentation links 287/55/0; Stage0 Python 3.13.17, 19 files, `native_output=false`; toolchain lock valid with zero errors and native Linux/ELF unavailable on Windows; compileall, Arc 0.1 edition-freeze, and `git diff --check` pass.
+- Task147 is verified; commit and clean-tree confirmation remain pending. Do not begin Task148 until the commit and project-note update are complete.
+- Scope boundaries: Python remains temporary Stage0; the reference evaluator remains separate from compilation; native code generation and Arc self-hosting remain incomplete; Task812 remains `completed_out_of_sequence`.

@@ -987,7 +987,7 @@ Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 - Source: `Arc.md:8137`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 147: `not_started`
+### Task 147: `verified`
 
 - Definition: Add property-based tests for scope and symbol-table invariants.
 - Source: `Arc.md:8138`

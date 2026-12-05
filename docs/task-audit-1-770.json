@@ -1185,9 +1185,9 @@
       "task": 147,
       "definition": "Add property-based tests for scope and symbol-table invariants.",
       "spec_source": "Arc.md:8138",
-      "status": "not_started",
-      "evidence": "No property-based scope/symbol-table test exists.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "docs/task-147-scope-properties.json records seeded property-based scope tests checked against an independent model and generated Arc value/function namespace cases; tests/test_task_147_scope_properties.py verifies duplicate stability, nearest binding, parent/sibling isolation, visible-symbol projection, and evaluator results.",
+      "limitation": "The generated properties exercise the temporary Stage0 semantic implementation and separate reference evaluator; they do not claim native compilation or permanent Python implementation."
     },
     {
       "task": 148,

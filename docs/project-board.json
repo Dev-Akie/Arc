@@ -1115,7 +1115,7 @@
         {
           "id": 147,
           "definition": "Add property-based tests for scope and symbol-table invariants.",
-          "status": "not_started",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8138
         }

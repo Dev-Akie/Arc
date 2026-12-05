@@ -5790,6 +5790,10 @@ TASK_146_MANIFEST = ROOT / "docs" / "task-146-semantic-fixtures.json"
 TASK_146_RECORD = ROOT / "docs" / "task-146-semantic-fixtures.md"
 TASK_146_TESTS = ROOT / "tests" / "test_task_146_semantic_fixtures.py"
 TASK_146_DEFINITION = "Add semantic positive and negative fixtures for every rule."
+TASK_147_MANIFEST = ROOT / "docs" / "task-147-scope-properties.json"
+TASK_147_RECORD = ROOT / "docs" / "task-147-scope-properties.md"
+TASK_147_TESTS = ROOT / "tests" / "test_task_147_scope_properties.py"
+TASK_147_DEFINITION = "Add property-based tests for scope and symbol-table invariants."
 TASK_146_RULE_IDS = {
     "G133_lexical_scope_and_shadowing",
     "G134_module_function_registration",
@@ -5885,6 +5889,79 @@ def task_146_manifest_is_verified() -> bool:
             "test_positive_fixtures_compile_and_match_the_reference_evaluator",
             "test_negative_fixtures_fail_at_the_declared_parse_or_semantic_rule",
             "test_unrepresentable_return_context_guard_is_checked_directly",
+            "test_generated_audit_and_board_match_task_manifest",
+        ))
+    )
+
+
+def task_147_declared_status() -> str:
+    """Read Task147's declared state without treating it as verification."""
+    try:
+        manifest = json.loads(TASK_147_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_147_focused_tests() -> None:
+    """Run Task147's generated scope and symbol-table properties."""
+    required = (TASK_147_MANIFEST, TASK_147_RECORD, TASK_147_TESTS)
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task147 requires its property manifest, evidence record, and acceptance tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_147_scope_properties", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task147 scope property tests failed\n" + details)
+
+
+def task_147_manifest_is_verified() -> bool:
+    """Require the seeded properties and all recorded Task147 gates."""
+    try:
+        manifest = json.loads(TASK_147_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_147_RECORD.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_147_TESTS.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    generators = {item.get("id"): item for item in manifest.get("generators", [])}
+    return (
+        manifest.get("schema") == "arc-task-147-scope-properties-v1"
+        and manifest.get("task") == 147
+        and manifest.get("definition") == TASK_147_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(value is True for value in requirements.values())
+        and manifest.get("property_method_count") == 3
+        and manifest.get("tests", {}).get("test_count") == 5
+        and generators.get("P147_scope_operation_sequences", {}).get("cases") == 48
+        and generators.get("P147_scope_operation_sequences", {}).get("operations_per_case") == 96
+        and generators.get("P147_scope_chain_and_siblings", {}).get("cases") == 64
+        and generators.get("P147_function_value_namespace_collisions", {}).get("cases") == 48
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red", "focused_tests", "related_regressions", "full_suite",
+            "audit_generation", "documentation_links", "stage0_manifest",
+            "toolchain_lock", "compileall", "edition_freeze",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_147_DEFINITION.lower() in record
+        and all(phrase in record for phrase in ("independent list-of-dictionaries model", "sibling isolation", "fixed seeds", "reference evaluator"))
+        and all(name in tests for name in (
+            "test_authoritative_definition_and_property_evidence_exist",
+            "test_generated_operation_sequences_match_reference_scope_model",
+            "test_generated_scope_chains_preserve_parent_shadow_and_sibling_isolation",
+            "test_generated_value_and_function_names_share_no_symbol_table",
             "test_generated_audit_and_board_match_task_manifest",
         ))
     )
@@ -8104,7 +8181,27 @@ def classify(
             "Task146's Phase G semantic fixture matrix and rule inventory are present; verification state is read from its evidence manifest.",
             "Task146 remains unverified until every Phase G rule has both fixture polarities and focused, related, full-suite, audit, documentation, Stage0/toolchain, compileall, edition-freeze, and integrity gates pass.",
         )
-    apply_range(records, 147, 147, "not_started", "No property-based scope/symbol-table test exists.")
+    if task_147_manifest_is_verified():
+        apply_range(
+            records,
+            147,
+            147,
+            "verified",
+            "docs/task-147-scope-properties.json records seeded property-based scope tests checked against an independent model and generated Arc value/function namespace cases; tests/test_task_147_scope_properties.py verifies duplicate stability, nearest binding, parent/sibling isolation, visible-symbol projection, and evaluator results.",
+            "The generated properties exercise the temporary Stage0 semantic implementation and separate reference evaluator; they do not claim native compilation or permanent Python implementation.",
+        )
+    else:
+        status = task_147_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            147,
+            147,
+            status,
+            "Task147's deterministic scope and symbol-table property tests are recorded in docs/task-147-scope-properties.json.",
+            "Task147 remains unverified until generated scope properties, related regressions, full-suite, audit, documentation, Stage0/toolchain, compileall, edition-freeze, and integrity gates pass.",
+        )
 
     apply_range(records, 148, 149, "implemented_not_verified", "ArcType primitives, equality, and compatibility rules exist for the subset.", "The canonical complete type inventory is absent.")
     apply_range(records, 150, 151, "implemented_not_verified", "Local initializer inference and explicit annotations are implemented for the subset.", "Full inference restrictions are not formalized.")
@@ -8277,6 +8374,7 @@ def main() -> int:
     verify_task_144_focused_tests()
     verify_task_145_focused_tests()
     verify_task_146_focused_tests()
+    verify_task_147_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
