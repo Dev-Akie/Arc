@@ -173,7 +173,15 @@ def format_expression(expression) -> str:
             escaped = (expression.value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t"))
             return '"' + escaped + '"'
         if expression.kind == "char":
-            return "'" + str(expression.value).replace("'", "\\'") + "'"
+            value = str(expression.value)
+            escaped = (
+                value.replace("\\", "\\\\")
+                .replace("'", "\\'")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                .replace("\t", "\\t")
+            )
+            return "'" + escaped + "'"
         if expression.kind == "bool":
             return "true" if expression.value else "false"
         if expression.numeric_lexeme is not None:

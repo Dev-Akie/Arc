@@ -4176,6 +4176,94 @@ def task_127_manifest_is_verified() -> bool:
     )
 
 
+TASK_128_MANIFEST = ROOT / "docs" / "task-128-formatter-preservation.json"
+TASK_128_RECORD = ROOT / "docs" / "task-128-formatter-preservation.md"
+TASK_128_SPEC = ROOT / "spec" / "formatter-preservation.md"
+TASK_128_DEFINITION = (
+    "Ensure formatting preserves program semantics and does not silently "
+    "alter string contents."
+)
+
+
+def task_128_declared_status() -> str:
+    """Read Task 128's declared status without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_128_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_128_focused_tests() -> None:
+    """Run Task 128's semantic-preservation tests before audit output."""
+    required = (
+        TASK_128_MANIFEST,
+        TASK_128_RECORD,
+        TASK_128_SPEC,
+        ROOT / "tests" / "test_task_128_formatter_semantics.py",
+        ROOT / "compiler" / "stage0" / "arc0" / "formatter.py",
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task 128 requires its formatter, specification, manifest, record, and focused tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_128_formatter_semantics", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task 128 formatter preservation tests failed\n" + details)
+
+
+def task_128_manifest_is_verified() -> bool:
+    """Require semantic, literal-value, and complete Task 128 verification evidence."""
+    try:
+        manifest = json.loads(TASK_128_MANIFEST.read_text(encoding="utf-8"))
+        record = TASK_128_RECORD.read_text(encoding="utf-8")
+        specification = TASK_128_SPEC.read_text(encoding="utf-8").lower()
+        formatter = (ROOT / "compiler" / "stage0" / "arc0" / "formatter.py").read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-128-formatter-preservation-v1"
+        and manifest.get("task") == 128
+        and manifest.get("definition") == TASK_128_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(requirements.get(key) is True for key in (
+            "formatted_program_keeps_reference_output_and_exit_value",
+            "normal_and_raw_string_contents_are_preserved",
+            "interpolation_unicode_and_literal_braces_are_preserved",
+            "character_escape_values_remain_valid_and_unchanged",
+            "acceptance_tests_compare_original_and_formatted_programs",
+        ))
+        and all("passed" in verification.get(key, "") for key in (
+            "focused_tests",
+            "related_regressions",
+            "full_suite",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+        ))
+        and verification.get("git_diff_check", "").startswith("passed")
+        and TASK_128_DEFINITION in " ".join(record.split())
+        and all(term in specification for term in (
+            "reference evaluator", "raw strings", "interpolation", "character literals"
+        ))
+        and "value.replace(\"\\\\\", \"\\\\\\\\\")" in formatter
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -6004,7 +6092,27 @@ def classify(
             "compiler/stage0/arc0/formatter.py contains AST-based canonical formatting for the supported subset; formatter acceptance evidence is incomplete." if status != "not_started" else "No Task 127 formatter evidence is recorded.",
             "Task 127 remains unverified until exact canonical-output tests, the full suite, generated audit, documentation, Stage 0/toolchain, and integrity gates pass.",
         )
-    apply_range(records, 128, 128, "implemented_not_verified", "The formatter renders AST expression and literal nodes for the Stage 0 subset.", "Task 128's semantic-preservation and string-content acceptance remains unverified.")
+    if task_128_manifest_is_verified():
+        apply_range(
+            records,
+            128,
+            128,
+            "verified",
+            "compiler/stage0/arc0/formatter.py preserves escaped character literal values; tests/test_task_128_formatter_semantics.py compares the separate reference evaluator's exact output and exit values before and after formatting for normal/raw strings, interpolation, Unicode and literal braces, escaped characters, and control-flow computation. spec/formatter-preservation.md defines the contract and docs/task-128-formatter-preservation.md plus its manifest record the bounded acceptance.",
+            "This verifies semantic and string-content preservation for the tested Stage 0 subset using the reference evaluator only as a separate oracle. Native compilation, full AST round-trip, whole-corpus idempotence, and self-hosting are not claimed; formatter Tasks 129–131 remain separate.",
+        )
+    else:
+        status = task_128_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            128,
+            128,
+            status,
+            "The formatter and Task 128 semantic-preservation artifacts/tests exist for the Stage 0 subset." if status != "not_started" else "No Task 128 semantic-preservation evidence is recorded.",
+            "Task 128 remains unverified until reference-result/string-content tests, the full suite, generated audit, documentation, Stage 0/toolchain, and integrity gates pass.",
+        )
     apply_range(records, 129, 129, "implemented_not_verified", "A narrow formatter idempotence check exists in tests/test_compiler.py.", "Task 129's dedicated acceptance across the required formatter inputs remains unverified and is a later task.")
     apply_range(records, 130, 130, "implemented_not_verified", "Formatter outputs are reparsed in existing feature tests.", "Task 130's AST-preserving round-trip contract remains a later, unverified task.")
     apply_range(records, 131, 131, "implemented_not_verified", "The Stage 0 CLI contains fmt and --check paths.", "Task 131's dedicated command acceptance remains unverified and is a later task.")
@@ -6174,6 +6282,7 @@ def main() -> int:
     verify_task_125_focused_tests()
     verify_task_126_focused_tests()
     verify_task_127_focused_tests()
+    verify_task_128_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

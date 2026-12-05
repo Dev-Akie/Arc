@@ -2304,3 +2304,9 @@ compileall, and staged diff checks pass. Verified-state audit generation exits
 0 and writes 770 records plus the 64-phase/860-card board, classifying
 Task127 `verified` and Task128 `implemented_not_verified`. This does not
 promote Tasks128–131.
+
+## Global Task 128 verified — 2026-12-05
+
+**Status: `verified`.** Exact requirement (`Arc.md:8110`): “Ensure formatting preserves program semantics and does not silently alter string contents.” The Stage0 formatter re-escapes character values for backslash, quote, LF, CR, and tab. Five focused Task128 tests pass; 49 related formatter/compiler/string regressions pass; the complete unguarded suite passes 710 tests in 683.104 seconds (`OK`) with no skips. Test-first coverage reproduced invalid formatted character literals before the fix. Original and formatted programs are compared using the separate reference evaluator for output and exit status; normal/raw strings, interpolation, Unicode, braces, control flow, and character escapes are covered.
+
+Verified-state audit generation classifies Task128 `verified` and Task129 `implemented_not_verified`, emitting 770 individual task records and the 64-phase/860-card project board. Documentation-link, Stage0, toolchain-lock, compileall, and final diff-check evidence is recorded in `docs/task-128-formatter-preservation.md` and `docs/task-128-formatter-preservation.json`. This does not claim native compilation; Python remains temporary Stage0, and Arc self-hosting remains a required future milestone. Task129 is next globally. Task25 is still verified from earlier hosted evidence; the current runtime is signed out of GitHub, and this turn made no hosted change or push. Task56 remains deferred and Task812 remains `completed_out_of_sequence`.

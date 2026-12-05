@@ -3191,3 +3191,11 @@ blocked on Windows; and compileall passes. Task127 is `verified` after
 Task127 `verified`; the staged `git diff --check` passes. Task128 is next
 globally and remains `implemented_not_verified`. Task56 remains explicitly
 deferred, and Task812 remains `completed_out_of_sequence`.
+
+## Global Task 128 verified — 2026-12-05
+
+Exact requirement (`Arc.md:8110`): “Ensure formatting preserves program semantics and does not silently alter string contents.” The formatter in `compiler/stage0/arc0/formatter.py` now re-escapes character values for backslash, quote, newline, carriage return, and tab. Tests compare the original and formatted program's output and exit code using the separate reference evaluator, covering normal/raw strings, interpolation, Unicode escapes, literal braces, control flow, and character escapes.
+
+Test-first evidence: the initial run reproduced invalid output for character literals containing decoded control values (`ARC107` plus parser diagnostics). Final focused tests pass 5/5; related formatter/compiler/string regressions pass 49/49; the complete unguarded suite passes 710 tests in 683.104 seconds (`OK`) with no skips. Verified-state audit generation passes and classifies Task128 `verified` while Task129 remains `implemented_not_verified`; the individual audit has 770 records and the board has 64 phases/860 cards. Docs links pass 265/54/0; Stage0 remains Python 3.13.17 with `native_output=false`; the toolchain lock and compileall pass. Native Linux/ELF tools remain unavailable on Windows. The final staged `git diff --check` passes; the Task128 implementation commit is recorded in the dated Obsidian progress entry. Task129 is next. Task25 remains verified from previous hosted evidence; current GitHub authentication is unavailable in this runtime and no new hosted write or push was made. Task56 remains deferred and Task812 remains `completed_out_of_sequence`.
+
+Python remains the temporary Stage0 bootstrap only. The reference evaluator is separate from compiler/native compilation. Native code generation and Arc self-hosting remain incomplete.

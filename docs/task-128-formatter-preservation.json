@@ -1,0 +1,35 @@
+{
+  "schema": "arc-task-128-formatter-preservation-v1",
+  "task": 128,
+  "definition": "Ensure formatting preserves program semantics and does not silently alter string contents.",
+  "status": "verified",
+  "requirements": {
+    "formatted_program_keeps_reference_output_and_exit_value": true,
+    "normal_and_raw_string_contents_are_preserved": true,
+    "interpolation_unicode_and_literal_braces_are_preserved": true,
+    "character_escape_values_remain_valid_and_unchanged": true,
+    "acceptance_tests_compare_original_and_formatted_programs": true
+  },
+  "implementation": {
+    "formatter": "compiler/stage0/arc0/formatter.py",
+    "preservation_policy": "spec/formatter-preservation.md",
+    "tests": "tests/test_task_128_formatter_semantics.py"
+  },
+  "verification": {
+    "test_first_red": "passed: initial evidence assertion failed because the Task 128 record was missing; the character-literal semantic test reproduced invalid formatted source with ARC107 and parser diagnostics",
+    "focused_tests": "passed: 5 Task 128 formatter preservation tests",
+    "related_regressions": "passed: 49 tests across Task 128, Task 127, compiler, Tasks 36–37, Task 55, and Task 92",
+    "full_suite": "passed: python -m unittest discover -s tests -q; 710 tests in 683.104 seconds; OK with no skips",
+    "audit_generation": "passed: sanitized ARC_CONTRIBUTOR_GATE=1 python scripts/generate_task_audit.py exited 0 and emitted 770 individual task records plus the 64-phase/860-task board; Task128=verified and Task129=implemented_not_verified. The verified-state roadmap-audit regression also passed 1/1 in 64.175s.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py; checked=265 local_links=54 errors=0",
+    "stage0_manifest": "passed: Python 3.13.17, status=bootstrap_compiler, native_output=false",
+    "toolchain_lock": "passed: lock_valid=true errors=0; native x86-64 Linux/ELF assembler-linker unavailable on this Windows host",
+    "compileall": "passed: python -m compileall -q compiler scripts tests",
+    "git_diff_check": "passed: final staged git diff --check reported no whitespace errors after Task128 repository records were synchronized"
+  },
+  "boundaries": [
+    "The reference evaluator is a separate semantic regression oracle; this does not claim native compilation.",
+    "Tasks 129–131 remain separate formatter requirements and are not promoted by Task 128.",
+    "Python remains the temporary Stage 0 bootstrap; Arc self-hosting remains a required future milestone."
+  ]
+}

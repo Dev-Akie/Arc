@@ -1033,9 +1033,9 @@
       "task": 128,
       "definition": "Ensure formatting preserves program semantics and does not silently alter string contents.",
       "spec_source": "Arc.md:8110",
-      "status": "implemented_not_verified",
-      "evidence": "The formatter renders AST expression and literal nodes for the Stage 0 subset.",
-      "limitation": "Task 128's semantic-preservation and string-content acceptance remains unverified."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/formatter.py preserves escaped character literal values; tests/test_task_128_formatter_semantics.py compares the separate reference evaluator's exact output and exit values before and after formatting for normal/raw strings, interpolation, Unicode and literal braces, escaped characters, and control-flow computation. spec/formatter-preservation.md defines the contract and docs/task-128-formatter-preservation.md plus its manifest record the bounded acceptance.",
+      "limitation": "This verifies semantic and string-content preservation for the tested Stage 0 subset using the reference evaluator only as a separate oracle. Native compilation, full AST round-trip, whole-corpus idempotence, and self-hosting are not claimed; formatter Tasks 129–131 remain separate."
     },
     {
       "task": 129,
