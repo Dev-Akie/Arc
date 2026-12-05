@@ -190,6 +190,7 @@ class RoadmapAuditTests(unittest.TestCase):
         self.assertIn("authenticated admin enforcement is now enabled", records[24]["limitation"])
         self.assertIn("HTTP 401", records[24]["limitation"])
         self.assertIn("Historical hosted Task 25 stage0 run 46252378458", records[24]["limitation"])
+        self.assertNotIn("Final authenticated hosted revalidation on 2026-12-05", records[23]["evidence"])
         self.assertEqual(records[25]["status"], "verified")
         self.assertIn("46253632805", records[25]["evidence"])
         self.assertIn("independently verifying", records[25]["evidence"])
