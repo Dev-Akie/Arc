@@ -933,7 +933,7 @@ Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 - Source: `Arc.md:8128`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 138: `implemented_not_verified`
+### Task 138: `verified`
 
 - Definition: Enforce `var` mutability and `const` reassignment restrictions.
 - Source: `Arc.md:8129`

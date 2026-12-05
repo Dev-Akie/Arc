@@ -361,9 +361,7 @@ account `@Dev-Akie`; no team or identity was invented. `Dev-Akie/CITE-Track`
 was not accessed or changed.
 
 Task 25 remains `verified`; the stronger admin-enforced protection was
-independently read back after applying it. Tasks 26–137 are already verified;
-`task 138 is the current global task` and remains
-`implemented_not_verified` until its final verified-state audit gate passes.
+independently read back after applying it. Tasks 26–138 are verified; Task139 is the next global task.
 The reference evaluator/native-compilation and temporary-Python boundaries
 remain unchanged.
 
@@ -373,6 +371,7 @@ remain unchanged.
 - `python -m unittest tests.test_roadmap_audit.RoadmapAuditTests.test_individual_tasks_1_to_770_are_present_with_exact_definitions -v` — 1 test passed in 0.006 seconds (`OK`).
 - Sanitized `python -m unittest discover -s tests -q` — 749 tests passed in 701.484 seconds (`OK`). `GIT_CONFIG_*` overrides were removed only from the test process for clean-clone gates.
 - Complete suite result: `749 tests in 701.484 seconds` (`OK`).
+- Latest complete suite result after the final task-summary assertion changes: `749 tests in 961.776 seconds` (`OK`).
 - Documentation links: 277 checked / 55 local / 0 errors. Stage0: Python 3.13.17, `native_output=false`. Toolchain lock: valid, zero errors; native x86-64 Linux/ELF tools remain unavailable on Windows. Compileall passed.
 
-The final unmodified audit-generator run and post-generation `git diff --check` remain pending. The previous generator attempt wrote 770 task records and the 64-phase/860-task board but failed Task30's nested test because the new Task25 evidence was appended to Task24 in the generated record. The generator's task-number key is now corrected; Task24 remains unchanged; and the current generated JSON assigns the recheck evidence to Task25. Task25 remains verified from the hosted configuration and completed tests above. The canonical audit-generator gate must pass before this revalidation closeout is committed.
+The final unmodified `python scripts/generate_task_audit.py` run passes with exit 0, emitting 770 individual task records and the 64-phase/860-task board; the Task30 clean-copy gate completes successfully. Post-generation `git diff --check` passes. The previous generator attempt wrote 770 task records and the 64-phase/860-task board but failed Task30's nested test because the new Task25 evidence was appended to Task24 in the generated record. The generator's task-number key is now corrected; Task24 remains unchanged; and the current generated JSON assigns the recheck evidence to Task25. Task25 remains verified from the hosted configuration and completed tests above. The canonical audit-generator gate passed before this revalidation closeout was committed.

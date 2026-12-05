@@ -259,7 +259,12 @@ class Task25GovernanceConfigurationTests(unittest.TestCase):
                 self.assertIn("authenticated hosted revalidation", text)
                 self.assertIn("main_sha=ebbbd6aa190ef9066214c642e2094a7c9c1aa08c", text)
                 self.assertIn("enforce_admins=true", text)
-                self.assertIn("task 138 is the current global task", text)
+
+        for path in ("Arc.md", "docs/task-tracker.md"):
+            text = " ".join((ROOT / path).read_text(encoding="utf-8").lower().split())
+            with self.subTest(sequence_path=path):
+                self.assertIn("task138 is verified", text)
+                self.assertIn("task139 is the next global task", text)
 
     def test_issue_templates_start_with_github_front_matter(self) -> None:
         for name in (

@@ -460,9 +460,8 @@ Independent post-change hosted reads also returned:
 The authenticated account has repository `admin=true` and `push=true`; the
 direct successful push demonstrates authenticated write access. No Actions
 success or reviewed PR is inferred from that push. `Dev-Akie/CITE-Track` was
-not used or modified. Task 25 remains `verified`. Task 26 remains verified,
-and `task 138 is the current global task`; Tasks139 and 140 remain separate
-and unverified until their prerequisites are met.
+not used or modified. Task 25 remains `verified`. Tasks 26–138 are verified; Task139 is the next global task. Task140 remains
+separate and unverified until its own complete requirements pass.
 
 The final content readback returned HTTP 200. CODEOWNERS blob SHA:
 `bcbc03dbae7d4e5e340e08449a500999bf1e29fc`. Issue-template SHA-256 values:
@@ -473,4 +472,4 @@ The release-policy blob SHA is `ab4b825063267f6375231da9c2eb5f6e69532c64`.
 
 ## Revalidation tests — 2026-12-05
 
-The focused Task25 governance suite passes 13/13 in 0.137 seconds. The exact 1–770 generated audit-row regression passes 1/1 in 0.006 seconds. The latest sanitized complete suite passes 749 tests in 701.484 seconds (`OK`), with inherited `GIT_CONFIG_*` overrides removed only from the test process. Documentation-link checks pass 277 checked / 55 local / 0 errors; Stage0 is Python 3.13.17 with `native_output=false`; the toolchain lock is valid with zero errors, while native Linux/ELF tools remain unavailable on Windows; compileall passes. The canonical final audit-generator run and final diff check remain pending.
+The focused Task25 governance suite passes 13/13 in 0.137 seconds. The latest full suite passes 749 tests in 961.776 seconds (`OK`); the earlier 749-test pass in 701.484 seconds is retained above as historical evidence. The exact 1–770 generated audit-row regression passes 1/1 in 0.006 seconds. The latest sanitized complete suite passes 749 tests in 701.484 seconds (`OK`), with inherited `GIT_CONFIG_*` overrides removed only from the test process. Documentation-link checks pass 277 checked / 55 local / 0 errors; Stage0 is Python 3.13.17 with `native_output=false`; the toolchain lock is valid with zero errors, while native Linux/ELF tools remain unavailable on Windows; compileall passes. The canonical `python scripts/generate_task_audit.py` run passes with exit 0, emitting 770 individual task records and the 64-phase/860-task board; the Task30 clean-copy gate passes. The final `git diff --check` passes.

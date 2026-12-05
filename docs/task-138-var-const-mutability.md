@@ -5,7 +5,7 @@
 **Exact authoritative requirement:** “Enforce `var` mutability and `const`
 reassignment restrictions.” (`Arc.md:8129`)
 
-**Status:** `implemented_not_verified`. Existing Stage 0 semantics already match
+**Status:** `verified`. Existing Stage 0 semantics already match
 Task49's frozen binding policy; this task adds Task138-specific acceptance
 evidence and does not revise the language rule.
 
@@ -50,22 +50,22 @@ Stage 0. Native code generation and Arc compiler self-hosting remain future
 requirements.
 
 ## Verification record
+## Verification record
 
 The test-first run executed four tests: all three behavior tests passed and
 the evidence test failed because the Task138 record did not yet exist. Once
 the record was added, a wording assertion exposed a mismatch between `Task 49`
 and the repository's `Task49` identifier; the test was aligned to that existing
-official label. The final focused tests pass 4/4 in 0.008 seconds, and related
-Tasks41/49/54/107 binding, assignment, and loop regressions pass 31/31 in
-0.040 seconds. Preliminary audit generation passes with 770 task records and
-a 64-phase/860-task board; Task138 remains `implemented_not_verified`, and
-Tasks139/140 remain separately `implemented_not_verified`. Documentation
-links pass 277 checked / 55 local / 0 errors.
-Stage0 validates as Python 3.13.17 with `native_output=false`; the toolchain
-lock is valid with zero errors while native x86-64 Linux/ELF tools remain
-unavailable on Windows. The earlier sanitized complete suite passed 748 tests
-in 702.010 seconds (`OK`); the latest sanitized complete suite passes 749 tests
-in 701.484 seconds (`OK`). Preliminary audit generation passed while Task138
-remained `implemented_not_verified` and Tasks139/140 remained separate. Final
-verified-state audit generation and the promoted-state roadmap-audit test are
-pending, so Task138 is not verified. No commit or clean-tree result is claimed.
+official label. Focused tests pass 4/4, and related Tasks41/49/54/107 binding,
+assignment, and loop regressions pass 31/31. The earlier sanitized complete suite passed 749 tests in 701.484 seconds (`OK`); the latest full run passes 749 tests in 961.776 seconds (`OK`). Canonical sanitized audit generation passes
+with 770 task records and a 64-phase/860-task board. After promoting the
+manifest, the canonical generator and promoted-state audit-row regression both
+pass; the generated record classifies Task138 `verified` and Tasks139/140
+`implemented_not_verified`. Documentation links pass 277 checked / 55 local /
+0 errors. Stage0 validates as Python 3.13.17 with `native_output=false`; the
+toolchain lock is valid with zero errors while native x86-64 Linux/ELF tools
+remain unavailable on Windows; compileall passes and `git diff --check` passes.
+Existing Stage0 semantics and the Task49 policy already meet the acceptance
+behavior, so no compiler source or normative language rule changed. Python
+remains temporary Stage0; the reference evaluator is separate from native
+compilation; Arc self-hosting remains incomplete.
