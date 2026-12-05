@@ -1087,7 +1087,7 @@
         {
           "id": 143,
           "definition": "Validate `break` and `continue` only inside loop contexts; reject them when used merely to terminate a switch or switch option.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8134
         },

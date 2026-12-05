@@ -3288,3 +3288,13 @@ Exact authoritative definition (`Arc.md:8132`): “Implement definite initializa
 - Evidence: `compiler/stage0/arc0/semantics.py` uses Task140 `ReturnFlow` to issue `ARC360` semantic warnings; invalid outside-loop transfers remain `ARC316` errors and do not terminate the warning flow. `spec/unreachable-code-policy.md`, `docs/task-142-unreachable-control-flow.md`, its JSON manifest, and eight acceptance tests record the behavior.
 - Verification: focused 8/8; related semantic 45/45; Task142/68/132/73 regression slice 21/21; complete sanitized suite 784/784 in 1002.910s with no skips; canonical audit 770 records and 64-phase/860-card board, promoted row test 1/1; documentation links 282/55/0; Stage0 Python 3.13.17 (`native_output=false`); toolchain lock valid, zero errors, native Linux/ELF blocked on Windows; compileall, Task73 edition-freeze, and `git diff --check` pass.
 - Scope: Task143 is next. Tasks143–145 keep their exact separate requirements; Task812 remains `completed_out_of_sequence`.
+
+## Global Task 143 verified — 2026-12-05
+
+- Exact definition: Validate `break` and `continue` only inside loop contexts; reject them when used merely to terminate a switch or switch option. (`Arc.md:8134`)
+- Status: `verified` in the manifest-backed 770-task audit.
+- Frozen policy: Task54 says transfers target the nearest loop. Switch options outside loops are invalid with `ARC316`; a switch nested in a loop propagates the transfer to that loop rather than consuming it.
+- Evidence: Stage0 `loop_depth` check, evaluator `BreakSignal`/`ContinueSignal` propagation, frozen `spec/control-flow-policy.md`, Task143 record/manifest, and `tests/test_task_143_loop_only_transfers.py` (8 tests).
+- Scope: preserve Task142 `ARC360`; Tasks144 and 145 remain separate.
+- Verification: focused 8/8; related Task143/54/53/115/142/140 slice 53/53; complete sanitized suite 792/792 in 1036.523s with no skips; canonical audit 770 records and 64-phase/860-card board, promoted-row test 1/1; documentation links 283/55/0; Stage0 Python 3.13.17 (`native_output=false`); toolchain lock valid, zero errors, native Linux/ELF blocked on Windows; compileall, Task73 edition-freeze, and `git diff --check` pass.
+- Next: Task144, exact definition “Validate `return` only inside function bodies and match the declared return type.” Tasks144/145 remain separate.

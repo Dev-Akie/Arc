@@ -1,0 +1,60 @@
+{
+  "schema": "arc-task-143-loop-only-transfers-v1",
+  "task": 143,
+  "definition": "Validate `break` and `continue` only inside loop contexts; reject them when used merely to terminate a switch or switch option.",
+  "status": "verified",
+  "implementation": {
+    "semantics": "compiler/stage0/arc0/semantics.py",
+    "evaluator": "compiler/stage0/arc0/evaluator.py",
+    "tests": "tests/test_task_143_loop_only_transfers.py",
+    "record": "docs/task-143-loop-only-transfers.md",
+    "loop_policy": "spec/control-flow-policy.md"
+  },
+  "requirements": {
+    "break_outside_loop_reports_arc316": true,
+    "continue_outside_loop_reports_arc316": true,
+    "switch_is_not_a_loop_context": true,
+    "switch_option_transfer_without_enclosing_loop_is_rejected": true,
+    "valid_loop_break_exits_nearest_loop": true,
+    "valid_loop_continue_reaches_nearest_iteration_boundary": true,
+    "nested_loop_transfer_targets_nearest_loop": true,
+    "switch_inside_loop_propagates_transfer_to_enclosing_loop": true,
+    "task54_nearest_loop_policy_and_task142_arc360_behavior_remain_unchanged": true,
+    "tasks144_and145_remain_separate_and_unclaimed": true,
+    "python_remains_temporary_stage0_and_evaluator_is_not_compilation": true
+  },
+  "tests": {
+    "file": "tests/test_task_143_loop_only_transfers.py",
+    "focused_count": 8,
+    "coverage": [
+      "exact Task143 definition and manifest",
+      "ARC316 semantic error for break and continue outside loops",
+      "ARC316 for switch-option break without an enclosing loop",
+      "ARC316 for switch-option continue without an enclosing loop",
+      "valid loop-local break and evaluator result",
+      "valid loop-local continue and evaluator next-iteration result",
+      "nearest-loop target in nested loops",
+      "switch nested in loop propagates transfers to enclosing loop"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed: the first draft exposed an incorrect expected value and switch-option separators inconsistent with the frozen grammar; after correcting both fixtures, all seven behavior tests passed and the evidence-presence test failed while the Task143 record and manifest were absent.",
+    "focused_tests": "passed: all 8 Task143 acceptance tests in 0.034s.",
+    "related_regressions": "passed: Task143 plus Tasks54/53/115/142/140 loop, switch, parser, warning, and return-flow tests passed 53/53 in 0.080s.",
+    "full_suite": "passed: sanitized python -m unittest discover -s tests -q ran all 792 tests in 1036.523s with no failures or skips, including clean-clone/reproducibility checks.",
+    "audit_generation": "passed: final scripts/generate_task_audit.py emitted 770 task records and a synchronized 64-phase/860-card board with Task143 verified; tests.test_roadmap_audit.RoadmapAuditTests.test_individual_tasks_1_to_770_are_present_with_exact_definitions passed 1/1 in 0.009s and confirmed Task143 verified plus Task144/145 implemented_not_verified.",
+    "documentation_links": "passed: scripts/check_documentation_links.py checked 283 Markdown files and 55 local links with 0 errors.",
+    "stage0_manifest": "passed: scripts/build_stage0.py --check reproduced Python 3.13.17 Stage0 manifest with native_output=false.",
+    "toolchain_lock": "passed: scripts/validate_toolchain_lock.py reported lock_valid=true and errors=[]; native x86-64 Linux/ELF remains blocked on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "edition_freeze": "passed: scripts/check_edition_freeze.py verified Arc 0.1 and all 18 frozen files; conformance remains not_yet_passed.",
+    "git_diff_check": "passed: git diff --check returned exit code 0 after Task143 evidence and tracker updates."
+  },
+  "boundaries": [
+    "Stage0's existing loop_depth check and evaluator exception propagation implement the frozen Task54 nearest-loop behavior.",
+    "A switch option without an enclosing loop is invalid; an enclosing loop remains the transfer target through a switch.",
+    "Task142 unreachable warnings remain separately verified; Tasks144 and145 are not promoted.",
+    "Python remains temporary Stage0 and reference evaluation is not native compilation.",
+    "Native code generation and Arc compiler self-hosting remain future requirements."
+  ]
+}

@@ -1153,16 +1153,16 @@
       "task": 143,
       "definition": "Validate `break` and `continue` only inside loop contexts; reject them when used merely to terminate a switch or switch option.",
       "spec_source": "Arc.md:8134",
-      "status": "implemented_not_verified",
-      "evidence": "break/continue/return/switch validation exists for the subset.",
-      "limitation": "Full rule and fixture coverage is incomplete."
+      "status": "verified",
+      "evidence": "Checker.loop_depth rejects break/continue without an enclosing loop using ARC316; tests/test_task_143_loop_only_transfers.py verifies outside-loop switch errors, valid loop transfers, and nearest-loop propagation through nested switches in the evaluator.",
+      "limitation": "Task143 verifies the Task54 nearest-loop context rule; Task144 return validation and Task145 switch-option validation remain separate."
     },
     {
       "task": 144,
       "definition": "Validate `return` only inside function bodies and match the declared return type.",
       "spec_source": "Arc.md:8135",
       "status": "implemented_not_verified",
-      "evidence": "break/continue/return/switch validation exists for the subset.",
+      "evidence": "return and switch validation exists for the subset.",
       "limitation": "Full rule and fixture coverage is incomplete."
     },
     {
@@ -1170,7 +1170,7 @@
       "definition": "Validate switch options, duplicates, default count, and option value compatibility.",
       "spec_source": "Arc.md:8136",
       "status": "implemented_not_verified",
-      "evidence": "break/continue/return/switch validation exists for the subset.",
+      "evidence": "return and switch validation exists for the subset.",
       "limitation": "Full rule and fixture coverage is incomplete."
     },
     {

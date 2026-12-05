@@ -5454,6 +5454,115 @@ def task_142_manifest_is_verified() -> bool:
     )
 
 
+TASK_143_MANIFEST = ROOT / "docs" / "task-143-loop-only-transfers.json"
+TASK_143_RECORD = ROOT / "docs" / "task-143-loop-only-transfers.md"
+TASK_143_TESTS = ROOT / "tests" / "test_task_143_loop_only_transfers.py"
+TASK_143_SEMANTICS = ROOT / "compiler" / "stage0" / "arc0" / "semantics.py"
+TASK_143_EVALUATOR = ROOT / "compiler" / "stage0" / "arc0" / "evaluator.py"
+TASK_143_LOOP_POLICY = ROOT / "spec" / "control-flow-policy.md"
+TASK_143_DEFINITION = "Validate `break` and `continue` only inside loop contexts; reject them when used merely to terminate a switch or switch option."
+
+
+def task_143_declared_status() -> str:
+    """Read Task143's status without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_143_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_143_focused_tests() -> None:
+    """Run Task143's loop-context acceptance corpus."""
+    required = (
+        TASK_143_MANIFEST,
+        TASK_143_RECORD,
+        TASK_143_TESTS,
+        TASK_143_SEMANTICS,
+        TASK_143_EVALUATOR,
+        TASK_143_LOOP_POLICY,
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task143 requires loop-context validation, evaluator evidence, its acceptance corpus, and records")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_143_loop_only_transfers", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task143 loop-only transfer tests failed\n" + details)
+
+
+def task_143_manifest_is_verified() -> bool:
+    """Require direct checker, evaluator, policy, test, and verification evidence."""
+    try:
+        manifest = json.loads(TASK_143_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_143_RECORD.read_text(encoding="utf-8").split()).lower()
+        semantics = TASK_143_SEMANTICS.read_text(encoding="utf-8")
+        evaluator = TASK_143_EVALUATOR.read_text(encoding="utf-8")
+        loop_policy = " ".join(TASK_143_LOOP_POLICY.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_143_TESTS.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-143-loop-only-transfers-v1"
+        and manifest.get("task") == 143
+        and manifest.get("definition") == TASK_143_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(value is True for value in requirements.values())
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red",
+            "focused_tests",
+            "related_regressions",
+            "full_suite",
+            "audit_generation",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+            "edition_freeze",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_143_DEFINITION.lower() in record
+        and "arc316" in record
+        and "nearest loop" in record
+        and "task144" in record
+        and "task145" in record
+        and "if self.loop_depth == 0" in semantics
+        and 'self.diagnostics.add("ARC316"' in semantics
+        and "if isinstance(statement, SwitchStmt):" in semantics
+        and "self.check_block(option.body, scope)" in semantics
+        and "if isinstance(statement, SwitchStmt):" in evaluator
+        and "self.execute_block(option.body, env)" in evaluator
+        and "except BreakSignal:" in evaluator
+        and "except ContinueSignal:" in evaluator
+        and "`break;` exits the nearest loop" in loop_policy
+        and "`continue;` transfers to the nearest loop" in loop_policy
+        and "including inside a `switch` option" in loop_policy
+        and manifest.get("tests", {}).get("focused_count") == 8
+        and all(name in tests for name in (
+            "test_break_and_continue_outside_every_loop_report_arc316",
+            "test_switch_break_without_an_enclosing_loop_is_rejected",
+            "test_switch_continue_without_an_enclosing_loop_is_rejected",
+            "test_break_inside_loop_is_valid_and_exits_that_loop",
+            "test_continue_inside_loop_reaches_the_next_iteration",
+            "test_nested_loop_transfer_targets_the_nearest_loop",
+            "test_switch_nested_in_loop_does_not_capture_loop_transfers",
+        ))
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -7576,7 +7685,30 @@ def classify(
             "Task142 acceptance tests and evidence record define ARC360 warnings and preserve ARC316 invalid-transfer errors.",
             "Task142 remains unverified until its complete focused/related/full-suite, generated-audit, documentation, Stage0/toolchain, compileall, and integrity gates pass.",
         )
-    apply_range(records, 143, 145, "implemented_not_verified", "break/continue/return/switch validation exists for the subset.", "Full rule and fixture coverage is incomplete.")
+    if task_143_manifest_is_verified():
+        apply_range(
+            records,
+            143,
+            143,
+            "verified",
+            "Checker.loop_depth rejects break/continue without an enclosing loop using ARC316; tests/test_task_143_loop_only_transfers.py verifies outside-loop switch errors, valid loop transfers, and nearest-loop propagation through nested switches in the evaluator.",
+            "Task143 verifies the Task54 nearest-loop context rule; Task144 return validation and Task145 switch-option validation remain separate.",
+        )
+    else:
+        status = task_143_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        if status == "not_started":
+            status = "partially_implemented"
+        apply_range(
+            records,
+            143,
+            143,
+            status,
+            "Existing loop_depth checks and evaluator transfer propagation are covered by Task143-specific acceptance tests.",
+            "Task143 remains unverified until its loop/switch boundary tests and all focused, related, full-suite, audit, documentation, Stage0/toolchain, compileall, edition-freeze, and integrity gates pass.",
+        )
+    apply_range(records, 144, 145, "implemented_not_verified", "return and switch validation exists for the subset.", "Full rule and fixture coverage is incomplete.")
     apply_range(records, 146, 146, "partially_implemented", "Positive/negative semantic fixtures exist.", "There is no fixture for every semantic rule.")
     apply_range(records, 147, 147, "not_started", "No property-based scope/symbol-table test exists.")
 
@@ -7747,6 +7879,7 @@ def main() -> int:
     verify_task_140_focused_tests()
     verify_task_141_focused_tests()
     verify_task_142_focused_tests()
+    verify_task_143_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

@@ -1079,6 +1079,18 @@ class RoadmapAuditTests(unittest.TestCase):
         else:
             self.assertEqual(task142_record["status"], task142_manifest["status"])
             self.assertIn("remains unverified", task142_record["limitation"])
+        self.assertEqual(document["records"][142]["task"], 143)
+        self.assertEqual(document["records"][142]["definition"], "Validate `break` and `continue` only inside loop contexts; reject them when used merely to terminate a switch or switch option.")
+        task143_manifest = json.loads((ROOT / "docs" / "task-143-loop-only-transfers.json").read_text(encoding="utf-8"))
+        task143_record = document["records"][142]
+        if task143_manifest["status"] == "verified":
+            self.assertEqual(task143_record["status"], "verified")
+            self.assertIn("tests/test_task_143_loop_only_transfers.py", task143_record["evidence"])
+            self.assertIn("ARC316", task143_record["evidence"])
+            self.assertIn("nearest-loop", task143_record["evidence"])
+        else:
+            self.assertEqual(task143_record["status"], task143_manifest["status"])
+            self.assertIn("remains unverified", task143_record["limitation"])
         self.assertEqual(document["records"][15]["status"], "verified")
         self.assertEqual(document["records"][16]["status"], "verified")
         self.assertEqual(document["records"][17]["status"], "verified")

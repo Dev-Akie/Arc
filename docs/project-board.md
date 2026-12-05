@@ -963,7 +963,7 @@ Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 - Source: `Arc.md:8133`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 143: `implemented_not_verified`
+### Task 143: `verified`
 
 - Definition: Validate `break` and `continue` only inside loop contexts; reject them when used merely to terminate a switch or switch option.
 - Source: `Arc.md:8134`
