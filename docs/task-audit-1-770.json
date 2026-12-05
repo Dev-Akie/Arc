@@ -1075,15 +1075,15 @@
       "spec_source": "Arc.md:8124",
       "status": "verified",
       "evidence": "The Stage0 semantic analyzer uses per-scope symbol maps linked by parent scopes; tests/test_task_133_symbol_tables.py verifies nearest-first nested/sibling shadowing, parameter shadow initialization, and repeat-each binding lifetime against the existing Task41/50 policy.",
-      "limitation": "Module/function declaration registration remains Task134; duplicate-declaration diagnostics remain Task135; unknown-name diagnostics remain Task136. This verifies temporary Python Stage0 only and does not claim native compilation or self-hosting."
+      "limitation": "Module/function declaration registration is verified separately as Task134; duplicate-declaration diagnostics remain Task135; unknown-name diagnostics remain Task136. This verifies temporary Python Stage0 only and does not claim native compilation or self-hosting."
     },
     {
       "task": 134,
       "definition": "Implement module-level and function-level declaration registration.",
       "spec_source": "Arc.md:8125",
-      "status": "partially_implemented",
-      "evidence": "Function/global registration exists.",
-      "limitation": "Module identity/import registration is deferred."
+      "status": "verified",
+      "evidence": "The single-unit Stage0 checker registers module values in `global_scope`, pre-registers function signatures, and records parameters/locals in lexical function scopes; tests/test_task_134_declaration_registration.py verifies globals, forward calls, isolated function scopes, and separate namespaces.",
+      "limitation": "Task60 keeps Arc 0.1 to one source unit and excludes imports/cross-module lookup. Duplicate declarations remain Task135; unknown names/functions remain Task136. Python Stage0 only; no native or self-hosting claim."
     },
     {
       "task": 135,

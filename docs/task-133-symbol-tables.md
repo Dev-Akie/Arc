@@ -23,10 +23,10 @@ does not rewrite the existing semantic analyzer.
 
 ## Verification boundaries
 
-Module/function declaration registration remains Global Task134. Duplicate
-declaration diagnostics remain separately tracked by Task135, and unknown-name
-diagnostics remain Task136. Their existing code is not being redefined or
-claimed as newly completed here.
+Module/function declaration registration is verified separately under Task134.
+Duplicate-declaration diagnostics remain separately tracked by Task135, and
+unknown-name diagnostics remain Task136. Their requirements are not redefined
+or attributed to Task133 here.
 
 The tests exercise the compiler front end through `compile_source`; the
 separate reference evaluator is used only to confirm execution of valid

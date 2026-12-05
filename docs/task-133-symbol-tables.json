@@ -31,7 +31,7 @@
     "git_diff_check": "passed: git diff --check; exit 0."
   },
   "boundaries": [
-    "Global Task134 module/function declaration registration remains separate.",
+    "Task134 module/function declaration registration is recorded and verified separately.",
     "Global Task135 duplicate declaration diagnostics remain separately tracked.",
     "Global Task136 unknown-name diagnostics remain separately tracked.",
     "Python remains temporary Stage0; no native compilation or self-hosting is claimed.",

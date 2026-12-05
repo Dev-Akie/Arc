@@ -1,0 +1,40 @@
+{
+  "schema": "arc-task-134-declaration-registration-v1",
+  "task": 134,
+  "definition": "Implement module-level and function-level declaration registration.",
+  "status": "verified",
+  "implementation": {
+    "semantics": "compiler/stage0/arc0/semantics.py",
+    "tests": "tests/test_task_134_declaration_registration.py",
+    "record": "docs/task-134-declaration-registration.md",
+    "module_policy": "spec/source-module-policy.md",
+    "binding_policy": "spec/binding-policy.md"
+  },
+  "requirements": {
+    "single_compilation_unit_policy_remains_authoritative": true,
+    "module_values_use_global_scope_and_keep_sequential_visibility": true,
+    "function_signatures_register_before_function_bodies": true,
+    "parameters_and_locals_register_in_function_scopes": true,
+    "function_and_value_namespaces_remain_distinct": true,
+    "duplicate_and_unknown_name_tasks_remain_separate": true
+  },
+  "verification": {
+    "test_first_red": "passed: the first run passed four behavior tests and failed the evidence-presence test because the record did not exist; after adding the record, a phrase assertion exposed that the record did not say single compilation unit. The record was aligned to Task60 without changing the authoritative policy.",
+    "focused_tests": "passed: python -m unittest tests.test_task_134_declaration_registration -v; 5 tests in 0.020 seconds, OK.",
+    "related_regressions": "passed: Task41/49/50/55/109/110/133/134 binding, function, and registration slice; 43 tests in 0.057 seconds, OK.",
+    "full_suite": "passed: after removing inherited GIT_CONFIG_* variables only from the test process, python -m unittest discover -s tests -q ran 739 tests in 694.657 seconds (OK).",
+    "audit_generation": "passed: the final ARC_CONTRIBUTOR_GATE=1 python scripts/generate_task_audit.py emitted 770 individual records and the 64-phase/860-card board with Task134 verified. The promoted-state roadmap-audit acceptance test passed 1/1 in 319.525 seconds (OK), including the Task134 test-file and forward-call evidence checks.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py; checked=275 local_links=54 errors=0.",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check; Python 3.13.17, status=bootstrap_compiler, native_output=false.",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py; lock_valid=true, errors=0; native Linux/ELF assembler/linker unavailable on Windows.",
+    "compileall": "passed: python -m compileall -q compiler tests scripts; exit 0.",
+    "git_diff_check": "passed: git diff --check; exit 0."
+  },
+  "boundaries": [
+    "Arc 0.1 uses a single source file and one compilation unit; Task134 does not implement imports or cross-module lookup.",
+    "Module-level values remain declaration-order visible under the verified Task50 policy.",
+    "Task135 duplicate declarations and Task136 unknown names/functions are not redefined by this task.",
+    "Python remains temporary Stage0; the reference evaluator remains separate from compilation.",
+    "No native compilation or Arc self-hosting is claimed."
+  ]
+}

@@ -1024,7 +1024,7 @@
         {
           "id": 134,
           "definition": "Implement module-level and function-level declaration registration.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8125
         },

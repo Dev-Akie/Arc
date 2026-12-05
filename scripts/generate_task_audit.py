@@ -4744,6 +4744,115 @@ def task_133_manifest_is_verified() -> bool:
     )
 
 
+TASK_134_MANIFEST = ROOT / "docs" / "task-134-declaration-registration.json"
+TASK_134_RECORD = ROOT / "docs" / "task-134-declaration-registration.md"
+TASK_134_TESTS = ROOT / "tests" / "test_task_134_declaration_registration.py"
+TASK_134_SEMANTICS = ROOT / "compiler" / "stage0" / "arc0" / "semantics.py"
+TASK_134_MODULE_POLICY = ROOT / "spec" / "source-module-policy.md"
+TASK_134_BINDING_POLICY = ROOT / "spec" / "binding-policy.md"
+TASK_134_DEFINITION = "Implement module-level and function-level declaration registration."
+
+
+def task_134_declared_status() -> str:
+    """Read Task134's declared state without promoting incomplete evidence."""
+    try:
+        manifest = json.loads(TASK_134_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_134_focused_tests() -> None:
+    """Run Task134's registration acceptance tests before generating audit output."""
+    required = (
+        TASK_134_MANIFEST,
+        TASK_134_RECORD,
+        TASK_134_TESTS,
+        TASK_134_SEMANTICS,
+        TASK_134_MODULE_POLICY,
+        TASK_134_BINDING_POLICY,
+    )
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task134 requires its registration evidence, implementation, policies, and focused tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_134_declaration_registration", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task134 declaration-registration tests failed\n" + details)
+
+
+def task_134_manifest_is_verified() -> bool:
+    """Require direct evidence for both registration scopes and preserved policy."""
+    try:
+        manifest = json.loads(TASK_134_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_134_RECORD.read_text(encoding="utf-8").split()).lower()
+        semantics = TASK_134_SEMANTICS.read_text(encoding="utf-8")
+        module_policy = " ".join(TASK_134_MODULE_POLICY.read_text(encoding="utf-8").split()).lower()
+        binding_policy = " ".join(TASK_134_BINDING_POLICY.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_134_TESTS.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-134-declaration-registration-v1"
+        and manifest.get("task") == 134
+        and manifest.get("definition") == TASK_134_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(requirements.get(key) is True for key in (
+            "single_compilation_unit_policy_remains_authoritative",
+            "module_values_use_global_scope_and_keep_sequential_visibility",
+            "function_signatures_register_before_function_bodies",
+            "parameters_and_locals_register_in_function_scopes",
+            "function_and_value_namespaces_remain_distinct",
+            "duplicate_and_unknown_name_tasks_remain_separate",
+        ))
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red",
+            "focused_tests",
+            "related_regressions",
+            "full_suite",
+            "audit_generation",
+            "documentation_links",
+            "stage0_manifest",
+            "toolchain_lock",
+            "compileall",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_134_DEFINITION.lower() in record
+        and "single compilation unit" in record
+        and "task135" in record
+        and "task136" in record
+        and "accepts one source file per command invocation" in module_policy
+        and "function signatures are collected before function bodies" in binding_policy
+        and "value declarations are sequential" in binding_policy
+        and "a value binding and a function may share a spelling" in binding_policy
+        and "self.functions: dict[str, FunctionSignature] = {}" in semantics
+        and "self.global_scope = Scope()" in semantics
+        and "self.functions[declaration.name] = FunctionSignature" in semantics
+        and "scope = Scope(self.global_scope)" in semantics
+        and "scope.declare(Symbol(parameter.name" in semantics
+        and "scope.declare(Symbol(declaration.name" in semantics
+        and all(item in tests for item in (
+            "test_module_value_and_function_local_are_registered_and_resolvable",
+            "test_function_signatures_are_registered_before_bodies_for_forward_calls",
+            "test_parameters_and_locals_are_registered_in_separate_function_scopes",
+            "test_module_value_and_function_namespaces_remain_distinct",
+        ))
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -6685,7 +6794,7 @@ def classify(
             133,
             "verified",
             "The Stage0 semantic analyzer uses per-scope symbol maps linked by parent scopes; tests/test_task_133_symbol_tables.py verifies nearest-first nested/sibling shadowing, parameter shadow initialization, and repeat-each binding lifetime against the existing Task41/50 policy.",
-            "Module/function declaration registration remains Task134; duplicate-declaration diagnostics remain Task135; unknown-name diagnostics remain Task136. This verifies temporary Python Stage0 only and does not claim native compilation or self-hosting.",
+            "Module/function declaration registration is verified separately as Task134; duplicate-declaration diagnostics remain Task135; unknown-name diagnostics remain Task136. This verifies temporary Python Stage0 only and does not claim native compilation or self-hosting.",
         )
     else:
         status = task_133_declared_status()
@@ -6699,7 +6808,27 @@ def classify(
             "The Stage0 semantic analyzer contains `Symbol` and parent-linked `Scope` objects for the current subset." if status != "not_started" else "No Task133 symbol-table or scope-stack evidence is recorded.",
             "Task133 remains unverified until nearest-first lexical lookup, nested/sibling shadowing, parameter/body scope, loop binding lifetime, complete-suite, audit, documentation, toolchain, and integrity checks pass. Module registration remains Task134.",
         )
-    apply_range(records, 134, 134, "partially_implemented", "Function/global registration exists.", "Module identity/import registration is deferred.")
+    if task_134_manifest_is_verified():
+        apply_range(
+            records,
+            134,
+            134,
+            "verified",
+            "The single-unit Stage0 checker registers module values in `global_scope`, pre-registers function signatures, and records parameters/locals in lexical function scopes; tests/test_task_134_declaration_registration.py verifies globals, forward calls, isolated function scopes, and separate namespaces.",
+            "Task60 keeps Arc 0.1 to one source unit and excludes imports/cross-module lookup. Duplicate declarations remain Task135; unknown names/functions remain Task136. Python Stage0 only; no native or self-hosting claim.",
+        )
+    else:
+        status = task_134_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            134,
+            134,
+            status,
+            "The checker contains a function-signature registry, a module-level value scope, and per-function lexical scopes." if status != "not_started" else "No Task134 declaration-registration evidence is recorded.",
+            "Task134 remains unverified until module values, forward function calls, function parameters/locals, namespace separation, focused and related tests, complete-suite, audit, documentation, toolchain, and integrity checks pass. Task60's single-unit boundary remains authoritative; imports are not a Task134 blocker.",
+        )
     apply_range(records, 135, 136, "verified", "Duplicate declarations, unknown names, and unknown calls are covered by semantics and tests.")
     apply_range(records, 137, 137, "partially_implemented", "Declaration/name checks exist for the subset.", "The complete declaration-before-use policy is not formalized.")
     apply_range(records, 138, 140, "implemented_not_verified", "var/const checks, parameter binding, argument counts, and return-path checks exist.", "Full semantic corpus and path analysis are incomplete.")
@@ -6868,6 +6997,7 @@ def main() -> int:
     verify_task_131_focused_tests()
     verify_task_132_focused_tests()
     verify_task_133_focused_tests()
+    verify_task_134_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
