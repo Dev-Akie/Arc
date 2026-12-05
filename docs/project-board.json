@@ -1080,7 +1080,7 @@
         {
           "id": 142,
           "definition": "Implement unreachable-code warnings and invalid control-flow errors.",
-          "status": "not_started",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8133
         },

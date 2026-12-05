@@ -957,7 +957,7 @@ Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 - Source: `Arc.md:8132`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 142: `not_started`
+### Task 142: `verified`
 
 - Definition: Implement unreachable-code warnings and invalid control-flow errors.
 - Source: `Arc.md:8133`

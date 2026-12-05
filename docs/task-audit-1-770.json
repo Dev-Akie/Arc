@@ -1145,9 +1145,9 @@
       "task": 142,
       "definition": "Implement unreachable-code warnings and invalid control-flow errors.",
       "spec_source": "Arc.md:8133",
-      "status": "not_started",
-      "evidence": "No unreachable-code warning pass exists; Task142 remains a separate global task.",
-      "limitation": ""
+      "status": "verified",
+      "evidence": "Checker.check_block reuses Task140 ReturnFlow to warn with semantic ARC360 when statements follow a non-fallthrough path; tests/test_task_142_unreachable_control_flow.py verifies warning severity, non-fatal program status, branch/loop flow, and ARC316 invalid loop transfers.",
+      "limitation": "ARC360 is a conservative Stage0 control-flow warning; checking continues for unreachable statements, and Tasks143–145 retain their separately numbered transfer, return, and switch validation requirements."
     },
     {
       "task": 143,

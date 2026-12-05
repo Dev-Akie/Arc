@@ -1068,7 +1068,17 @@ class RoadmapAuditTests(unittest.TestCase):
             self.assertEqual(task141_record["status"], task141_manifest["status"])
             self.assertIn("remains unverified", task141_record["limitation"])
         self.assertEqual(document["records"][141]["task"], 142)
-        self.assertEqual(document["records"][141]["status"], "not_started")
+        self.assertEqual(document["records"][141]["definition"], "Implement unreachable-code warnings and invalid control-flow errors.")
+        task142_manifest = json.loads((ROOT / "docs" / "task-142-unreachable-control-flow.json").read_text(encoding="utf-8"))
+        task142_record = document["records"][141]
+        if task142_manifest["status"] == "verified":
+            self.assertEqual(task142_record["status"], "verified")
+            self.assertIn("tests/test_task_142_unreachable_control_flow.py", task142_record["evidence"])
+            self.assertIn("ARC360", task142_record["evidence"])
+            self.assertIn("ARC316", task142_record["evidence"])
+        else:
+            self.assertEqual(task142_record["status"], task142_manifest["status"])
+            self.assertIn("remains unverified", task142_record["limitation"])
         self.assertEqual(document["records"][15]["status"], "verified")
         self.assertEqual(document["records"][16]["status"], "verified")
         self.assertEqual(document["records"][17]["status"], "verified")

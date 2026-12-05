@@ -32,7 +32,7 @@ from .ast import (
     VarDecl,
     WhileStmt,
 )
-from .diagnostics import DiagnosticBag
+from .diagnostics import DiagnosticBag, DiagnosticSeverity
 
 
 @dataclass(frozen=True)
@@ -358,10 +358,32 @@ class Checker:
     def check_block(self, block: Block, parent: Scope) -> bool:
         scope = Scope(parent)
         always_returns = False
+        flow = ReturnFlow()
         for statement in block.statements:
+            if not flow.falls_through:
+                self.diagnostics.add(
+                    "ARC360",
+                    "unreachable statement",
+                    getattr(statement, "span", None),
+                    severity=DiagnosticSeverity.WARNING,
+                )
             statement_returns = self.check_statement(statement, scope)
             if statement_returns:
                 always_returns = True
+            if flow.falls_through:
+                if isinstance(statement, (BreakStmt, ContinueStmt)) and self.loop_depth == 0:
+                    # An invalid transfer has no legal edge in the source
+                    # program, so do not let it make later statements appear
+                    # unreachable in established diagnostic fixtures.
+                    next_flow = ReturnFlow()
+                else:
+                    next_flow = self.return_flow_statement(statement)
+                flow = ReturnFlow(
+                    falls_through=next_flow.falls_through,
+                    returns=flow.returns or next_flow.returns,
+                    breaks=flow.breaks or next_flow.breaks,
+                    continues=flow.continues or next_flow.continues,
+                )
         return always_returns
 
     def check_statement(self, statement: object, scope: Scope) -> bool:

@@ -1,0 +1,61 @@
+{
+  "schema": "arc-task-142-unreachable-control-flow-v1",
+  "task": 142,
+  "definition": "Implement unreachable-code warnings and invalid control-flow errors.",
+  "status": "verified",
+  "implementation": {
+    "semantics": "compiler/stage0/arc0/semantics.py",
+    "tests": "tests/test_task_142_unreachable_control_flow.py",
+    "record": "docs/task-142-unreachable-control-flow.md",
+    "control_flow_policy": "spec/unreachable-code-policy.md",
+    "flow_model": "Task140 Checker.return_flow_statement"
+  },
+  "requirements": {
+    "unreachable_following_statement_emits_arc360_warning": true,
+    "arc360_is_semantic_warning_with_source_span": true,
+    "arc360_does_not_make_compile_result_fail": true,
+    "checker_still_checks_unreachable_statements_for_errors": true,
+    "fully_terminating_if_else_paths_make_following_statements_unreachable": true,
+    "partial_conditional_remains_fallthrough_capable": true,
+    "break_and_continue_terminate_their_current_block_path": true,
+    "literal_true_while_without_break_makes_following_statement_unreachable": true,
+    "break_and_continue_outside_loop_remain_arc316_errors": true,
+    "invalid_outside_loop_transfer_does_not_terminate_the_flow_path": true,
+    "task140_flow_and_task141_initialization_contracts_remain_unchanged": true,
+    "tasks143_to_145_remain_separate_and_unclaimed": true,
+    "python_remains_temporary_stage0_and_evaluator_is_not_compilation": true
+  },
+  "tests": {
+    "file": "tests/test_task_142_unreachable_control_flow.py",
+    "focused_count": 8,
+    "coverage": [
+      "ARC360 warning code, category, severity, source span, and non-fatal status",
+      "return followed by unreachable statement, checked with the separate reference evaluator",
+      "complete if/else termination and multiple unreachable following statements",
+      "partial conditional remains reachable",
+      "break and continue make later statements in a loop body unreachable",
+      "literal-true loop without break makes following statement unreachable",
+      "ARC316 errors for break and continue outside a loop",
+      "unreachable invalid transfer still reports its semantic error"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed: the initial run failed for the missing ARC360 behavior and absent evidence; after implementing ARC360, the evidence-presence assertion alone remained red. A later complete-suite attempt exposed extra warnings after invalid outside-loop transfers; the flow update was corrected, and Task68/Task132 fixture regressions then passed.",
+    "focused_tests": "passed: all 8 Task142 acceptance tests in 0.015s after the invalid-transfer flow correction.",
+    "related_regressions": "passed: Tasks140/141/54/55/53/81 related semantic and diagnostic tests passed 45/45 in 0.100s; Task142 plus Task68, Task132, and Task73 regressions passed 21/21 in 2.058s.",
+    "full_suite": "passed: sanitized python -m unittest discover -s tests -q ran all 784 tests in 1002.910s with no failures or skips, including Task30 clean-clone/reproducibility checks.",
+    "audit_generation": "passed: final scripts/generate_task_audit.py emitted 770 global task records and a synchronized 64-phase/860-card project board with Task142 verified and Task143 implemented_not_verified; tests.test_roadmap_audit.RoadmapAuditTests.test_individual_tasks_1_to_770_are_present_with_exact_definitions passed 1/1 in 0.006s and confirmed both rows.",
+    "documentation_links": "passed: scripts/check_documentation_links.py checked 282 Markdown files and 55 local links with 0 errors.",
+    "stage0_manifest": "passed: scripts/build_stage0.py --check reproduced the manifest with Python 3.13.17 and native_output=false.",
+    "toolchain_lock": "passed: scripts/validate_toolchain_lock.py reported lock_valid=true and errors=[]; native x86-64 Linux/ELF remains blocked on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "git_diff_check": "passed: git diff --check returned exit code 0 after Task142 source, evidence, and audit changes."
+  },
+  "boundaries": [
+    "ARC360 is a conservative warning based on Task140's existing flow summary; this is not a proof of general loop termination.",
+    "Unreachable statements are still semantically checked so errors are not hidden by warnings.",
+    "Tasks143–145 remain separately sequenced and are not marked verified by Task142.",
+    "The reference evaluator is not native compilation; Python remains temporary Stage0.",
+    "Native code generation and Arc compiler self-hosting remain future requirements."
+  ]
+}
