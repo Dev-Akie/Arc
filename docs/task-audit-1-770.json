@@ -1177,9 +1177,9 @@
       "task": 146,
       "definition": "Add semantic positive and negative fixtures for every rule.",
       "spec_source": "Arc.md:8137",
-      "status": "partially_implemented",
-      "evidence": "Positive/negative semantic fixtures exist.",
-      "limitation": "There is no fixture for every semantic rule."
+      "status": "verified",
+      "evidence": "docs/task-146-semantic-fixtures.json maps every Phase G rule in Tasks133–145 to positive and negative .Arc fixtures; tests/test_task_146_semantic_fixtures.py checks exact diagnostics and evaluates accepted fixtures against the separate reference evaluator.",
+      "limitation": "ARC309 is verified directly at the Checker boundary because source grammar rejects module-level return first; malformed switch-order fixtures are explicitly parser-stage. This fixture milestone does not claim native compilation."
     },
     {
       "task": 147,

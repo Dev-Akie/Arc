@@ -1108,7 +1108,7 @@
         {
           "id": 146,
           "definition": "Add semantic positive and negative fixtures for every rule.",
-          "status": "partially_implemented",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8137
         },

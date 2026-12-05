@@ -981,7 +981,7 @@ Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 - Source: `Arc.md:8136`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 146: `partially_implemented`
+### Task 146: `verified`
 
 - Definition: Add semantic positive and negative fixtures for every rule.
 - Source: `Arc.md:8137`

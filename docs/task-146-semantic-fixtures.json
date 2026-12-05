@@ -1,0 +1,712 @@
+{
+  "schema": "arc-task-146-semantic-fixtures-v1",
+  "task": 146,
+  "definition": "Add semantic positive and negative fixtures for every rule.",
+  "status": "verified",
+  "scope": {
+    "phase": "Phase G — Name resolution and semantic analysis",
+    "roadmap_task_ids": [
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145
+    ],
+    "official_tasks": [
+      {
+        "task": 133,
+        "definition": "Implement symbol tables and lexical scope stacks."
+      },
+      {
+        "task": 134,
+        "definition": "Implement module-level and function-level declaration registration."
+      },
+      {
+        "task": 135,
+        "definition": "Detect duplicate declarations in the same scope."
+      },
+      {
+        "task": 136,
+        "definition": "Detect unknown names and unknown functions."
+      },
+      {
+        "task": 137,
+        "definition": "Enforce declaration-before-use if that is the frozen language rule."
+      },
+      {
+        "task": 138,
+        "definition": "Enforce `var` mutability and `const` reassignment restrictions."
+      },
+      {
+        "task": 139,
+        "definition": "Implement parameter binding and argument-count checking."
+      },
+      {
+        "task": 140,
+        "definition": "Implement return-path analysis for non-unit functions."
+      },
+      {
+        "task": 141,
+        "definition": "Implement definite initialization analysis for local variables."
+      },
+      {
+        "task": 142,
+        "definition": "Implement unreachable-code warnings and invalid control-flow errors."
+      },
+      {
+        "task": 143,
+        "definition": "Validate `break` and `continue` only inside loop contexts; reject them when used merely to terminate a switch or switch option."
+      },
+      {
+        "task": 144,
+        "definition": "Validate `return` only inside function bodies and match the declared return type."
+      },
+      {
+        "task": 145,
+        "definition": "Validate switch options, duplicates, default count, and option value compatibility."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "G133_lexical_scope_and_shadowing",
+      "tasks": [
+        133
+      ],
+      "behavior": "Nested and sibling lexical scopes resolve the nearest binding; inner declarations do not leak.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_scope.Arc",
+          "exit_code": 10,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_scope_leak.Arc",
+          "errors": [
+            "ARC324"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G134_module_function_registration",
+      "tasks": [
+        134
+      ],
+      "behavior": "Module declarations and function signatures are registered for valid forward function calls.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_registration_and_namespaces.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_duplicate_function.Arc",
+          "errors": [
+            "ARC302"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G134_separate_value_and_function_namespaces",
+      "tasks": [
+        134
+      ],
+      "behavior": "A module value and callable function may share a spelling and resolve in their respective namespaces.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_registration_and_namespaces.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_unknown_function.Arc",
+          "errors": [
+            "ARC340"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G135_duplicate_declarations",
+      "tasks": [
+        135
+      ],
+      "behavior": "Same-scope duplicate bindings fail while legal nested shadowing succeeds.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_scope.Arc",
+          "exit_code": 10,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_duplicate_declaration.Arc",
+          "errors": [
+            "ARC320"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G136_unknown_names_and_functions",
+      "tasks": [
+        136
+      ],
+      "behavior": "Unknown value reads, calls, and assignment targets are rejected.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_registration_and_namespaces.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_unknown_value.Arc",
+          "errors": [
+            "ARC324"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_unknown_function.Arc",
+          "errors": [
+            "ARC340"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_unknown_assignment.Arc",
+          "errors": [
+            "ARC344",
+            "ARC332"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G137_declaration_before_use",
+      "tasks": [
+        137
+      ],
+      "behavior": "Value declarations are sequential and unavailable before declaration.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_declaration_order.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_declaration_before_use.Arc",
+          "errors": [
+            "ARC324"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G138_var_const_mutability",
+      "tasks": [
+        138
+      ],
+      "behavior": "Mutable `var` accepts reassignment; `const` rejects reassignment.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_mutability.Arc",
+          "exit_code": 5,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_const_simple.Arc",
+          "errors": [
+            "ARC345"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_const_mutation.Arc",
+          "errors": [
+            "ARC345"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_const_subtract.Arc",
+          "errors": [
+            "ARC345"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_const_multiply.Arc",
+          "errors": [
+            "ARC345"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_const_divide.Arc",
+          "errors": [
+            "ARC345"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_const_modulo.Arc",
+          "errors": [
+            "ARC345"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G139_parameter_binding_and_arity",
+      "tasks": [
+        139
+      ],
+      "behavior": "Parameters bind within function bodies and calls require matching argument count and types.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_parameters.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_duplicate_parameter.Arc",
+          "errors": [
+            "ARC307"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_wrong_arity.Arc",
+          "errors": [
+            "ARC341"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_argument_type.Arc",
+          "errors": [
+            "ARC342"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_too_many_arguments.Arc",
+          "errors": [
+            "ARC341"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G140_nonvoid_return_paths",
+      "tasks": [
+        140
+      ],
+      "behavior": "Every possible path through a non-unit function returns a compatible value.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_return_paths.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_missing_return_path.Arc",
+          "errors": [
+            "ARC308"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G141_definite_initialization",
+      "tasks": [
+        141
+      ],
+      "behavior": "Local values are initialized before reads; an initializer cannot read its own not-yet-installed binding.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_initialization.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_self_initialization.Arc",
+          "errors": [
+            "ARC353"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G142_unreachable_warnings",
+      "tasks": [
+        142
+      ],
+      "behavior": "Statements after a terminating return are accepted with an unreachable-code warning.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_unreachable_warning.Arc",
+          "exit_code": 42,
+          "warnings": [
+            "ARC360"
+          ]
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_invalid_transfer_after_return.Arc",
+          "errors": [
+            "ARC316"
+          ],
+          "warnings": [
+            "ARC360"
+          ],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G142_invalid_control_flow",
+      "tasks": [
+        142
+      ],
+      "behavior": "Invalid control transfers remain errors even when they occur in unreachable code.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_loop_transfers.Arc",
+          "exit_code": 2,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_invalid_transfer_after_return.Arc",
+          "errors": [
+            "ARC316"
+          ],
+          "warnings": [
+            "ARC360"
+          ],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G143_loop_only_transfers",
+      "tasks": [
+        143
+      ],
+      "behavior": "Break and continue target an enclosing loop; a switch does not create a loop context.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_loop_transfers.Arc",
+          "exit_code": 2,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_break_outside_loop.Arc",
+          "errors": [
+            "ARC316"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_continue_outside_loop.Arc",
+          "errors": [
+            "ARC316"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_switch_break_outside_loop.Arc",
+          "errors": [
+            "ARC316"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_switch_continue_outside_loop.Arc",
+          "errors": [
+            "ARC316"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G144_return_context_and_type",
+      "tasks": [
+        144
+      ],
+      "behavior": "Returns are confined to functions and must match the function return type.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_return_context_types.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_bare_return_nonvoid.Arc",
+          "errors": [
+            "ARC310"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_value_return_void.Arc",
+          "errors": [
+            "ARC311"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_return_type.Arc",
+          "errors": [
+            "ARC312"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G145_switch_default_order",
+      "tasks": [
+        145
+      ],
+      "behavior": "A switch permits at most one default after its options.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_switch_order.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_duplicate_default.Arc",
+          "errors": [
+            "ARC230",
+            "ARC208",
+            "ARC252",
+            "ARC252",
+            "ARC252",
+            "ARC252",
+            "ARC303"
+          ],
+          "warnings": [],
+          "stage": "parse"
+        },
+        {
+          "path": "fixtures/task146/negative_option_after_default.Arc",
+          "errors": [
+            "ARC262",
+            "ARC208",
+            "ARC252",
+            "ARC252",
+            "ARC252",
+            "ARC252",
+            "ARC303"
+          ],
+          "warnings": [],
+          "stage": "parse"
+        }
+      ]
+    },
+    {
+      "id": "G145_switch_duplicate_literals",
+      "tasks": [
+        145
+      ],
+      "behavior": "Repeated static switch literals are rejected while distinct and nonconstant patterns remain valid.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_switch_patterns.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_duplicate_switch_literal.Arc",
+          "errors": [
+            "ARC314"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_duplicate_switch_literal_same_option.Arc",
+          "errors": [
+            "ARC314"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    },
+    {
+      "id": "G145_switch_type_and_guard",
+      "tasks": [
+        145
+      ],
+      "behavior": "Switch option expressions match the switch value type and option guards are boolean.",
+      "positive": [
+        {
+          "path": "fixtures/task146/positive_switch_types_guards.Arc",
+          "exit_code": 42,
+          "warnings": []
+        },
+        {
+          "path": "fixtures/task146/positive_string_switch.Arc",
+          "exit_code": 42,
+          "warnings": []
+        }
+      ],
+      "negative": [
+        {
+          "path": "fixtures/task146/negative_switch_pattern_type.Arc",
+          "errors": [
+            "ARC313"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        },
+        {
+          "path": "fixtures/task146/negative_switch_guard_type.Arc",
+          "errors": [
+            "ARC348"
+          ],
+          "warnings": [],
+          "stage": "semantic"
+        }
+      ]
+    }
+  ],
+  "checker_only_rules": [
+    {
+      "task": 144,
+      "rule": "return without active function context",
+      "diagnostic": "ARC309",
+      "test": "test_unrepresentable_return_context_guard_is_checked_directly",
+      "reason": "Arc source grammar rejects module-level return as ARC252 before semantic analysis."
+    }
+  ],
+  "tests": {
+    "test_module": "tests/test_task_146_semantic_fixtures.py",
+    "test_methods": 6,
+    "rule_count": 17,
+    "fixture_count": 47,
+    "positive_fixture_count": 14,
+    "negative_fixture_count": 33,
+    "coverage": [
+      "Tasks133-145 exact task definitions",
+      "positive and negative fixture per semantic rule",
+      "reference evaluator outcomes for accepted fixtures",
+      "exact error and warning codes for rejected fixtures",
+      "parser-only switch clause ordering boundary",
+      "checker-only ARC309 return context guard",
+      "generated audit and board status synchronization"
+    ],
+    "focused_count": 6
+  },
+  "limitations": [
+    "ARC309 is not source-representable because the parser rejects module-level return as ARC252; Task144 Checker guard is tested directly.",
+    "Switch default ordering/count diagnostics ARC230 and ARC262 occur during parsing and are labeled parse-stage fixtures.",
+    "Task146 verifies the Stage0 semantic fixture matrix and reference evaluator outcomes; it is not evidence of native compilation."
+  ],
+  "requirements": {
+    "exact_task_146_definition_preserved": true,
+    "exact_phase_g_definitions_133_145_preserved": true,
+    "each_phase_g_rule_has_positive_and_negative_fixtures": true,
+    "each_declared_fixture_exists_and_is_arc_source": true,
+    "exact_diagnostics_and_warnings_are_checked": true,
+    "parser_stage_switch_order_errors_are_identified": true,
+    "checker_only_arc309_guard_is_directly_tested": true,
+    "positive_programs_are_compared_with_reference_evaluator": true,
+    "python_stage0_reference_evaluator_and_native_compilation_boundaries_preserved": true
+  },
+  "verification": {
+    "test_first_red": "passed as expected: the six acceptance checks failed before the Task146 manifest and fixture corpus existed; the primary assertion reported the missing docs/task-146-semantic-fixtures.json.",
+    "focused_tests": "passed: tests.test_task_146_semantic_fixtures ran 6/6 in 0.057s; Task21 SPDX/license checks ran 6/6 in 0.104s.",
+    "related_regressions": "passed: 143/143 across Tasks133–146, Tasks49/53/54/55/113/115, Task21 licensing, and the generated roadmap-audit regression slice in 59.981s, with ARC_CONTRIBUTOR_GATE/ARC_REPRODUCIBLE_CHECK recursion guards and inherited GIT_CONFIG_* variables removed.",
+    "full_suite": "passed: sanitized, unguarded `python -m unittest discover -s tests -q` ran 817 tests in 734.045s and returned OK with no skips; this included Task30 clean-clone and reproducibility checks.",
+    "audit_generation": "passed: after promotion, scripts/generate_task_audit.py emitted 770 individual task records and a synchronized 64-phase/860-task board; Task146 is verified in both. tests.test_task_146_semantic_fixtures confirms the exact generated audit and board status.",
+    "documentation_links": "passed: scripts/check_documentation_links.py checked 286 Markdown files and 55 local links with 0 errors.",
+    "stage0_manifest": "passed: scripts/build_stage0.py --check reports bootstrap_compiler, Python 3.13.17, 19 Stage0 source files, and native_output=false.",
+    "toolchain_lock": "passed: scripts/validate_toolchain_lock.py reports lock_valid=true and errors=[]; native x86-64 Linux/ELF remains blocked on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "edition_freeze": "passed: scripts/check_edition_freeze.py verifies Arc 0.1 and all 18 frozen files; conformance remains not_yet_passed.",
+    "git_diff_check": "passed: git diff --check returned exit code 0; the only output was Git’s autocrlf line-ending notice for docs/task-audit-1-770.md."
+  }
+}

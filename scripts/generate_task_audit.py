@@ -5786,6 +5786,110 @@ def task_145_manifest_is_verified() -> bool:
     )
 
 
+TASK_146_MANIFEST = ROOT / "docs" / "task-146-semantic-fixtures.json"
+TASK_146_RECORD = ROOT / "docs" / "task-146-semantic-fixtures.md"
+TASK_146_TESTS = ROOT / "tests" / "test_task_146_semantic_fixtures.py"
+TASK_146_DEFINITION = "Add semantic positive and negative fixtures for every rule."
+TASK_146_RULE_IDS = {
+    "G133_lexical_scope_and_shadowing",
+    "G134_module_function_registration",
+    "G134_separate_value_and_function_namespaces",
+    "G135_duplicate_declarations",
+    "G136_unknown_names_and_functions",
+    "G137_declaration_before_use",
+    "G138_var_const_mutability",
+    "G139_parameter_binding_and_arity",
+    "G140_nonvoid_return_paths",
+    "G141_definite_initialization",
+    "G142_unreachable_warnings",
+    "G142_invalid_control_flow",
+    "G143_loop_only_transfers",
+    "G144_return_context_and_type",
+    "G145_switch_default_order",
+    "G145_switch_duplicate_literals",
+    "G145_switch_type_and_guard",
+}
+
+
+def task_146_declared_status() -> str:
+    """Read Task146's declared state without treating it as verification."""
+    try:
+        manifest = json.loads(TASK_146_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_146_focused_tests() -> None:
+    """Run Task146's complete rule-to-fixture matrix before audit generation."""
+    required = (TASK_146_MANIFEST, TASK_146_RECORD, TASK_146_TESTS)
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task146 requires its fixture manifest, evidence record, and acceptance tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_146_semantic_fixtures", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task146 semantic fixture tests failed\n" + details)
+
+
+def task_146_manifest_is_verified() -> bool:
+    """Require complete Phase G coverage and all recorded verification gates."""
+    try:
+        manifest = json.loads(TASK_146_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_146_RECORD.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_146_TESTS.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    rules = manifest.get("rules", [])
+    task_ids = {task for rule in rules for task in rule.get("tasks", [])}
+    return (
+        manifest.get("schema") == "arc-task-146-semantic-fixtures-v1"
+        and manifest.get("task") == 146
+        and manifest.get("definition") == TASK_146_DEFINITION
+        and manifest.get("status") == "verified"
+        and all(value is True for value in requirements.values())
+        and TASK_146_RULE_IDS == {rule.get("id") for rule in rules}
+        and task_ids == set(range(133, 146))
+        and all(rule.get("positive") and rule.get("negative") for rule in rules)
+        and all(
+            (ROOT / fixture.get("path", "")).is_file()
+            for rule in rules
+            for fixture in (*rule.get("positive", []), *rule.get("negative", []))
+        )
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red", "focused_tests", "related_regressions", "full_suite",
+            "audit_generation", "documentation_links", "stage0_manifest",
+            "toolchain_lock", "compileall", "edition_freeze",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_146_DEFINITION.lower() in record
+        and all(code.lower() in record for code in ("arc230", "arc262", "arc309", "arc316", "arc324", "arc353", "arc360"))
+        and manifest.get("tests", {}).get("rule_count") == len(TASK_146_RULE_IDS)
+        and manifest.get("tests", {}).get("fixture_count", 0) >= 30
+        and all(name in tests for name in (
+            "test_authoritative_definition_and_phase_g_scope_are_exact",
+            "test_rule_inventory_covers_every_phase_g_task_with_both_polarities",
+            "test_positive_fixtures_compile_and_match_the_reference_evaluator",
+            "test_negative_fixtures_fail_at_the_declared_parse_or_semantic_rule",
+            "test_unrepresentable_return_context_guard_is_checked_directly",
+            "test_generated_audit_and_board_match_task_manifest",
+        ))
+    )
+
+
 def classify(
     records: dict[int, dict[str, object]],
     *,
@@ -7977,7 +8081,29 @@ def classify(
             "Existing parser/checker paths implement switch order/default, pattern-type, duplicate-literal, and guard checks; Task145-specific acceptance tests cover each behavior.",
             "Task145 remains unverified until switch validation cases and focused, related, full-suite, audit, documentation, Stage0/toolchain, compileall, edition-freeze, and integrity gates pass.",
         )
-    apply_range(records, 146, 146, "partially_implemented", "Positive/negative semantic fixtures exist.", "There is no fixture for every semantic rule.")
+    if task_146_manifest_is_verified():
+        apply_range(
+            records,
+            146,
+            146,
+            "verified",
+            "docs/task-146-semantic-fixtures.json maps every Phase G rule in Tasks133–145 to positive and negative .Arc fixtures; tests/test_task_146_semantic_fixtures.py checks exact diagnostics and evaluates accepted fixtures against the separate reference evaluator.",
+            "ARC309 is verified directly at the Checker boundary because source grammar rejects module-level return first; malformed switch-order fixtures are explicitly parser-stage. This fixture milestone does not claim native compilation.",
+        )
+    else:
+        status = task_146_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        if status == "not_started":
+            status = "partially_implemented"
+        apply_range(
+            records,
+            146,
+            146,
+            status,
+            "Task146's Phase G semantic fixture matrix and rule inventory are present; verification state is read from its evidence manifest.",
+            "Task146 remains unverified until every Phase G rule has both fixture polarities and focused, related, full-suite, audit, documentation, Stage0/toolchain, compileall, edition-freeze, and integrity gates pass.",
+        )
     apply_range(records, 147, 147, "not_started", "No property-based scope/symbol-table test exists.")
 
     apply_range(records, 148, 149, "implemented_not_verified", "ArcType primitives, equality, and compatibility rules exist for the subset.", "The canonical complete type inventory is absent.")
@@ -8150,6 +8276,7 @@ def main() -> int:
     verify_task_143_focused_tests()
     verify_task_144_focused_tests()
     verify_task_145_focused_tests()
+    verify_task_146_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

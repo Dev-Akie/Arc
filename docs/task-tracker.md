@@ -3318,3 +3318,18 @@ Exact authoritative definition (`Arc.md:8132`): “Implement definite initializa
 - Other gates: documentation links 285/55/0; Stage0 Python 3.13.17, 19 files, `native_output=false`; toolchain lock valid with zero errors and native Linux/ELF unavailable on Windows; compileall passes; Arc 0.1 edition freeze verifies 18 files with conformance still `not_yet_passed`; `git diff --check` passes.
 - Scope: no compiler semantic or frozen specification change was needed. Python remains temporary Stage0, the reference evaluator remains separate from native compilation, and self-hosting remains incomplete. Task812 remains `completed_out_of_sequence`.
 - Next global task: Task146, “Add semantic positive and negative fixtures for every rule.” (`Arc.md:8137`)
+
+## Global Task 146 — verified — 2026-12-05
+
+- Exact definition: Add semantic positive and negative fixtures for every rule. (`Arc.md:8137`)
+- Scope: Phase G semantic-analysis rules from Tasks133–145, without changing their definitions or the frozen syntax/type specifications.
+- Evidence: `docs/task-146-semantic-fixtures.json`, `docs/task-146-semantic-fixtures.md`, `tests/test_task_146_semantic_fixtures.py`, and 47 SPDX-marked `.Arc` fixtures under `fixtures/task146/` (14 positive, 33 negative; 17 rule rows).
+- Coverage includes lexical scope and shadowing; registration/namespaces; duplicate declarations; unknown names/functions/assignment targets; declaration order; all `var` reassignment operators and all `const` reassignment forms; parameter binding, too few/many arguments and argument type mismatch; return paths; definite initialization; unreachable warnings and invalid control flow; loop-only break/continue; return context/type; and switch default/order/duplicate/type/guard rules.
+- Parser-stage switch-order diagnostics are labeled separately. ARC309 is tested at the Checker boundary because the parser rejects module-level `return` first. The accepted-program oracle is the existing reference evaluator, not native compilation.
+- Test-first: the new acceptance test failed before the manifest existed. Task146 acceptance tests pass 6/6; Task21 SPDX/license regression tests pass 6/6.
+- Related: Phase G, switch, loop, function, initialization, licensing, and audit regressions pass 143/143 in 59.981 seconds.
+- Full suite: sanitized, unguarded `python -m unittest discover -s tests -q` passes 817/817 in 734.045 seconds (`OK`) with no skips, including Task30 clean-clone and reproducibility checks.
+- Audit: canonical generation emits 770 rows and a synchronized 64-phase/860-task board; Task146 is `verified` in both. The promoted audit row matches the manifest under the focused Task146 status test.
+- Other gates: docs links 286/55/0; Stage0 Python 3.13.17, 19 source files, `native_output=false`; toolchain lock valid with zero errors and native x86-64 Linux/ELF unavailable on Windows; compileall passes; Arc 0.1 edition freeze verifies 18 frozen files while conformance remains `not_yet_passed`; `git diff --check` returns 0.
+- Scope: no compiler source or authoritative syntax/type policy changed. Python remains temporary Stage0; the evaluator remains separate from native compilation; Arc self-hosting remains incomplete; Task812 remains `completed_out_of_sequence`.
+- Next global task: Task147, “Add property-based tests for scope and symbol-table invariants.” (`Arc.md:8138`)
