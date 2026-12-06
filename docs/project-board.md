@@ -997,7 +997,7 @@ Source: Part XXXI, `Arc.md:8120`. Task cards 133–147; 15 cards.
 
 Source: Part XXXI, `Arc.md:8144`. Task cards 148–163; 16 cards.
 
-### Task 148: `implemented_not_verified`
+### Task 148: `verified`
 
 - Definition: Define canonical internal representations for every primitive type.
 - Source: `Arc.md:8148`

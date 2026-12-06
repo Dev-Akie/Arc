@@ -1193,17 +1193,17 @@
       "task": 148,
       "definition": "Define canonical internal representations for every primitive type.",
       "spec_source": "Arc.md:8148",
-      "status": "implemented_not_verified",
-      "evidence": "ArcType primitives, equality, and compatibility rules exist for the subset.",
-      "limitation": "The canonical complete type inventory is absent."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/semantics.py defines canonical PrimitiveKind identities and an immutable descriptor mapping for every primitive in spec/type-system.md; int/i64 and float/f64 aliases share canonical tags while preserving source spellings.",
+      "limitation": "This task defines semantic type tags only; equality/compatibility beyond existing behavior, runtime values, target data layout, and native representations remain separate roadmap work."
     },
     {
       "task": 149,
       "definition": "Implement type equality and compatibility rules.",
       "spec_source": "Arc.md:8149",
       "status": "implemented_not_verified",
-      "evidence": "ArcType primitives, equality, and compatibility rules exist for the subset.",
-      "limitation": "The canonical complete type inventory is absent."
+      "evidence": "ArcType equality and compatibility behavior exists for the current subset.",
+      "limitation": "Complete positive/negative type identity and compatibility rules remain Task149 work."
     },
     {
       "task": 150,

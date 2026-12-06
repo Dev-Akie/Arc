@@ -3344,5 +3344,19 @@ Exact authoritative definition (`Arc.md:8132`): “Implement definite initializa
 - Full suite: final sanitized unguarded run passes 822/822 in 731.935s (`OK`, no skips), including clean-clone contributor and Stage0 reproducibility checks after the audit-gate correction.
 - Audit: canonical generation after promotion emits 770 task rows and a synchronized 64-phase/860-task board; Task147 is `verified` in both. The post-generation focused Task147 test passes 5/5.
 - Other gates: documentation links 287/55/0; Stage0 Python 3.13.17, 19 files, `native_output=false`; toolchain lock valid with zero errors and native Linux/ELF unavailable on Windows; compileall, Arc 0.1 edition-freeze, and `git diff --check` pass.
-- Task147 is verified; commit and clean-tree confirmation remain pending. Do not begin Task148 until the commit and project-note update are complete.
+- Task147 is verified and committed as `c07ace6d8a8570546dbd97ef8ddc43a548559304`; the worktree is clean and 13 commits ahead of `origin/main`.
 - Scope boundaries: Python remains temporary Stage0; the reference evaluator remains separate from compilation; native code generation and Arc self-hosting remain incomplete; Task812 remains `completed_out_of_sequence`.
+
+## Global Task 148 — verified — 2026-12-06
+
+- Exact definition: Define canonical internal representations for every primitive type. (`Arc.md:8148`)
+- Normative inventory: `spec/type-system.md` Task63 lists 16 canonical Arc 0.1 primitive identities; `int` aliases `i64`, `float` aliases `f64`; Task40 defers `byte`, `unit`, and `null`.
+- Implementation: `semantics.py` adds `PrimitiveKind` tags and an immutable canonical descriptor map. `ArcType.name` keeps source spelling for diagnostics and exact source policies. `unknown` and arrays remain non-primitive representations. The Task39 frozen `PRIMITIVE_TYPE_NAMES` set is preserved.
+- Evidence: `docs/task-148-canonical-type-representations.json`, `docs/task-148-canonical-type-representations.md`, and `tests/test_task_148_canonical_type_representations.py`.
+- Test-first: acceptance tests first failed on the missing primitive tags and evidence. Focused Task148 tests pass 5/5 after generation in 0.019s; related Tasks39/40/42/63/65/66 and Task37 tests pass 37/37 in 0.203s.
+- Full suite: sanitized, unguarded `python -m unittest discover -s tests -q` passes 827/827 in 846.075s (`OK`, no skips), including clean-clone and reproducibility checks.
+- Audit: final canonical generation emits 770 records and a synchronized 64-phase/860-task board with Task148 `verified`; the post-generation Task148/audit-status suite passes 5/5.
+- Other gates: docs links 288/56/0; Stage0 Python 3.13.17 with 19 source files and `native_output=false`; toolchain lock valid with zero errors (native x86-64 Linux/ELF remains unavailable on Windows); compileall and the Arc 0.1 edition-freeze check pass (18 frozen files, conformance remains `not_yet_passed`); final `git diff --check` passes.
+- The first full-suite attempt exposed a stale Task121 date-stamped report in the clean-clone reproducibility gate. Its `generated_on` field was refreshed to 2026-12-06; the 108-case/two-process determinism check had zero mismatches and failures, and the final full suite passed.
+- Task148 is verified; Task149 is next. Read its exact authoritative definition in `Arc.md` before starting.
+- Scope boundaries: no new source types, equality/conversion rules, runtime values, target sizes, or ABI layout. Python remains temporary Stage0; the reference evaluator is not native compilation; Task812 remains `completed_out_of_sequence`.

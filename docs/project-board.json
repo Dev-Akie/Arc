@@ -1133,7 +1133,7 @@
         {
           "id": 148,
           "definition": "Define canonical internal representations for every primitive type.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8148
         },

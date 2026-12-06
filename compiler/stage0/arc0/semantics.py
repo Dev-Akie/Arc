@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from enum import Enum
+from types import MappingProxyType
 
 from .ast import (
     ArrayLiteral,
@@ -35,10 +37,34 @@ from .ast import (
 from .diagnostics import DiagnosticBag, DiagnosticSeverity
 
 
+class PrimitiveKind(str, Enum):
+    """Canonical Arc 0.1 primitive identity, independent of source aliases."""
+
+    BOOL = "bool"
+    I8 = "i8"
+    I16 = "i16"
+    I32 = "i32"
+    I64 = "i64"
+    I128 = "i128"
+    U8 = "u8"
+    U16 = "u16"
+    U32 = "u32"
+    U64 = "u64"
+    U128 = "u128"
+    F32 = "f32"
+    F64 = "f64"
+    STRING = "string"
+    CHAR = "char"
+    VOID = "void"
+
+
 @dataclass(frozen=True)
 class ArcType:
+    # `name` preserves the source spelling for diagnostics and exact source
+    # policies; `primitive` is the canonical internal representation tag.
     name: str
     element: "ArcType | None" = None
+    primitive: PrimitiveKind | None = None
 
     @property
     def is_array(self) -> bool:
@@ -48,17 +74,31 @@ class ArcType:
         return f"{self.element.display()}[]" if self.element else self.name
 
 
-INT = ArcType("int")
-FLOAT = ArcType("float")
-BOOL = ArcType("bool")
-STRING = ArcType("string")
-CHAR = ArcType("char")
-VOID = ArcType("void")
+BOOL = ArcType("bool", primitive=PrimitiveKind.BOOL)
+I8 = ArcType("i8", primitive=PrimitiveKind.I8)
+I16 = ArcType("i16", primitive=PrimitiveKind.I16)
+I32 = ArcType("i32", primitive=PrimitiveKind.I32)
+I64 = ArcType("i64", primitive=PrimitiveKind.I64)
+I128 = ArcType("i128", primitive=PrimitiveKind.I128)
+U8 = ArcType("u8", primitive=PrimitiveKind.U8)
+U16 = ArcType("u16", primitive=PrimitiveKind.U16)
+U32 = ArcType("u32", primitive=PrimitiveKind.U32)
+U64 = ArcType("u64", primitive=PrimitiveKind.U64)
+U128 = ArcType("u128", primitive=PrimitiveKind.U128)
+F32 = ArcType("f32", primitive=PrimitiveKind.F32)
+F64 = ArcType("f64", primitive=PrimitiveKind.F64)
+STRING = ArcType("string", primitive=PrimitiveKind.STRING)
+CHAR = ArcType("char", primitive=PrimitiveKind.CHAR)
+VOID = ArcType("void", primitive=PrimitiveKind.VOID)
+# Stable source aliases retain their spelling while using the canonical tag.
+INT = ArcType("int", primitive=PrimitiveKind.I64)
+FLOAT = ArcType("float", primitive=PrimitiveKind.F64)
 UNKNOWN = ArcType("unknown")
 
 SIGNED_INTEGER_NAMES = ("i8", "i16", "i32", "i64", "i128")
 UNSIGNED_INTEGER_NAMES = ("u8", "u16", "u32", "u64", "u128")
 FLOAT_NAMES = ("f32", "f64")
+CANONICAL_PRIMITIVE_NAMES = tuple(kind.value for kind in PrimitiveKind)
 PRIMITIVE_TYPE_NAMES = frozenset(
     {"bool", *SIGNED_INTEGER_NAMES, *UNSIGNED_INTEGER_NAMES, *FLOAT_NAMES, "string"}
 )
@@ -68,20 +108,34 @@ PRIMITIVE_TYPE_NAMES = frozenset(
 # entry-point spelling is checked separately as ``int main()``.
 TYPE_REGISTRY = {
     "bool": BOOL,
+    "i8": I8,
+    "i16": I16,
+    "i32": I32,
+    "i64": I64,
+    "i128": I128,
+    "u8": U8,
+    "u16": U16,
+    "u32": U32,
+    "u64": U64,
+    "u128": U128,
+    "f32": F32,
+    "f64": F64,
     "string": STRING,
     "char": CHAR,
     "void": VOID,
     "int": INT,
     "float": FLOAT,
 }
-TYPE_REGISTRY.update({name: ArcType(name) for name in SIGNED_INTEGER_NAMES})
-TYPE_REGISTRY.update({name: ArcType(name) for name in UNSIGNED_INTEGER_NAMES})
-TYPE_REGISTRY.update({name: ArcType(name) for name in FLOAT_NAMES})
+CANONICAL_PRIMITIVE_TYPES = MappingProxyType(
+    {kind: TYPE_REGISTRY[kind.value] for kind in PrimitiveKind}
+)
 
 
 def canonical_type_name(type_value: ArcType) -> str:
     """Return the stable representation name used for type compatibility."""
 
+    if type_value.primitive is not None:
+        return type_value.primitive.value
     return {"int": "i64", "float": "f64"}.get(type_value.name, type_value.name)
 
 

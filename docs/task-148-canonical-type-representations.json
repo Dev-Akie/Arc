@@ -1,0 +1,101 @@
+{
+  "schema": "arc-task-148-canonical-type-representations-v1",
+  "task": 148,
+  "definition": "Define canonical internal representations for every primitive type.",
+  "status": "verified",
+  "authoritative_type_specification": "spec/type-system.md",
+  "test_module": "tests/test_task_148_canonical_type_representations.py",
+  "canonical_primitive_names": [
+    "bool",
+    "i8",
+    "i16",
+    "i32",
+    "i64",
+    "i128",
+    "u8",
+    "u16",
+    "u32",
+    "u64",
+    "u128",
+    "f32",
+    "f64",
+    "string",
+    "char",
+    "void"
+  ],
+  "source_type_names": [
+    "bool",
+    "i8",
+    "i16",
+    "i32",
+    "i64",
+    "i128",
+    "u8",
+    "u16",
+    "u32",
+    "u64",
+    "u128",
+    "f32",
+    "f64",
+    "string",
+    "char",
+    "void",
+    "int",
+    "float"
+  ],
+  "canonical_aliases": {
+    "int": "i64",
+    "float": "f64"
+  },
+  "internal_nonprimitive_types": {
+    "unknown": "error-recovery type with no PrimitiveKind tag",
+    "array": "composite ArcType that contains its element ArcType and has no PrimitiveKind tag"
+  },
+  "deferred_source_names": [
+    "byte",
+    "unit",
+    "null"
+  ],
+  "requirements": {
+    "exact_task_148_definition_preserved": true,
+    "complete_primitive_inventory_matches_task_63_type_spec": true,
+    "each_primitive_has_a_canonical_internal_tag": true,
+    "canonical_primitive_registry_uses_one_descriptor_per_tag": true,
+    "int_and_float_aliases_reuse_i64_and_f64_tags": true,
+    "source_alias_spelling_remains_available_for_diagnostics_and_exact_policies": true,
+    "unknown_and_array_types_are_not_misclassified_as_primitives": true,
+    "deferred_byte_unit_and_null_names_remain_unregistered": true,
+    "task_39_primitive_inventory_contract_is_preserved": true,
+    "no_equality_compatibility_conversion_or_target_layout_rules_are_added": true,
+    "audit_and_project_board_status_are_checked": true
+  },
+  "decisions": [
+    "Use an immutable PrimitiveKind enum as the internal identity tag for each canonical Arc 0.1 primitive.",
+    "Keep ArcType.name as the source-facing spelling and diagnostic display name; int and i64 remain distinct descriptors that share PrimitiveKind.I64, and float and f64 share PrimitiveKind.F64.",
+    "Keep the Task39 PRIMITIVE_TYPE_NAMES set unchanged; CANONICAL_PRIMITIVE_NAMES adds the Task40-approved char and void types from the complete Task63 inventory.",
+    "Do not define target byte sizes, alignments, ABI details, runtime values, or native types in Task148; those belong to later roadmap tasks."
+  ],
+  "tests": {
+    "test_count": 5,
+    "method_names": [
+      "test_authoritative_definition_and_complete_type_inventory_are_recorded",
+      "test_every_arc_01_primitive_has_its_canonical_representation_tag",
+      "test_aliases_share_canonical_tags_and_keep_their_source_spelling",
+      "test_source_registry_is_exact_and_internal_composite_types_are_not_primitives",
+      "test_generated_audit_and_board_match_task_manifest"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed as expected: acceptance checks initially exposed the absent PrimitiveKind and ArcType.primitive representation, missing Task148 artifacts, and the audit/board evidence prerequisite. After implementing the representation layer, all three representation behavior tests passed while record/manifest presence checks remained red until this evidence was added.",
+    "focused_tests": "passed after final audit generation: tests.test_task_148_canonical_type_representations ran 5/5 in 0.019s; generated audit and board both report Task148 verified.",
+    "related_regressions": "passed: Tasks39/40/42/63/65/66/148 and Task37 numeric-policy regressions ran 37/37 in 0.203s.",
+    "full_suite": "passed: sanitized unguarded python -m unittest discover -s tests -q ran 827 tests in 846.075s and returned OK with exit code 0; clean-clone and reproducibility checks included.",
+    "audit_generation": "passed: final python scripts/generate_task_audit.py exited 0, emitted 770 individual task records and a synchronized 64-phase/860-task project board, and classified Task148 as verified; the post-generation focused test passed 5/5.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py checked 288 Markdown files and 56 local links with 0 errors.",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check verified temporary Python 3.13.17 bootstrap_compiler, 19 source files, and native_output=false.",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py reported lock_valid=true and 0 errors; native x86-64 Linux/ELF remains unavailable on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "edition_freeze": "passed: python scripts/check_edition_freeze.py verified Arc 0.1 with 18 frozen files; conformance remains not_yet_passed.",
+    "git_diff_check": "passed: git diff --check returned exit code 0 after verified-state audit generation and record synchronization."
+  }
+}
