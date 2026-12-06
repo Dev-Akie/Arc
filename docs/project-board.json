@@ -1147,7 +1147,7 @@
         {
           "id": 150,
           "definition": "Implement type inference for local initializers only where specified.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8150
         },

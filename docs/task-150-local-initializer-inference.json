@@ -1,0 +1,67 @@
+{
+  "schema": "arc-task-150-local-initializer-inference-v1",
+  "task": 150,
+  "definition": "Implement type inference for local initializers only where specified.",
+  "status": "verified",
+  "authoritative_specifications": [
+    "spec/type-annotation-policy.md",
+    "spec/type-system.md"
+  ],
+  "implementation": "compiler/stage0/arc0/semantics.py:Checker.check_variable",
+  "test_module": "tests/test_task_150_local_initializer_inference.py",
+  "inference_rules": {
+    "local_var_and_const_use_exact_initializer_type": true,
+    "scalar_literal_defaults_follow_arc_0_1_policy": true,
+    "nonempty_arrays_infer_exact_homogeneous_element_type": true,
+    "empty_arrays_require_explicit_array_annotation": true,
+    "annotations_signatures_and_type_first_declarations_remain_explicit": true,
+    "later_uses_do_not_reinfer_or_widen": true,
+    "existing_task_42_top_level_rule_is_preserved": true,
+    "whole_program_inference_is_not_added": true
+  },
+  "requirements": {
+    "exact_task_150_definition_preserved": true,
+    "normative_task_42_inference_boundary_preserved": true,
+    "scalar_literal_defaults_and_var_const_inference_verified": true,
+    "nonempty_arrays_infer_homogeneous_exact_element_types": true,
+    "empty_arrays_require_explicit_array_context": true,
+    "annotations_type_first_declarations_parameters_returns_remain_explicit": true,
+    "later_assignments_calls_returns_and_joins_do_not_reinfer_or_widen": true,
+    "task_42_top_level_initializer_rule_preserved_without_broadening_inference": true,
+    "task_first_positive_and_negative_tests_cover_task_150": true,
+    "audit_and_project_board_status_are_checked": true
+  },
+  "decisions": [
+    "Reuse the existing Task 42 checker implementation because it already follows the authoritative initializer-driven policy.",
+    "Keep explicit annotations as exact checks; do not use them to convert or widen initializer types.",
+    "Preserve the existing top-level var/const rule established by Task 42 while keeping whole-program inference out of scope.",
+    "Use the reference evaluator only as a semantic oracle; make no native-compilation claim."
+  ],
+  "tests": {
+    "test_count": 9,
+    "method_names": [
+      "test_authoritative_definition_and_type_policy_are_preserved",
+      "test_scalar_local_initializers_infer_their_default_types",
+      "test_nonempty_arrays_infer_homogeneous_element_types",
+      "test_empty_arrays_need_explicit_context_and_heterogeneous_arrays_fail",
+      "test_later_assignments_calls_returns_and_joins_do_not_change_inferred_type",
+      "test_annotations_check_the_initializer_without_changing_its_type",
+      "test_parameters_and_function_returns_are_not_inferred",
+      "test_existing_top_level_initializer_rule_from_task_42_is_preserved",
+      "test_generated_audit_and_board_match_task_manifest"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed as expected: all behavioral tests passed while the evidence-presence and manifest/audit test failed because Task 150's record and manifest had not yet been created.",
+    "focused_tests": "passed: Task150 focused suite ran 9/9 in 0.025 seconds; combined Task150/Task42/Task149 type-policy regressions ran 20/20 in 0.049 seconds.",
+    "related_regressions": "passed: Tasks42 and 149 plus Task150 ran 20/20 in 0.049 seconds, covering the frozen annotation, equality, and inference boundaries.",
+    "full_suite": "passed: after removing malformed inherited GIT_CONFIG_COUNT/GIT_CONFIG_KEY_n/GIT_CONFIG_VALUE_n only from the test process, python -m unittest discover -s tests -q ran 843 tests in 999.895 seconds and returned OK with no skips. An initial unsanitized attempt ran 843 tests and failed 4 clean-checkout subprocess cases because GIT_CONFIG_VALUE_0 and GIT_CONFIG_VALUE_5 were empty; the sanitized rerun passed.",
+    "audit_generation": "passed: preflight generation exited 0 and retained Task150 as implemented_not_verified; final verified-state python scripts/generate_task_audit.py exited 0 and emitted 770 task records plus a synchronized 64-phase/860-task board with Task150 verified. The post-generation Task150 focused suite passed 9/9 in 0.021 seconds. One transient Task126 focused-gate mismatch passed on direct rerun; the final generator completed successfully.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py checked 290 Markdown files and 56 local links with 0 errors.",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check reports Python 3.13.17, bootstrap_compiler, 19 source files, and native_output=false.",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py reports lock_valid=true and 0 errors; native x86-64 Linux/ELF remains unavailable on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "edition_freeze": "passed: python scripts/check_edition_freeze.py verifies Arc 0.1 with 18 frozen files; conformance remains not_yet_passed.",
+    "git_diff_check": "passed: git diff --check returned exit code 0 after the final Task150 documentation, manifest, audit, and board updates."
+  }
+}

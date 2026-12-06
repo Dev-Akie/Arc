@@ -3372,3 +3372,15 @@ Exact authoritative definition (`Arc.md:8132`): “Implement definite initializa
 - Other gates: docs links 289/56/0; Stage0 Python 3.13.17, 19 files, `native_output=false`; toolchain lock valid with zero errors; compileall, Arc 0.1 edition-freeze, and final `git diff --check` pass.
 - No implicit numeric widening/promotion, array covariance, or conversions were added. Python remains temporary Stage0; the reference evaluator is separate from native compilation; Task812 remains `completed_out_of_sequence`.
 - Task150 is next; read its exact definition before starting.
+
+## Global Task 150 — verified — 2026-12-06
+
+- Exact definition: “Implement type inference for local initializers only where specified.” (`Arc.md:8150`)
+- Existing implementation: `compiler/stage0/arc0/semantics.py:Checker.check_variable` uses the initializer's exact type for an unannotated binding, preserves explicit annotation checks, and supplies explicit array context only where specified. Task42's prior top-level binding rule remains unchanged; no whole-program inference was added.
+- Evidence: `docs/task-150-local-initializer-inference.json`, `docs/task-150-local-initializer-inference.md`, and `tests/test_task_150_local_initializer_inference.py`.
+- Test-first: all behavior checks passed while the red run failed only on missing task artifacts. Focused Task150 tests pass 9/9; related Tasks42/149 regressions pass 20/20.
+- Full suite: after removing only malformed inherited `GIT_CONFIG_*` variables from the test process, `python -m unittest discover -s tests -q` passes 843/843 in 999.895 seconds (`OK`, no skips). The first unsanitized attempt had four clean-checkout subprocess failures caused by empty `GIT_CONFIG_VALUE_0` and `_5`; no Git configuration was changed.
+- Audit: preflight generation exited 0 and retained Task150 as `implemented_not_verified`; final generation exited 0 and emitted 770 task rows and a synchronized 64-phase/860-task board with Task150 `verified`; the post-generation focused suite passes 9/9.
+- Other gates: docs links 290/56/0; Stage0 Python 3.13.17, 19 source files, `native_output=false`; toolchain lock valid with 0 errors; compileall and Arc 0.1 edition freeze pass (18 files, conformance `not_yet_passed`); final `git diff --check` passes.
+- The implementation was already present from Task42; no compiler semantics or normative type-system source was changed. Python remains temporary Stage0, the reference evaluator remains separate from native compilation, and Task812 remains `completed_out_of_sequence`.
+- Task151 is next: “Implement explicit type annotation checking.” (`Arc.md:8151`)

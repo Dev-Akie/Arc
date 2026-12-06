@@ -1009,7 +1009,7 @@ Source: Part XXXI, `Arc.md:8144`. Task cards 148–163; 16 cards.
 - Source: `Arc.md:8149`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 150: `implemented_not_verified`
+### Task 150: `verified`
 
 - Definition: Implement type inference for local initializers only where specified.
 - Source: `Arc.md:8150`

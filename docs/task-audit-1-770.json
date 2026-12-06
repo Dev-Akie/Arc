@@ -1209,17 +1209,17 @@
       "task": 150,
       "definition": "Implement type inference for local initializers only where specified.",
       "spec_source": "Arc.md:8150",
-      "status": "implemented_not_verified",
-      "evidence": "Local initializer inference and explicit annotations are implemented for the subset.",
-      "limitation": "Full inference restrictions are not formalized."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/semantics.py:Checker.check_variable uses a local initializer's exact type only when the declaration omits an annotation; explicit declarations remain checked, empty arrays require context, and later uses do not widen inferred types.",
+      "limitation": "The verified Stage 0 inference subset follows Tasks42/150 and does not add whole-program inference or new top-level inference rules."
     },
     {
       "task": 151,
       "definition": "Implement explicit type annotation checking.",
       "spec_source": "Arc.md:8151",
       "status": "implemented_not_verified",
-      "evidence": "Local initializer inference and explicit annotations are implemented for the subset.",
-      "limitation": "Full inference restrictions are not formalized."
+      "evidence": "Explicit type annotation checking is implemented for the current subset.",
+      "limitation": "The complete explicit annotation requirement matrix remains Task151 work."
     },
     {
       "task": 152,

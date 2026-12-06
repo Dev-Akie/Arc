@@ -5828,6 +5828,34 @@ TASK_149_TEST_METHODS = {
     "test_explicit_conversions_are_separate_from_implicit_compatibility",
     "test_generated_audit_and_board_match_task_manifest",
 }
+TASK_150_MANIFEST = ROOT / "docs" / "task-150-local-initializer-inference.json"
+TASK_150_RECORD = ROOT / "docs" / "task-150-local-initializer-inference.md"
+TASK_150_TESTS = ROOT / "tests" / "test_task_150_local_initializer_inference.py"
+TASK_150_IMPLEMENTATION = ROOT / "compiler" / "stage0" / "arc0" / "semantics.py"
+TASK_150_DEFINITION = "Implement type inference for local initializers only where specified."
+TASK_150_REQUIREMENTS = {
+    "exact_task_150_definition_preserved",
+    "normative_task_42_inference_boundary_preserved",
+    "scalar_literal_defaults_and_var_const_inference_verified",
+    "nonempty_arrays_infer_homogeneous_exact_element_types",
+    "empty_arrays_require_explicit_array_context",
+    "annotations_type_first_declarations_parameters_returns_remain_explicit",
+    "later_assignments_calls_returns_and_joins_do_not_reinfer_or_widen",
+    "task_42_top_level_initializer_rule_preserved_without_broadening_inference",
+    "task_first_positive_and_negative_tests_cover_task_150",
+    "audit_and_project_board_status_are_checked",
+}
+TASK_150_TEST_METHODS = {
+    "test_authoritative_definition_and_type_policy_are_preserved",
+    "test_scalar_local_initializers_infer_their_default_types",
+    "test_nonempty_arrays_infer_homogeneous_element_types",
+    "test_empty_arrays_need_explicit_context_and_heterogeneous_arrays_fail",
+    "test_later_assignments_calls_returns_and_joins_do_not_change_inferred_type",
+    "test_annotations_check_the_initializer_without_changing_its_type",
+    "test_parameters_and_function_returns_are_not_inferred",
+    "test_existing_top_level_initializer_rule_from_task_42_is_preserved",
+    "test_generated_audit_and_board_match_task_manifest",
+}
 TASK_146_RULE_IDS = {
     "G133_lexical_scope_and_shadowing",
     "G134_module_function_registration",
@@ -6151,6 +6179,89 @@ def task_149_manifest_is_verified() -> bool:
             "exact type equality", "explicit conversions",
         ))
         and all(name in tests for name in TASK_149_TEST_METHODS)
+    )
+
+
+def task_150_declared_status() -> str:
+    """Read Task150's declared state without treating it as verification."""
+    try:
+        manifest = json.loads(TASK_150_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_150_focused_tests() -> None:
+    """Run Task150's limited initializer-inference acceptance suite."""
+    required = (TASK_150_MANIFEST, TASK_150_RECORD, TASK_150_TESTS, TASK_150_IMPLEMENTATION)
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task150 requires its inference evidence, implementation, and acceptance tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_150_local_initializer_inference", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task150 initializer-inference tests failed\n" + details)
+
+
+def task_150_manifest_is_verified() -> bool:
+    """Require the frozen inference boundary and every Task150 gate."""
+    try:
+        manifest = json.loads(TASK_150_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_150_RECORD.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_150_TESTS.read_text(encoding="utf-8")
+        implementation = TASK_150_IMPLEMENTATION.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-150-local-initializer-inference-v1"
+        and manifest.get("task") == 150
+        and manifest.get("definition") == TASK_150_DEFINITION
+        and manifest.get("status") == "verified"
+        and manifest.get("authoritative_specifications") == [
+            "spec/type-annotation-policy.md", "spec/type-system.md"
+        ]
+        and manifest.get("implementation") == "compiler/stage0/arc0/semantics.py:Checker.check_variable"
+        and manifest.get("inference_rules") == {
+            "local_var_and_const_use_exact_initializer_type": True,
+            "scalar_literal_defaults_follow_arc_0_1_policy": True,
+            "nonempty_arrays_infer_exact_homogeneous_element_type": True,
+            "empty_arrays_require_explicit_array_annotation": True,
+            "annotations_signatures_and_type_first_declarations_remain_explicit": True,
+            "later_uses_do_not_reinfer_or_widen": True,
+            "existing_task_42_top_level_rule_is_preserved": True,
+            "whole_program_inference_is_not_added": True,
+        }
+        and set(requirements) == TASK_150_REQUIREMENTS
+        and all(value is True for value in requirements.values())
+        and manifest.get("tests", {}).get("test_count") == len(TASK_150_TEST_METHODS)
+        and set(manifest.get("tests", {}).get("method_names", [])) == TASK_150_TEST_METHODS
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red", "focused_tests", "related_regressions", "full_suite",
+            "audit_generation", "documentation_links", "stage0_manifest",
+            "toolchain_lock", "compileall", "edition_freeze",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_150_DEFINITION.lower() in record
+        and all(phrase in record for phrase in (
+            "initializer-driven and local", "not whole-program inference",
+            "empty array", "explicit array annotation", "function parameters",
+            "task 42", "temporary python", "not native compilation",
+        ))
+        and "def check_variable(" in implementation
+        and all(name in tests for name in TASK_150_TEST_METHODS)
     )
 
 
@@ -8432,7 +8543,28 @@ def classify(
             "Task149 equality and compatibility evidence is recorded in docs/task-149-type-equality-compatibility.json.",
             "Task149 remains unverified until canonical primitive identity, recursive array equality, exact implicit compatibility, and separate explicit-conversion tests and repository gates pass.",
         )
-    apply_range(records, 150, 151, "implemented_not_verified", "Local initializer inference and explicit annotations are implemented for the subset.", "Full inference restrictions are not formalized.")
+    if task_150_manifest_is_verified():
+        apply_range(
+            records,
+            150,
+            150,
+            "verified",
+            "compiler/stage0/arc0/semantics.py:Checker.check_variable uses a local initializer's exact type only when the declaration omits an annotation; explicit declarations remain checked, empty arrays require context, and later uses do not widen inferred types.",
+            "The verified Stage 0 inference subset follows Tasks42/150 and does not add whole-program inference or new top-level inference rules.",
+        )
+    else:
+        status = task_150_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            150,
+            150,
+            status,
+            "Task150's limited initializer inference is documented in docs/task-150-local-initializer-inference.json.",
+            "Task150 remains unverified until scalar and array inference boundaries, explicit declarations, negative widening cases, generated audit, and repository gates pass.",
+        )
+    apply_range(records, 151, 151, "implemented_not_verified", "Explicit type annotation checking is implemented for the current subset.", "The complete explicit annotation requirement matrix remains Task151 work.")
     apply_range(records, 152, 156, "implemented_not_verified", "Arithmetic/comparison/logical/assignment/call typing exists and is exercised by tests.", "The complete fixed-width numeric and overload model is absent.")
     apply_range(records, 157, 157, "deferred", "Overload resolution is outside the Stage 0 subset.")
     apply_range(records, 158, 158, "implemented_not_verified", "Explicit numeric/string conversions are checked and lowered.", "Complete narrowing/range rules are incomplete.")
@@ -8605,6 +8737,7 @@ def main() -> int:
     verify_task_147_focused_tests()
     verify_task_148_focused_tests()
     verify_task_149_focused_tests()
+    verify_task_150_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",
