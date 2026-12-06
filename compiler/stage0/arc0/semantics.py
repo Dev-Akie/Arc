@@ -164,9 +164,21 @@ def array_of(element: ArcType) -> ArcType:
 
 
 def same_type(left: ArcType, right: ArcType) -> bool:
-    if left.element or right.element:
-        return bool(left.element and right.element and same_type(left.element, right.element))
-    return canonical_type_name(left) == canonical_type_name(right)
+    """Apply Arc 0.1's exact primitive-tag and recursive array identity rule."""
+
+    if left.element is not None or right.element is not None:
+        return (
+            left.element is not None
+            and right.element is not None
+            and same_type(left.element, right.element)
+        )
+    if left.primitive is not None or right.primitive is not None:
+        return (
+            left.primitive is not None
+            and right.primitive is not None
+            and left.primitive is right.primitive
+        )
+    return left.name == right.name
 
 
 def type_from_ref(ref: TypeRef, diagnostics: DiagnosticBag) -> ArcType:

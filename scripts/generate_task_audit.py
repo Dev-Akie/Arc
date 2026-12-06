@@ -5803,6 +5803,31 @@ TASK_148_CANONICAL_NAMES = {
     "f32", "f64", "string", "char", "void",
 }
 TASK_148_SOURCE_NAMES = TASK_148_CANONICAL_NAMES | {"int", "float"}
+TASK_149_MANIFEST = ROOT / "docs" / "task-149-type-equality-compatibility.json"
+TASK_149_RECORD = ROOT / "docs" / "task-149-type-equality-compatibility.md"
+TASK_149_TESTS = ROOT / "tests" / "test_task_149_type_equality_compatibility.py"
+TASK_149_DEFINITION = "Implement type equality and compatibility rules."
+TASK_149_REQUIREMENTS = {
+    "exact_task_149_definition_preserved",
+    "normative_identity_and_compatibility_rules_follow_task_63_spec",
+    "canonical_primitive_aliases_compare_equal",
+    "different_primitive_tags_compare_unequal",
+    "array_identity_is_recursive_and_invariant",
+    "all_implicit_type_checking_contexts_require_exact_identity",
+    "explicit_conversion_rules_are_not_implicit_compatibility",
+    "internal_unknown_recovery_is_distinguished_from_source_types",
+    "task_first_positive_and_negative_tests_cover_the_rules",
+    "audit_and_project_board_status_are_checked",
+}
+TASK_149_TEST_METHODS = {
+    "test_authoritative_definition_and_normative_identity_rules_are_recorded",
+    "test_primitive_equality_uses_canonical_tags_and_is_exact",
+    "test_array_identity_is_recursive_and_has_no_covariance",
+    "test_alias_compatibility_is_accepted_at_source_type_check_sites",
+    "test_mismatched_types_are_rejected_at_each_implicit_compatibility_site",
+    "test_explicit_conversions_are_separate_from_implicit_compatibility",
+    "test_generated_audit_and_board_match_task_manifest",
+}
 TASK_146_RULE_IDS = {
     "G133_lexical_scope_and_shadowing",
     "G134_module_function_registration",
@@ -6045,6 +6070,87 @@ def task_148_manifest_is_verified() -> bool:
             "test_source_registry_is_exact_and_internal_composite_types_are_not_primitives",
             "test_generated_audit_and_board_match_task_manifest",
         ))
+    )
+
+
+def task_149_declared_status() -> str:
+    """Read Task149's declared state without treating it as verification."""
+    try:
+        manifest = json.loads(TASK_149_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_149_focused_tests() -> None:
+    """Run Task149's type identity and exact compatibility acceptance tests."""
+    required = (TASK_149_MANIFEST, TASK_149_RECORD, TASK_149_TESTS)
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task149 requires its equality/compatibility manifest, evidence record, and acceptance tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_149_type_equality_compatibility", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task149 type equality/compatibility tests failed\n" + details)
+
+
+def task_149_manifest_is_verified() -> bool:
+    """Require the normative exact-identity rules and every Task149 gate."""
+    try:
+        manifest = json.loads(TASK_149_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_149_RECORD.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_149_TESTS.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-149-type-equality-compatibility-v1"
+        and manifest.get("task") == 149
+        and manifest.get("definition") == TASK_149_DEFINITION
+        and manifest.get("status") == "verified"
+        and manifest.get("authoritative_specification") == "spec/type-system.md"
+        and manifest.get("identity_rules") == {
+            "int_equals_i64": True,
+            "float_equals_f64": True,
+            "other_primitives_compare_by_canonical_tag": True,
+            "arrays_compare_recursively_by_element_type": True,
+            "unknown_is_internal_recovery_type": True,
+        }
+        and manifest.get("compatibility_rules") == {
+            "implicit_compatibility_is_exact_type_identity": True,
+            "no_numeric_promotion_or_widening": True,
+            "no_array_covariance_or_element_conversion": True,
+            "explicit_conversions_remain_a_separate_rule_set": True,
+            "checker_contexts_use_the_same_identity_rule": True,
+        }
+        and set(requirements) == TASK_149_REQUIREMENTS
+        and all(value is True for value in requirements.values())
+        and manifest.get("tests", {}).get("test_count") == len(TASK_149_TEST_METHODS)
+        and set(manifest.get("tests", {}).get("method_names", [])) == TASK_149_TEST_METHODS
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red", "focused_tests", "related_regressions", "full_suite",
+            "audit_generation", "documentation_links", "stage0_manifest",
+            "toolchain_lock", "compileall", "edition_freeze",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_149_DEFINITION.lower() in record
+        and all(phrase in record for phrase in (
+            "canonical identity", "recursively", "no implicit numeric promotion",
+            "exact type equality", "explicit conversions",
+        ))
+        and all(name in tests for name in TASK_149_TEST_METHODS)
     )
 
 
@@ -8305,7 +8411,27 @@ def classify(
             "Task148's canonical Arc 0.1 primitive representations are tracked in docs/task-148-canonical-type-representations.json.",
             "Task148 remains unverified until the exact primitive inventory and alias tags pass focused, related, full-suite, audit, documentation, Stage0/toolchain, compileall, edition-freeze, and integrity gates.",
         )
-    apply_range(records, 149, 149, "implemented_not_verified", "ArcType equality and compatibility behavior exists for the current subset.", "Complete positive/negative type identity and compatibility rules remain Task149 work.")
+    if task_149_manifest_is_verified():
+        apply_range(
+            records,
+            149,
+            149,
+            "verified",
+            "compiler/stage0/arc0/semantics.py:same_type compares canonical PrimitiveKind tags and recursively compares array elements; checker compatibility requires this exact identity while explicit conversions remain separate.",
+            "This task implements Arc 0.1 type equality and exact implicit compatibility; it adds no numeric promotion, widening, array covariance, or implicit conversion.",
+        )
+    else:
+        status = task_149_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            149,
+            149,
+            status,
+            "Task149 equality and compatibility evidence is recorded in docs/task-149-type-equality-compatibility.json.",
+            "Task149 remains unverified until canonical primitive identity, recursive array equality, exact implicit compatibility, and separate explicit-conversion tests and repository gates pass.",
+        )
     apply_range(records, 150, 151, "implemented_not_verified", "Local initializer inference and explicit annotations are implemented for the subset.", "Full inference restrictions are not formalized.")
     apply_range(records, 152, 156, "implemented_not_verified", "Arithmetic/comparison/logical/assignment/call typing exists and is exercised by tests.", "The complete fixed-width numeric and overload model is absent.")
     apply_range(records, 157, 157, "deferred", "Overload resolution is outside the Stage 0 subset.")
@@ -8478,6 +8604,7 @@ def main() -> int:
     verify_task_146_focused_tests()
     verify_task_147_focused_tests()
     verify_task_148_focused_tests()
+    verify_task_149_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

@@ -1140,7 +1140,7 @@
         {
           "id": 149,
           "definition": "Implement type equality and compatibility rules.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8149
         },

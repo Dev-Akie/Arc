@@ -3360,3 +3360,15 @@ Exact authoritative definition (`Arc.md:8132`): “Implement definite initializa
 - The first full-suite attempt exposed a stale Task121 date-stamped report in the clean-clone reproducibility gate. Its `generated_on` field was refreshed to 2026-12-06; the 108-case/two-process determinism check had zero mismatches and failures, and the final full suite passed.
 - Task148 is verified; Task149 is next. Read its exact authoritative definition in `Arc.md` before starting.
 - Scope boundaries: no new source types, equality/conversion rules, runtime values, target sizes, or ABI layout. Python remains temporary Stage0; the reference evaluator is not native compilation; Task812 remains `completed_out_of_sequence`.
+
+## Global Task 149 — verified — 2026-12-06
+
+- Exact definition: Implement type equality and compatibility rules. (`Arc.md:8149`)
+- Implementation: `same_type` compares canonical `PrimitiveKind` identities and recursively compares array elements. Implicit compatibility remains exact identity; explicit conversions are checked separately.
+- Evidence: `docs/task-149-type-equality-compatibility.json`, `docs/task-149-type-equality-compatibility.md`, and `tests/test_task_149_type_equality_compatibility.py`.
+- Test-first: acceptance tests initially failed because Task149 evidence artifacts were missing; after using the authoritative switch `option` grammar, all six behavior cases passed before the `same_type` refactor. Focused Task149 tests pass 7/7 in 0.020s after final audit gate hardening; related Tasks39/40/42/53/55/63/65/66/145/148/149 regressions pass 59/59 in 0.241s.
+- Full suite: sanitized, unguarded `python -m unittest discover -s tests -q` passes 834/834 in 738.278s (`OK`, no skips), including clean-clone and reproducibility checks.
+- Audit: preflight generation correctly retained `implemented_not_verified`; final generation emits 770 task records and a synchronized 64-phase/860-task board with Task149 `verified`; post-generation focused tests pass 7/7.
+- Other gates: docs links 289/56/0; Stage0 Python 3.13.17, 19 files, `native_output=false`; toolchain lock valid with zero errors; compileall, Arc 0.1 edition-freeze, and final `git diff --check` pass.
+- No implicit numeric widening/promotion, array covariance, or conversions were added. Python remains temporary Stage0; the reference evaluator is separate from native compilation; Task812 remains `completed_out_of_sequence`.
+- Task150 is next; read its exact definition before starting.

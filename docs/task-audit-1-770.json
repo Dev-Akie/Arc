@@ -1201,9 +1201,9 @@
       "task": 149,
       "definition": "Implement type equality and compatibility rules.",
       "spec_source": "Arc.md:8149",
-      "status": "implemented_not_verified",
-      "evidence": "ArcType equality and compatibility behavior exists for the current subset.",
-      "limitation": "Complete positive/negative type identity and compatibility rules remain Task149 work."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/semantics.py:same_type compares canonical PrimitiveKind tags and recursively compares array elements; checker compatibility requires this exact identity while explicit conversions remain separate.",
+      "limitation": "This task implements Arc 0.1 type equality and exact implicit compatibility; it adds no numeric promotion, widening, array covariance, or implicit conversion."
     },
     {
       "task": 150,

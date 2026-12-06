@@ -1,0 +1,66 @@
+{
+  "schema": "arc-task-149-type-equality-compatibility-v1",
+  "task": 149,
+  "definition": "Implement type equality and compatibility rules.",
+  "status": "verified",
+  "authoritative_specification": "spec/type-system.md",
+  "implementation": "compiler/stage0/arc0/semantics.py",
+  "test_module": "tests/test_task_149_type_equality_compatibility.py",
+  "identity_rules": {
+    "int_equals_i64": true,
+    "float_equals_f64": true,
+    "other_primitives_compare_by_canonical_tag": true,
+    "arrays_compare_recursively_by_element_type": true,
+    "unknown_is_internal_recovery_type": true
+  },
+  "compatibility_rules": {
+    "implicit_compatibility_is_exact_type_identity": true,
+    "no_numeric_promotion_or_widening": true,
+    "no_array_covariance_or_element_conversion": true,
+    "explicit_conversions_remain_a_separate_rule_set": true,
+    "checker_contexts_use_the_same_identity_rule": true
+  },
+  "requirements": {
+    "exact_task_149_definition_preserved": true,
+    "normative_identity_and_compatibility_rules_follow_task_63_spec": true,
+    "canonical_primitive_aliases_compare_equal": true,
+    "different_primitive_tags_compare_unequal": true,
+    "array_identity_is_recursive_and_invariant": true,
+    "all_implicit_type_checking_contexts_require_exact_identity": true,
+    "explicit_conversion_rules_are_not_implicit_compatibility": true,
+    "internal_unknown_recovery_is_distinguished_from_source_types": true,
+    "task_first_positive_and_negative_tests_cover_the_rules": true,
+    "audit_and_project_board_status_are_checked": true
+  },
+  "decisions": [
+    "Use Task148 PrimitiveKind tags as the canonical primitive identity and compare those tags directly.",
+    "Compare array types recursively by their element ArcType; do not add covariance or implicit element conversion.",
+    "Treat the existing source compatibility rule as exact same_type identity; preserve explicit conversions through Checker.valid_conversion.",
+    "Keep UNKNOWN as internal recovery state; do not register it as a source type or broaden valid source programs."
+  ],
+  "tests": {
+    "test_count": 7,
+    "method_names": [
+      "test_authoritative_definition_and_normative_identity_rules_are_recorded",
+      "test_primitive_equality_uses_canonical_tags_and_is_exact",
+      "test_array_identity_is_recursive_and_has_no_covariance",
+      "test_alias_compatibility_is_accepted_at_source_type_check_sites",
+      "test_mismatched_types_are_rejected_at_each_implicit_compatibility_site",
+      "test_explicit_conversions_are_separate_from_implicit_compatibility",
+      "test_generated_audit_and_board_match_task_manifest"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed as expected: the first acceptance run found missing Task149 record/manifest artifacts; after correcting one test source to use the normative switch option grammar, all six behavior cases passed before the same_type implementation update.",
+    "focused_tests": "passed after final audit generation: tests.test_task_149_type_equality_compatibility ran 7/7 in 0.020s; primitive matrix, aliases, recursive arrays, accepted/rejected source contexts, explicit conversion boundaries, and generated status consistency all pass.",
+    "related_regressions": "passed: Tasks39/40/42/53/55/63/65/66/145/148/149 type-system and semantic regressions ran 59/59 in 0.241s.",
+    "full_suite": "passed: sanitized unguarded python -m unittest discover -s tests -q ran 834 tests in 738.278s and returned OK with exit code 0; clean-clone and reproducibility checks included.",
+    "audit_generation": "passed: preflight generation retained Task149 as implemented_not_verified; final python scripts/generate_task_audit.py exited 0 and emitted 770 task records plus a synchronized 64-phase/860-task board with Task149 verified.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py checked 289 Markdown files and 56 local links with 0 errors.",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check verified temporary Python 3.13.17 bootstrap_compiler, 19 source files, and native_output=false.",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py reported lock_valid=true and 0 errors; native x86-64 Linux/ELF remains unavailable on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "edition_freeze": "passed: python scripts/check_edition_freeze.py verified Arc 0.1 with 18 frozen files; conformance remains not_yet_passed.",
+    "git_diff_check": "passed: git diff --check returned exit code 0 after verified-state audit generation and record synchronization."
+  }
+}

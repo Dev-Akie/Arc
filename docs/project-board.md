@@ -1003,7 +1003,7 @@ Source: Part XXXI, `Arc.md:8144`. Task cards 148–163; 16 cards.
 - Source: `Arc.md:8148`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 149: `implemented_not_verified`
+### Task 149: `verified`
 
 - Definition: Implement type equality and compatibility rules.
 - Source: `Arc.md:8149`
