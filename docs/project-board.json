@@ -1154,7 +1154,7 @@
         {
           "id": 151,
           "definition": "Implement explicit type annotation checking.",
-          "status": "implemented_not_verified",
+          "status": "verified",
           "status_source": "docs/task-audit-1-770.json",
           "source_line": 8151
         },

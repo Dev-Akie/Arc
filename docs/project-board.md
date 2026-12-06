@@ -1015,7 +1015,7 @@ Source: Part XXXI, `Arc.md:8144`. Task cards 148–163; 16 cards.
 - Source: `Arc.md:8150`
 - Status source: `docs/task-audit-1-770.json`
 
-### Task 151: `implemented_not_verified`
+### Task 151: `verified`
 
 - Definition: Implement explicit type annotation checking.
 - Source: `Arc.md:8151`

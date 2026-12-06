@@ -5856,6 +5856,32 @@ TASK_150_TEST_METHODS = {
     "test_existing_top_level_initializer_rule_from_task_42_is_preserved",
     "test_generated_audit_and_board_match_task_manifest",
 }
+TASK_151_MANIFEST = ROOT / "docs" / "task-151-explicit-type-annotations.json"
+TASK_151_RECORD = ROOT / "docs" / "task-151-explicit-type-annotations.md"
+TASK_151_TESTS = ROOT / "tests" / "test_task_151_explicit_type_annotations.py"
+TASK_151_SEMANTICS = ROOT / "compiler" / "stage0" / "arc0" / "semantics.py"
+TASK_151_PARSER = ROOT / "compiler" / "stage0" / "arc0" / "parser.py"
+TASK_151_DEFINITION = "Implement explicit type annotation checking."
+TASK_151_REQUIREMENTS = {
+    "exact_task_151_definition_preserved",
+    "frozen_annotation_and_type_system_policies_preserved",
+    "recognized_types_and_invalid_void_boundaries_covered",
+    "all_supported_annotation_sites_have_positive_and_negative_coverage",
+    "aliases_and_array_annotations_use_exact_type_identity",
+    "empty_array_context_and_no_implicit_conversion_are_covered",
+    "explicit_conversion_rules_are_not_changed",
+    "task_first_acceptance_tests_cover_task_151",
+    "audit_and_project_board_status_are_checked",
+}
+TASK_151_TEST_METHODS = {
+    "test_authoritative_definition_and_frozen_annotation_policy_are_preserved",
+    "test_annotated_bindings_signatures_aliases_and_empty_arrays_are_accepted",
+    "test_annotations_reject_unknown_or_invalid_type_names",
+    "test_annotations_require_exact_types_and_do_not_convert_initializers",
+    "test_only_array_annotations_contextualize_empty_array_literals",
+    "test_required_function_annotations_remain_explicit",
+    "test_generated_audit_and_project_board_match_the_task_manifest",
+}
 TASK_146_RULE_IDS = {
     "G133_lexical_scope_and_shadowing",
     "G134_module_function_registration",
@@ -6262,6 +6288,105 @@ def task_150_manifest_is_verified() -> bool:
         ))
         and "def check_variable(" in implementation
         and all(name in tests for name in TASK_150_TEST_METHODS)
+    )
+
+
+def task_151_declared_status() -> str:
+    """Read Task151's declared state without treating it as verification."""
+    try:
+        manifest = json.loads(TASK_151_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "not_started"
+    status = manifest.get("status")
+    if status in {"verified", "implemented_not_verified", "partially_implemented", "not_started", "blocked", "deferred"}:
+        return status
+    return "partially_implemented"
+
+
+def verify_task_151_focused_tests() -> None:
+    """Run the Task151 annotation acceptance matrix before audit generation."""
+    required = (TASK_151_MANIFEST, TASK_151_RECORD, TASK_151_TESTS, TASK_151_SEMANTICS, TASK_151_PARSER)
+    if not all(path.is_file() for path in required):
+        raise RuntimeError("Task151 requires its annotation evidence, parser/checker, and acceptance tests")
+    environment = os.environ.copy()
+    environment["ARC_AUDIT_GENERATION"] = "1"
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "tests.test_task_151_explicit_type_annotations", "-q"],
+        cwd=ROOT,
+        env=environment,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        details = (result.stdout + result.stderr).strip()
+        raise RuntimeError("Task151 explicit-annotation tests failed\n" + details)
+
+
+def task_151_manifest_is_verified() -> bool:
+    """Require the frozen annotation contract and every Task151 verification gate."""
+    try:
+        manifest = json.loads(TASK_151_MANIFEST.read_text(encoding="utf-8"))
+        record = " ".join(TASK_151_RECORD.read_text(encoding="utf-8").split()).lower()
+        tests = TASK_151_TESTS.read_text(encoding="utf-8")
+        semantics = TASK_151_SEMANTICS.read_text(encoding="utf-8")
+        parser = TASK_151_PARSER.read_text(encoding="utf-8")
+        annotation_policy = (ROOT / "spec" / "type-annotation-policy.md").read_text(encoding="utf-8").lower()
+        type_system = (ROOT / "spec" / "type-system.md").read_text(encoding="utf-8").lower()
+        grammar = (ROOT / "spec" / "Arc.ebnf").read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError):
+        return False
+    verification = manifest.get("verification", {})
+    requirements = manifest.get("requirements", {})
+    return (
+        manifest.get("schema") == "arc-task-151-explicit-type-annotations-v1"
+        and manifest.get("task") == 151
+        and manifest.get("definition") == TASK_151_DEFINITION
+        and manifest.get("status") == "verified"
+        and manifest.get("authoritative_specifications") == [
+            "spec/type-annotation-policy.md", "spec/type-system.md", "spec/Arc.ebnf"
+        ]
+        and manifest.get("implementation") == "compiler/stage0/arc0/semantics.py:type_from_ref and Checker.check_variable"
+        and manifest.get("annotation_rules") == {
+            "supported_type_references_resolve_through_frozen_registry": True,
+            "unknown_and_invalid_types_are_rejected": True,
+            "var_const_and_type_first_annotations_are_checked": True,
+            "function_parameter_and_return_type_annotations_remain_explicit": True,
+            "aliases_and_array_element_types_use_exact_identity": True,
+            "annotated_initializer_does_not_gain_implicit_conversion": True,
+            "only_array_annotation_contextualizes_empty_array": True,
+            "explicit_conversion_policy_remains_separate": True,
+        }
+        and set(requirements) == TASK_151_REQUIREMENTS
+        and all(value is True for value in requirements.values())
+        and manifest.get("tests", {}).get("test_count") == len(TASK_151_TEST_METHODS)
+        and set(manifest.get("tests", {}).get("method_names", [])) == TASK_151_TEST_METHODS
+        and all("passed" in verification.get(key, "").lower() for key in (
+            "test_first_red", "focused_tests", "related_regressions", "full_suite",
+            "audit_generation", "documentation_links", "stage0_manifest",
+            "toolchain_lock", "compileall", "edition_freeze",
+        ))
+        and verification.get("git_diff_check", "").lower().startswith("passed")
+        and TASK_151_DEFINITION.lower() in record
+        and all(code.lower() in record for code in (
+            "arc300", "arc301", "arc318", "arc319", "arc325", "arc326"
+        ))
+        and all(phrase in record for phrase in (
+            "exactly", "empty array", "no implicit conversion", "frozen",
+            "python remains only the temporary stage 0 bootstrap",
+            "reference evaluator", "separate from compiler/native compilation", "self-hosting",
+        ))
+        and "every annotation names a type in the frozen arc 0.1 registry" in " ".join(annotation_policy.split())
+        and "annotations check exact compatibility" in " ".join(type_system.split())
+        and 'TypeName              = "bool"' in grammar
+        and "def type_from_ref(" in semantics
+        and "type_from_ref(parameter.type_ref" in semantics
+        and "type_from_ref(declaration.return_type" in semantics
+        and "self.check_expression(declaration.initializer, scope, declared)" in semantics
+        and "if declaration.type_ref and not same_type(actual, declared):" in semantics
+        and "def looks_like_type_declaration(" in parser
+        and "self.peek().lexeme not in TYPE_NAMES" in parser
+        and all(name in tests for name in TASK_151_TEST_METHODS)
     )
 
 
@@ -8564,7 +8689,27 @@ def classify(
             "Task150's limited initializer inference is documented in docs/task-150-local-initializer-inference.json.",
             "Task150 remains unverified until scalar and array inference boundaries, explicit declarations, negative widening cases, generated audit, and repository gates pass.",
         )
-    apply_range(records, 151, 151, "implemented_not_verified", "Explicit type annotation checking is implemented for the current subset.", "The complete explicit annotation requirement matrix remains Task151 work.")
+    if task_151_manifest_is_verified():
+        apply_range(
+            records,
+            151,
+            151,
+            "verified",
+            "compiler/stage0/arc0/semantics.py:type_from_ref resolves declared names; Checker.check_variable checks exact annotation compatibility and passes array context, while function signatures resolve explicit parameter and return types.",
+            "The verified Stage0 annotation boundary follows the frozen Task42/Task63 policies and does not add implicit conversions, numeric widening, new TypeName syntax, native compilation, or self-hosting claims.",
+        )
+    else:
+        status = task_151_declared_status()
+        if status == "verified":
+            status = "implemented_not_verified"
+        apply_range(
+            records,
+            151,
+            151,
+            status,
+            "Task151's explicit type annotation contract and remaining verification gates are recorded in docs/task-151-explicit-type-annotations.json.",
+            "Task151 remains unverified until the frozen annotation sites, exact alias/array compatibility, invalid-type diagnostics, empty-array context, no-conversion boundary, and repository verification gates pass.",
+        )
     apply_range(records, 152, 156, "implemented_not_verified", "Arithmetic/comparison/logical/assignment/call typing exists and is exercised by tests.", "The complete fixed-width numeric and overload model is absent.")
     apply_range(records, 157, 157, "deferred", "Overload resolution is outside the Stage 0 subset.")
     apply_range(records, 158, 158, "implemented_not_verified", "Explicit numeric/string conversions are checked and lowered.", "Complete narrowing/range rules are incomplete.")
@@ -8738,6 +8883,7 @@ def main() -> int:
     verify_task_148_focused_tests()
     verify_task_149_focused_tests()
     verify_task_150_focused_tests()
+    verify_task_151_focused_tests()
     classify(records, task_11_verified=True, task_12_verified=True, task_13_verified=True, task_14_verified=True, task_15_verified=True, task_16_verified=True, task_17_verified=True, task_18_verified=True, task_21_verified=True, task_22_verified=True, task_23_verified=True, task_25_verified=True, task_26_verified=True, task_27_verified=True, task_28_verified=True, task_29_verified=True, task_30_verified=task_30_remote_report_is_verified(), task_32_verified=True, task_33_verified=True, task_35_verified=True, task_36_verified=True, task_37_verified=True, task_38_verified=True, task_39_verified=True, task_40_verified=True, task_41_verified=True, task_42_verified=True, task_43_verified=True, task_44_verified=True, task_45_verified=True, task_47_verified=True, task_48_verified=True, task_49_verified=True, task_50_verified=True, task_51_verified=True, task_52_verified=True, task_53_verified=True, task_54_verified=True, task_55_verified=True, task_57_verified=True, task_58_verified=True, task_59_verified=True, task_60_verified=True, task_61_verified=True, task_62_verified=True, task_63_verified=True, task_64_verified=True, task_65_verified=True, task_66_verified=True, task_67_verified=True, task_68_verified=task_68_record_is_verified(), task_69_verified=task_69_record_is_verified(), task_70_verified=task_70_record_is_verified(), task_71_verified=task_71_record_is_verified(), task_72_verified=task_72_record_is_verified(), task_73_verified=task_73_record_is_verified(), task_74_verified=task_74_record_is_verified(), task_75_verified=task_75_record_is_verified(), task_76_verified=task_76_record_is_verified(), task_77_verified=task_77_record_is_verified(), task_78_verified=task_78_record_is_verified(), task_79_verified=task_79_record_is_verified(), task_80_verified=task_80_record_is_verified(), task_81_verified=task_81_record_is_verified(), task_82_verified=task_82_record_is_verified(), task_83_verified=task_83_record_is_verified(), task_84_verified=task_84_record_is_verified(), task_85_verified=task_85_record_is_verified(), task_86_verified=task_86_record_is_verified(), task_87_verified=task_87_record_is_verified(), task_88_verified=task_88_record_is_verified(), task_89_verified=task_89_record_is_verified(), task_90_verified=task_90_record_is_verified(), task_91_verified=task_91_record_is_verified(), task_92_verified=task_92_record_is_verified(), task_93_verified=task_93_record_is_verified(), task_94_verified=task_94_record_is_verified(), task_95_verified=task_95_record_is_verified(), task_96_verified=task_96_record_is_verified(), task_97_verified=task_97_record_is_verified(), task_98_verified=task_98_record_is_verified(), task_99_verified=task_99_record_is_verified(), task_101_verified=task_101_record_is_verified(), task_102_verified=task_102_record_is_verified(), task_103_verified=task_103_record_is_verified(), task_104_verified=task_104_record_is_verified(), task_105_verified=task_105_record_is_verified(), task_106_verified=task_106_record_is_verified(), task_107_verified=task_107_record_is_verified(), task_108_verified=task_108_record_is_verified(), task_109_verified=task_109_record_is_verified(), task_110_verified=task_110_record_is_verified())
     document = {
         "schema": "arc-global-task-audit-v2",

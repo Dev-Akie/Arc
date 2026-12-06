@@ -1217,9 +1217,9 @@
       "task": 151,
       "definition": "Implement explicit type annotation checking.",
       "spec_source": "Arc.md:8151",
-      "status": "implemented_not_verified",
-      "evidence": "Explicit type annotation checking is implemented for the current subset.",
-      "limitation": "The complete explicit annotation requirement matrix remains Task151 work."
+      "status": "verified",
+      "evidence": "compiler/stage0/arc0/semantics.py:type_from_ref resolves declared names; Checker.check_variable checks exact annotation compatibility and passes array context, while function signatures resolve explicit parameter and return types.",
+      "limitation": "The verified Stage0 annotation boundary follows the frozen Task42/Task63 policies and does not add implicit conversions, numeric widening, new TypeName syntax, native compilation, or self-hosting claims."
     },
     {
       "task": 152,

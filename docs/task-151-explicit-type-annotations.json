@@ -1,0 +1,64 @@
+{
+  "schema": "arc-task-151-explicit-type-annotations-v1",
+  "task": 151,
+  "definition": "Implement explicit type annotation checking.",
+  "status": "verified",
+  "authoritative_specifications": [
+    "spec/type-annotation-policy.md",
+    "spec/type-system.md",
+    "spec/Arc.ebnf"
+  ],
+  "implementation": "compiler/stage0/arc0/semantics.py:type_from_ref and Checker.check_variable",
+  "annotation_rules": {
+    "supported_type_references_resolve_through_frozen_registry": true,
+    "unknown_and_invalid_types_are_rejected": true,
+    "var_const_and_type_first_annotations_are_checked": true,
+    "function_parameter_and_return_type_annotations_remain_explicit": true,
+    "aliases_and_array_element_types_use_exact_identity": true,
+    "annotated_initializer_does_not_gain_implicit_conversion": true,
+    "only_array_annotation_contextualizes_empty_array": true,
+    "explicit_conversion_policy_remains_separate": true
+  },
+  "requirements": {
+    "exact_task_151_definition_preserved": true,
+    "frozen_annotation_and_type_system_policies_preserved": true,
+    "recognized_types_and_invalid_void_boundaries_covered": true,
+    "all_supported_annotation_sites_have_positive_and_negative_coverage": true,
+    "aliases_and_array_annotations_use_exact_type_identity": true,
+    "empty_array_context_and_no_implicit_conversion_are_covered": true,
+    "explicit_conversion_rules_are_not_changed": true,
+    "task_first_acceptance_tests_cover_task_151": true,
+    "audit_and_project_board_status_are_checked": true
+  },
+  "decisions": [
+    "Reuse the existing Task42 semantic checker because it already resolves annotation types, supplies array context, and checks exact initializer compatibility.",
+    "Preserve the frozen TypeName grammar and parser lookahead; an unknown type-first spelling is not a valid TypeName production.",
+    "Keep explicit conversion expressions separate from annotation compatibility.",
+    "Do not make a native-compilation claim; the reference evaluator remains a separate semantic oracle."
+  ],
+  "tests": {
+    "test_count": 7,
+    "method_names": [
+      "test_authoritative_definition_and_frozen_annotation_policy_are_preserved",
+      "test_annotated_bindings_signatures_aliases_and_empty_arrays_are_accepted",
+      "test_annotations_reject_unknown_or_invalid_type_names",
+      "test_annotations_require_exact_types_and_do_not_convert_initializers",
+      "test_only_array_annotations_contextualize_empty_array_literals",
+      "test_required_function_annotations_remain_explicit",
+      "test_generated_audit_and_project_board_match_the_task_manifest"
+    ]
+  },
+  "verification": {
+    "test_first_red": "passed as expected: all five behavioral methods passed after reconciling the frozen TypeName grammar; the acceptance run failed only because the Task151 record and manifest had not yet been created.",
+    "focused_tests": "passed: python -m unittest tests.test_task_151_explicit_type_annotations -q ran 7 tests in 0.020 seconds (OK) after final audit generation; the post-generation status assertion matched both audit and board.",
+    "related_regressions": "passed: Task151, Task150, Task149, and Task42 annotation/type-policy modules ran 27 tests in 0.070 seconds (OK); the separate Task25 governance module ran 13/13 in 0.207 seconds.",
+    "full_suite": "passed: removed inherited GIT_CONFIG_* variables only from the test process and set ARC_CONTRIBUTOR_GATE=1 to prevent recursive Task30 cloning; python -m unittest discover -s tests -q ran 850 tests in 181.798 seconds, OK with one expected recursion-guard skip. The unsanitized attempts exposed empty GIT_CONFIG_VALUE_0 and GIT_CONFIG_VALUE_5 causing git init failures in Task86 clean-copy checks; tests.test_task_86_clean_checkout then passed 2/2 with the process-only environment cleanup. No repository or system Git config was changed.",
+    "audit_generation": "passed: sanitized preflight generation exited 0 and retained Task151 as implemented_not_verified; final python scripts/generate_task_audit.py exited 0, passed the Task30 clean-clone contributor gate, wrote 770 task records and a synchronized 64-phase/860-task board, and promoted Task151 to verified. The post-generation Task151 test confirms both generated statuses.",
+    "documentation_links": "passed: python scripts/check_documentation_links.py checked 291 Markdown files and 56 local links with 0 errors.",
+    "stage0_manifest": "passed: python scripts/build_stage0.py --check reports Python 3.13.17, bootstrap_compiler, 19 source files, and native_output=false.",
+    "toolchain_lock": "passed: python scripts/validate_toolchain_lock.py reports lock_valid=true and 0 errors; native x86-64 Linux/ELF remains unavailable on this Windows host.",
+    "compileall": "passed: python -m compileall -q compiler scripts tests.",
+    "edition_freeze": "passed: python scripts/check_edition_freeze.py verifies Arc 0.1 with 18 frozen files; conformance remains not_yet_passed.",
+    "git_diff_check": "passed: final git diff --check returned exit code 0 after generated audit/board and Arc, task-tracker, evidence, and audit-note synchronization. Git printed a non-failing LF-to-CRLF notice for docs/task-audit-1-770.md."
+  }
+}
